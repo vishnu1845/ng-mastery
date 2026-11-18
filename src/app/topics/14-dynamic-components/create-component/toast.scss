@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--raised);
+  font-size: var(--fs-sm);
+}
+
+:host(.success) {
+  border-left-color: var(--success);
+}
+
+:host(.error) {
+  border-left-color: var(--danger);
+}
+
+button {
+  padding: var(--space-1) var(--space-2);
+}

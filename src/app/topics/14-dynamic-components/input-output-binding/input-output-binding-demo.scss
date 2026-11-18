@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.parent-state {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+
+  label {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// The "Try the traps" button
+:host > button {
+  justify-self: start;
+}
+
+caption {
+  padding-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-align: left;
+}
+
+th {
+  font-size: var(--fs-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+td {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}

@@ -13,5 +13,13 @@ export const dynamicComponentsTopic: Topic = {
     'dialog-service',
     'angular-elements',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'create-component', title: 'ViewContainerRef.createComponent()' },
+    { slug: 'input-output-binding', title: 'inputBinding(), outputBinding() & setInput()' },
+    { slug: 'ng-component-outlet', title: 'NgComponentOutlet' },
+    { slug: 'lazy-component', title: 'Lazy-loading a component with import()' },
+    { slug: 'dialog-service', title: 'A dialog service with createComponent()' },
+    { slug: 'angular-elements', title: 'Angular Elements' },
+  ],
+  content: () => import('./lessons'),
 };

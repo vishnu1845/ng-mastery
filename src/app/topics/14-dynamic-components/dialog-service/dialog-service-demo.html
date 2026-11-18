@@ -1,0 +1,30 @@
+<div class="row">
+  <button type="button" (click)="deleteAccount('Itachi')">Delete Itachi's account</button>
+  <button type="button" (click)="deleteAccount('Erza')">Delete Erza's account</button>
+</div>
+
+<label class="skip">
+  <input type="checkbox" [checked]="skipAttach()" (change)="skipAttach.set(!skipAttach())" />
+  Skip
+  <code>appRef.attachView()</code>
+</label>
+
+<p class="state">
+  Dialog hosts on &lt;body&gt; right now:
+  <strong class="mono">{{ onBody() }}</strong>
+</p>
+@if (lastDialog()) {
+  <p class="mono last">Last dialog: {{ lastDialog() }}</p>
+}
+
+@if (onBody() > 0) {
+  <button type="button" class="btn-ghost" (click)="closeAll()">dialogs.closeAll()</button>
+}
+
+<ul class="answers" aria-live="polite">
+  @for (answer of answers(); track $index) {
+    <li>{{ answer }}</li>
+  } @empty {
+    <li class="muted">No answers yet.</li>
+  }
+</ul>

@@ -1,0 +1,28 @@
+<div class="row">
+  @if (chart()) {
+    <button type="button" (click)="remove()">Remove the chart</button>
+  } @else {
+    <button type="button" class="btn-primary" (click)="load()" [disabled]="loading()">
+      {{ loading() ? 'Loading…' : 'Load the chart' }}
+    </button>
+  }
+</div>
+
+@if (chart(); as chart) {
+  <ng-container *ngComponentOutlet="chart; inputs: { values: views, label: 'Views this week' }" />
+} @else {
+  <p class="muted">The chart's code is not downloaded yet.</p>
+}
+
+<ul class="downloads" aria-live="polite">
+  @for (entry of clicks(); track entry.click) {
+    <li>
+      Load {{ entry.click }}:
+      @for (download of entry.downloads; track download.file) {
+        <span class="mono">{{ download.file }} ({{ download.kb }} kB)</span>
+      } @empty {
+        <span class="muted">nothing downloaded, the module was already loaded</span>
+      }
+    </li>
+  }
+</ul>

@@ -150,6 +150,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/anatomy'],
   },
   {
+    slug: 'component-ref',
+    term: 'ComponentRef',
+    short:
+      'What `createComponent()` returns: a handle to a component created from code, used to set inputs, reach the instance and destroy it.',
+    body: '`setInput()` sets an input by its public name and marks the component for checking. `instance` is the component object, `hostView` its view, and `destroy()` removes it and runs `ngOnDestroy`.',
+    example: {
+      lang: 'angular-ts',
+      code: "const ref = this.slot().createComponent(Toast);\nref.setInput('message', 'Saved');\nref.instance.closed.subscribe(() => ref.destroy());",
+    },
+    related: ['dynamic-component', 'view-container-ref', 'component'],
+    lessons: ['/dynamic-components/create-component'],
+  },
+  {
     slug: 'computed',
     term: 'computed()',
     short:
@@ -196,6 +209,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['template', 'track', 'structural-directive'],
     lessons: ['/control-flow/if-else', '/control-flow/for-track', '/control-flow/switch'],
+  },
+  {
+    slug: 'custom-element',
+    term: 'Custom element',
+    short:
+      'A browser-native HTML tag defined with JavaScript (`customElements.define()`), usable in any page or framework. Part of the Web Components standards.',
+    body: 'Angular Elements turns an Angular component into one with `createCustomElement()`. Its inputs become attributes and properties, and its outputs become DOM `CustomEvent`s.',
+    example: {
+      lang: 'angular-ts',
+      code: "customElements.define('mastery-like-badge', createCustomElement(LikeBadge, { injector }));",
+    },
+    related: ['component', 'dynamic-component'],
+    lessons: ['/dynamic-components/angular-elements'],
   },
   {
     slug: 'data-binding',
@@ -269,6 +295,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A value on an element's JavaScript object, like `input.value` or `button.disabled`. It holds the current value and can be any type.",
     related: ['html-attribute', 'property-binding', 'dom'],
     lessons: ['/data-binding/property-vs-attribute', '/data-binding/property'],
+  },
+  {
+    slug: 'dynamic-component',
+    term: 'Dynamic component',
+    short:
+      'A component created from TypeScript at runtime instead of being written in a template, for toasts, dialogs or widgets chosen by data.',
+    body: 'Created with `ViewContainerRef.createComponent()`, the standalone `createComponent()` function, or rendered from a variable with `NgComponentOutlet`. Its code can be lazy-loaded with `import()`.',
+    example: {
+      lang: 'angular-ts',
+      code: "const ref = this.slot().createComponent(Toast, {\n  bindings: [inputBinding('message', message)],\n});",
+    },
+    related: ['component-ref', 'view-container-ref', 'lazy-loading'],
+    lessons: ['/dynamic-components/create-component'],
   },
   {
     slug: 'effect',

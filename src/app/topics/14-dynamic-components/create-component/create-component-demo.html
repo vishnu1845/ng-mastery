@@ -1,0 +1,26 @@
+<div class="row">
+  <button type="button" (click)="add('success')">Add a success toast</button>
+  <button type="button" (click)="add('error', 0)">Add an error at the top</button>
+  <button type="button" (click)="moveLastToTop()" [disabled]="onPage() < 2">
+    Move the last to the top
+  </button>
+  <button type="button" class="btn-ghost" (click)="clear()" [disabled]="onPage() === 0">
+    Clear all
+  </button>
+</div>
+
+<div class="toasts" aria-live="polite">
+  <ng-container #slot />
+  @if (onPage() === 0) {
+    <p class="muted">No toasts. Add one.</p>
+  }
+</div>
+
+<p class="counts">
+  In the container:
+  <strong class="mono">{{ onPage() }}</strong>
+  · created
+  <app-run-count name="created" />
+  · destroyed
+  <app-run-count name="destroyed" />
+</p>

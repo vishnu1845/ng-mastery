@@ -1,0 +1,50 @@
+<div class="cols">
+  <div class="stack">
+    <p class="caption">Created with bindings: inputBinding · twoWayBinding · outputBinding</p>
+    <div class="parent-state">
+      <label>
+        Parent's label
+        <input #labelBox [value]="label()" (input)="label.set(labelBox.value)" />
+      </label>
+      <label>
+        Parent's stars:
+        <strong class="mono">{{ stars() }}</strong>
+        <input
+          #starsBox
+          type="range"
+          min="1"
+          max="5"
+          [value]="stars()"
+          (input)="stars.set(+starsBox.value)"
+        />
+      </label>
+      <p class="muted">
+        Submitted: {{ submitted().length ? submitted().join(', ') : 'nothing yet' }}
+      </p>
+    </div>
+    <ng-container #bound />
+  </div>
+
+  <div class="stack" #manualBox>
+    <p class="caption">Created plain, driven with setInput</p>
+    <ng-container #manual />
+  </div>
+</div>
+
+<button type="button" (click)="runChecks()">Try the traps</button>
+
+@if (checks().length) {
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption>Measured on the two widgets above</caption>
+      <tbody>
+        @for (item of checks(); track item.call) {
+          <tr>
+            <th scope="row" class="mono">{{ item.call }}</th>
+            <td [class.text-success]="item.ok" [class.text-danger]="!item.ok">{{ item.result }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

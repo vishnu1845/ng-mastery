@@ -1,0 +1,39 @@
+<div class="row">
+  @for (option of options; track option.name) {
+    <button type="button" [class.btn-primary]="option === current()" (click)="current.set(option)">
+      {{ option.name }}
+    </button>
+  }
+  <label class="drop">
+    <input type="checkbox" [checked]="dropUnit()" (change)="dropUnit.set(!dropUnit())" />
+    Leave
+    <code>unit</code>
+    out of the inputs
+  </label>
+</div>
+
+<ng-container [ngComponentOutlet]="current().type" [ngComponentOutletInputs]="inputs()" />
+
+<p class="muted mono">inputs: {{ inputs() | json }}</p>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <caption>Created and destroyed, counted inside each widget</caption>
+    <thead>
+      <tr>
+        <th scope="col">Widget</th>
+        <th scope="col">Created</th>
+        <th scope="col">Destroyed</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (option of options; track option.name) {
+        <tr>
+          <th scope="row">{{ option.name }}</th>
+          <td><app-run-count [name]="option.name + '.created'" /></td>
+          <td><app-run-count [name]="option.name + '.destroyed'" /></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

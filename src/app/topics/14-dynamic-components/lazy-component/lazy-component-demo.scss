@@ -1,0 +1,21 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+p {
+  margin: 0;
+}
+
+.downloads {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--fs-sm);
+
+  .mono {
+    margin-left: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+}

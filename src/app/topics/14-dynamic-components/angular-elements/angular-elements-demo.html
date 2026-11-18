@@ -1,0 +1,26 @@
+<div class="row">
+  <button type="button" (click)="add()" [disabled]="!ready()">
+    Add with document.createElement
+  </button>
+  <button type="button" (click)="renameFirst()" [disabled]="count() === 0">
+    setAttribute('name', 'Tanjiro')
+  </button>
+  <button type="button" (click)="setPropertyOnFirst()" [disabled]="count() === 0">
+    .startLikes = 100
+  </button>
+  <button type="button" class="btn-ghost" (click)="removeFirst()" [disabled]="count() === 0">
+    Remove the first
+  </button>
+</div>
+
+<!-- Angular renders nothing inside this div: the badges are added with plain DOM calls -->
+<div #stage class="stage-box" aria-live="polite"></div>
+@if (count() === 0) {
+  <p class="muted">No badges yet. Add one, then click its heart.</p>
+}
+
+<ul class="events">
+  @for (event of events(); track $index) {
+    <li class="mono">"liked" event · {{ event }}</li>
+  }
+</ul>
