@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="ours-title">
+  <h3 id="ours-title" class="block-title">Our operators, in a pipe like any other</h3>
+  <app-marble-player [lanes]="numberLanes" [span]="2100" />
+  <p class="facts mono debug-lines">
+    debug output: {{ debugLines().length ? debugLines().join(', ') : 'none yet' }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">Three operators in one: searchTerm()</h3>
+  <pre class="code mono">
+export function searchTerm(minLength = 2): MonoTypeOperatorFunction&lt;string&gt; &#123;
+  return pipe(
+    map((text) =&gt; text.trim().toLowerCase()),
+    filter((text) =&gt; text.length &gt;= minLength),
+    distinctUntilChanged(),
+  );
+&#125;</pre>
+  <app-marble-player [lanes]="searchLanes" [span]="2100" />
+</section>
+
+<section class="panel block" aria-labelledby="leak-title">
+  <h3 id="leak-title" class="block-title">From scratch: return the inner subscription</h3>
+  <app-case-list [cases]="cases" />
+</section>

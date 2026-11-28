@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">The same numbers, four pipes</h3>
+  <app-marble-player [lanes]="lanes" [span]="2700" />
+</section>
+
+<section class="panel block" aria-labelledby="arrays-title">
+  <h3 id="arrays-title" class="block-title">A stream of arrays: one value, the whole list</h3>
+  <p class="muted note">
+    <code>users$</code>
+    emits once: an array of 3 users (Asha, Ravi, Meera; Ravi is inactive).
+  </p>
+  <app-case-list [cases]="arrayCases" />
+</section>

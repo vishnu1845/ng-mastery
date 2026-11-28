@@ -1,0 +1,10 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">Which values get through, and when it ends</h3>
+  <app-marble-player [lanes]="lanes" [span]="2700" />
+  <p class="muted note">A short bar on a line means that Observable completed</p>
+</section>
+
+<section class="panel block" aria-labelledby="empty-title">
+  <h3 id="empty-title" class="block-title">Nothing to take, and stopping the source</h3>
+  <app-case-list [cases]="cases" />
+</section>

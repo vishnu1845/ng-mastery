@@ -1,0 +1,64 @@
+<!-- FOUR TIME OPERATORS -->
+<section class="panel block" aria-labelledby="time-title">
+  <h3 id="time-title" class="block-title">The same keys, four time operators</h3>
+  <div class="actions">
+    <label class="field">
+      <span>Type here</span>
+      <input
+        #keysField
+        type="text"
+        autocomplete="off"
+        placeholder="type fast, pause, type again"
+        (input)="type(keysField.value)"
+      />
+    </label>
+    <button type="button" class="btn-primary" [disabled]="run.running()" (click)="playBurst()">
+      Play a burst
+    </button>
+  </div>
+  <p class="muted note">
+    The burst: six keys 150 ms apart (a to f), a pause, then g and h. Each run records for 2.5
+    seconds.
+  </p>
+  <app-marble-diagram [run]="run" [span]="span" />
+</section>
+
+<!-- SEARCH BOX -->
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">A search box: how many requests?</h3>
+  <pre class="code mono">
+search$.subscribe(term =&gt; this.api.search(term));             // every keystroke
+search$.pipe(debounceTime(400), distinctUntilChanged())
+       .subscribe(term =&gt; this.api.search(term));             // after a 400 ms pause</pre>
+  <div class="actions">
+    <label class="field">
+      <span>Search</span>
+      <input
+        #searchField
+        type="search"
+        autocomplete="off"
+        placeholder="type a word quickly"
+        (input)="onSearch(searchField.value)"
+      />
+    </label>
+    <button type="button" (click)="clearSearch(searchField)">Clear</button>
+  </div>
+  <dl class="requests">
+    <div class="raw">
+      <dt>Without debounce</dt>
+      <dd>
+        <strong class="mono count">{{ rawRequests().length }}</strong>
+        requests
+        <span class="mono terms">{{ rawRequests().join(', ') }}</span>
+      </dd>
+    </div>
+    <div class="debounced">
+      <dt>debounceTime(400) + distinctUntilChanged()</dt>
+      <dd>
+        <strong class="mono count">{{ debouncedRequests().length }}</strong>
+        requests
+        <span class="mono terms">{{ debouncedRequests().join(', ') }}</span>
+      </dd>
+    </div>
+  </dl>
+</section>

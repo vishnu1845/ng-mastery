@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// FACTS MEASURED WITH REAL TIMERS (debounce, delays, intervals): a busy CPU shifts them,
+// so they run one at a time, after everything else has finished
+const TIMING = ['**/facts/typescript.spec.ts', '**/facts/rxjs-*.spec.ts'];
+
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)
 export default defineConfig({
   testDir: './e2e',
@@ -11,7 +15,16 @@ export default defineConfig({
     baseURL: 'http://localhost:4000',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: TIMING },
+    {
+      name: 'timing',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: TIMING,
+      workers: 1,
+      dependencies: ['chromium'],
+    },
+  ],
   webServer: {
     command: 'npm run serve:ssr',
     env: { PORT: '4000' },

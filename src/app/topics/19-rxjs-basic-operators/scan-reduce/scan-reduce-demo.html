@@ -1,0 +1,44 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">Every running total, or only the last one</h3>
+  <app-marble-player [lanes]="lanes" [span]="2400" />
+</section>
+
+<section class="panel block" aria-labelledby="cart-title">
+  <h3 id="cart-title" class="block-title">A cart: scan updates live, reduce waits for the end</h3>
+  <pre class="code mono">
+const cart$ = adds$.pipe(scan(addToCart, &#123; count: 0, total: 0 &#125;));
+const bill$ = adds$.pipe(reduce(addToCart, &#123; count: 0, total: 0 &#125;));</pre>
+  <div class="actions">
+    @for (item of items; track item.name) {
+      <button type="button" [disabled]="checkedOut()" (click)="add(item)">
+        Add {{ item.name }} (₹{{ item.price }})
+      </button>
+    }
+    <button type="button" class="mono" [disabled]="checkedOut()" (click)="checkout()">
+      complete() (checkout)
+    </button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+  <dl class="carts">
+    <div>
+      <dt class="mono">cart$ (scan)</dt>
+      <dd class="mono live">
+        @if (live(); as cart) {
+          {{ cart.count }} items, ₹{{ cart.total }}
+        } @else {
+          <span class="muted">nothing yet</span>
+        }
+      </dd>
+    </div>
+    <div>
+      <dt class="mono">bill$ (reduce)</dt>
+      <dd class="mono final">
+        @if (final(); as cart) {
+          {{ cart.count }} items, ₹{{ cart.total }}
+        } @else {
+          <span class="muted">nothing yet</span>
+        }
+      </dd>
+    </div>
+  </dl>
+</section>

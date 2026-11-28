@@ -1,0 +1,34 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">tap passes every value on unchanged</h3>
+  <app-marble-player [lanes]="lanes" [span]="2400" />
+  <p class="facts mono side-effects">
+    side effects: {{ sideEffects().length ? sideEffects().join(', ') : 'none yet' }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="per-title">
+  <h3 id="per-title" class="block-title">It runs once per subscriber</h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<section class="panel block" aria-labelledby="life-title">
+  <h3 id="life-title" class="block-title">tap can watch the whole life of a subscription</h3>
+  <pre class="code mono">
+interval(300).pipe(take(3), tap(&#123;
+  subscribe, next, error, complete,   // every hook is optional
+  unsubscribe,                        // only when stopped early
+  finalize,                           // always, at the very end
+&#125;))</pre>
+  <div class="actions">
+    <button type="button" class="mono" [disabled]="running()" (click)="watch(false)">
+      let it complete
+    </button>
+    <button type="button" class="mono" [disabled]="running()" (click)="watch(true)">
+      unsubscribe at 500 ms
+    </button>
+  </div>
+  <app-event-log
+    [lines]="recorder.lines()"
+    empty="Pick one. The log shows every tap hook, in order."
+  />
+</section>

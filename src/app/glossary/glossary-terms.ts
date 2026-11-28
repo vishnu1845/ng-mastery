@@ -254,6 +254,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/data-binding/overview'],
   },
   {
+    slug: 'debouncing',
+    term: 'Debouncing',
+    short:
+      'Waiting until events stop for a while, then reacting once to the last one. In RxJS: `debounceTime(ms)`.',
+    body: 'The classic use is a search box: one request after the user stops typing, instead of one per key. Compare [[throttling|throttling]], which reacts at once and then ignores events for a while.',
+    related: ['throttling', 'operator'],
+    lessons: ['/rxjs-basic-operators/debounce-throttle'],
+  },
+  {
     slug: 'decorator',
     term: 'Decorator',
     short:
@@ -603,6 +612,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/introduction/release-cycle'],
   },
   {
+    slug: 'marble-diagram',
+    term: 'Marble diagram',
+    short:
+      'A picture of an Observable over time: a line per stream, a circle per value, a bar for complete and an ✗ for an error.',
+    body: 'An operator is drawn as an input line above and its output line below, so you can see which values got through and when. The RxJS lessons on this site draw live ones.',
+    related: ['observable', 'operator'],
+    lessons: ['/rxjs-basic-operators/take-skip', '/rxjs-basic-operators/debounce-throttle'],
+  },
+  {
     slug: 'memoization',
     term: 'Memoization',
     short:
@@ -756,8 +774,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-ts',
       code: 'const names$ = users$.pipe(\n  filter((users) => users.length > 0),\n  map((users) => users.map((user) => user.name)),\n);',
     },
-    related: ['observable', 'rxjs'],
-    lessons: ['/rxjs-basics/pipe'],
+    related: ['observable', 'rxjs', 'marble-diagram'],
+    lessons: [
+      '/rxjs-basics/pipe',
+      '/rxjs-basic-operators/map-filter',
+      '/rxjs-basic-operators/custom-operator',
+    ],
   },
   {
     slug: 'output',
@@ -1053,6 +1075,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['directive', 'dom'],
     lessons: ['/data-binding/template-refs'],
+  },
+  {
+    slug: 'throttling',
+    term: 'Throttling',
+    short:
+      'Reacting to the first event at once, then ignoring the rest for a set time. In RxJS: `throttleTime(ms)`.',
+    body: 'Good for button spam and scroll or resize events. Compare [[debouncing|debouncing]], which waits for a pause instead.',
+    related: ['debouncing', 'operator'],
+    lessons: ['/rxjs-basic-operators/debounce-throttle'],
   },
   {
     slug: 'track',

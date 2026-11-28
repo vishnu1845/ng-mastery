@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">A value first, a value last, a value if empty</h3>
+  <app-marble-player [lanes]="lanes" [span]="1600" />
+</section>
+
+<section class="panel block" aria-labelledby="form-title">
+  <h3 id="form-title" class="block-title">valueChanges misses the starting value</h3>
+  <label class="field">
+    <span>City</span>
+    <input type="text" [formControl]="city" />
+  </label>
+  <dl class="pair">
+    <div>
+      <dt class="mono">city.valueChanges</dt>
+      <dd class="mono plain">{{ plain() ?? 'nothing yet' }}</dd>
+    </div>
+    <div>
+      <dt class="mono">city.valueChanges.pipe(startWith(city.value))</dt>
+      <dd class="mono with-start">{{ withStart() ?? 'nothing yet' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="loading-title">
+  <h3 id="loading-title" class="block-title">A loading state in one stream</h3>
+  <pre class="code mono">
+loadProfile().pipe(
+  map((name) =&gt; (&#123; loading: false, name &#125;)),
+  startWith(&#123; loading: true, name: null &#125;),
+)</pre>
+  <div class="actions">
+    <button type="button" (click)="load()">Load the profile (800 ms)</button>
+  </div>
+  @if (states().length) {
+    <ol class="states mono" aria-label="What the template received">
+      @for (state of states(); track $index) {
+        <li>{{ state }}</li>
+      }
+    </ol>
+  }
+</section>

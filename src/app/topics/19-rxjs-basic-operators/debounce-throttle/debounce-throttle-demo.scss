@@ -1,0 +1,43 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.actions {
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+
+  input {
+    width: 16rem;
+    max-width: 100%;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.requests {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+
+  dt {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+
+  .terms {
+    display: block;
+    color: var(--text-faint);
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+}
