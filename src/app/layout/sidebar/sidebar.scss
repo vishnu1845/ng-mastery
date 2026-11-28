@@ -83,8 +83,9 @@
 .topic-link {
   position: relative;
   display: grid;
-  grid-template-columns: 1.6rem 1fr;
+  grid-template-columns: 1.6rem 1fr auto;
   gap: var(--space-1);
+  align-items: start;
   padding: 0.4rem var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -157,4 +158,11 @@
     background: var(--surface);
     color: var(--text);
   }
+}
+
+// A finished topic: a small check after its name
+.topic-done {
+  margin-top: 0.1rem;
+  color: var(--success);
+  font-size: 0.85rem;
 }

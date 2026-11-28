@@ -1,12 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
 import { ProgressStore } from '@core/progress/progress-store';
 import { Catalog, isLive, topicNumber } from '@topics/catalog';
 import { SignalCard } from './signal-card/signal-card';
 
 /** Home: a short intro with a live signal demo, and the full 52-topic map. */
 @Component({
-  imports: [RouterLink, SignalCard],
+  imports: [RouterLink, NgIcon, SignalCard],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

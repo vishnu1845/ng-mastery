@@ -46,6 +46,14 @@ app.use((req, res, next) => {
 });
 
 /**
+ * Unknown URLs: every real page is prerendered, so anything left gets the prerendered
+ * not-found page, with a real 404 status for browsers and search engines
+ */
+app.use((req, res) => {
+  res.status(404).sendFile(join(browserDistFolder, '404', 'index.html'));
+});
+
+/**
  * Start the server if this module is the main entry point, or it is ran via PM2.
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
  */

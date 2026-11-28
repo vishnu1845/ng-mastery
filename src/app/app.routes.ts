@@ -42,6 +42,13 @@ export const routes: Routes = [
       // One route per finished lesson, generated from the topic registry
       ...topicRoutes(TOPICS),
 
+      // Prerendered, so the server (and static hosts) can answer unknown URLs with it
+      {
+        path: '404',
+        title: 'Page not found',
+        loadComponent: () => import('./pages/not-found/not-found'),
+      },
+
       {
         path: '**',
         title: 'Page not found',

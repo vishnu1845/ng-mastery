@@ -105,6 +105,14 @@ export default class TopicShell {
     nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
   }
 
+  protected finishLesson(): void {
+    const lesson = this.lesson();
+    if (!lesson) return;
+    this.progress.markDone(this.topic().slug, lesson.slug);
+    const next = this.neighbours().next;
+    if (next) this.router.navigateByUrl(next.url);
+  }
+
   protected toggleDone(): void {
     const lesson = this.lesson();
     if (lesson) this.progress.toggle(this.topic().slug, lesson.slug);

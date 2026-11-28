@@ -45,3 +45,12 @@ test('error codes in lesson notes link to their page', async ({ page }) => {
   await link.click();
   await expect(page).toHaveURL('/errors/ng2028');
 });
+
+test('an unknown URL gets the not-found page with a 404 status', async ({ page }) => {
+  const response = await page.goto('/no-such-lesson');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page doesn't exist");
+  await expect(page.locator('.console')).toHaveText(
+    "NG04002: Cannot match any routes. URL Segment: 'no-such-lesson'",
+  );
+});

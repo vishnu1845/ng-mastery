@@ -226,6 +226,21 @@ label {
     ng-icon {
       color: var(--success);
     }
+
+    // A small chevron, so the line reads as something that opens
+    &::after {
+      content: '';
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: translateY(-0.1rem) rotate(45deg);
+      transition: transform var(--duration) var(--ease);
+    }
+  }
+
+  &[open] summary::after {
+    transform: translateY(0.1rem) rotate(-135deg);
   }
 
   p,

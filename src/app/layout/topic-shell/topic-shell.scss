@@ -213,6 +213,11 @@
   }
 }
 
+.finish {
+  display: flex;
+  justify-content: flex-end;
+}
+
 // PREVIOUS / NEXT
 .pager {
   display: grid;

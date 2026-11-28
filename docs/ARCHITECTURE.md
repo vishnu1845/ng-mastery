@@ -159,6 +159,7 @@ Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL
 - Browser-only code (localStorage, matchMedia, the clipboard) is guarded. `ProgressStore` loads after the first render, so server and browser HTML match during hydration.
 - **Deploying the SSR server:** add your domain to `security.allowedHosts` in `angular.json` (or set the `NG_ALLOWED_HOSTS` env var). Angular rejects unknown hosts to prevent SSRF.
 - **Static hosting:** `dist/ng-mastery/browser` contains a prerendered HTML file per route.
+- **Unknown URLs:** the `/404` route is prerendered, and `server.ts` answers any URL it can't match with that page and a real 404 status. On a static host, point its 404 page at `404/index.html`.
 
 ## Quality gates
 

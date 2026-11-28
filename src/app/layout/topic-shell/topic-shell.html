@@ -122,6 +122,16 @@
     </div>
   </section>
 
+  <!-- FINISH: where the reader actually finishes, not only at the top -->
+  @if (lesson() && !isDone()) {
+    <div class="finish">
+      <button type="button" class="btn-primary" (click)="finishLesson()">
+        <ng-icon name="lucideCheck" aria-hidden="true" />
+        {{ neighbours().next ? 'Mark as done and continue' : 'Mark as done' }}
+      </button>
+    </div>
+  }
+
   <!-- PREVIOUS / NEXT -->
   <nav class="pager" aria-label="Lesson navigation">
     @if (neighbours().previous; as previous) {

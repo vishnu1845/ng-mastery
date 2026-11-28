@@ -1,4 +1,5 @@
 import { afterNextRender, computed, inject, Service, signal } from '@angular/core';
+import { Topic } from '../models/topic.model';
 import { BrowserStorage } from '../platform/browser-storage';
 
 const DONE_KEY = 'ngm-done';
@@ -26,6 +27,16 @@ export class ProgressStore {
 
   isDone(topicSlug: string, lessonSlug: string): boolean {
     return this.done().has(`${topicSlug}/${lessonSlug}`);
+  }
+
+  /** Every live lesson of the topic is marked as done. */
+  isTopicDone(topic: Topic): boolean {
+    return topic.lessons.length > 0 && topic.lessons.every((l) => this.isDone(topic.slug, l.slug));
+  }
+
+  /** Marks a lesson as done (never undoes it, unlike toggle). */
+  markDone(topicSlug: string, lessonSlug: string): void {
+    if (!this.isDone(topicSlug, lessonSlug)) this.toggle(topicSlug, lessonSlug);
   }
 
   toggle(topicSlug: string, lessonSlug: string): void {

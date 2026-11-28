@@ -58,6 +58,9 @@
                   <span class="topic-no">{{ topicNumber(topic) }}</span>
                   <span class="topic-title">{{ topic.title }}</span>
                   <span class="topic-meta">
+                    @if (progress.isTopicDone(topic)) {
+                      <ng-icon class="topic-done" name="lucideCircleCheck" aria-label="Finished" />
+                    }
                     {{ topic.lessons.length }}/{{ topic.outline.length }}
                     <span class="visually-hidden">lessons ready</span>
                   </span>

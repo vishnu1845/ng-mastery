@@ -128,7 +128,7 @@
   grid-template-columns: 2rem minmax(0, 1fr) auto;
   gap: var(--space-3);
   align-items: baseline;
-  padding: 0.55rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
   color: var(--text-faint);
   text-decoration: none;
@@ -153,7 +153,7 @@
 .topic.is-live {
   border-bottom-color: transparent;
   background:
-    var(--gradient) left bottom / var(--built, 100%) 1px no-repeat,
+    var(--gradient) left bottom / var(--built, 100%) 2px no-repeat,
     linear-gradient(var(--border), var(--border)) left bottom / 100% 1px no-repeat;
   color: var(--text);
 
@@ -165,6 +165,14 @@
   &:hover .topic-title {
     color: var(--accent);
   }
+}
+
+.topic-done {
+  display: inline-block;
+  margin-right: var(--space-1);
+  color: var(--success);
+  font-size: 0.9rem;
+  vertical-align: -0.2em;
 }
 
 // The next topic to be built
