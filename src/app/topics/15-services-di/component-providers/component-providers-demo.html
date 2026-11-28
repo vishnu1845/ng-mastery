@@ -1,0 +1,20 @@
+<div class="row">
+  <button type="button" (click)="addRoom()" [disabled]="rooms().length >= 5">Add a room</button>
+  <button type="button" (click)="removeLast()" [disabled]="rooms().length === 0">
+    Remove the last room
+  </button>
+</div>
+
+<div class="rooms">
+  @for (room of rooms(); track room) {
+    <app-chat-room [name]="room" />
+  }
+  <app-lobby />
+</div>
+
+<p class="destroyed">
+  Destroyed stores:
+  <span class="mono">
+    {{ destroyLog.destroyed().length ? destroyLog.destroyed().join(', ') : 'none yet' }}
+  </span>
+</p>

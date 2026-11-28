@@ -1,0 +1,19 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+}
+
+:host > button {
+  justify-self: start;
+}
+
+.facts {
+  margin: 0;
+  font-size: var(--fs-sm);
+}

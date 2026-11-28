@@ -1,0 +1,33 @@
+<div class="cols">
+  <div class="stack">
+    <p class="caption">
+      Each component does
+      <code>new PriceCalculator()</code>
+    </p>
+    <app-price-tag-new item="Ramen bowl" [price]="500" />
+    <app-price-tag-new item="Manga box set" [price]="2500" />
+  </div>
+
+  <div class="stack">
+    <p class="caption">
+      Each component does
+      <code>inject(PriceCalculator)</code>
+    </p>
+    <app-price-tag item="Ramen bowl" [price]="500" />
+    <app-price-tag item="Manga box set" [price]="2500" />
+  </div>
+</div>
+
+<label class="toggle">
+  <input type="checkbox" [checked]="sale()" (change)="sale.set(!sale())" />
+  Show a section that provides
+  <code>FestivalPriceCalculator</code>
+  instead
+</label>
+
+@if (sale()) {
+  <div class="stack">
+    <p class="caption">The same &lt;app-price-tag&gt;, inside &lt;app-sale-section&gt;</p>
+    <app-sale-section />
+  </div>
+}

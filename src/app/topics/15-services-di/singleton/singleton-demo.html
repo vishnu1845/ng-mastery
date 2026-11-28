@@ -1,0 +1,20 @@
+<div class="widgets">
+  @for (item of round(); track item.id) {
+    <app-like-button />
+    <app-like-total />
+  } @empty {
+    <p class="muted">Creating the widgets…</p>
+  }
+</div>
+
+<button type="button" (click)="recreate()">Destroy and recreate both widgets</button>
+
+@if (store(); as store) {
+  <p class="facts">
+    <span class="mono">{{ store.id }}</span>
+    was created
+    <strong>{{ store.createdAfter }} s</strong>
+    after the page loaded: when the first widget injected it. Open another lesson and come back: the
+    likes are still here.
+  </p>
+}

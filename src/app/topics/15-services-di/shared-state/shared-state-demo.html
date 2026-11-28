@@ -1,0 +1,19 @@
+<div class="stack">
+  <p class="caption">Without a service: each component fetches its own copy</p>
+  <div class="pair">
+    <app-own-user-list />
+    <app-own-user-count />
+  </div>
+</div>
+
+<div class="stack">
+  <p class="caption">
+    With UsersStore: API calls so far
+    <strong class="mono">{{ store.apiCalls() }}</strong>
+  </p>
+  <div class="pair">
+    <app-store-user-list />
+    <app-store-user-count />
+  </div>
+  <button type="button" (click)="store.reload()">Reload from the API</button>
+</div>

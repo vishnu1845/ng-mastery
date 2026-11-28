@@ -1,0 +1,10 @@
+<label class="field">
+  The store's greeting
+  <input #box [value]="store.greeting()" (input)="store.greeting.set(box.value)" />
+</label>
+
+<div class="cards">
+  <app-greeting-inject />
+  <app-greeting-constructor />
+  <app-greeting-function />
+</div>

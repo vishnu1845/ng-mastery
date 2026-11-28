@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+}
+
+app-chat-room,
+app-lobby {
+  min-width: 0; // a grid item won't shrink below its content otherwise
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--raised);
+}
+
+.destroyed {
+  margin: 0;
+  font-size: var(--fs-sm);
+}

@@ -1,0 +1,33 @@
+<div class="table-wrap">
+  <table class="data-table">
+    <caption>What Angular returned for each class, measured in this page</caption>
+    <thead>
+      <tr>
+        <th scope="col">Declared with</th>
+        <th scope="col">Not in any providers</th>
+        <th scope="col">In providers: [X]</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.code) {
+        <tr>
+          <th scope="row" class="mono">{{ row.code }}</th>
+          <td [class.text-success]="row.alone.ok" [class.text-danger]="!row.alone.ok">
+            {{ row.alone.ok ? '✓ ' : '✗ ' }}{{ row.alone.text }}
+          </td>
+          <td [class.text-success]="row.provided.ok" [class.text-danger]="!row.provided.ok">
+            {{ row.provided.ok ? '✓ ' : '✗ ' }}{{ row.provided.text }}
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3" class="muted">Measuring…</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row" class="mono">@Service() + constructor injection</th>
+        <td colspan="2" class="text-danger">✗ build error NG2028, so it can't run here</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

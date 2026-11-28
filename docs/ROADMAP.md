@@ -19,9 +19,9 @@ Every feature and lesson below is judged against these four.
 
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
-| Topics         | 14   | 52                    |
-| Lessons        | 107  | 380                   |
-| Glossary terms | 97   | grows with each topic |
+| Topics         | 15   | 52                    |
+| Lessons        | 113  | 380                   |
+| Glossary terms | 99   | grows with each topic |
 
 Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, CI (lint, format, tests, build).
 

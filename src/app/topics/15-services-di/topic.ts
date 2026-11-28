@@ -7,11 +7,19 @@ export const servicesDiTopic: Topic = {
   part: 'di',
   outline: [
     'create-service',
+    'service-decorator',
     'inject-vs-constructor',
     'singleton',
     'component-providers',
-    'service-decorator',
     'shared-state',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'create-service', title: 'Services & dependency injection' },
+    { slug: 'service-decorator', title: '@Service() vs @Injectable()' },
+    { slug: 'inject-vs-constructor', title: 'inject() vs constructor injection' },
+    { slug: 'singleton', title: 'Singleton services' },
+    { slug: 'component-providers', title: 'Component-level providers' },
+    { slug: 'shared-state', title: 'Sharing state with a service' },
+  ],
+  content: () => import('./lessons'),
 };

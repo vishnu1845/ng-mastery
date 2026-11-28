@@ -446,6 +446,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/signals-basics/injection-context'],
   },
   {
+    slug: 'injector',
+    term: 'Injector',
+    short:
+      'The object that creates and keeps service instances, and hands one to whoever asks with `inject()`.',
+    body: 'Injectors form a tree: the root injector for the whole app, route injectors for lazy routes, and an element injector for each component that has `providers`. A request walks up the tree and the first injector that can provide the token wins.',
+    example: {
+      lang: 'angular-ts',
+      code: '@Component({ providers: [MessageStore] }) // a new injector entry for this component\nexport class ChatRoom {}',
+    },
+    related: ['dependency-injection', 'provider', 'singleton', 'service'],
+    lessons: ['/services-di/component-providers'],
+  },
+  {
     slug: 'input',
     term: 'input()',
     short:
@@ -795,6 +808,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-ts', code: 'count = signal(0);\nthis.count.update((n) => n + 1);' },
     related: ['computed', 'effect', 'change-detection', 'zoneless'],
     lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-set-update'],
+  },
+  {
+    slug: 'singleton',
+    term: 'Singleton',
+    short:
+      'A class with exactly one instance, shared by everyone who asks for it. In Angular: a service provided in the root injector.',
+    body: "`@Service()` and `@Injectable({ providedIn: 'root' })` make a service a singleton for the whole app. Angular creates it the first time it is injected, and it lives until the app is destroyed. Listing it in a component's `providers` adds separate instances.",
+    example: {
+      lang: 'angular-ts',
+      code: '@Service()\nexport class LikeStore {\n  readonly likes = signal(0);\n}',
+    },
+    related: ['service', 'injector', 'dependency-injection'],
+    lessons: ['/services-di/singleton'],
   },
   {
     slug: 'spa',
