@@ -107,6 +107,32 @@
   }
 }
 
+// CHECKED ON ANGULAR X: one quiet line, the list opens on click
+.checked {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+
+    ng-icon {
+      color: var(--success);
+    }
+  }
+
+  p,
+  ul {
+    margin: var(--space-2) 0 0;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+  }
+}
+
 .done-toggle {
   min-height: 2rem;
   border-radius: var(--radius-pill);

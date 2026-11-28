@@ -134,6 +134,11 @@
   font-size: var(--fs-xs);
 }
 
+.foot-links {
+  display: flex;
+  gap: var(--space-1);
+}
+
 .foot-link {
   display: inline-flex;
   align-items: center;

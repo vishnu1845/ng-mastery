@@ -18,6 +18,9 @@
       "@core/*": [
         "./src/app/core/*"
       ],
+      "@errors/*": [
+        "./src/app/errors/*"
+      ],
       "@glossary/*": [
         "./src/app/glossary/*"
       ],

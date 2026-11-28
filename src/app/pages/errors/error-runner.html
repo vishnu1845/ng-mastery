@@ -1,0 +1,56 @@
+<section class="runner" aria-label="Run this code">
+  <div class="runner-head">
+    <p class="runner-title">
+      <ng-icon name="lucidePlay" aria-hidden="true" />
+      Run it here
+    </p>
+    <p class="runner-hint">
+      The same code, running in this page.
+      {{ devMode ? 'This is a development build.' : 'This site is a production build.' }}
+    </p>
+  </div>
+
+  <div class="runner-actions">
+    <button type="button" [disabled]="running()" (click)="start('broken')">
+      Run the broken code
+    </button>
+    <button type="button" [disabled]="running()" (click)="start('fixed')">
+      Run the fixed code
+    </button>
+  </div>
+
+  @if (run(); as current) {
+    <div class="output" role="status" [attr.data-side]="current.side">
+      <p class="output-label">{{ current.side === 'broken' ? 'Broken code' : 'Fixed code' }}</p>
+
+      @for (line of lines(current.result); track $index) {
+        <pre
+          class="output-line"
+        ><span class="output-kind">{{ line.label }}</span> {{ line.text }}</pre>
+      } @empty {
+        <p class="output-line is-quiet">No error, nothing in the console.</p>
+      }
+
+      <!-- WHAT IT MEANS -->
+      <p class="output-meaning">
+        @if (current.side === 'fixed') {
+          @if (lines(current.result).length) {
+            Something was still reported.
+          } @else {
+            The fix works.
+          }
+        } @else if (!lines(current.result).length && devOnly()) {
+          Nothing at all. This check exists only in development builds, so in production the bug is
+          still there, just silent. That is why it is worth running the app in development before
+          shipping.
+        } @else if (current.result.thrown && isBareCode(current.result.thrown)) {
+          That is all a production build says: the code. Angular leaves the messages out of
+          production bundles to keep them small, so the full message above comes from a development
+          build. Looking up the code is how you find out what it means.
+        } @else {
+          That is the message from above, produced live.
+        }
+      </p>
+    </div>
+  }
+</section>

@@ -90,6 +90,15 @@ export function termSlug(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+// ERROR CODES: NG0201 or TS2729 anywhere in the notes links to its page in the error index
+const ERROR_CODE = /^(?:NG|TS)\d{4}\b/;
+const ERROR_CODES_ANYWHERE = /\b(?:NG|TS)\d{4}\b/g;
+
+/** Every error code a notes file mentions (used by the tests to catch codes with no page). */
+export function errorRefs(markdown: string): string[] {
+  return [...new Set(markdown.match(ERROR_CODES_ANYWHERE) ?? [])];
+}
+
 /** Every glossary slug a notes file links to (used by the tests to catch broken links). */
 export function glossaryRefs(markdown: string): string[] {
   return [...markdown.matchAll(TERM_LINKS_ANYWHERE)].map((match) => termSlug(match[1]));
@@ -116,6 +125,22 @@ const markdown = new Marked({
       renderer(token) {
         const text = this.parser.parseInline((token as Tokens.Generic).tokens ?? []);
         return `<a class="term" href="/glossary/${token['slug']}">${text}</a>`;
+      },
+    },
+    {
+      name: 'errorCode',
+      level: 'inline',
+      start: (source) => {
+        const index = source.search(ERROR_CODES_ANYWHERE);
+        return index === -1 ? undefined : index;
+      },
+      tokenizer(source) {
+        const match = ERROR_CODE.exec(source);
+        return match ? { type: 'errorCode', raw: match[0], code: match[0] } : undefined;
+      },
+      renderer(token) {
+        const code = token['code'] as string;
+        return `<a class="error-link" href="/errors/${code.toLowerCase()}">${code}</a>`;
       },
     },
   ],

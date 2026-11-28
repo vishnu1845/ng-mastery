@@ -17,6 +17,8 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 - **Prerendered and hydrated.** Every lesson is static HTML at build time, so it loads fast and can be hosted anywhere.
 - **No backend needed.** A mock API runs as an HTTP interceptor with real latency and errors you can force on purpose.
 - **Dark by default.** Light and system modes plus three accent colors, with no theme flash on load.
+- **An Angular error index.** Every error code the lessons run into has a page at `/errors`: the exact message, why it happens, the broken code next to the fixed one, and for runtime errors a button that runs both in the page. Paste a whole error into the search box and it finds the page.
+- **Checked on every push.** The facts on the site are tested, not just written down (see below).
 
 ## Syllabus
 
@@ -46,24 +48,43 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-| Script              | What it does                                       |
-| ------------------- | -------------------------------------------------- |
-| `npm start`         | Dev server with SSR and hot reload                 |
-| `npm run build`     | Production build with prerendering                 |
-| `npm run serve:ssr` | Serve the production build (http://localhost:4000) |
-| `npm test`          | Unit tests (Vitest) in watch mode                  |
-| `npm run test:ci`   | Unit tests once                                    |
-| `npm run lint`      | angular-eslint                                     |
-| `npm run format`    | Prettier                                           |
+| Script                 | What it does                                                               |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `npm start`            | Dev server with SSR and hot reload                                         |
+| `npm run build`        | Production build with prerendering                                         |
+| `npm run serve:ssr`    | Serve the production build (http://localhost:4000)                         |
+| `npm test`             | Unit tests (Vitest) in watch mode                                          |
+| `npm run test:ci`      | Unit tests once                                                            |
+| `npm run lint`         | angular-eslint                                                             |
+| `npm run format`       | Prettier                                                                   |
+| `npm run check:errors` | Compile every error-index snippet with the real Angular compiler           |
+| `npm run e2e`          | Playwright checks against the production build (run `npm run build` first) |
+
+## How the content is checked
+
+Every push to `main` runs all of this in CI, so when Angular changes, a test fails instead of a page quietly going wrong:
+
+| Check                  | What it proves                                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check:errors` | Each build error's broken snippet makes the real compiler print **exactly** the message on its page, and each fixed snippet compiles with no errors or warnings  |
+| Unit tests             | Each runtime error's broken code throws **exactly** the message on its page, the fixed code reports nothing, and every error code in the lesson notes has a page |
+| `npm run e2e`: pages   | Every prerendered page opens with no console errors and no sideways scroll on a 360px phone                                                                      |
+| `npm run e2e`: errors  | The "Run it here" buttons behave as the pages say in a production build (bare codes, silent development-only checks)                                             |
+| `npm run e2e`: facts   | The numbers a demo measures (instances, API calls, destroyed stores) still match its notes                                                                       |
+
+These checks have already caught mistakes: a TS2729 claim in a lesson that the compiler disproved, and NG0315 turning out to be a development-only check.
 
 ## Project structure
 
 ```
+e2e/            # Playwright: every page, error pages, measured lesson facts
+scripts/        # check-error-snippets.mjs
 src/app/
 ├── core/       # app-wide services: theme, progress, mock API, highlighter
 ├── layout/     # app shell, sidebar, top bar, search palette, topic shell
 ├── shared/     # reusable UI
-├── pages/      # home, about, not found
+├── errors/     # the error index data and the runnable scenarios for runtime errors
+├── pages/      # home, about, glossary, errors, not found
 └── topics/     # 01-introduction … 52-scenarios (one folder per topic)
     └── 01-introduction/
         ├── topic.ts      # titles (sidebar, search)

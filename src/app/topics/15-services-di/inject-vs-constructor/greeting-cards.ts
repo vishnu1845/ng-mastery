@@ -17,8 +17,9 @@ export class GreetingInject {
 }
 
 /**
- * OLD: constructor injection. `loud` can't be a field initializer here: the build fails
- * with TS2729, because fields run before the constructor assigns `store`.
+ * OLD: constructor injection. Fields run before the constructor assigns `store`, so a field
+ * that reads it directly (`greeting = this.store.greeting`) fails the build with TS2729.
+ * Old code did this setup inside the constructor instead.
  */
 @Component({
   selector: 'app-greeting-constructor',

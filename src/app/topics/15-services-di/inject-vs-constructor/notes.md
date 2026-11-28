@@ -20,7 +20,7 @@ export class Users {
 ## Key points
 
 - **Measured in the demo:** the three cards (`inject()`, constructor, and a helper function) all show `GreetingStore #1`. Same instance, same result.
-- **Field initializers:** with constructor injection, a field like `count = computed(() => this.store…)` fails the build with **TS2729** "Property 'store' is used before its initialization". Fields run before the constructor assigns its parameters, so the demo's constructor card sets `loud` inside the constructor instead.
+- **Field initializers:** fields run before the constructor assigns its parameters. With constructor injection, a field that reads the service directly, like `users = this.store.users`, fails the build with **TS2729** "Property 'store' is used before its initialization". Inside an arrow function, like `computed(() => this.store…)`, it compiles, because the function runs later. Old code avoided the question by doing this setup inside the constructor, like the demo's constructor card.
 - **Reusable injection functions:** `injectLoudGreeting()` calls `inject()` itself and returns a [[signal|signal]], so any [[component|component]] gets it in one field. Constructor injection can't be wrapped in a function.
 - **Inheritance:** with `inject()`, a subclass writes no constructor. With constructor injection, every subclass repeats the parent's parameters and passes them to `super()` (see `inheritance.ts` in the Code tab).
 - **Functional guards, resolvers and interceptors** are plain functions: `inject()` is the only way there.

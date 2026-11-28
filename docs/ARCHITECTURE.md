@@ -112,11 +112,20 @@ Like MDN, a word in the notes can link to a short definition, so a beginner can 
 - The glossary test fails on a broken link, an unknown related term or a lesson URL that doesn't exist.
 - Hovering (mouse) or focusing (keyboard) a link shows a card with the one-line definition. Clicking opens `/glossary/<slug>`, whose "Back to <lesson>" button returns to the same scroll position.
 
+## Error index
+
+`/errors` explains every NG and TS code the lessons mention. Any `NG0201` or `TS2729` written in `notes.md` becomes a link to its page automatically, with the same hover card as glossary words.
+
+- Each code is one entry in `src/app/errors/angular-errors.ts`: a short `title`, a one-line `summary`, `cause` and `fix` in markdown, and one or more `cases` with the exact `message` and a `broken` and `fixed` snippet. Keep the list sorted by code. The file has no imports, because `scripts/check-error-snippets.mjs` loads it straight into Node.
+- **Build errors and warnings:** `npm run check:errors` compiles every snippet with the real compiler and the project's strict settings. The broken one must print exactly the stored message, the fixed one nothing at all. Imports from `@angular/core` and `@angular/common` are added automatically; anything else the reader doesn't need to see goes in `setup`. `npm run check:errors -- --print NG8004` shows what the compiler reports.
+- **Runtime errors:** `src/app/errors/repros/ngXXXX.ts` runs the same scenario for real, one broken and fixed pair per case, registered in `repros/index.ts`. The unit tests (development mode) check the full message, and the "Run it here" button runs the same code in the production build, where Angular prints only the bare code. Set `devOnly: true` when production stays silent; `npm run e2e` checks that claim.
+- Messages are stored as Angular prints them, including the leading underscore that development builds add to class names (`_CartStore`). The page explains it.
+
 ## Coding conventions
 
 - **Modern Angular only:** standalone components, signals for state, `inject()`, `@if` / `@for` / `@switch`, `@Service()` for services, functional guards / interceptors / resolvers. OnPush and zoneless are the Angular 22 defaults.
 - **Naming:** kebab-case files with v20+ naming (`theme-store.ts` → `ThemeStore`). Demo components end in `Demo`.
-- **Imports:** use the path aliases `@core/*`, `@layout/*`, `@shared/*`, `@topics/*`, `@glossary/*`.
+- **Imports:** use the path aliases `@core/*`, `@layout/*`, `@shared/*`, `@topics/*`, `@glossary/*`, `@errors/*`.
 - **Comments:** English, with section headers written as `// SECTION NAME`.
 - **No `any`.** Strict TypeScript and strict templates are on.
 - **Legacy syntax** (`*ngIf`, `@Input()`, class guards) appears only in lessons that compare old and new, because interviewers still ask about it.
@@ -153,14 +162,16 @@ Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL
 
 ## Quality gates
 
-| Command                | Checks                                                   |
-| ---------------------- | -------------------------------------------------------- |
-| `npm run lint`         | angular-eslint (TypeScript + template accessibility)     |
-| `npm run test:ci`      | Vitest unit tests, including the registry structure test |
-| `npm run build`        | Production build, budgets and prerendering               |
-| `npm run format:check` | Prettier formatting                                      |
+| Command                | Checks                                                                                                                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`         | angular-eslint (TypeScript + template accessibility)                                                                                                                        |
+| `npm run format:check` | Prettier formatting                                                                                                                                                         |
+| `npm run test:ci`      | Vitest unit tests: registry, glossary, error index, runtime error messages                                                                                                  |
+| `npm run check:errors` | Every error-index snippet against the real compiler                                                                                                                         |
+| `npm run build`        | Production build, budgets and prerendering                                                                                                                                  |
+| `npm run e2e`          | Playwright on the production build: every prerendered page at 360px with no console errors, the error-page buttons, and `e2e/facts` (the numbers each tested demo measures) |
 
-CI (`.github/workflows/ci.yml`) runs all four on every push.
+CI (`.github/workflows/ci.yml`) runs all of them on every push. Locally, `npm run e2e` reuses a server already running on port 4000, so restart it after a new build.
 
 ## Packages added later, when their topics arrive
 

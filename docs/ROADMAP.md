@@ -23,7 +23,7 @@ Every feature and lesson below is judged against these four.
 | Lessons        | 113  | 380                   |
 | Glossary terms | 99   | grows with each topic |
 
-Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, CI (lint, format, tests, build).
+Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 42 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
 ## Syllabus check
 
@@ -61,7 +61,9 @@ A lesson is done only when all of this is true:
 - [ ] **Old vs new** is shown where interviewers still ask about the old way (`*ngIf`, `@Input()`, NgModules).
 - [ ] **Glossary:** new words are added, and the first mention of each known word is linked.
 - [ ] **Code** is the simplest version that works: signals, `inject()`, `@if` / `@for`, no `any`, `// SECTION NAME` comments.
-- [ ] **Checks pass:** lint, format, unit tests, build, no console errors, no sideways scroll at 360px.
+- [ ] **Measured facts are tested:** the numbers the notes quote from the demo get a test in `e2e/facts/<topic>.spec.ts`, and the lessons get `factsTested: true`.
+- [ ] **Error codes have pages:** every NG/TS code in the notes has an entry in `src/app/errors/angular-errors.ts` (a unit test enforces it), with a checked message and a broken and fixed snippet.
+- [ ] **Checks pass:** lint, format, unit tests, `check:errors`, build, `e2e` (no console errors, no sideways scroll at 360px).
 - [ ] **Notion** page for the topic is updated to match.
 
 ## Site features
@@ -70,13 +72,12 @@ In priority order. Each one makes the site easier to read or more useful before 
 
 ### 1. Reading
 
-| Feature                        | What the reader gets                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------- |
-| "On this page" list            | The sections of the lesson, with the current one highlighted while scrolling |
-| Heading links                  | Every heading has a `#link`, so one exact answer can be shared               |
-| Keyboard navigation            | `←` / `→` for previous and next lesson                                       |
-| "Verified on Angular 22.x" tag | Shows which version the lesson was checked against                           |
-| "Edit on GitHub" link          | One click to fix a typo, which is how open-source docs get contributors      |
+| Feature               | What the reader gets                                                         |
+| --------------------- | ---------------------------------------------------------------------------- |
+| "On this page" list   | The sections of the lesson, with the current one highlighted while scrolling |
+| Heading links         | Every heading has a `#link`, so one exact answer can be shared               |
+| Keyboard navigation   | `←` / `→` for previous and next lesson                                       |
+| "Edit on GitHub" link | One click to fix a typo, which is how open-source docs get contributors      |
 
 ### 2. Interview mode
 

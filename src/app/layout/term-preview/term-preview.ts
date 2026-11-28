@@ -5,20 +5,23 @@ import { filter } from 'rxjs';
 import { inlineCode, TextPart } from '@glossary/inline-code';
 
 interface Preview {
-  term: string;
+  /** "Signal", or "NG0201 No provider found" */
+  title: string;
   short: TextPart[];
+  hint: string;
   left: number;
   top: number | null;
   bottom: number | null;
 }
 
-const TERM_LINK = 'a.term[href^="/glossary/"]';
+// Glossary words and error codes in the notes both get a preview card
+const TERM_LINK = 'a.term[href^="/glossary/"], a.error-link[href^="/errors/"]';
 const SHOW_DELAY = 250;
 const CARD_ID = 'term-preview';
 
 /**
- * Glossary links, app-wide:
- * - hover or focus a term to see its one-line definition
+ * Glossary and error links, app-wide:
+ * - hover or focus a term (or an error code) to see its one-line definition
  * - links inside rendered markdown navigate inside the app (no full page reload)
  * Listeners are added by hand, so moving the mouse never triggers change detection.
  */
@@ -30,6 +33,7 @@ const CARD_ID = 'term-preview';
 export class TermPreview {
   private readonly router = inject(Router);
   private glossary?: Promise<typeof import('@glossary/glossary-terms')>;
+  private errors?: Promise<typeof import('@errors/angular-errors')>;
   private anchor: HTMLAnchorElement | null = null;
   private timer?: ReturnType<typeof setTimeout>;
 
@@ -103,10 +107,8 @@ export class TermPreview {
   }
 
   private async show(link: HTMLAnchorElement): Promise<void> {
-    this.glossary ??= import('@glossary/glossary-terms');
-    const { findTerm } = await this.glossary;
-    const entry = findTerm(link.pathname.slice('/glossary/'.length));
-    if (!entry || !link.isConnected) return;
+    const card = await this.cardFor(link.pathname);
+    if (!card || !link.isConnected) return;
 
     // Below the word, or above it when there isn't room
     const rect = link.getBoundingClientRect();
@@ -118,12 +120,36 @@ export class TermPreview {
     link.setAttribute('aria-describedby', CARD_ID);
 
     this.preview.set({
-      term: entry.term,
-      short: inlineCode(entry.short),
+      ...card,
       left: Math.min(Math.max(16, rect.left), innerWidth - 16 - width),
       top: above ? null : rect.bottom + 8,
       bottom: above ? innerHeight - rect.top + 8 : null,
     });
+  }
+
+  // WHAT THE CARD SAYS: loaded lazily, the first time a card is needed
+  private async cardFor(path: string): Promise<Pick<Preview, 'title' | 'short' | 'hint'> | null> {
+    if (path.startsWith('/errors/')) {
+      this.errors ??= import('@errors/angular-errors');
+      const entry = (await this.errors).findError(path.slice('/errors/'.length));
+      return entry
+        ? {
+            title: `${entry.code} ${entry.title}`,
+            short: inlineCode(entry.summary),
+            hint: 'Click the code for the message and the fix',
+          }
+        : null;
+    }
+
+    this.glossary ??= import('@glossary/glossary-terms');
+    const entry = (await this.glossary).findTerm(path.slice('/glossary/'.length));
+    return entry
+      ? {
+          title: entry.term,
+          short: inlineCode(entry.short),
+          hint: 'Click the word for the full entry',
+        }
+      : null;
   }
 
   private hide(): void {

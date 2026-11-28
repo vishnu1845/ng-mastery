@@ -10,6 +10,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'errors/:code',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { ANGULAR_ERRORS } = await import('@errors/angular-errors');
+      return ANGULAR_ERRORS.map(({ code }) => ({ code: code.toLowerCase() }));
+    },
+  },
+  {
     path: 'component-communication/via-router/:id',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {

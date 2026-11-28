@@ -35,16 +35,27 @@
   }
 </nav>
 
-<!-- Quiet on purpose: most people reach the glossary from a dotted word in the notes -->
+<!-- Quiet on purpose: most people reach these from a dotted word or code in the notes -->
 <div class="sidebar-foot">
   <span>{{ liveTopicCount }} of {{ catalog.topics.length }} topics live</span>
-  <a
-    class="foot-link"
-    routerLink="/glossary"
-    routerLinkActive="is-active"
-    ariaCurrentWhenActive="page"
-  >
-    <ng-icon name="lucideBookA" aria-hidden="true" />
-    Glossary
-  </a>
+  <span class="foot-links">
+    <a
+      class="foot-link"
+      routerLink="/glossary"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideBookA" aria-hidden="true" />
+      Glossary
+    </a>
+    <a
+      class="foot-link"
+      routerLink="/errors"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideTriangleAlert" aria-hidden="true" />
+      Errors
+    </a>
+  </span>
 </div>

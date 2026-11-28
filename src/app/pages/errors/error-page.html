@@ -1,0 +1,189 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/errors">Angular errors</a>
+  <ng-icon name="lucideChevronRight" aria-hidden="true" />
+  <span>{{ entry()?.code ?? code() }}</span>
+</nav>
+
+@if (entry(); as entry) {
+  <article class="error">
+    <!-- HEADER -->
+    <header class="head">
+      <p class="tags">
+        <span class="code" [attr.data-kind]="entry.kind">{{ entry.code }}</span>
+        <span class="tag">{{ kind()?.label }}</span>
+        @if (entry.devOnly) {
+          <span class="tag">Development builds only</span>
+        }
+      </p>
+      <h1>{{ entry.title }}</h1>
+      <app-markdown class="summary" [content]="entry.summary" />
+    </header>
+
+    <!-- WHAT YOU SEE (one case: right under the title) -->
+    @if (entry.cases.length === 1) {
+      <ng-container
+        [ngTemplateOutlet]="message"
+        [ngTemplateOutletContext]="{ $implicit: entry.cases[0].message }"
+      />
+    }
+
+    <!-- WHY / FIX -->
+    <section class="block" aria-labelledby="why-title">
+      <h2 id="why-title">Why it happens</h2>
+      <app-markdown [content]="entry.cause" />
+    </section>
+
+    <section class="block" aria-labelledby="fix-title">
+      <h2 id="fix-title">How to fix it</h2>
+      <app-markdown [content]="entry.fix" />
+    </section>
+
+    <!-- BROKEN VS FIXED, per case -->
+    @for (errorCase of entry.cases; track $index; let index = $index) {
+      <section class="case" [attr.aria-label]="errorCase.label ?? 'Broken and fixed code'">
+        @if (entry.cases.length > 1) {
+          <h2 class="case-title">{{ errorCase.label }}</h2>
+          <ng-container
+            [ngTemplateOutlet]="message"
+            [ngTemplateOutletContext]="{ $implicit: errorCase.message }"
+          />
+        }
+
+        <div class="compare">
+          <div class="side" data-side="broken">
+            <p class="side-label">Broken</p>
+            <app-code-block [code]="errorCase.broken" label="TypeScript" />
+          </div>
+          <div class="side" data-side="fixed">
+            <p class="side-label">Fixed</p>
+            <app-code-block [code]="errorCase.fixed" label="TypeScript" />
+          </div>
+        </div>
+
+        @if (entry.kind === 'runtime') {
+          <app-error-runner [code]="entry.code" [index]="index" [devOnly]="!!entry.devOnly" />
+        }
+      </section>
+    }
+
+    <!-- LESSONS / RELATED -->
+    @if (lessons().length) {
+      <section class="block" aria-labelledby="lessons-title">
+        <h2 id="lessons-title">See it in a lesson</h2>
+        <ul class="lessons">
+          @for (lesson of lessons(); track lesson.url) {
+            <li>
+              <a class="lesson" [routerLink]="lesson.url">
+                <span class="lesson-topic">{{ lesson.topic }}</span>
+                <span class="lesson-title">{{ lesson.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (related().length) {
+      <section class="block" aria-labelledby="related-title">
+        <h2 id="related-title">Related errors</h2>
+        <ul class="related">
+          @for (item of related(); track item.code) {
+            <li>
+              <a class="related-link" [routerLink]="item.url">
+                <span class="related-code">{{ item.code }}</span>
+                {{ item.title }}
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- HOW WE KNOW -->
+    <aside class="checked" aria-label="How this page is checked">
+      <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+      <p>
+        @if (entry.kind === 'runtime') {
+          On every push, the tests run the broken code against Angular {{ version }} and fail if the
+          message above changes, or if the fixed code reports anything.
+        } @else {
+          On every push, the broken code is compiled with the Angular {{ version }} compiler, which
+          must print exactly the message above. The fixed code must compile with no errors or
+          warnings.
+        }
+        @if (entry.docs) {
+          <a [href]="entry.docs" target="_blank" rel="noopener">
+            Angular's own page
+            <ng-icon name="lucideExternalLink" aria-hidden="true" />
+          </a>
+        }
+      </p>
+    </aside>
+  </article>
+
+  <!-- PREVIOUS / NEXT CODE -->
+  <nav class="pager" aria-label="Error navigation">
+    @if (neighbours().previous; as previous) {
+      <a class="pager-link" [routerLink]="previous.url">
+        <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+        <span>
+          <span class="pager-code">{{ previous.code }}</span>
+          <span class="pager-title">{{ previous.title }}</span>
+        </span>
+      </a>
+    }
+    @if (neighbours().next; as next) {
+      <a class="pager-link is-next" [routerLink]="next.url">
+        <span>
+          <span class="pager-code">{{ next.code }}</span>
+          <span class="pager-title">{{ next.title }}</span>
+        </span>
+        <ng-icon name="lucideArrowRight" aria-hidden="true" />
+      </a>
+    }
+  </nav>
+
+  <!-- THE MESSAGE, as the terminal or console prints it -->
+  <ng-template #message let-text>
+    <figure class="console">
+      <figcaption>{{ kind()?.where }}</figcaption>
+      <pre
+        class="console-text"
+      ><span class="console-prefix" [attr.data-kind]="entry.kind">{{ kind()?.prefix }}</span>{{ kind()?.prefix ? ' ' : '' }}<strong>{{ entry.code }}:</strong> {{ text }}</pre>
+      @if (renamedClass(text); as renamed) {
+        <p class="console-note">
+          The underscore in
+          <code>{{ renamed }}</code>
+          is added by the build tool in development builds. In your code the class is
+          <code>{{ renamed.slice(1) }}</code>
+          .
+        </p>
+      }
+    </figure>
+  </ng-template>
+} @else {
+  <section class="missing">
+    <h1>No page for “{{ code() }}” yet</h1>
+    <p>
+      This index covers the errors the lessons run into. Angular's own list may have it:
+      <a
+        [href]="'https://angular.dev/errors/' + code().toUpperCase()"
+        target="_blank"
+        rel="noopener"
+      >
+        angular.dev/errors
+      </a>
+      .
+    </p>
+  </section>
+}
+
+<nav class="footer-nav" aria-label="Errors navigation">
+  @if (cameFromPage()) {
+    <button type="button" class="btn-primary" (click)="goBack()">
+      <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+      Back
+    </button>
+  }
+  <a class="btn" routerLink="/errors">All errors</a>
+</nav>

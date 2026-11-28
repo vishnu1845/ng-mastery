@@ -1,0 +1,81 @@
+<header class="intro">
+  <h1>Angular errors</h1>
+  <p class="lead">
+    {{ total }} errors and warnings the lessons run into, each with the exact message, why it
+    happens, and the broken code next to the fixed one. Every message is checked against Angular
+    {{ version }} on every push.
+  </p>
+
+  <label class="paste">
+    <span class="paste-label">Paste an error, or type a code</span>
+    <input
+      class="paste-input"
+      type="search"
+      placeholder="NG0201: No provider found for `CartStore`"
+      autocomplete="off"
+      spellcheck="false"
+      [value]="query()"
+      (input)="query.set($event.target.value)"
+    />
+  </label>
+</header>
+
+@for (code of missing(); track code) {
+  <p class="missing">
+    No page for
+    <strong>{{ code }}</strong>
+    yet.
+    @if (code.startsWith('NG')) {
+      Angular's own list has most codes:
+      <a [href]="'https://angular.dev/errors/' + code" target="_blank" rel="noopener">
+        angular.dev/errors/{{ code }}
+      </a>
+      .
+    } @else {
+      Codes starting with TS come from TypeScript itself.
+    }
+  </p>
+}
+
+@for (group of groups(); track group.kind) {
+  <section class="group" [attr.aria-labelledby]="'group-' + group.kind">
+    <div class="group-head">
+      <h2 [id]="'group-' + group.kind">
+        {{ group.plural }}
+        <span class="count">{{ group.entries.length }}</span>
+      </h2>
+      <p>{{ group.meaning }}</p>
+    </div>
+
+    <ul class="entries">
+      @for (entry of group.entries; track entry.code) {
+        <li>
+          <a class="entry" [routerLink]="entry.url">
+            <span class="code" [attr.data-kind]="entry.kind">{{ entry.code }}</span>
+            <span class="text">
+              <span class="title">
+                {{ entry.title }}
+                @if (entry.devOnly) {
+                  <span class="dev-only">development only</span>
+                }
+              </span>
+              <span class="summary">
+                @for (part of entry.summaryParts; track $index) {
+                  @if (part.code) {
+                    <code>{{ part.text }}</code>
+                  } @else {
+                    {{ part.text }}
+                  }
+                }
+              </span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  @if (!missing().length) {
+    <p class="empty">Nothing matches “{{ query() }}”. Try the code alone, like NG0201.</p>
+  }
+}

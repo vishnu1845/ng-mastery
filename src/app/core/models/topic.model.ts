@@ -53,6 +53,8 @@ export interface LessonContent {
   children?: Routes;
   /** Route-level providers, e.g. a store used only by this lesson. */
   providers?: Provider[];
+  /** The demo's measured numbers are checked again on every push, by a test in e2e/facts. */
+  factsTested?: boolean;
 }
 
 /** One subtopic: a small live demo + short notes. */

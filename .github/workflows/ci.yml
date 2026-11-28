@@ -20,4 +20,19 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run test:ci
+
+      # Every snippet in the error index, compiled with the real Angular compiler
+      - run: npm run check:errors
+
       - run: npm run build
+
+      # Every prerendered page in a real browser, the error-page buttons, and measured lesson facts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

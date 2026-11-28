@@ -1,0 +1,19 @@
+import { LazyDefault } from '@core/models/topic.model';
+import { ReproPair } from './repro';
+
+/** The runnable scenarios of each runtime error, loaded only when an error page needs them. */
+export const REPROS: Record<string, LazyDefault<ReproPair[]>> = {
+  NG0100: () => import('./ng0100'),
+  NG0200: () => import('./ng0200'),
+  NG0201: () => import('./ng0201'),
+  NG0203: () => import('./ng0203'),
+  NG0204: () => import('./ng0204'),
+  NG0303: () => import('./ng0303'),
+  NG0315: () => import('./ng0315'),
+  NG0317: () => import('./ng0317'),
+  NG0911: () => import('./ng0911'),
+  NG0950: () => import('./ng0950'),
+  NG0951: () => import('./ng0951'),
+  NG0955: () => import('./ng0955'),
+  NG0956: () => import('./ng0956'),
+};

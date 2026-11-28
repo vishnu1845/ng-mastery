@@ -7,7 +7,7 @@
     [style.top.px]="card.top"
     [style.bottom.px]="card.bottom"
   >
-    <strong class="term">{{ card.term }}</strong>
+    <strong class="term">{{ card.title }}</strong>
     <p class="short">
       @for (part of card.short; track $index) {
         @if (part.code) {
@@ -17,6 +17,6 @@
         }
       }
     </p>
-    <span class="hint">Click the word for the full entry</span>
+    <span class="hint">{{ card.hint }}</span>
   </div>
 }

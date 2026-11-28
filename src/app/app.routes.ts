@@ -24,6 +24,16 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/glossary/glossary-term'),
       },
       {
+        path: 'errors',
+        title: 'Angular errors',
+        loadComponent: () => import('./pages/errors/error-index'),
+      },
+      {
+        path: 'errors/:code',
+        title: errorTitle,
+        loadComponent: () => import('./pages/errors/error-page'),
+      },
+      {
         path: 'about',
         title: 'About this project',
         loadComponent: () => import('./pages/about/about'),
@@ -47,4 +57,13 @@ function glossaryTitle(route: ActivatedRouteSnapshot): Promise<string> {
   return import('@glossary/glossary-terms').then(
     ({ findTerm }) => `${findTerm(slug)?.term ?? 'Unknown term'} | Glossary`,
   );
+}
+
+/** "NG0201 No provider found | Angular errors". The error data loads lazily, only for error pages. */
+function errorTitle(route: ActivatedRouteSnapshot): Promise<string> {
+  const code = route.paramMap.get('code') ?? '';
+  return import('@errors/angular-errors').then(({ findError }) => {
+    const entry = findError(code);
+    return `${entry ? `${entry.code} ${entry.title}` : code.toUpperCase()} | Angular errors`;
+  });
 }

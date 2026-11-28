@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { Component, computed, inject, input, resource, signal, VERSION } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { parseNotes } from '@core/content/notes';
@@ -29,6 +29,7 @@ export default class TopicShell {
   /** Bound from route data by withComponentInputBinding(). */
   readonly topic = input.required<Topic>();
 
+  protected readonly version = VERSION.full;
   protected readonly lesson = signal<Lesson | undefined>(undefined);
   protected readonly tab = signal<LessonTab>('notes');
 

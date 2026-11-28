@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { Catalog, SearchResult, topicNumber } from '@topics/catalog';
 import type { GlossaryTerm } from '@glossary/glossary-terms';
+import type { AngularError } from '@errors/angular-errors';
 
 /**
  * Quick search (Ctrl/Cmd + K or "/"), built on the native <dialog> element:
@@ -22,14 +23,19 @@ export class CommandPalette {
   protected readonly query = signal('');
   protected readonly activeIndex = signal(0);
 
-  /** Glossary terms, loaded the first time the palette opens. */
+  /** Glossary terms and error codes, loaded the first time the palette opens. */
   private readonly terms = signal<readonly GlossaryTerm[]>([]);
+  private readonly errors = signal<readonly AngularError[]>([]);
 
   /** Search results, or the first lessons as suggestions when the box is empty. */
   protected readonly results = computed<SearchResult[]>(() => {
     const query = this.query();
     if (query.trim())
-      return [...this.catalog.search(query, 8), ...this.searchTerms(query)].slice(0, 10);
+      return [
+        ...this.searchErrors(query),
+        ...this.catalog.search(query, 8),
+        ...this.searchTerms(query),
+      ].slice(0, 10);
     return this.catalog.lessonPath.slice(0, 6).map(({ topic, lesson, url }) => ({
       label: lesson.title,
       context: `${topicNumber(topic)} ${topic.title}`,
@@ -42,6 +48,9 @@ export class CommandPalette {
     if (!dialog.open) dialog.showModal();
     if (!this.terms().length) {
       import('@glossary/glossary-terms').then(({ GLOSSARY }) => this.terms.set(GLOSSARY));
+      import('@errors/angular-errors').then(({ ANGULAR_ERRORS }) =>
+        this.errors.set(ANGULAR_ERRORS),
+      );
     }
   }
 
@@ -74,6 +83,21 @@ export class CommandPalette {
       this.router.navigateByUrl(this.results()[this.activeIndex()].url);
       this.close();
     }
+  }
+
+  /** Only a code finds an error ("ng0201", "NG8004: No pipe…"), so words still find lessons first. */
+  private searchErrors(query: string): SearchResult[] {
+    const code = query.toUpperCase().match(/\b(?:NG|TS)\d{4}\b/)?.[0];
+    const entry = code && this.errors().find((item) => item.code === code);
+    return entry
+      ? [
+          {
+            label: `${entry.code} ${entry.title}`,
+            context: 'Errors',
+            url: `/errors/${code.toLowerCase()}`,
+          },
+        ]
+      : [];
   }
 
   private searchTerms(query: string): SearchResult[] {

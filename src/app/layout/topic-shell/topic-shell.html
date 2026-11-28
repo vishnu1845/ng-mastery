@@ -47,6 +47,24 @@
         </button>
       </div>
 
+      <!-- WHAT CI CHECKS FOR THIS PAGE -->
+      <details class="checked">
+        <summary>
+          <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+          Checked on Angular {{ version }}
+        </summary>
+        <p>Every push to GitHub runs these checks before the site changes:</p>
+        <ul>
+          <li>The code builds with strict template checks, and the unit tests pass.</li>
+          <li>This page opens in a real browser with no errors in the console.</li>
+          <li>Nothing scrolls sideways on a 360px phone.</li>
+          @if (current.factsTested) {
+            <li>The numbers in this demo are measured again and must match the notes.</li>
+          }
+          <li>Error codes in the notes have a page whose message matches the real Angular.</li>
+        </ul>
+      </details>
+
       @if (notes.value(); as lessonNotes) {
         <app-markdown class="definition" [content]="lessonNotes.definition" />
       }
