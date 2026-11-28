@@ -74,26 +74,29 @@
 // DARK THEME (default)
 // Neutral warm grays, darkest at the edges and lighter as surfaces rise:
 // sidebar < page < field < card < button. Only the accent carries color.
+// The page sits at #191919, in the same range as Notion and MDN: deep, but not near-black,
+// so cards separate from the page. Text is off-white, never pure white (less glare).
+// Contrast: text 15.3:1, muted 9.8:1, faint 4.85:1 even on cards (WCAG AA).
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --sidebar-bg: #111111;
-  --bg: #151515;
-  --surface: #1d1d1d;
-  --raised: #262625;
+  --sidebar-bg: #151515;
+  --bg: #191919;
+  --surface: #212121;
+  --raised: #2a2a29;
   --overlay: rgb(0 0 0 / 0.6);
-  --border: #292929;
-  --border-strong: #363635;
+  --border: #2d2d2d;
+  --border-strong: #3a3a39;
   --text: #f0efec;
   --text-muted: #c3c2b7;
-  --text-faint: #898781;
+  --text-faint: #8f8d87;
   --accent: var(--accent-on-dark);
   --focus: var(--accent-on-dark);
   --success: #4ade80;
   --warning: #fbbf24;
   --danger: #fb7185;
-  --code-bg: #111111;
-  --stage-bg: #191918;
+  --code-bg: #141414;
+  --stage-bg: #1d1d1c;
   --stage-dot: rgb(255 255 255 / 0.06);
   --shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 0.75);
 }
