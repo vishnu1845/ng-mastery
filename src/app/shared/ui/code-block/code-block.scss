@@ -1,7 +1,12 @@
+// One framed unit: the file name and Copy sit in the frame's top bar
 :host {
   display: block;
   // Long lines scroll inside the block instead of stretching the layout
   min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
 }
 
 .code-head {
@@ -9,7 +14,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-2);
+  padding: 0.2rem 0.25rem 0.2rem var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .code-label {
@@ -26,4 +33,10 @@
   padding: 0 var(--space-2);
   color: var(--text-muted);
   font-size: var(--fs-xs);
+}
+
+// The frame is on the host now
+.code-surface {
+  border: 0;
+  border-radius: 0;
 }

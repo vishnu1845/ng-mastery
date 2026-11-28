@@ -49,105 +49,131 @@
   font-size: var(--fs-sm);
 }
 
-// THE MAP: 52 tiles in learning order, grouped by part
+// REFERENCE: two quiet links for people who arrive with something to look up
+.reference {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin-top: calc(var(--space-6) * -1);
+}
+
+.ref {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--text-faint);
+  }
+}
+
+.ref-title {
+  font-weight: 600;
+}
+
+.ref-text {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+// THE SYLLABUS: 52 rows in learning order, grouped by part, in two columns on wide screens
 .map {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
 .map-head {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .map-hint {
+  max-width: 44rem;
   color: var(--text-muted);
+}
+
+.parts {
+  columns: 2 24rem;
+  column-gap: var(--space-7);
 }
 
 .part {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+  break-inside: avoid;
 }
 
 .part-title {
-  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--fs-sm);
   font-weight: 500;
-  letter-spacing: 0;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  gap: var(--space-2);
+.topics {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-// Tiles light up once on load, 01 → 52, because the order is the point.
-.tile-slot {
-  animation: tile-in 420ms var(--ease) both;
-  animation-delay: calc(var(--i) * 14ms);
-}
-
-.tile {
+// One topic per row: number, title, then lessons ready or planned
+.topic {
   display: grid;
-  gap: var(--space-1);
-  height: 100%;
-  min-height: 7rem;
-  padding: var(--space-3);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
   color: var(--text-faint);
   text-decoration: none;
-  align-content: start;
 }
 
-.tile-no {
-  font-size: var(--fs-lg);
+.topic-no {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 
-.tile-title {
+.topic-title {
   font-size: var(--fs-sm);
   font-weight: 500;
-  line-height: var(--lh-snug);
 }
 
-.tile-meta {
-  margin-top: auto;
+.topic-meta {
   font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
 }
 
-// A live tile gets a gradient border and full-strength text.
-.tile.is-live {
-  border: 1px solid transparent;
+// A ready topic: full-strength text, and a gradient line as long as the built share
+.topic.is-live {
+  border-bottom-color: transparent;
   background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--gradient) border-box;
+    var(--gradient) left bottom / var(--built, 100%) 1px no-repeat,
+    linear-gradient(var(--border), var(--border)) left bottom / 100% 1px no-repeat;
   color: var(--text);
-  transition: transform var(--duration) var(--ease);
 
-  .tile-meta {
+  .topic-no,
+  .topic-meta {
+    color: var(--text-muted);
+  }
+
+  &:hover .topic-title {
     color: var(--accent);
   }
-
-  &:hover {
-    transform: translateY(-2px);
-  }
 }
 
-@keyframes tile-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+// The next topic to be built
+.topic.is-next {
+  color: var(--text-muted);
+
+  .topic-meta {
+    color: var(--accent);
+    font-weight: 600;
   }
 }
 
@@ -155,16 +181,5 @@
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
-  }
-}
-
-@media (max-width: 48rem) {
-  .part {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-
-  .tiles {
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   }
 }

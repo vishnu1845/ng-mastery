@@ -34,6 +34,14 @@ export default class About {
       text: 'A mock API runs as an HTTP interceptor with real latency, so API demos (and forced errors) work on the deployed site too.',
     },
     {
+      title: 'Facts are tested, not just written',
+      text: 'On every push, CI measures the demos again, runs each error snippet through the real Angular compiler, and opens every page on a 360px phone. When Angular changes, a test fails before a page goes wrong.',
+    },
+    {
+      title: 'An index of Angular errors',
+      text: 'Every error code the lessons run into has a page with the exact message, the cause and the fix. Runtime errors can be run right in the page, broken and fixed.',
+    },
+    {
       title: 'Small, lazy lessons',
       text: 'Each lesson is its own lazy-loaded component, usually under 100 lines. Heavy tools like the code highlighter load only when you open the Code tab.',
     },

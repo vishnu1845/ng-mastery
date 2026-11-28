@@ -20,7 +20,7 @@ export type PartId =
   | 'extras'
   | 'architecture';
 
-/** A group of topics, e.g. "RxJS" (topics 27–32). */
+/** A group of topics, e.g. "RxJS" (topics 17–22). */
 export interface Part {
   id: PartId;
   title: string;

@@ -6,8 +6,8 @@ export const deploymentTopic: Topic = {
   title: 'Environments, Build Configs & Deployment',
   part: 'build',
   outline: [
-    'runtime-config',
     'build-configs',
+    'runtime-config',
     'base-href',
     'hosting-spa-fallback',
     'ci-cd',

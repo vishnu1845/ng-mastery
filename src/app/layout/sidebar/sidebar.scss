@@ -134,6 +134,10 @@
   font-size: var(--fs-xs);
 }
 
+.foot-count {
+  white-space: nowrap;
+}
+
 .foot-links {
   display: flex;
   gap: var(--space-1);

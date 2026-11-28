@@ -16,22 +16,6 @@
   gap: var(--space-4);
 }
 
-.crumbs {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-
-  a {
-    text-decoration: none;
-
-    &:hover {
-      color: var(--text);
-    }
-  }
-}
-
 .topic-title {
   display: flex;
   align-items: baseline;
@@ -45,13 +29,27 @@
   font-weight: 500;
 }
 
+// LESSON LINKS: all visible on wide screens; on phones one scrolling row, faded at the edges
 .lesson-links {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   margin-inline: calc(var(--space-1) * -1);
   padding: var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
+
+  @media (max-width: 48rem) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 1rem,
+      #000 calc(100% - 2rem),
+      transparent
+    );
+  }
 }
 
 .lesson-link {
@@ -104,32 +102,6 @@
   h2 {
     min-width: 0;
     overflow-wrap: anywhere;
-  }
-}
-
-// CHECKED ON ANGULAR X: one quiet line, the list opens on click
-.checked {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-
-  summary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    cursor: pointer;
-
-    ng-icon {
-      color: var(--success);
-    }
-  }
-
-  p,
-  ul {
-    margin: var(--space-2) 0 0;
-  }
-
-  ul {
-    padding-left: 1.25rem;
   }
 }
 

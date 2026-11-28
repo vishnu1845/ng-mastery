@@ -20,6 +20,15 @@ export default class Home {
 
   private readonly firstLessonUrl = this.catalog.lessonPath[0]?.url ?? '/';
 
+  protected readonly liveTopicCount = this.catalog.topics.filter(isLive).length;
+  /** The first topic that isn't fully built yet: what the site works on next. */
+  protected readonly nextTopicId = this.catalog.topics.find((topic) => !isLive(topic))?.id;
+
+  /** How much of a topic is built, for the thin bar under each row. */
+  protected builtShare(topic: { lessons: unknown[]; outline: unknown[] }): string {
+    return `${Math.round((topic.lessons.length / topic.outline.length) * 100)}%`;
+  }
+
   protected readonly startUrl = computed(
     () => this.progress.lastLessonUrl() ?? this.firstLessonUrl,
   );

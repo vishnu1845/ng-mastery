@@ -52,4 +52,4 @@ export class Clock {
 - **Why didn't my array change show up?** ➝ We mutated the same array, so `Object.is` saw the same reference. Use `update()` with a new array.
 - **Do we still need `markForCheck()` with signals?** ➝ No. Reading a signal in the template is enough for Angular to refresh that component.
 - **Are signals synchronous?** ➝ Reading and setting are synchronous. Effects and re-rendering are scheduled for afterwards.
-- **Signals vs RxJS?** ➝ Signals hold the **current value** of state. RxJS handles **events over time**, like debounced search or HTTP streams. Topic 35 connects them.
+- **Signals vs RxJS?** ➝ Signals hold the **current value** of state. RxJS handles **events over time**, like debounced search or HTTP streams. Topic 26 connects them.

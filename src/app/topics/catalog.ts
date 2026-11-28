@@ -96,7 +96,7 @@ export function topicNumber(topic: Topic): string {
   return String(topic.id).padStart(2, '0');
 }
 
-/** Folder name under src/app/topics, e.g. "31-rxjs-flattening". */
+/** Folder name under src/app/topics, e.g. "21-rxjs-flattening". */
 export function topicFolder(topic: Topic): string {
   return `${topicNumber(topic)}-${topic.slug}`;
 }

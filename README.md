@@ -27,11 +27,11 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 | Foundations              | 01–04: Introduction, TypeScript, CLI, bootstrapping                                                                            |
 | Components & Templates   | 05–14: components, binding, signals, control flow, directives, pipes, communication, lifecycle, projection, dynamic components |
 | Services & DI            | 15–16                                                                                                                          |
-| Routing                  | 17–20: routing, params, lazy loading, guards & resolvers                                                                       |
-| Forms                    | 21–24: template-driven, reactive, ControlValueAccessor, Signal Forms                                                           |
-| HTTP                     | 25–26: HttpClient, interceptors                                                                                                |
-| RxJS                     | 27–32: observables, subjects, basic / combination / flattening operators, errors & sharing                                     |
-| Advanced reactivity      | 33–35: advanced signals, resources, interop                                                                                    |
+| RxJS                     | 17–22: observables, subjects, basic / combination / flattening operators, errors & sharing                                     |
+| HTTP                     | 23–24: HttpClient, interceptors                                                                                                |
+| Advanced reactivity      | 25–27: advanced signals, signals ↔ RxJS interop, resources                                                                     |
+| Routing                  | 28–31: routing, params, lazy loading, guards & resolvers                                                                       |
+| Forms                    | 32–35: template-driven, reactive, ControlValueAccessor, Signal Forms                                                           |
 | Rendering                | 36–37: change detection, `@defer`                                                                                              |
 | State, performance, SSR  | 38–40                                                                                                                          |
 | Build, testing, security | 41–46                                                                                                                          |

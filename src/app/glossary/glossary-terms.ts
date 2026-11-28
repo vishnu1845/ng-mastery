@@ -484,7 +484,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Lazy loading',
     short:
       "Downloading a piece of the app only when it's needed, like a route's component, instead of in the initial bundle.",
-    body: 'Routes lazy-load with `loadComponent` (topic 19), and `@defer` lazy-loads parts of a template (topic 37).',
+    body: 'Routes lazy-load with `loadComponent` (topic 30), and `@defer` lazy-loads parts of a template (topic 37).',
     example: {
       lang: 'angular-ts',
       code: "{ path: 'admin', loadComponent: () => import('./admin') }",
@@ -650,7 +650,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Observable',
     short:
       'An RxJS stream that can deliver many values over time, like HTTP responses or user events. Nothing happens until someone subscribes.',
-    body: 'Topics 27 to 32 cover RxJS, and topic 35 connects observables with signals.',
+    body: 'Topics 17 to 22 cover RxJS, and topic 26 connects observables with signals.',
     related: ['promise', 'signal'],
   },
   {

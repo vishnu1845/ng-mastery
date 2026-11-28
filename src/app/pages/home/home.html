@@ -18,36 +18,63 @@
   <app-signal-card class="hero-demo" />
 </section>
 
+<!-- REFERENCE: for people who arrive with a word or an error to look up -->
+<nav class="reference" aria-label="Reference">
+  <a class="ref" routerLink="/errors">
+    <span class="ref-title">Angular errors</span>
+    <span class="ref-text">
+      Paste an error like NG0201 and get the cause, the fix and the broken code next to the fixed
+      one.
+    </span>
+  </a>
+  <a class="ref" routerLink="/glossary">
+    <span class="ref-title">Glossary</span>
+    <span class="ref-text">Every word the lessons use, explained in a line or two.</span>
+  </a>
+</nav>
+
 <section class="map" aria-labelledby="map-title">
   <div class="map-head">
     <h2 id="map-title">The syllabus</h2>
-    <p class="map-hint">Lit tiles are ready to open. Dim tiles are coming next, in this order.</p>
+    <p class="map-hint">
+      {{ liveTopicCount }} of {{ catalog.topics.length }} topics are ready. The rest follow in this
+      order, and each topic uses only what the topics before it teach.
+    </p>
   </div>
 
-  @for (part of catalog.parts; track part.id) {
-    <div class="part">
-      <h3 class="part-title">{{ part.title }}</h3>
-      <ol class="tiles">
-        @for (topic of part.topics; track topic.id) {
-          <li class="tile-slot" [style.--i]="topic.id">
-            @if (isLive(topic)) {
-              <a class="tile is-live" [routerLink]="'/' + topic.slug">
-                <span class="tile-no">{{ topicNumber(topic) }}</span>
-                <span class="tile-title">{{ topic.title }}</span>
-                <span class="tile-meta">
-                  {{ topic.lessons.length }} of {{ topic.outline.length }} lessons
-                </span>
-              </a>
-            } @else {
-              <div class="tile">
-                <span class="tile-no">{{ topicNumber(topic) }}</span>
-                <span class="tile-title">{{ topic.title }}</span>
-                <span class="tile-meta">{{ topic.outline.length }} lessons planned</span>
-              </div>
-            }
-          </li>
-        }
-      </ol>
-    </div>
-  }
+  <div class="parts">
+    @for (part of catalog.parts; track part.id) {
+      <section class="part" [attr.aria-label]="part.title">
+        <h3 class="part-title">{{ part.title }}</h3>
+        <ol class="topics">
+          @for (topic of part.topics; track topic.id) {
+            <li>
+              @if (isLive(topic)) {
+                <a
+                  class="topic is-live"
+                  [routerLink]="'/' + topic.slug"
+                  [style.--built]="builtShare(topic)"
+                >
+                  <span class="topic-no">{{ topicNumber(topic) }}</span>
+                  <span class="topic-title">{{ topic.title }}</span>
+                  <span class="topic-meta">
+                    {{ topic.lessons.length }}/{{ topic.outline.length }}
+                    <span class="visually-hidden">lessons ready</span>
+                  </span>
+                </a>
+              } @else {
+                <div class="topic" [class.is-next]="topic.id === nextTopicId">
+                  <span class="topic-no">{{ topicNumber(topic) }}</span>
+                  <span class="topic-title">{{ topic.title }}</span>
+                  <span class="topic-meta">
+                    {{ topic.id === nextTopicId ? 'Next' : topic.outline.length + ' lessons' }}
+                  </span>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
 </section>

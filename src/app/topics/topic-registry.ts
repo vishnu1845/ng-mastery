@@ -15,25 +15,25 @@ import { contentProjectionTopic } from './13-content-projection/topic';
 import { dynamicComponentsTopic } from './14-dynamic-components/topic';
 import { servicesDiTopic } from './15-services-di/topic';
 import { advancedDiTopic } from './16-advanced-di/topic';
-import { routingBasicsTopic } from './17-routing-basics/topic';
-import { routeParamsDataTopic } from './18-route-params-data/topic';
-import { lazyLoadingTopic } from './19-lazy-loading/topic';
-import { guardsResolversTopic } from './20-guards-resolvers/topic';
-import { templateDrivenFormsTopic } from './21-template-driven-forms/topic';
-import { reactiveFormsTopic } from './22-reactive-forms/topic';
-import { customFormControlsTopic } from './23-custom-form-controls/topic';
-import { signalFormsTopic } from './24-signal-forms/topic';
-import { httpClientTopic } from './25-http-client/topic';
-import { httpInterceptorsTopic } from './26-http-interceptors/topic';
-import { rxjsBasicsTopic } from './27-rxjs-basics/topic';
-import { rxjsSubjectsTopic } from './28-rxjs-subjects/topic';
-import { rxjsBasicOperatorsTopic } from './29-rxjs-basic-operators/topic';
-import { rxjsCombinationTopic } from './30-rxjs-combination/topic';
-import { rxjsFlatteningTopic } from './31-rxjs-flattening/topic';
-import { rxjsErrorsSharingTopic } from './32-rxjs-errors-sharing/topic';
-import { advancedSignalsTopic } from './33-advanced-signals/topic';
-import { resourcesTopic } from './34-resources/topic';
-import { signalsRxjsInteropTopic } from './35-signals-rxjs-interop/topic';
+import { rxjsBasicsTopic } from './17-rxjs-basics/topic';
+import { rxjsSubjectsTopic } from './18-rxjs-subjects/topic';
+import { rxjsBasicOperatorsTopic } from './19-rxjs-basic-operators/topic';
+import { rxjsCombinationTopic } from './20-rxjs-combination/topic';
+import { rxjsFlatteningTopic } from './21-rxjs-flattening/topic';
+import { rxjsErrorsSharingTopic } from './22-rxjs-errors-sharing/topic';
+import { httpClientTopic } from './23-http-client/topic';
+import { httpInterceptorsTopic } from './24-http-interceptors/topic';
+import { advancedSignalsTopic } from './25-advanced-signals/topic';
+import { signalsRxjsInteropTopic } from './26-signals-rxjs-interop/topic';
+import { resourcesTopic } from './27-resources/topic';
+import { routingBasicsTopic } from './28-routing-basics/topic';
+import { routeParamsDataTopic } from './29-route-params-data/topic';
+import { lazyLoadingTopic } from './30-lazy-loading/topic';
+import { guardsResolversTopic } from './31-guards-resolvers/topic';
+import { templateDrivenFormsTopic } from './32-template-driven-forms/topic';
+import { reactiveFormsTopic } from './33-reactive-forms/topic';
+import { customFormControlsTopic } from './34-custom-form-controls/topic';
+import { signalFormsTopic } from './35-signal-forms/topic';
 import { changeDetectionTopic } from './36-change-detection/topic';
 import { deferrableViewsTopic } from './37-deferrable-views/topic';
 import { stateManagementTopic } from './38-state-management/topic';
@@ -73,6 +73,17 @@ export const TOPICS: readonly Topic[] = [
   dynamicComponentsTopic,
   servicesDiTopic,
   advancedDiTopic,
+  rxjsBasicsTopic,
+  rxjsSubjectsTopic,
+  rxjsBasicOperatorsTopic,
+  rxjsCombinationTopic,
+  rxjsFlatteningTopic,
+  rxjsErrorsSharingTopic,
+  httpClientTopic,
+  httpInterceptorsTopic,
+  advancedSignalsTopic,
+  signalsRxjsInteropTopic,
+  resourcesTopic,
   routingBasicsTopic,
   routeParamsDataTopic,
   lazyLoadingTopic,
@@ -81,17 +92,6 @@ export const TOPICS: readonly Topic[] = [
   reactiveFormsTopic,
   customFormControlsTopic,
   signalFormsTopic,
-  httpClientTopic,
-  httpInterceptorsTopic,
-  rxjsBasicsTopic,
-  rxjsSubjectsTopic,
-  rxjsBasicOperatorsTopic,
-  rxjsCombinationTopic,
-  rxjsFlatteningTopic,
-  rxjsErrorsSharingTopic,
-  advancedSignalsTopic,
-  resourcesTopic,
-  signalsRxjsInteropTopic,
   changeDetectionTopic,
   deferrableViewsTopic,
   stateManagementTopic,

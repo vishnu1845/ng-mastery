@@ -8,12 +8,12 @@ export const ssrHydrationTopic: Topic = {
   outline: [
     'rendering-modes',
     'how-this-app-renders',
+    'browser-only-code',
     'hybrid-routes',
     'seo-meta',
     'hydration-event-replay',
     'incremental-hydration',
     'transfer-cache',
-    'browser-only-code',
     'skip-hydration',
     'pending-tasks',
   ],

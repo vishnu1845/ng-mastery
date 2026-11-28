@@ -5,7 +5,7 @@
       #input
       class="search-input"
       type="text"
-      placeholder="Search topics and lessons"
+      placeholder="Search lessons, terms or an error code"
       autocomplete="off"
       autofocus
       role="combobox"
@@ -38,7 +38,8 @@
       </li>
     } @empty {
       <li class="empty" role="none">
-        Nothing matches "{{ query() }}". Try a topic name such as signals, forms or routing.
+        Nothing matches "{{ query() }}". Try a topic like signals or routing, or an error code like
+        NG0201.
       </li>
     }
   </ul>

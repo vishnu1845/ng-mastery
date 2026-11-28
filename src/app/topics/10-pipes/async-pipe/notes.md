@@ -33,7 +33,7 @@ export class Users {
 - **When the [[observable|Observable]] itself changes,** the pipe unsubscribes from the old one and subscribes to the new one. Switch the metal in the demo: one subscription stays alive, and a second one has been started.
 - **Every `| async` is its own subscription.** Three pipes on one HTTP Observable send three requests. Save the value once with `@let user = user$ | async;`.
 - It is an **impure** pipe, because it must show new values without any input changing. Its work on each refresh is small: it returns the value it already has.
-- **The modern alternative** is `toSignal(users$)`, which turns the Observable into a [[signal|signal]]. Then the [[template|template]] just reads `users()`. Topic 35 covers it.
+- **The modern alternative** is `toSignal(users$)`, which turns the Observable into a [[signal|signal]]. Then the [[template|template]] just reads `users()`. Topic 26 covers it.
 
 ## Say it like this
 

@@ -7,10 +7,10 @@ export const errorHandlingTopic: Topic = {
   part: 'security',
   outline: [
     'global-error-handler',
-    'http-errors',
-    'rxjs-errors',
+    'error-layers',
     'error-ui',
     'defer-resource-errors',
+    'error-reporting',
   ],
   lessons: [],
 };

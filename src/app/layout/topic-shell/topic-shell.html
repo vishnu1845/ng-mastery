@@ -12,7 +12,7 @@
       <span>{{ topic().title }}</span>
     </h1>
 
-    <nav class="lesson-links" aria-label="Lessons in this topic">
+    <nav #lessonNav class="lesson-links" aria-label="Lessons in this topic">
       @for (item of topic().lessons; track item.slug; let i = $index) {
         <a
           class="lesson-link"
@@ -48,7 +48,7 @@
       </div>
 
       <!-- WHAT CI CHECKS FOR THIS PAGE -->
-      <details class="checked">
+      <details class="checked-on">
         <summary>
           <ng-icon name="lucideCircleCheck" aria-hidden="true" />
           Checked on Angular {{ version }}
@@ -125,7 +125,7 @@
   <!-- PREVIOUS / NEXT -->
   <nav class="pager" aria-label="Lesson navigation">
     @if (neighbours().previous; as previous) {
-      <a class="pager-link" [routerLink]="previous.url">
+      <a class="pager-link" [routerLink]="previous.url" aria-keyshortcuts="ArrowLeft">
         <ng-icon name="lucideArrowLeft" aria-hidden="true" />
         <span>
           <span class="pager-label">Previous</span>
@@ -134,7 +134,7 @@
       </a>
     }
     @if (neighbours().next; as next) {
-      <a class="pager-link is-next" [routerLink]="next.url">
+      <a class="pager-link is-next" [routerLink]="next.url" aria-keyshortcuts="ArrowRight">
         <span>
           <span class="pager-label">Next</span>
           <span class="pager-title">{{ next.lesson.title }}</span>

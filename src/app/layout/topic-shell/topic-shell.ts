@@ -1,4 +1,17 @@
-import { Component, computed, inject, input, resource, signal, VERSION } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  resource,
+  signal,
+  VERSION,
+  viewChild,
+} from '@angular/core';
+import { Router } from '@angular/router';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { parseNotes } from '@core/content/notes';
@@ -19,11 +32,15 @@ type LessonTab = 'notes' | 'code';
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, Markdown, CodeBlock, CodeViewer],
   selector: 'app-topic-shell',
+  host: { '(document:keydown)': 'onKeydown($event)' },
   styleUrl: './topic-shell.scss',
   templateUrl: './topic-shell.html',
 })
 export default class TopicShell {
   private readonly catalog = inject(Catalog);
+  private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+  private readonly lessonNav = viewChild<ElementRef<HTMLElement>>('lessonNav');
   protected readonly progress = inject(ProgressStore);
 
   /** Bound from route data by withComponentInputBinding(). */
@@ -62,6 +79,30 @@ export default class TopicShell {
     this.lesson.set(lesson);
     this.tab.set('notes');
     this.progress.rememberLesson(lessonUrl(this.topic(), lesson));
+    afterNextRender(() => this.revealActiveLesson(), { injector: this.injector });
+  }
+
+  // KEYBOARD: ← and → open the previous and next lesson, only when nothing is focused,
+  // so arrow keys inside a demo, an input or the code viewer keep working
+  protected onKeydown(event: KeyboardEvent): void {
+    const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+    if (modified || event.defaultPrevented || event.target !== document.body) return;
+
+    const { previous, next } = this.neighbours();
+    const target = event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : null;
+    if (!target) return;
+    event.preventDefault();
+    this.router.navigateByUrl(target.url);
+  }
+
+  // PHONES: the lesson list scrolls sideways, so bring the open lesson into view
+  private revealActiveLesson(): void {
+    // By position, not by .is-active: routerLinkActive updates a moment later
+    const index = this.topic().lessons.findIndex((item) => item.slug === this.lesson()?.slug);
+    const nav = this.lessonNav()?.nativeElement;
+    const active = nav?.querySelectorAll<HTMLElement>('.lesson-link')[index];
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
   }
 
   protected toggleDone(): void {

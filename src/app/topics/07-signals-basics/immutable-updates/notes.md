@@ -26,7 +26,7 @@ this.user.update((u) => ({ ...u, address: { ...u.address, city: 'Mumbai' } }));
 - Mutating in place is sneaky: the change is really there, so it **shows up later**, when something else causes an update.
 - Arrays: use spread, `map()`, `filter()`, `toSorted()`. Avoid `push()`, `splice()` and `sort()` on the signal's own array.
 - Objects: spread every level you change: `{ ...u, address: { ...u.address, city } }`.
-- A custom `equal` function can change the comparison (Topic 33), but immutable updates are the normal way.
+- A custom `equal` function can change the comparison (Topic 25), but immutable updates are the normal way.
 
 ## Say it like this
 
