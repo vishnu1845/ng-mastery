@@ -13,5 +13,13 @@ export const rxjsSubjectsTopic: Topic = {
     'late-subscriber-lab',
     'subject-store',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'subject', title: 'Subject' },
+    { slug: 'behavior-subject', title: 'BehaviorSubject' },
+    { slug: 'replay-subject', title: 'ReplaySubject' },
+    { slug: 'async-subject', title: 'AsyncSubject' },
+    { slug: 'late-subscriber-lab', title: 'Late subscriber lab' },
+    { slug: 'subject-store', title: 'A store with a Subject' },
+  ],
+  content: () => import('./lessons'),
 };

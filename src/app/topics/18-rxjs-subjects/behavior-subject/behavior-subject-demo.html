@@ -1,0 +1,21 @@
+<!-- PLAYGROUND -->
+<section class="panel block" aria-labelledby="play-title">
+  <h3 id="play-title" class="block-title">It always has a value</h3>
+  <app-subject-playground kind="behavior" />
+</section>
+
+<!-- SUBJECT VS BEHAVIORSUBJECT -->
+<section class="panel block compare" aria-labelledby="compare-title">
+  <h3 id="compare-title" class="block-title">Subject vs BehaviorSubject, same steps</h3>
+  <app-case-list [cases]="compare" />
+</section>
+
+<!-- DETAILS -->
+<section class="panel block details" aria-labelledby="details-title">
+  <h3 id="details-title" class="block-title">.value, and what happens after the end</h3>
+  <p class="muted note">
+    Each button starts from
+    <code>new BehaviorSubject(5)</code>
+  </p>
+  <app-case-list [cases]="details" />
+</section>

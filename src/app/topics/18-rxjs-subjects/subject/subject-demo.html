@@ -1,0 +1,64 @@
+<!-- PLAYGROUND -->
+<section class="panel block" aria-labelledby="play-title">
+  <h3 id="play-title" class="block-title">Send values, let A, B and C join late</h3>
+  <app-subject-playground kind="subject" />
+</section>
+
+<!-- MULTICAST -->
+<section class="panel block" aria-labelledby="multicast-title">
+  <h3 id="multicast-title" class="block-title">One producer for every subscriber</h3>
+  <pre class="code mono">
+// random$ is cold: every subscribe() draws a new number
+random$.subscribe(a);  random$.subscribe(b);   // two producers
+
+subject.subscribe(a);  subject.subscribe(b);
+random$.subscribe(subject);                    // one producer, the Subject passes it on</pre>
+  <div class="actions">
+    <button type="button" class="mono" (click)="subscribeDirectly()">subscribe directly</button>
+    <button type="button" class="mono" (click)="subscribeThroughSubject()">
+      through a Subject
+    </button>
+  </div>
+  <dl class="shared">
+    @for (row of [direct(), viaSubject()]; track $index) {
+      <div class="shared-row" [attr.data-way]="$index === 0 ? 'direct' : 'subject'">
+        <dt>{{ $index === 0 ? 'Directly' : 'Through a Subject' }}</dt>
+        <dd class="mono">
+          @if (row) {
+            producer ran
+            <strong class="runs">{{ row.runs }}</strong>
+            {{ row.runs === 1 ? 'time' : 'times' }}, a got {{ row.a }}, b got {{ row.b }}
+          } @else {
+            <span class="muted">not run yet</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<!-- COMPLETE VS UNSUBSCRIBE -->
+<section class="panel block" aria-labelledby="end-title">
+  <h3 id="end-title" class="block-title">complete() vs unsubscribe() on a Subject</h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<!-- EVENT BUS -->
+<section class="panel block" aria-labelledby="bus-title">
+  <h3 id="bus-title" class="block-title">An event bus: three components, one service</h3>
+  <div class="bus">
+    <app-save-button />
+    <app-toast />
+    <app-bell />
+  </div>
+  <p class="mono facts bus-facts">
+    <span>
+      typeof bus.events$.next →
+      <strong class="next-type">'{{ nextOnEvents }}'</strong>
+    </span>
+    <span>
+      bus.events$ instanceof Subject →
+      <strong class="is-subject">{{ eventsIsSubject }}</strong>
+    </span>
+  </p>
+</section>

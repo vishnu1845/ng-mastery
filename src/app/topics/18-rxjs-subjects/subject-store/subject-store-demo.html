@@ -1,0 +1,36 @@
+<div class="segmented" role="radiogroup" aria-label="How the store keeps its state">
+  <button type="button" role="radio" [attr.aria-checked]="kind() === 'rx'" (click)="kind.set('rx')">
+    BehaviorSubject store
+  </button>
+  <button
+    type="button"
+    role="radio"
+    [attr.aria-checked]="kind() === 'signal'"
+    (click)="kind.set('signal')"
+  >
+    Signal store
+  </button>
+</div>
+
+<div class="actions">
+  <label class="field">
+    <span>New task</span>
+    <input #field type="text" [value]="title()" (input)="title.set(field.value)" />
+  </label>
+  <button type="button" class="mono" (click)="add()">add(title)</button>
+  <button type="button" class="mono bug" (click)="addByMutating()">addByMutating(title)</button>
+</div>
+
+<div class="panel view">
+  @if (kind() === 'rx') {
+    <app-rx-task-view />
+  } @else {
+    <app-signal-task-view />
+  }
+</div>
+
+<p class="facts mono" role="status">
+  in the store:
+  <strong class="in-store">{{ inStore() }}</strong>
+  tasks
+</p>

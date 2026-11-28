@@ -1,0 +1,15 @@
+<!-- PLAYGROUND -->
+<section class="panel block" aria-labelledby="play-title">
+  <h3 id="play-title" class="block-title">A late subscriber gets the last N values</h3>
+  <p class="muted note">
+    Send 1, 2, 3, then subscribe B. Change the buffer, or keep values for 1000 ms only and wait
+    before subscribing.
+  </p>
+  <app-subject-playground kind="replay" />
+</section>
+
+<!-- REPLAYSUBJECT(1) VS BEHAVIORSUBJECT -->
+<section class="panel block" aria-labelledby="compare-title">
+  <h3 id="compare-title" class="block-title">ReplaySubject(1) vs BehaviorSubject</h3>
+  <app-case-list [cases]="cases" />
+</section>

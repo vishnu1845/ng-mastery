@@ -19,11 +19,11 @@ Every feature and lesson below is judged against these four.
 
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
-| Topics         | 17   | 52                    |
-| Lessons        | 129  | 398                   |
-| Glossary terms | 108  | grows with each topic |
+| Topics         | 18   | 52                    |
+| Lessons        | 135  | 398                   |
+| Glossary terms | 111  | grows with each topic |
 
-Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 44 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
+Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 45 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
 ## Syllabus check
 

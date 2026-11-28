@@ -1,0 +1,32 @@
+@use '../_shared/blocks';
+
+:host {
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+
+  input {
+    width: 12rem;
+    max-width: 100%;
+  }
+}
+
+.actions {
+  align-items: end;
+}
+
+.bug {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.view {
+  padding: var(--space-4);
+}
+
+.facts {
+  font-size: var(--fs-sm);
+}

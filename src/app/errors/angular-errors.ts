@@ -1624,14 +1624,15 @@ export const appConfig: ApplicationConfig = {
   },
   {
     code: 'TS2339',
-    title: 'Typo in a host binding',
+    title: 'Property does not exist',
     kind: 'build',
-    summary: 'A `host` listener calls a method that does not exist on the class.',
+    summary: 'Code uses a property or method that the type does not have.',
     cause:
-      'TS2339 is TypeScript\'s "property does not exist". The strings in `host` are type-checked like a template, so a misspelled method name fails the build.',
-    fix: 'Fix the name.',
+      'TS2339 is TypeScript\'s "property does not exist". Two cases come up often in Angular:\n\n- **A typo in a `host` binding.** The strings in `host` are type-checked like a template, so a misspelled method name fails the build.\n- **`next()` on an Observable.** A service that keeps a private `Subject` and shares it with `asObservable()` hands out a plain `Observable`, which has no `next()`. That is the whole point: only the service can send values.',
+    fix: 'Fix the name. For `asObservable()`, add a method to the service (like `notify()`) that calls `next()` on its private Subject, and call that.',
     cases: [
       {
+        label: 'Typo in a host binding',
         message: "Property 'opne' does not exist on type 'Dropdown'.",
         broken: `@Directive({
   selector: '[appDropdown]',
@@ -1648,8 +1649,48 @@ export class Dropdown {
   open(): void {}
 }`,
       },
+      {
+        label: 'next() on asObservable()',
+        message: "Property 'next' does not exist on type 'Observable<string>'.",
+        broken: `import { Subject } from 'rxjs';
+
+@Service()
+export class NotificationBus {
+  private readonly events = new Subject<string>();
+  readonly events$ = this.events.asObservable();
+}
+
+@Component({ selector: 'app-save', template: '<button (click)="save()">Save</button>' })
+export class Save {
+  private readonly bus = inject(NotificationBus);
+
+  save(): void {
+    this.bus.events$.next('Saved');
+  }
+}`,
+        fixed: `import { Subject } from 'rxjs';
+
+@Service()
+export class NotificationBus {
+  private readonly events = new Subject<string>();
+  readonly events$ = this.events.asObservable();
+
+  notify(message: string): void {
+    this.events.next(message);
+  }
+}
+
+@Component({ selector: 'app-save', template: '<button (click)="save()">Save</button>' })
+export class Save {
+  private readonly bus = inject(NotificationBus);
+
+  save(): void {
+    this.bus.notify('Saved');
+  }
+}`,
+      },
     ],
-    lessons: ['/directives/host-listeners'],
+    lessons: ['/directives/host-listeners', '/rxjs-subjects/subject'],
   },
   {
     code: 'TS2420',
@@ -1757,6 +1798,62 @@ export class UpperFormatter extends Formatter {
       },
     ],
     lessons: ['/advanced-di/provider-types'],
+  },
+  {
+    code: 'TS2554',
+    title: 'Wrong number of arguments',
+    kind: 'build',
+    summary: 'A function or constructor is called with fewer, or more, arguments than it takes.',
+    cause:
+      'TS2554 is TypeScript\'s "Expected 1 arguments, but got 0". In Angular code it shows up most with RxJS:\n\n- **`new BehaviorSubject()`** needs its starting value: a BehaviorSubject always has a current value, even before the first `next()`.\n- **`next()` on a `Subject<string>`** needs the value to send.',
+    fix: 'Pass the missing argument: a starting value for a BehaviorSubject (`[]`, `null`, or a real default). For a Subject that only says "something happened", type it `Subject<void>`, and then `next()` with no argument is fine.',
+    cases: [
+      {
+        label: 'BehaviorSubject without a starting value',
+        message: 'Expected 1 arguments, but got 0.',
+        broken: `import { BehaviorSubject } from 'rxjs';
+
+@Service()
+export class CartStore {
+  private readonly items = new BehaviorSubject<string[]>();
+  readonly items$ = this.items.asObservable();
+}`,
+        fixed: `import { BehaviorSubject } from 'rxjs';
+
+@Service()
+export class CartStore {
+  private readonly items = new BehaviorSubject<string[]>([]);
+  readonly items$ = this.items.asObservable();
+}`,
+      },
+      {
+        label: 'next() with no value',
+        message: 'Expected 1 arguments, but got 0.',
+        broken: `import { Subject } from 'rxjs';
+
+@Service()
+export class Refresher {
+  private readonly refresh = new Subject<string>();
+  readonly refresh$ = this.refresh.asObservable();
+
+  refreshAll(): void {
+    this.refresh.next();
+  }
+}`,
+        fixed: `import { Subject } from 'rxjs';
+
+@Service()
+export class Refresher {
+  private readonly refresh = new Subject<void>();
+  readonly refresh$ = this.refresh.asObservable();
+
+  refreshAll(): void {
+    this.refresh.next();
+  }
+}`,
+      },
+    ],
+    lessons: ['/rxjs-subjects/behavior-subject', '/rxjs-subjects/subject'],
   },
   {
     code: 'TS2693',

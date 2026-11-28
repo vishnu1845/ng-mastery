@@ -1,0 +1,47 @@
+<!-- THE SCRIPT -->
+<section class="panel block" aria-labelledby="script-title">
+  <h3 id="script-title" class="block-title">The interview question: who gets what?</h3>
+  <ol class="script" aria-label="The script">
+    @for (item of script; track item.code; let index = $index) {
+      <li
+        class="mono"
+        [class.is-done]="index < step()"
+        [class.is-now]="index === step()"
+        [attr.aria-current]="index === step() ? 'step' : null"
+      >
+        {{ item.code }}
+      </li>
+    }
+  </ol>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="playing()" (click)="play()">
+      Play the script
+    </button>
+    <span class="muted hint">or use the buttons below to try your own order</span>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<div class="controls" role="group" aria-label="Do this to all four subjects">
+  <button type="button" class="mono" [disabled]="playing()" (click)="next()">
+    next({{ nextValue() }})
+  </button>
+  <button type="button" class="mono" [disabled]="playing()" (click)="complete()">complete()</button>
+  <button type="button" class="mono" [disabled]="playing()" (click)="error()">error(boom)</button>
+  @for (who of subscribers; track who) {
+    <button type="button" class="mono" [disabled]="playing()" (click)="toggle(who)">
+      {{ isListening(who) ? 'unsubscribe' : 'subscribe' }} {{ who }}
+    </button>
+  }
+  <button type="button" [disabled]="playing()" (click)="reset()">Reset</button>
+</div>
+
+<!-- THE FOUR SUBJECTS -->
+<div class="grid">
+  @for (lab of labs(); track lab.kind) {
+    <div class="panel subject" [attr.data-kind]="lab.kind">
+      <app-subject-column [lab]="lab" [buttons]="false" [showTitle]="true" />
+      <p class="code-line mono">{{ lab.code }}</p>
+    </div>
+  }
+</div>

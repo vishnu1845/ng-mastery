@@ -1,0 +1,45 @@
+<!-- PLAYGROUND -->
+<section class="panel block" aria-labelledby="play-title">
+  <h3 id="play-title" class="block-title">Nothing until complete(), then only the last value</h3>
+  <app-subject-playground kind="async" />
+</section>
+
+<!-- THE RULES -->
+<section class="panel block" aria-labelledby="rules-title">
+  <h3 id="rules-title" class="block-title">The rules, one step at a time</h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<!-- CACHE -->
+<section class="panel block" aria-labelledby="cache-title">
+  <h3 id="cache-title" class="block-title">Load the config once, for every caller</h3>
+  <pre class="code mono">
+load(): Observable&lt;AppConfig&gt; &#123;
+  if (!this.result) &#123;
+    this.result = new AsyncSubject&lt;AppConfig&gt;();
+    this.http.get&lt;AppConfig&gt;('/config').subscribe(this.result);
+  &#125;
+  return this.result.asObservable();
+&#125;</pre>
+  <div class="actions">
+    <button type="button" class="mono" (click)="loadThreeTimes()">
+      load() at 0, 200 and 900 ms
+    </button>
+  </div>
+  @if (callers().length) {
+    <ul class="callers">
+      @for (caller of callers(); track caller.name) {
+        <li class="caller">
+          <span class="caller-name">{{ caller.name }}, called at {{ caller.at }} ms</span>
+          <span class="mono got">{{ caller.got ?? 'waiting…' }}</span>
+        </li>
+      }
+    </ul>
+    @if (requests() !== null) {
+      <p class="facts mono" role="status">
+        requests sent:
+        <strong class="requests">{{ requests() }}</strong>
+      </p>
+    }
+  }
+</section>

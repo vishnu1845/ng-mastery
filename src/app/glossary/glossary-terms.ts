@@ -75,6 +75,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/pipes/async-pipe', '/control-flow/let'],
   },
   {
+    slug: 'async-subject',
+    term: 'AsyncSubject',
+    short:
+      'An RxJS Subject that sends nothing until it completes, then gives only its last value, to every subscriber, early or late.',
+    body: 'If it errors, nobody gets a value. It behaves like a Promise of the final result; today `shareReplay(1)` is the usual way to cache one.',
+    related: ['subject', 'replay-subject', 'behavior-subject'],
+    lessons: ['/rxjs-subjects/async-subject', '/rxjs-subjects/late-subscriber-lab'],
+  },
+  {
     slug: 'attribute-binding',
     term: 'Attribute binding',
     short:
@@ -107,8 +116,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-ts',
       code: 'private readonly count$ = new BehaviorSubject(0);\n\nincrement() {\n  this.count$.next(this.count$.value + 1);\n}',
     },
-    related: ['observable', 'service', 'signal'],
-    lessons: ['/component-communication/shared-service'],
+    related: ['subject', 'replay-subject', 'observable', 'service', 'signal'],
+    lessons: [
+      '/rxjs-subjects/behavior-subject',
+      '/rxjs-subjects/subject-store',
+      '/component-communication/shared-service',
+    ],
   },
   {
     slug: 'bootstrapping',
@@ -442,7 +455,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Hot observable',
     short:
       'An Observable with one shared producer: every subscriber gets the same values at the same time, and a late subscriber misses what already happened. Multicast.',
-    body: 'A `Subject`, DOM events from `fromEvent()` and router events are hot. `share()` and `shareReplay()` make a cold Observable hot.',
+    body: 'A [[subject|Subject]], DOM events from `fromEvent()` and router events are hot. `share()` and `shareReplay()` make a cold Observable hot.',
     related: ['cold-observable', 'observable', 'behavior-subject'],
     lessons: ['/rxjs-basics/cold-vs-hot'],
   },
@@ -851,6 +864,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/renderer2'],
   },
   {
+    slug: 'replay-subject',
+    term: 'ReplaySubject',
+    short:
+      'An RxJS Subject that remembers its last N values (or the values of the last N ms) and replays them to every new subscriber.',
+    body: 'Unlike a [[behavior-subject|BehaviorSubject]] it needs no starting value, and it keeps replaying even after it completes or errors.',
+    example: {
+      lang: 'angular-ts',
+      code: "const recent = new ReplaySubject<string>(2); // keep the last 2\nrecent.next('a'); recent.next('b'); recent.next('c');\nrecent.subscribe((v) => console.log(v)); // b, c",
+    },
+    related: ['subject', 'behavior-subject', 'async-subject'],
+    lessons: ['/rxjs-subjects/replay-subject', '/rxjs-subjects/late-subscriber-lab'],
+  },
+  {
     slug: 'rxjs',
     term: 'RxJS',
     short:
@@ -968,6 +994,25 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'The `*` is short for wrapping the element in an [[ng-template|<ng-template>]]. The built-in ones are deprecated since v20 in favour of [[control-flow|control flow]] blocks. We can still write our own.',
     related: ['directive', 'control-flow', 'ng-template'],
     lessons: ['/directives/custom-structural', '/control-flow/legacy-structural'],
+  },
+  {
+    slug: 'subject',
+    term: 'Subject',
+    short:
+      'An RxJS Observable that is also an observer: we call `next()` on it, and every subscriber gets the value at the same time. A late subscriber misses earlier values.',
+    body: 'Subjects are hot (multicast). The family: `Subject`, [[behavior-subject|BehaviorSubject]], [[replay-subject|ReplaySubject]] and [[async-subject|AsyncSubject]]. A service usually keeps one private and shares it with `asObservable()`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'private readonly events = new Subject<string>();\nreadonly events$ = this.events.asObservable();\n\nnotify(message: string) {\n  this.events.next(message);\n}',
+    },
+    related: [
+      'behavior-subject',
+      'replay-subject',
+      'async-subject',
+      'hot-observable',
+      'observable',
+    ],
+    lessons: ['/rxjs-subjects/subject', '/rxjs-subjects/late-subscriber-lab'],
   },
   {
     slug: 'subscription',
