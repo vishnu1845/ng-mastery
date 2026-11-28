@@ -1,0 +1,64 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Provider</th>
+        <th scope="col">inject() gave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Logger</code></td>
+        <td class="mono">Logger #{{ logger.id }}</td>
+      </tr>
+      <tr>
+        <td><code>&#123; provide: AuditLogger, useExisting: Logger &#125;</code></td>
+        <td class="mono">
+          Logger #{{ audit.id }}
+          <span class="note">
+            {{ audit === logger ? 'the same instance' : 'another instance' }}
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td><code>&#123; provide: FileLogger, useClass: Logger &#125;</code></td>
+        <td class="mono">
+          Logger #{{ file.id }}
+          <span class="note">{{ file === logger ? 'the same instance' : 'a new instance' }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code>&#123; provide: AppConfig, useValue: &#123; … &#125; &#125;</code></td>
+        <td class="mono">{{ config | json }}</td>
+      </tr>
+      <tr>
+        <td><code>&#123; provide: ApiClient, useFactory: () => new ApiClient(…) &#125;</code></td>
+        <td class="mono">ApiClient for {{ api.baseUrl }}</td>
+      </tr>
+      <tr>
+        <td>
+          <code>&#123; provide: Formatter, useClass: forwardRef(() => UpperFormatter) &#125;</code>
+        </td>
+        <td class="mono">format('hello') = {{ formatter.format('hello') }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="row">
+  <button type="button" (click)="logVia('audit')">Log via AuditLogger</button>
+  <button type="button" (click)="logVia('file')">Log via FileLogger</button>
+</div>
+
+<div class="instances">
+  @for (instance of instances; track instance.id) {
+    <section class="panel instance" [attr.aria-label]="'Logger #' + instance.id">
+      <p class="mono instance-title">Logger #{{ instance.id }}</p>
+      @for (message of instance.messages(); track $index) {
+        <p class="mono message">{{ message }}</p>
+      } @empty {
+        <p class="muted message">No messages yet.</p>
+      }
+    </section>
+  }
+</div>

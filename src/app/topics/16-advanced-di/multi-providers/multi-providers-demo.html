@@ -1,0 +1,42 @@
+<section class="panel area" aria-label="The page">
+  <p class="label mono">this page: ConsoleTracker and CounterTracker (multi: true)</p>
+  <app-track-button />
+  <app-checkout-area />
+</section>
+
+<div class="log" role="status" aria-label="Tracker log">
+  @for (line of log.lines(); track $index) {
+    <p class="mono line">{{ line }}</p>
+  } @empty {
+    <p class="muted line">Press a button: each tracker it sees writes a line here.</p>
+  }
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Providers for one token</th>
+        <th scope="col">inject() gave</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (rule of rules; track $index) {
+        <tr>
+          <td>
+            <pre class="mono code">{{ rule.code }}</pre>
+          </td>
+          <td class="mono">{{ rule.result }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="muted note">
+  The last two mix multi and regular providers.
+  {{
+    devMode
+      ? 'This is a development build, which checks for that.'
+      : 'This site is a production build, which skips that check: development builds throw "Cannot mix multi providers and regular providers" for both.'
+  }}
+</p>

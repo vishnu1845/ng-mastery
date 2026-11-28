@@ -1,0 +1,31 @@
+<div class="controls">
+  <span id="mode-label" class="muted">The child declares COLOR in</span>
+  <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+    @for (option of modes; track option) {
+      <button
+        type="button"
+        role="radio"
+        class="mono"
+        [attr.aria-checked]="mode() === option"
+        (click)="mode.set(option)"
+      >
+        {{ option }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="page">
+  <p class="label mono">this page: providers: COLOR = 'page'</p>
+  @switch (mode()) {
+    @case ('providers') {
+      <app-child-providers />
+    }
+    @case ('viewProviders') {
+      <app-child-view-providers />
+    }
+    @case ('nowhere') {
+      <app-child-plain />
+    }
+  }
+</div>

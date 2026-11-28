@@ -323,6 +323,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/signals-basics/effect', '/signals-basics/injection-context'],
   },
   {
+    slug: 'element-injector',
+    term: 'Element injector',
+    short:
+      'The injector of one component or directive, filled from its `providers` and `viewProviders`. It is created and destroyed with the element.',
+    body: 'When something calls `inject()`, Angular first walks up the element injectors of the parent elements, and only then asks the environment injectors.',
+    related: ['injector', 'environment-injector', 'provider'],
+    lessons: ['/advanced-di/injector-tree', '/advanced-di/view-providers'],
+  },
+  {
     slug: 'element-ref',
     term: 'ElementRef',
     short:
@@ -330,6 +339,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Use it to read from the DOM or to call `focus()`, inside `afterNextRender`. For changing the DOM, a binding or [[renderer2|Renderer2]] comes first.',
     related: ['renderer2', 'dom', 'host-element'],
     lessons: ['/directives/renderer2', '/directives/custom-attribute'],
+  },
+  {
+    slug: 'environment-injector',
+    term: 'Environment injector',
+    short:
+      'An injector for a whole app or route: the root injector, one per lazy-loaded route, and the platform injector above them.',
+    body: '`provideRouter()`, `provideHttpClient()` and other `provideX()` functions return `EnvironmentProviders`, which only environment injectors accept.',
+    related: ['injector', 'element-injector', 'lazy-loading'],
+    lessons: ['/advanced-di/injector-tree', '/advanced-di/provide-functions'],
   },
   {
     slug: 'event-binding',
@@ -443,7 +461,20 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The places where `inject()`, `effect()` and similar functions are allowed: constructors, field initializers, factory functions and `runInInjectionContext()`.',
     body: 'Calling them anywhere else, like in a click handler or `ngOnInit`, throws NG0203.',
     related: ['dependency-injection', 'effect'],
-    lessons: ['/signals-basics/injection-context'],
+    lessons: ['/signals-basics/injection-context', '/advanced-di/injection-context'],
+  },
+  {
+    slug: 'injection-token',
+    term: 'InjectionToken',
+    short:
+      "A DI key for values that are not classes, like a config object or a URL: `new InjectionToken<string>('API_URL')`.",
+    body: "Interfaces disappear at runtime, so they cannot be DI keys. A token can carry a default with `providedIn: 'root'` and a `factory`.",
+    example: {
+      lang: 'angular-ts',
+      code: "export const API_URL = new InjectionToken<string>('API_URL', {\n  providedIn: 'root',\n  factory: () => '/api',\n});",
+    },
+    related: ['provider', 'injector', 'dependency-injection'],
+    lessons: ['/advanced-di/injection-token'],
   },
   {
     slug: 'injector',
@@ -455,8 +486,15 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-ts',
       code: '@Component({ providers: [MessageStore] }) // a new injector entry for this component\nexport class ChatRoom {}',
     },
-    related: ['dependency-injection', 'provider', 'singleton', 'service'],
-    lessons: ['/services-di/component-providers'],
+    related: [
+      'dependency-injection',
+      'provider',
+      'element-injector',
+      'environment-injector',
+      'singleton',
+      'service',
+    ],
+    lessons: ['/advanced-di/injector-tree', '/services-di/component-providers'],
   },
   {
     slug: 'input',
@@ -724,8 +762,13 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-ts',
       code: 'providers: [provideRouter(routes), provideHttpClient()]',
     },
-    related: ['dependency-injection', 'service', 'injection-context'],
-    lessons: ['/bootstrapping/app-config', '/components/metadata'],
+    related: ['dependency-injection', 'service', 'injection-token', 'injection-context'],
+    lessons: [
+      '/advanced-di/provider-types',
+      '/advanced-di/provide-functions',
+      '/bootstrapping/app-config',
+      '/components/metadata',
+    ],
   },
   {
     slug: 'pure-pipe',

@@ -1,0 +1,36 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+// The page and the environment are boxes too, drawn by the demo itself
+.box {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.env {
+  border-style: dashed;
+}
+
+.label {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  font-size: var(--fs-sm);
+}

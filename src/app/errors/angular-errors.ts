@@ -158,7 +158,11 @@ export class Cart {
 }`,
       },
     ],
-    lessons: ['/services-di/service-decorator'],
+    lessons: [
+      '/services-di/service-decorator',
+      '/advanced-di/injector-tree',
+      '/advanced-di/injection-token',
+    ],
     related: ['NG0204', 'NG2028'],
     docs: `${OFFICIAL}NG0201`,
   },
@@ -215,6 +219,7 @@ export class Profile implements OnInit {
       '/lifecycle-hooks/constructor-vs-oninit',
       '/lifecycle-hooks/destroy-ref',
       '/services-di/inject-vs-constructor',
+      '/advanced-di/injection-context',
     ],
     docs: `${OFFICIAL}NG0203`,
   },
@@ -1550,14 +1555,16 @@ export class Host {
   },
   {
     code: 'TS2322',
-    title: '@switch is missing a case',
+    title: 'Type is not assignable',
     kind: 'build',
-    summary: '`@default never;` found a value of the union type that no `@case` handles.',
+    summary:
+      "A value's type doesn't fit where it is used. In Angular code it often means a missing `@switch` case or environment providers in a component.",
     cause:
-      'TS2322 is TypeScript\'s "type is not assignable". With `@default never;`, Angular asks TypeScript to prove every value was handled. A value left over is not assignable to `never`.',
-    fix: 'Add the missing `@case`. Keep the switch on a variable (save the signal with `@let`), so TypeScript can narrow it.',
+      'TS2322 is TypeScript\'s "type is not assignable". The two Angular cases below:\n\n- **`@default never;`** asks TypeScript to prove every value of a union was handled. A value left over is not assignable to `never`.\n- **`provideHttpClient()`, `provideRouter()` and other `provideX()` functions** return `EnvironmentProviders`, which only the app or a route can take. A component\'s `providers` array expects `Provider`.',
+    fix: "Add the missing `@case`, keeping the switch on a variable (save the signal with `@let`) so TypeScript can narrow it. Move `provideX()` calls to `app.config.ts` or to a route's `providers`.",
     cases: [
       {
+        label: '@switch is missing a case',
         message: "Type '\"cancelled\"' is not assignable to type 'never'.",
         broken: `type Status = 'placed' | 'delivered' | 'cancelled';
 
@@ -1593,8 +1600,27 @@ export class Order {
   readonly status = signal<Status>('placed');
 }`,
       },
+      {
+        label: 'Environment providers in a component',
+        message: "Type 'EnvironmentProviders' is not assignable to type 'Provider'.",
+        broken: `import { provideHttpClient } from '@angular/common/http';
+
+@Component({
+  selector: 'app-orders',
+  providers: [provideHttpClient()], // only the app or a route can take these
+  template: '',
+})
+export class Orders {}`,
+        fixed: `import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+
+// app.config.ts
+export const appConfig: ApplicationConfig = {
+  providers: [provideHttpClient()],
+};`,
+      },
     ],
-    lessons: ['/control-flow/switch'],
+    lessons: ['/control-flow/switch', '/advanced-di/provide-functions'],
   },
   {
     code: 'TS2339',
@@ -1692,6 +1718,78 @@ export class Help {}`,
     ],
     lessons: ['/directives/export-as'],
     related: ['NG8003'],
+  },
+  {
+    code: 'TS2449',
+    title: 'Class used before its declaration',
+    kind: 'build',
+    summary: 'Code refers to a class above the line where the class is declared.',
+    cause:
+      "A class only exists once the line that declares it has run. A provider array, or anything else evaluated when the file loads, can't use a class declared further down: at runtime it would throw a `ReferenceError`, so TypeScript stops the build.",
+    fix: 'Move the class above the code that uses it, or wrap the reference in `forwardRef(() => TheClass)`, which Angular resolves later.',
+    cases: [
+      {
+        message: "Class 'UpperFormatter' used before its declaration.",
+        broken: `export abstract class Formatter {
+  abstract format(text: string): string;
+}
+
+export const FORMATTER_PROVIDERS = [{ provide: Formatter, useClass: UpperFormatter }];
+
+export class UpperFormatter extends Formatter {
+  format(text: string): string {
+    return text.toUpperCase();
+  }
+}`,
+        fixed: `export abstract class Formatter {
+  abstract format(text: string): string;
+}
+
+export const FORMATTER_PROVIDERS = [
+  { provide: Formatter, useClass: forwardRef(() => UpperFormatter) },
+];
+
+export class UpperFormatter extends Formatter {
+  format(text: string): string {
+    return text.toUpperCase();
+  }
+}`,
+      },
+    ],
+    lessons: ['/advanced-di/provider-types'],
+  },
+  {
+    code: 'TS2693',
+    title: 'An interface used as a DI token',
+    kind: 'build',
+    summary: '`inject()` or a provider uses an interface, which only exists for the compiler.',
+    cause:
+      'Interfaces and type aliases disappear when TypeScript compiles to JavaScript, so at runtime there is nothing for the injector to look up. TS2693 says the name "only refers to a type, but is being used as a value".',
+    fix: 'Create an `InjectionToken<AppConfig>` and inject that, or turn the interface into an abstract class, which does exist at runtime.',
+    cases: [
+      {
+        message: "'AppConfig' only refers to a type, but is being used as a value here.",
+        broken: `interface AppConfig {
+  apiUrl: string;
+}
+
+@Component({ selector: 'app-home', template: '' })
+export class Home {
+  private readonly config = inject(AppConfig);
+}`,
+        fixed: `interface AppConfig {
+  apiUrl: string;
+}
+
+export const APP_CONFIG = new InjectionToken<AppConfig>('APP_CONFIG');
+
+@Component({ selector: 'app-home', template: '' })
+export class Home {
+  private readonly config = inject(APP_CONFIG, { optional: true });
+}`,
+      },
+    ],
+    lessons: ['/advanced-di/injection-token'],
   },
   {
     code: 'TS2729',

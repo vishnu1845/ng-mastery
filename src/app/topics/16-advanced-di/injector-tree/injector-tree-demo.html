@@ -1,0 +1,34 @@
+<label class="toggle">
+  <input type="checkbox" [checked]="cardProvides()" (change)="cardProvides.set(!cardProvides())" />
+  the card provides THEME
+</label>
+
+<!-- ENVIRONMENT SIDE: shown as text, it has no element on the page -->
+<div class="box env">
+  <p class="label mono">root environment injector: THEME's factory → 'root default'</p>
+
+  <!-- ELEMENT SIDE: real components, nested like the DOM -->
+  <div class="box">
+    <p class="label mono">this page: no providers</p>
+    <app-theme-widget where="widget in the page →" />
+
+    <app-panel>
+      <app-theme-widget where="widget in the panel →" />
+
+      @if (cardProvides()) {
+        <app-card>
+          <app-theme-widget where="widget in the card →" />
+        </app-card>
+      } @else {
+        <app-plain-card>
+          <app-theme-widget where="widget in the card →" />
+        </app-plain-card>
+      }
+    </app-panel>
+  </div>
+</div>
+
+<p class="muted hint">
+  Each widget asks for THEME. Angular starts at the widget's own element and walks up; the first
+  injector with a provider answers. Nothing on the element side? Then the environment injectors.
+</p>

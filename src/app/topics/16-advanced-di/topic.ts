@@ -15,5 +15,15 @@ export const advancedDiTopic: Topic = {
     'view-providers',
     'injection-context',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'injector-tree', title: 'The injector tree' },
+    { slug: 'provider-types', title: 'Provider types & forwardRef' },
+    { slug: 'injection-token', title: 'InjectionToken' },
+    { slug: 'multi-providers', title: 'Multi providers' },
+    { slug: 'provide-functions', title: 'provideX() functions vs forRoot()' },
+    { slug: 'resolution-modifiers', title: 'Resolution modifiers' },
+    { slug: 'view-providers', title: 'providers vs viewProviders' },
+    { slug: 'injection-context', title: 'The injection context' },
+  ],
+  content: () => import('./lessons'),
 };

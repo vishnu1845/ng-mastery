@@ -1,0 +1,13 @@
+<div class="apps">
+  <section class="app" aria-label="App with provideToasts()">
+    <p class="mono config">providers: [provideToasts()]</p>
+    <ng-container *ngComponentOutlet="screen; environmentInjector: shopApp" />
+  </section>
+
+  <section class="app" aria-label="App with provideToasts and options">
+    <p class="mono config">
+      providers: [provideToasts(&#123; position: 'top', duration: 4000, label: 'Admin' &#125;)]
+    </p>
+    <ng-container *ngComponentOutlet="screen; environmentInjector: adminApp" />
+  </section>
+</div>

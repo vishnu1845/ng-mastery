@@ -1,0 +1,33 @@
+<div class="segmented" role="radiogroup" aria-label="How the card declares TONE">
+  <button
+    type="button"
+    role="radio"
+    class="mono"
+    [attr.aria-checked]="!useViewProviders()"
+    (click)="useViewProviders.set(false)"
+  >
+    providers
+  </button>
+  <button
+    type="button"
+    role="radio"
+    class="mono"
+    [attr.aria-checked]="useViewProviders()"
+    (click)="useViewProviders.set(true)"
+  >
+    viewProviders
+  </button>
+</div>
+
+<div class="page">
+  <p class="label mono">this page: providers: TONE = 'page'</p>
+  @if (useViewProviders()) {
+    <app-card-view-providers>
+      <app-tone-reader where="projected in from the page" />
+    </app-card-view-providers>
+  } @else {
+    <app-card-providers>
+      <app-tone-reader where="projected in from the page" />
+    </app-card-providers>
+  }
+</div>

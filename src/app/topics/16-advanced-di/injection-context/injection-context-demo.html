@@ -1,0 +1,24 @@
+<p class="field">
+  In a field initializer,
+  <code>injectStartTime()</code>
+  →
+  <strong class="mono">'{{ fieldStart }}'</strong>
+</p>
+
+<p class="muted intro">Each button runs its line inside a click handler:</p>
+
+<ul class="cases">
+  @for (item of cases; track item.code; let index = $index) {
+    <li class="case">
+      <button type="button" class="mono run" (click)="run(index)">{{ item.code }}</button>
+      @if (results()[index]; as result) {
+        <span class="mono result" [class.is-error]="!result.ok" role="status">
+          {{ result.ok ? '✓ ' + result.text : '✗ ' + result.text }}
+          @if (!result.ok) {
+            <a routerLink="/errors/ng0203">NG0203</a>
+          }
+        </span>
+      }
+    </li>
+  }
+</ul>

@@ -1,0 +1,23 @@
+<div class="zones">
+  <section class="panel zone" aria-label="Outside the mock zone">
+    <p class="zone-title">Outside: the defaults</p>
+    <app-api-badge />
+    <app-flags-badge />
+  </section>
+
+  <app-mock-zone class="panel zone">
+    <p class="zone-title mono">&lt;app-mock-zone&gt; provides both</p>
+    <app-api-badge />
+    <app-flags-badge />
+  </app-mock-zone>
+</div>
+
+<div class="required">
+  <button type="button" (click)="injectRequired()">inject(FEATURE_FLAGS) without optional</button>
+  @if (thrown()) {
+    <p class="mono thrown" role="status">
+      Threw {{ thrown() }}
+      <a routerLink="/errors/ng0201">What NG0201 means</a>
+    </p>
+  }
+</div>
