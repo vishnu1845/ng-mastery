@@ -7,8 +7,11 @@ const demo = (page: Page) => page.locator('.stage');
 
 async function run(page: Page, label: string): Promise<number> {
   const stage = demo(page);
-  await stage.getByRole('button', { name: label, exact: true }).click();
-  await expect(stage.getByRole('button', { name: label, exact: true })).toBeEnabled();
+  const button = stage.getByRole('button', { name: label, exact: true });
+  await button.click();
+  // Wait for the run to start (buttons disabled) and to end, so the total is this run's
+  await expect(button).toBeDisabled();
+  await expect(button).toBeEnabled();
   const total = await stage.locator('.total').innerText();
   return Number.parseInt(total, 10);
 }
