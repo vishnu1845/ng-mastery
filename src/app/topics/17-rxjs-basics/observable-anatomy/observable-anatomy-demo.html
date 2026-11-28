@@ -1,0 +1,30 @@
+<pre class="code mono">
+const order$ = new Observable&lt;string&gt;((subscriber) =&gt; &#123;
+  subscriber.next('Placed');                       // now
+  setTimeout(() =&gt; subscriber.next('Packed'), 600);
+  setTimeout(() =&gt; &#123;
+    subscriber.next('Shipped');                    // or error()
+    subscriber.complete();
+  &#125;, 1200);
+  return () =&gt; &#123; /* teardown: clear the timers */ &#125;;
+&#125;);</pre>
+
+<div class="actions">
+  <button type="button" class="mono" (click)="create()">new Observable(…)</button>
+  <button type="button" class="mono" [disabled]="!created() || active()" (click)="subscribe()">
+    subscribe()
+  </button>
+  <button type="button" class="mono" [disabled]="!active()" (click)="unsubscribe()">
+    unsubscribe()
+  </button>
+  <label class="check">
+    <input type="checkbox" [checked]="fails()" (change)="toggleFails()" />
+    the delivery fails
+  </label>
+</div>
+
+<app-event-log
+  [lines]="recorder.lines()"
+  label="What the Observable did, in order"
+  empty="Create the Observable first, then subscribe."
+/>

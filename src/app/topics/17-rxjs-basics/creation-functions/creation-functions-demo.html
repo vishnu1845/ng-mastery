@@ -1,0 +1,37 @@
+<ul class="creations" aria-label="Creation functions">
+  @for (creation of creations; track creation.code) {
+    <li>
+      <button
+        type="button"
+        class="mono"
+        [attr.aria-pressed]="current() === creation"
+        (click)="run(creation)"
+      >
+        {{ creation.code }}
+      </button>
+    </li>
+  }
+</ul>
+
+<div class="actions">
+  <button type="button" #target>Click me</button>
+  <span class="muted hint">(the button fromEvent listens to)</span>
+  @if (running() && current()?.endless) {
+    <button type="button" class="mono stop" (click)="stop()">unsubscribe()</button>
+  }
+</div>
+
+@if (current(); as creation) {
+  <p class="running mono">
+    {{ creation.code }}.subscribe(observer)
+    @if (running()) {
+      <span class="muted">(still running)</span>
+    }
+  </p>
+}
+
+<app-event-log
+  [lines]="recorder.lines()"
+  label="What the Observable emitted, with times"
+  empty="Pick a creation function. The log shows every value with its time."
+/>

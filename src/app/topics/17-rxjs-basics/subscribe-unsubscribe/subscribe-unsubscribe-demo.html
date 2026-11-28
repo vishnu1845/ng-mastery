@@ -1,0 +1,58 @@
+<div class="segmented" role="radiogroup" aria-label="What the widget does when it's destroyed">
+  <button type="button" role="radio" [attr.aria-checked]="!cleanUp()" (click)="pick(false)">
+    Never unsubscribes
+  </button>
+  <button type="button" role="radio" [attr.aria-checked]="cleanUp()" (click)="pick(true)">
+    Unsubscribes on destroy
+  </button>
+</div>
+
+@if (cleanUp()) {
+  <pre class="code mono">
+const subscription = priceFeed$.subscribe((price) =&gt; this.price.set(price));
+inject(DestroyRef).onDestroy(() =&gt; subscription.unsubscribe());</pre>
+} @else {
+  <pre class="code mono">
+priceFeed$.subscribe((price) =&gt; this.price.set(price));
+// nothing on destroy</pre>
+}
+
+<div class="actions">
+  <button type="button" (click)="toggle()">{{ shown() ? 'Hide' : 'Show' }} the widget</button>
+</div>
+
+<div class="widget" [class.is-empty]="!shown()">
+  @if (shown()) {
+    @if (cleanUp()) {
+      <app-clean-price />
+    } @else {
+      <app-leaky-price />
+    }
+  } @else {
+    <p class="muted">Widget destroyed{{ timesShown() ? '' : ' (not shown yet)' }}</p>
+  }
+</div>
+
+<dl class="stats">
+  <div>
+    <dt>Times shown</dt>
+    <dd class="mono shown-count">{{ timesShown() }}</dd>
+  </div>
+  <div>
+    <dt>Feeds still running</dt>
+    <dd class="mono active" [class.is-leak]="!shown() && stats.active() > 0">
+      {{ stats.active() }}
+    </dd>
+  </div>
+  <div>
+    <dt>Ticks so far</dt>
+    <dd class="mono ticks">{{ stats.ticks() }}</dd>
+  </div>
+</dl>
+
+@if (!shown() && stats.active() > 0) {
+  <p class="leak" role="status">
+    The widget is gone, but {{ stats.active() }} feed{{ stats.active() === 1 ? ' is' : 's are' }}
+    still ticking: a memory leak.
+  </p>
+}

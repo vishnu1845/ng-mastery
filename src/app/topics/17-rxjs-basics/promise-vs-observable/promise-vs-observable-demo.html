@@ -1,0 +1,37 @@
+<div class="actions">
+  <button type="button" class="btn-primary" (click)="runAll()">Run all five</button>
+</div>
+
+<table class="experiments">
+  <thead>
+    <tr>
+      <th scope="col">Experiment</th>
+      <th scope="col">Promise</th>
+      <th scope="col">Observable</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (experiment of experiments; track experiment.title; let index = $index) {
+      @let outcome = outcomes()[index];
+      <tr>
+        <td>
+          <button type="button" class="run" (click)="run(index)">{{ experiment.title }}</button>
+        </td>
+        @if (outcome === 'running') {
+          <td class="muted" colspan="2">running…</td>
+        } @else if (outcome) {
+          <td class="mono promise">
+            <span class="side">Promise</span>
+            {{ outcome.promise }}
+          </td>
+          <td class="mono observable">
+            <span class="side">Observable</span>
+            {{ outcome.observable }}
+          </td>
+        } @else {
+          <td class="muted" colspan="2">not run yet</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

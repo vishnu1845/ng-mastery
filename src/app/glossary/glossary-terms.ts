@@ -138,6 +138,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-vs-property'],
   },
   {
+    slug: 'cold-observable',
+    term: 'Cold observable',
+    short:
+      'An Observable that creates a new producer for each subscriber, so every subscriber gets its own run from the start. Unicast.',
+    body: 'Observables are cold by default: `of()`, `interval()` and `http.get()` all are. Subscribing twice to one `http.get()` sends two requests.',
+    related: ['hot-observable', 'observable'],
+    lessons: ['/rxjs-basics/cold-vs-hot'],
+  },
+  {
     slug: 'component',
     term: 'Component',
     short:
@@ -429,6 +438,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/host-bindings', '/components/host-styling'],
   },
   {
+    slug: 'hot-observable',
+    term: 'Hot observable',
+    short:
+      'An Observable with one shared producer: every subscriber gets the same values at the same time, and a late subscriber misses what already happened. Multicast.',
+    body: 'A `Subject`, DOM events from `fromEvent()` and router events are hot. `share()` and `shareReplay()` make a cold Observable hot.',
+    related: ['cold-observable', 'observable', 'behavior-subject'],
+    lessons: ['/rxjs-basics/cold-vs-hot'],
+  },
+  {
     slug: 'html-attribute',
     term: 'HTML attribute',
     short:
@@ -586,8 +604,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'Memory that stays in use after it is no longer needed, like a timer or listener that keeps running after its component is removed.',
     body: "Removing a component does not stop what it started: `setInterval`, `window.addEventListener`, a long-lived subscription. Each one keeps the component's objects alive and keeps doing work. Clean them up in `ngOnDestroy`, with `DestroyRef`, or with `takeUntilDestroyed()`.",
-    related: ['destroy-ref', 'lifecycle-hook', 'observable'],
-    lessons: ['/lifecycle-hooks/on-destroy'],
+    related: ['destroy-ref', 'lifecycle-hook', 'observable', 'subscription'],
+    lessons: ['/lifecycle-hooks/on-destroy', '/rxjs-basics/subscribe-unsubscribe'],
   },
   {
     slug: 'metadata',
@@ -689,7 +707,24 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'An RxJS stream that can deliver many values over time, like HTTP responses or user events. Nothing happens until someone subscribes.',
     body: 'Topics 17 to 22 cover RxJS, and topic 26 connects observables with signals.',
-    related: ['promise', 'signal'],
+    related: ['observer', 'subscription', 'operator', 'promise', 'signal'],
+    lessons: [
+      '/rxjs-basics/observable-anatomy',
+      '/rxjs-basics/creation-functions',
+      '/rxjs-basics/promise-vs-observable',
+    ],
+  },
+  {
+    slug: 'observer',
+    term: 'Observer',
+    short:
+      'The object passed to `subscribe()`, with up to three callbacks: `next` for each value, `error` if it fails, `complete` when it ends.',
+    example: {
+      lang: 'angular-ts',
+      code: "user$.subscribe({\n  next: (user) => this.user.set(user),\n  error: (error) => console.error(error),\n  complete: () => console.log('done'),\n});",
+    },
+    related: ['observable', 'subscription'],
+    lessons: ['/rxjs-basics/observable-anatomy'],
   },
   {
     slug: 'onpush',
@@ -698,6 +733,18 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A change detection strategy: Angular refreshes a component only when its inputs change, an event fires in it, a signal it reads changes, or `markForCheck()` is called. The default in Angular 22.',
     related: ['change-detection', 'signal', 'zoneless'],
     lessons: ['/components/metadata', '/signals-basics/signal-vs-property'],
+  },
+  {
+    slug: 'operator',
+    term: 'Operator (RxJS)',
+    short:
+      'A function that takes an Observable and returns a new one, like `map`, `filter` or `switchMap`. Chained with `pipe()`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'const names$ = users$.pipe(\n  filter((users) => users.length > 0),\n  map((users) => users.map((user) => user.name)),\n);',
+    },
+    related: ['observable', 'rxjs'],
+    lessons: ['/rxjs-basics/pipe'],
   },
   {
     slug: 'output',
@@ -740,6 +787,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     related: ['observable'],
     lessons: [
       '/typescript/promises-async-await',
+      '/rxjs-basics/promise-vs-observable',
+      '/rxjs-basics/observable-to-promise',
       '/bootstrapping/main-ts',
       '/bootstrapping/app-initializer',
     ],
@@ -800,6 +849,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "Elements it creates get the component's scoped styles. It does not clean unsafe HTML. Only template bindings are [[sanitization|sanitized]].",
     related: ['element-ref', 'dom', 'sanitization'],
     lessons: ['/directives/renderer2'],
+  },
+  {
+    slug: 'rxjs',
+    term: 'RxJS',
+    short:
+      'A library for values that arrive over time, built around the Observable. Angular uses it for HTTP, routing and forms.',
+    body: 'Topics 17 to 22 cover it: Observables, subjects, operators, combining, flattening, errors and sharing.',
+    related: ['observable', 'operator', 'signal'],
+    lessons: ['/rxjs-basics/observable-anatomy'],
   },
   {
     slug: 'sanitization',
@@ -910,6 +968,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'The `*` is short for wrapping the element in an [[ng-template|<ng-template>]]. The built-in ones are deprecated since v20 in favour of [[control-flow|control flow]] blocks. We can still write our own.',
     related: ['directive', 'control-flow', 'ng-template'],
     lessons: ['/directives/custom-structural', '/control-flow/legacy-structural'],
+  },
+  {
+    slug: 'subscription',
+    term: 'Subscription',
+    short:
+      'What `subscribe()` returns. Calling `unsubscribe()` on it stops the Observable and runs its teardown.',
+    body: 'An Observable that never completes keeps running until it is unsubscribed, even after its component is destroyed: a [[memory-leak|memory leak]].',
+    example: {
+      lang: 'angular-ts',
+      code: 'const subscription = price$.subscribe((price) => this.price.set(price));\ninject(DestroyRef).onDestroy(() => subscription.unsubscribe());',
+    },
+    related: ['observable', 'observer', 'memory-leak'],
+    lessons: ['/rxjs-basics/subscribe-unsubscribe'],
   },
   {
     slug: 'template',

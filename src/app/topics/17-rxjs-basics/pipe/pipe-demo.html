@@ -1,0 +1,60 @@
+<!-- THE PIPELINE -->
+<section class="panel block" aria-labelledby="pipeline-title">
+  <h3 id="pipeline-title" class="block-title">Build a pipe</h3>
+
+  <div class="operators" role="group" aria-label="Operators in the pipe">
+    @for (step of steps; track step.code; let index = $index) {
+      <label class="check mono">
+        <input type="checkbox" [checked]="enabled()[index]" (change)="toggle(index)" />
+        {{ step.code }}
+      </label>
+    }
+  </div>
+
+  <pre class="code mono">{{ code() }}</pre>
+
+  <ol class="stages" aria-label="The values after each step">
+    @for (stage of stages(); track stage.code) {
+      <li class="stage-row">
+        <span class="stage-code mono">{{ stage.code }}</span>
+        <span class="values">
+          @for (value of stage.values; track $index) {
+            <span class="value mono">{{ value }}</span>
+          } @empty {
+            <span class="muted">nothing</span>
+          }
+        </span>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- LAZY -->
+<section class="panel block" aria-labelledby="lazy-title">
+  <h3 id="lazy-title" class="block-title">pipe() runs nothing</h3>
+  <pre class="code mono">
+const even$ = numbers$.pipe(filter((n) =&gt; &#123; calls++; return n % 2 === 0; &#125;));</pre>
+
+  <div class="actions">
+    <button type="button" class="mono" (click)="buildPipe()">numbers$.pipe(filter(…))</button>
+    <button type="button" class="mono" [disabled]="calls() === null" (click)="subscribeToIt()">
+      even$.subscribe()
+    </button>
+  </div>
+
+  @if (calls() !== null) {
+    <dl class="facts">
+      <div>
+        <dt class="mono">calls</dt>
+        <dd class="mono calls">
+          {{ calls() }}
+          <span class="muted">{{ subscribed() ? 'after subscribe' : 'before subscribe' }}</span>
+        </dd>
+      </div>
+      <div>
+        <dt class="mono">even$ === numbers$</dt>
+        <dd class="mono same">{{ sameObject() }}</dd>
+      </div>
+    </dl>
+  }
+</section>

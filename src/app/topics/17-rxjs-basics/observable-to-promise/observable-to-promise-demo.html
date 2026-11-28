@@ -1,0 +1,26 @@
+<p class="muted intro">Each button awaits one line inside try/catch:</p>
+
+<ul class="cases">
+  @for (item of cases; track item.code; let index = $index) {
+    @let result = results()[index];
+    <li class="case">
+      <button type="button" class="mono run" [disabled]="result === 'waiting'" (click)="run(index)">
+        {{ item.code }}
+      </button>
+      @if (result === 'waiting') {
+        <span class="mono muted result">waiting…</span>
+      } @else if (result) {
+        <span class="mono result" [class.is-error]="!result.ok" role="status">
+          {{ result.ok ? '✓ ' : '✗ ' }}{{ result.text }}
+          <span class="ms">after {{ result.ms }} ms</span>
+        </span>
+        @if (index === 0 && ticksLater() !== null) {
+          <span class="mono muted later">
+            700 ms later the interval had ticked {{ ticksLater() }}
+            {{ ticksLater() === 1 ? 'time' : 'times' }}: firstValueFrom unsubscribed
+          </span>
+        }
+      }
+    </li>
+  }
+</ul>

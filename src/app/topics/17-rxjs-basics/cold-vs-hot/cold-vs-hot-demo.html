@@ -1,0 +1,100 @@
+<!-- A LATE SUBSCRIBER -->
+<section class="panel block" aria-labelledby="late-title">
+  <h3 id="late-title" class="block-title">Subscribe A, wait, then subscribe B</h3>
+
+  <div class="segmented" role="radiogroup" aria-label="Kind of Observable">
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="kind() === 'cold'"
+      (click)="pick('cold')"
+    >
+      Cold: counter$
+    </button>
+    <button type="button" role="radio" [attr.aria-checked]="kind() === 'hot'" (click)="pick('hot')">
+      Hot: a live broadcast
+    </button>
+  </div>
+
+  @if (kind() === 'cold') {
+    <pre class="code mono">
+// the producer is created INSIDE: one per subscribe()
+const counter$ = new Observable((subscriber) =&gt; &#123;
+  let value = 0;
+  const id = setInterval(() =&gt; subscriber.next(value++), 600);
+  return () =&gt; clearInterval(id);
+&#125;);</pre>
+  } @else {
+    <pre class="code mono">
+// ONE producer, OUTSIDE: it runs whether anyone listens or not
+const live = new Subject&lt;number&gt;();
+setInterval(() =&gt; live.next(value++), 600);
+const live$ = live.asObservable();</pre>
+  }
+
+  <div class="actions">
+    <button type="button" class="mono" [disabled]="values().A" (click)="subscribe('A')">
+      subscribe A
+    </button>
+    <button
+      type="button"
+      class="mono"
+      [disabled]="!values().A || values().B"
+      (click)="subscribe('B')"
+    >
+      subscribe B
+    </button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+
+  <dl class="subscribers">
+    @for (who of subscribers; track who) {
+      @let got = values()[who];
+      <div class="subscriber">
+        <dt class="mono">{{ who }}</dt>
+        <dd class="values" [attr.data-who]="who">
+          @if (got) {
+            @for (value of got; track $index) {
+              <span class="value mono">{{ value }}</span>
+            } @empty {
+              <span class="muted">subscribed, waiting…</span>
+            }
+          } @else {
+            <span class="muted">not subscribed</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+
+  <p class="facts mono">
+    producer started:
+    <strong class="starts">{{ producerStarts() }}</strong>
+    {{ producerStarts() === 1 ? 'time' : 'times' }}
+    @if (onAir() !== null) {
+      <span class="muted">(on air, now at {{ onAir() }})</span>
+    }
+  </p>
+</section>
+
+<!-- HTTP IS COLD -->
+<section class="panel block" aria-labelledby="http-title">
+  <h3 id="http-title" class="block-title">HttpClient is cold too</h3>
+  <pre class="code mono">
+const users$ = this.http.get&lt;string[]&gt;('/api/users');
+users$.subscribe(…);
+users$.subscribe(…);</pre>
+  <div class="actions">
+    <button type="button" class="mono" (click)="subscribeTwice()">subscribe twice</button>
+  </div>
+  @if (requests().length) {
+    <p class="facts mono http" role="status">
+      requests sent:
+      <strong class="sent">{{ requests().length }}</strong>
+      &nbsp;
+      <span class="muted">({{ requests().join(', ') }})</span>
+      , responses:
+      <strong class="received">{{ responses() }}</strong>
+    </p>
+  }
+</section>

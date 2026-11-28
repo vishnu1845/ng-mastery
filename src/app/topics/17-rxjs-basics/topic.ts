@@ -14,5 +14,14 @@ export const rxjsBasicsTopic: Topic = {
     'observable-to-promise',
     'cold-vs-hot',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'observable-anatomy', title: 'Observable, Observer, Subscription' },
+    { slug: 'creation-functions', title: 'Creation functions' },
+    { slug: 'subscribe-unsubscribe', title: 'Subscribe & unsubscribe' },
+    { slug: 'pipe', title: 'pipe() & operators' },
+    { slug: 'promise-vs-observable', title: 'Promise vs Observable' },
+    { slug: 'observable-to-promise', title: 'firstValueFrom & lastValueFrom' },
+    { slug: 'cold-vs-hot', title: 'Cold vs hot' },
+  ],
+  content: () => import('./lessons'),
 };

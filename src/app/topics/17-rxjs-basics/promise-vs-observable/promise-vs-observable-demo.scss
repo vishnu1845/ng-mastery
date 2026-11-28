@@ -1,0 +1,82 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.experiments {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+
+  th {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .promise,
+  .observable {
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+.run {
+  font-size: var(--fs-xs);
+  text-align: left;
+  white-space: normal;
+}
+
+// "Promise" / "Observable" labels: only needed when the header row is hidden
+.side {
+  display: none;
+}
+
+// PHONES: one experiment becomes a small card, the two results under the button
+@media (max-width: 40rem) {
+  .experiments {
+    display: block;
+
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .side {
+    display: block;
+    color: var(--text-faint);
+    font-family: var(--font-sans);
+  }
+}
