@@ -700,7 +700,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A JavaScript object for a value that arrives later, or fails. We wait for it with `await` or `.then()`.',
     body: '`bootstrapApplication()` returns a Promise, and an app initializer can return one to make Angular wait before rendering.',
     related: ['observable'],
-    lessons: ['/bootstrapping/main-ts', '/bootstrapping/app-initializer'],
+    lessons: [
+      '/typescript/promises-async-await',
+      '/bootstrapping/main-ts',
+      '/bootstrapping/app-initializer',
+    ],
   },
   {
     slug: 'property-binding',

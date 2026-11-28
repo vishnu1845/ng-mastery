@@ -50,6 +50,12 @@ export default {
     component: () => import('./utility-types/utility-types-demo'),
     notes: () => import('./utility-types/notes.md'),
   },
+  'promises-async-await': {
+    component: () => import('./promises-async-await/promises-async-await-demo'),
+    notes: () => import('./promises-async-await/notes.md'),
+    files: [`${FOLDER}/promises-async-await/fake-api.ts`],
+    factsTested: true,
+  },
   decorators: {
     component: () => import('./decorators/decorators-demo'),
     notes: () => import('./decorators/notes.md'),

@@ -33,6 +33,7 @@ export const typescriptTopic: Topic = {
     { slug: 'null-safety', title: 'Optional, ?., ?? and !' },
     { slug: 'narrowing', title: 'Narrowing & type guards' },
     { slug: 'utility-types', title: 'Utility types' },
+    { slug: 'promises-async-await', title: 'Promises & async/await' },
     { slug: 'decorators', title: 'Decorators' },
     { slug: 'tsconfig-strict', title: 'tsconfig & strict mode' },
   ],

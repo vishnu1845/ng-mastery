@@ -1,0 +1,90 @@
+<!-- THREE API CALLS -->
+<section class="panel block" aria-labelledby="calls-title">
+  <h3 id="calls-title" class="block-title">Three API calls: one by one, or in parallel</h3>
+
+  <div class="actions">
+    <button type="button" [disabled]="running()" (click)="run('sequential')">
+      await one by one
+    </button>
+    <button type="button" [disabled]="running()" (click)="run('all')">Promise.all</button>
+    <button type="button" [disabled]="running()" (click)="run('allSettled')">
+      Promise.allSettled
+    </button>
+    <label class="check">
+      <input type="checkbox" [checked]="ordersFail()" (change)="ordersFail.set(!ordersFail())" />
+      the orders request fails
+    </label>
+  </div>
+
+  @if (mode()) {
+    <ul class="timeline" aria-label="When each request started and ended">
+      @for (row of rows(); track row.name) {
+        <li class="row">
+          <span class="row-name mono">{{ row.name }}</span>
+          <span class="track">
+            @if (row.status !== 'waiting') {
+              <span
+                class="bar"
+                [attr.data-status]="row.status"
+                [style.left.%]="(row.start / scale) * 100"
+                [style.width.%]="(((row.end ?? row.start) - row.start) / scale) * 100"
+              ></span>
+            }
+          </span>
+          <span class="row-status mono">
+            @switch (row.status) {
+              @case ('waiting') {
+                never started
+              }
+              @case ('loading') {
+                loading…
+              }
+              @case ('done') {
+                {{ row.start }}→{{ row.end }} ms
+              }
+              @case ('failed') {
+                failed at {{ row.end }} ms
+              }
+            }
+          </span>
+        </li>
+      }
+    </ul>
+    <p class="axis mono" aria-hidden="true">
+      <span>0</span>
+      <span>{{ scale }} ms</span>
+    </p>
+
+    @if (total() !== null) {
+      <p class="result" role="status">
+        <strong class="mono total">{{ total() }} ms</strong>
+        <span>{{ outcome() }}</span>
+      </p>
+    }
+  } @else {
+    <p class="muted hint">
+      The calls take 300, 500 and 400 ms. Try one by one first, then Promise.all.
+    </p>
+  }
+</section>
+
+<!-- WHAT RUNS FIRST -->
+<section class="panel block" aria-labelledby="order-title">
+  <h3 id="order-title" class="block-title">What runs first?</h3>
+  <pre class="code mono">
+log('sync start');
+setTimeout(() => log('setTimeout callback'), 0);
+Promise.resolve().then(() => log('then callback'));
+load(); // async: log, await null, log
+log('sync end');</pre>
+  <div class="actions">
+    <button type="button" (click)="runOrder()">Run it</button>
+  </div>
+  @if (order().length) {
+    <ol class="order" aria-label="The order the lines ran in">
+      @for (line of order(); track $index) {
+        <li class="mono">{{ line }}</li>
+      }
+    </ol>
+  }
+</section>

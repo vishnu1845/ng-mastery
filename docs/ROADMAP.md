@@ -20,7 +20,7 @@ Every feature and lesson below is judged against these four.
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
 | Topics         | 15   | 52                    |
-| Lessons        | 113  | 398                   |
+| Lessons        | 114  | 398                   |
 | Glossary terms | 99   | grows with each topic |
 
 Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 42 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
@@ -92,7 +92,7 @@ The outlines were read again against three things: the Angular 22 source in `nod
 
 **Checked and already covered:** NgModule anatomy (in `standalone-vs-ngmodule`), what template expressions allow (in `interpolation`), `::ng-deep` (in `host-styling`).
 
-Topic 02 is finished, so its new lesson will be built before the next topic. The Notion checklists get the new items when each topic is built.
+Topic 02's new lesson (`promises-async-await`) is built. The Notion checklists get the new items when each topic is built.
 
 ### Third pass: the order (November 2026)
 
