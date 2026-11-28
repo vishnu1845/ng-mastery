@@ -6,6 +6,7 @@ export const httpClientTopic: Topic = {
   title: 'HttpClient & API Calls',
   part: 'http',
   outline: [
+    'provide-http-client',
     'crud',
     'params-headers',
     'full-response',
@@ -13,6 +14,7 @@ export const httpClientTopic: Topic = {
     'upload-progress',
     'http-context',
     'real-api',
+    'cors-proxy',
     'api-service',
   ],
   lessons: [],

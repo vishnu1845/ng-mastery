@@ -15,10 +15,12 @@ describe('Angular error index', () => {
     topic.lessons.map((lesson) => lessonUrl(topic, lesson)),
   );
 
-  it('lists each code once, in order', () => {
+  it('lists each code once, in numeric order like angular.dev (NG0991 before NG01203)', () => {
     expect(new Set(codes).size).toBe(codes.length);
-    codes.forEach((code) => expect(code).toMatch(/^(NG|TS)\d{4}$/));
-    expect(codes).toEqual([...codes].sort());
+    codes.forEach((code) => expect(code).toMatch(/^(NG|TS)\d{4,5}$/));
+    const byNumber = (a: string, b: string) =>
+      a.slice(0, 2).localeCompare(b.slice(0, 2)) || Number(a.slice(2)) - Number(b.slice(2));
+    expect(codes).toEqual([...codes].sort(byNumber));
   });
 
   it('only links to lessons and errors that exist', () => {

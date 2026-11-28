@@ -5,6 +5,13 @@ export const templateDrivenFormsTopic: Topic = {
   slug: 'template-driven-forms',
   title: 'Template-Driven Forms',
   part: 'forms',
-  outline: ['ng-model', 'validation', 'form-states', 'model-group', 'reset'],
+  outline: [
+    'ng-model',
+    'validation',
+    'custom-validator-directive',
+    'form-states',
+    'model-group',
+    'reset',
+  ],
   lessons: [],
 };

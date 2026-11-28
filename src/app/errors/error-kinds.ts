@@ -41,8 +41,8 @@ export const ERROR_KINDS: Record<ErrorKind, KindInfo> = {
 export const KIND_ORDER: ErrorKind[] = ['build', 'warning', 'runtime'];
 
 // SEARCH: a pasted message, a code, part of a code, or plain words
-const FULL_CODE = /\b(?:NG|TS)\d{4}\b/g;
-const PARTIAL_CODE = /^(?:NG|TS)?\d{1,4}$/;
+const FULL_CODE = /\b(?:NG|TS)\d{4,5}\b/g;
+const PARTIAL_CODE = /^(?:NG|TS)?\d{1,5}$/;
 
 export function searchErrors(errors: AngularError[], query: string): AngularError[] {
   const text = query.trim().toUpperCase();

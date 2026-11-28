@@ -15,6 +15,7 @@ export const httpInterceptorsTopic: Topic = {
     'logging',
     'skip-context',
     'refresh-token',
+    'class-interceptors',
   ],
   lessons: [],
 };

@@ -7,6 +7,7 @@ export const performanceTopic: Topic = {
   part: 'performance',
   outline: [
     'profiling',
+    'web-vitals',
     'bundle-analysis',
     'track',
     'template-calls',

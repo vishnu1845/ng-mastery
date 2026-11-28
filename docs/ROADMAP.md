@@ -20,7 +20,7 @@ Every feature and lesson below is judged against these four.
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
 | Topics         | 15   | 52                    |
-| Lessons        | 113  | 380                   |
+| Lessons        | 113  | 399                   |
 | Glossary terms | 99   | grows with each topic |
 
 Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 42 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
@@ -49,6 +49,48 @@ The full syllabus was then compared with the Angular 22 APIs installed in this r
 | 52 Scenarios          | `data-table`, `multi-step-form`, `optimistic-update`       | Common machine-test tasks                                                      |
 
 Experimental APIs (`snapshots`, `debounced`, parts of Signal Forms) get an "Experimental" label in the lesson, because their shape can still change.
+
+### Second check (November 2026)
+
+The outlines were read again against three things: the Angular 22 source in `node_modules`, the questions interviewers ask most, and the older codebases (Angular 9 to 18) that many teams still maintain. 19 lessons were added and one duplicate replaced. Still 52 topics, no renumbering.
+
+**Old-style Angular that real jobs still use.** Interviews and existing code still use these, so each one is taught next to its modern replacement:
+
+| Topic                 | Added                 | Why                                                                                                            |
+| --------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 16 Advanced DI        | `provide-functions`   | `RouterModule.forRoot()` vs `provideRouter()`: writing your own `provideX()` with `makeEnvironmentProviders()` |
+| 20 Guards & Resolvers | `class-vs-functional` | Class guards (`implements CanActivate`) are in most older apps and still asked about                           |
+| 26 Interceptors       | `class-interceptors`  | `HttpInterceptor` classes with `HTTP_INTERCEPTORS` and `withInterceptorsFromDi()`                              |
+| 36 Change Detection   | `run-outside-angular` | `NgZone.runOutsideAngular()` for scroll and timer code in apps that still use Zone.js                          |
+| 43 Testing Basics     | `jasmine-karma`       | Karma and Jasmine run the tests of most apps created before v21; the syntax maps almost 1:1 to Vitest          |
+| 50 Architecture       | `ngmodule-structure`  | Core, shared and feature modules: the layout of every pre-standalone codebase                                  |
+| 51 What's New         | `upgrade-old-app`     | Upgrading an old app one major version at a time with `ng update`                                              |
+
+**Gaps in what Angular 22 does today:**
+
+| Topic               | Added                                                     | Why                                                                                                                                                  |
+| ------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 25 HttpClient       | `provide-http-client`                                     | Verified in the v22 source: `provideHttpClient()` now uses the **fetch** backend by default. Upload progress needs `withXhr()`, or it throws NG02824 |
+| 25 HttpClient       | `cors-proxy`                                              | "How do you handle CORS in development?" The dev-server proxy config                                                                                 |
+| 43 Testing Basics   | `zoneless-tests`, `coverage`                              | Zoneless is the default, so async tests wait with `await fixture.whenStable()`; plus reading a coverage report                                       |
+| 39 Performance      | `web-vitals`                                              | LCP, CLS and INP: the numbers Google ranks on and that performance questions are about                                                               |
+| 40 SSR & Hydration  | `seo-meta`                                                | `Title` and `Meta` per route, canonical links: "How do you make an Angular app SEO-friendly?"                                                        |
+| 38 State Management | `ngrx-actions-reducers`, `ngrx-selectors`, `ngrx-effects` | One lesson for all of NgRx was too much. Each part is a separate interview question                                                                  |
+
+**Basics that were missing:**
+
+| Topic                    | Added                        | Why                                                                                      |
+| ------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------- |
+| 02 TypeScript            | `promises-async-await`       | Resource loaders, app initializers, `firstValueFrom()` and tests all use `async`/`await` |
+| 21 Template-Driven Forms | `custom-validator-directive` | A custom validator for `ngModel` needs a directive with `NG_VALIDATORS`                  |
+| 27 RxJS Basics           | `observable-to-promise`      | `firstValueFrom()` and `lastValueFrom()`, since `toPromise()` is deprecated              |
+| 52 Scenarios             | `websocket-live`             | Live updates with RxJS `webSocket()`: a common machine-test and system question          |
+
+**Duplicate removed:** topic 42 had an `environments` lesson that topic 03 already teaches. It is now `runtime-config`: loading settings from a JSON file when the app starts, so one build can be deployed to every environment.
+
+**Checked and already covered:** NgModule anatomy (in `standalone-vs-ngmodule`), what template expressions allow (in `interpolation`), `::ng-deep` (in `host-styling`).
+
+Topic 02 is finished, so its new lesson will be built before the next topic. The Notion checklists get the new items when each topic is built.
 
 ## The lesson standard
 
@@ -113,7 +155,7 @@ The site runs only on localhost today. Nobody can choose it until it has a URL.
 
 No restructure is needed. The current layout is the modern Angular shape (feature folders, no `components/` or `services/` buckets, v20+ file names), and adding a lesson touches only its own folder.
 
-Rules that keep it clean as it grows to 380 lessons:
+Rules that keep it clean as it grows to about 400 lessons:
 
 - **One lesson, one folder:** `lesson-slug-demo.ts/.html/.scss` plus `notes.md`. Helper files sit next to the demo and are named for what they are (`stopwatch.ts`, `effect-lab.ts`).
 - **Used by one topic:** put it in that topic's `_shared/`.
@@ -130,14 +172,14 @@ Topics are built in syllabus order, because each one uses words from the ones be
 | Phase | Topics | Content                                              | Lessons | Site feature shipped with it      |
 | ----- | ------ | ---------------------------------------------------- | ------- | --------------------------------- |
 | 0     |        | Go public                                            |         | Deploy, SEO basics, README        |
-| 1     | 08–14  | Components & Templates (control flow, directives…)   | 51      | Reading features                  |
-| 2     | 15–20  | Services & DI, Routing                               | 42      | Questions per topic               |
-| 3     | 21–26  | Forms, HTTP                                          | 48      | `/interview` page                 |
-| 4     | 27–32  | RxJS                                                 | 40      | Flashcards                        |
-| 5     | 33–37  | Advanced signals, resources, change detection, defer | 37      | Cheat sheets                      |
-| 6     | 38–42  | State, performance, SSR, build, deployment           | 38      | "Open in StackBlitz"              |
-| 7     | 43–49  | Testing, security, animations, i18n, Material        | 40      | True-black theme, syntax switch   |
-| 8     | 50–52  | Architecture, what's new, scenarios                  | 28      | "What changed" page, final polish |
+| 1     | 08–14  | Components & Templates (control flow, directives…)   | 52      | Reading features                  |
+| 2     | 15–20  | Services & DI, Routing                               | 44      | Questions per topic               |
+| 3     | 21–26  | Forms, HTTP                                          | 52      | `/interview` page                 |
+| 4     | 27–32  | RxJS                                                 | 41      | Flashcards                        |
+| 5     | 33–37  | Advanced signals, resources, change detection, defer | 38      | Cheat sheets                      |
+| 6     | 38–42  | State, performance, SSR, build, deployment           | 42      | "Open in StackBlitz"              |
+| 7     | 43–49  | Testing, security, animations, i18n, Material        | 43      | True-black theme, syntax switch   |
+| 8     | 50–52  | Architecture, what's new, scenarios                  | 31      | "What changed" page, final polish |
 
 Phase 0 comes first because it is small and everything after it then ships to real users.
 

@@ -9,6 +9,7 @@ export const architectureTopic: Topic = {
     'this-repo-structure',
     'smart-vs-dumb',
     'style-guide',
+    'ngmodule-structure',
     'aliases-barrels',
     'reusable-components',
     'libraries-monorepo',

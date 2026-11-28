@@ -8,6 +8,7 @@ export const changeDetectionTopic: Topic = {
   outline: [
     'how-it-works',
     'zone-vs-zoneless',
+    'run-outside-angular',
     'onpush-vs-eager',
     'immutability',
     'change-detector-ref',

@@ -9,6 +9,7 @@ export const rxjsBasicsTopic: Topic = {
     'observable-anatomy',
     'subscribe-unsubscribe',
     'promise-vs-observable',
+    'observable-to-promise',
     'cold-vs-hot',
     'creation-functions',
     'pipe',

@@ -90,9 +90,9 @@ export function termSlug(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-// ERROR CODES: NG0201 or TS2729 anywhere in the notes links to its page in the error index
-const ERROR_CODE = /^(?:NG|TS)\d{4}\b/;
-const ERROR_CODES_ANYWHERE = /\b(?:NG|TS)\d{4}\b/g;
+// ERROR CODES: NG0201, NG01203 or TS2729 anywhere in the notes links to its page in the error index
+const ERROR_CODE = /^(?:NG|TS)\d{4,5}\b/;
+const ERROR_CODES_ANYWHERE = /\b(?:NG|TS)\d{4,5}\b/g;
 
 /** Every error code a notes file mentions (used by the tests to catch codes with no page). */
 export function errorRefs(markdown: string): string[] {

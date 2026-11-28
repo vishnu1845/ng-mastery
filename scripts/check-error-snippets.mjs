@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { ANGULAR_ERRORS } from '../src/app/errors/angular-errors.ts';
 
 const PRINT = process.argv.includes('--print');
-const ONLY = process.argv.find((arg) => /^(NG|TS)\d{4}$/i.test(arg))?.toUpperCase();
+const ONLY = process.argv.find((arg) => /^(NG|TS)\d{4,5}$/i.test(arg))?.toUpperCase();
 
 // Inside node_modules, so '@angular/core' resolves from the project's own node_modules
 const WORK_DIR = resolve('node_modules/.cache/error-snippets');
@@ -99,7 +99,7 @@ function compile(name, source) {
 /** "NG8109: user is … user()}. Find more at https://…" → "user is … user()}." */
 function cleanMessage(text) {
   return text
-    .replace(/^(NG|TS)\d{4}:\s*/, '')
+    .replace(/^(NG|TS)\d{4,5}:\s*/, '')
     .replace(/\s*Find more at \S+$/, '')
     .trim();
 }

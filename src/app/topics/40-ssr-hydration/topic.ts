@@ -9,6 +9,7 @@ export const ssrHydrationTopic: Topic = {
     'rendering-modes',
     'how-this-app-renders',
     'hybrid-routes',
+    'seo-meta',
     'hydration-event-replay',
     'incremental-hydration',
     'transfer-cache',

@@ -8,6 +8,7 @@ export const whatsNewTopic: Topic = {
   outline: [
     'version-timeline',
     'migrations',
+    'upgrade-old-app',
     'standalone-migration',
     'zoneless-migration',
     'ai-tooling',

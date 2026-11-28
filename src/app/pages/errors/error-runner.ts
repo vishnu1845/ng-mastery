@@ -50,6 +50,6 @@ export class ErrorRunner {
 
   /** In production, Angular throws the bare code: "NG0201" and nothing else. */
   protected isBareCode(text: string): boolean {
-    return /^(ERROR )?NG0\d{3,4}$/.test(text.trim());
+    return /^(ERROR )?NG\d{4,5}$/.test(text.trim());
   }
 }

@@ -17,6 +17,7 @@ export const typescriptTopic: Topic = {
     'null-safety',
     'narrowing',
     'utility-types',
+    'promises-async-await',
     'decorators',
     'tsconfig-strict',
   ],

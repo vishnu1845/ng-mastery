@@ -21,7 +21,7 @@ export interface ErrorCase {
 }
 
 export interface AngularError {
-  /** 'NG0201', 'TS2729'. */
+  /** 'NG0201', 'NG01203', 'TS2729'. */
   code: string;
   /** A short name: "No provider found". */
   title: string;
@@ -46,7 +46,7 @@ export interface AngularError {
 const OFFICIAL = 'https://angular.dev/errors/';
 const EXTENDED = 'https://angular.dev/extended-diagnostics/';
 
-// THE ERRORS: sorted by code
+// THE ERRORS: sorted by number, like angular.dev (NG0991 comes before NG01203)
 export const ANGULAR_ERRORS: AngularError[] = [
   {
     code: 'NG0100',

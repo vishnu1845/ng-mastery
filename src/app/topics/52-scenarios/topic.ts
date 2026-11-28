@@ -21,6 +21,7 @@ export const scenariosTopic: Topic = {
     'data-table',
     'multi-step-form',
     'optimistic-update',
+    'websocket-live',
   ],
   lessons: [],
 };

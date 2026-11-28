@@ -13,6 +13,7 @@ export const advancedDiTopic: Topic = {
     'resolution-modifiers',
     'view-providers',
     'route-providers',
+    'provide-functions',
     'injection-context',
   ],
   lessons: [],

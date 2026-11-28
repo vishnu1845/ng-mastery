@@ -5,6 +5,14 @@ export const testingBasicsTopic: Topic = {
   slug: 'testing-basics',
   title: 'Unit Testing Basics (Vitest & TestBed)',
   part: 'testing',
-  outline: ['why-test', 'vitest-basics', 'aaa-pattern', 'testbed-fixture'],
+  outline: [
+    'why-test',
+    'vitest-basics',
+    'aaa-pattern',
+    'testbed-fixture',
+    'zoneless-tests',
+    'coverage',
+    'jasmine-karma',
+  ],
   lessons: [],
 };

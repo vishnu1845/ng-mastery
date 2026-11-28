@@ -13,6 +13,7 @@ export const guardsResolversTopic: Topic = {
     'resolver',
     'redirect-command',
     'role-based',
+    'class-vs-functional',
   ],
   lessons: [],
 };

@@ -87,7 +87,7 @@ export class CommandPalette {
 
   /** Only a code finds an error ("ng0201", "NG8004: No pipe…"), so words still find lessons first. */
   private searchErrors(query: string): SearchResult[] {
-    const code = query.toUpperCase().match(/\b(?:NG|TS)\d{4}\b/)?.[0];
+    const code = query.toUpperCase().match(/\b(?:NG|TS)\d{4,5}\b/)?.[0];
     const entry = code && this.errors().find((item) => item.code === code);
     return entry
       ? [
