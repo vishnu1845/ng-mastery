@@ -6,5 +6,13 @@ export const rxjsErrorsSharingTopic: Topic = {
   title: 'RxJS Error Handling, Sharing & Unsubscribing',
   part: 'rxjs',
   outline: ['catch-error', 'retry', 'finalize', 'share-replay', 'unsubscribe-patterns', 'polling'],
-  lessons: [],
+  lessons: [
+    { slug: 'catch-error', title: 'catchError' },
+    { slug: 'retry', title: 'retry' },
+    { slug: 'finalize', title: 'finalize' },
+    { slug: 'share-replay', title: 'share vs shareReplay' },
+    { slug: 'unsubscribe-patterns', title: 'Unsubscribe patterns' },
+    { slug: 'polling', title: 'Polling' },
+  ],
+  content: () => import('./lessons'),
 };

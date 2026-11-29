@@ -1,0 +1,42 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.actions button {
+  font-size: var(--fs-xs);
+
+  &.is-active {
+    border-color: var(--accent);
+  }
+}
+
+.widgets {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+
+  @media (max-width: 30rem) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.widget-name {
+  color: var(--text-muted);
+}
+
+.got {
+  font-size: var(--fs-xs);
+}

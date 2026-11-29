@@ -1,0 +1,44 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">
+    Replace the error with a value, with nothing, or with a better error
+  </h3>
+  <app-marble-player [lanes]="lanes" [span]="1200" />
+  <p class="muted note">✗ is an error. Either way, the source is finished after it.</p>
+</section>
+
+<section class="panel block" aria-labelledby="where-title">
+  <h3 id="where-title" class="block-title">Where catchError goes decides if the search survives</h3>
+  <p class="muted note">Any search with an "x" fails with HTTP 500.</p>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="searching()" (click)="searchThree()">
+      Search "ang", then "xyz", then "forms"
+    </button>
+  </div>
+  <div class="pair">
+    <div class="side outer">
+      <pre class="code mono">
+terms$.pipe(
+  switchMap((t) =&gt; search(t)),
+  catchError(() =&gt; of(fallback)),  // ❌ outside
+)</pre>
+      <ol class="lines mono" aria-label="What the outer version showed">
+        @for (line of outer(); track $index) {
+          <li>{{ line }}</li>
+        }
+      </ol>
+    </div>
+    <div class="side inner">
+      <pre class="code mono">
+terms$.pipe(
+  switchMap((t) =&gt; search(t).pipe(
+    catchError(() =&gt; of(fallback)), // ✅ inside
+  )),
+)</pre>
+      <ol class="lines mono" aria-label="What the inner version showed">
+        @for (line of inner(); track $index) {
+          <li>{{ line }}</li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

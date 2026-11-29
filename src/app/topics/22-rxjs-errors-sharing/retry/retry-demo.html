@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="strategies-title">
+  <h3 id="strategies-title" class="block-title">One flaky request, five ways to handle it</h3>
+  <p class="muted note">
+    Each try takes 150 ms. The server fails a set number of times, then answers.
+  </p>
+  <ul class="strategies">
+    @for (strategy of strategies; track strategy.title; let index = $index) {
+      <li class="strategy" [class.is-active]="active() === index">
+        <button type="button" (click)="run(index)">{{ strategy.title }}</button>
+        <code class="mono">{{ strategy.code }}</code>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="tries-title" aria-live="polite">
+  @let current = active();
+  <h3 id="tries-title" class="block-title">
+    {{ current === null ? 'Pick one above' : strategies[current].title }}
+  </h3>
+  <app-request-timeline [tracker]="tracker" [span]="2600" />
+  <p class="facts mono outcome" [class.is-error]="outcome()?.startsWith('✗')">
+    {{ outcome() ?? '…' }}
+  </p>
+</section>

@@ -1,0 +1,62 @@
+<section class="panel block" aria-labelledby="poll-title">
+  <h3 id="poll-title" class="block-title">Poll every second for 3.9 seconds</h3>
+  <pre class="code mono">
+timer(0, 1000).pipe(
+  {{ flatten() }}(() =&gt; this.api.getStatus()),
+  takeUntilDestroyed(),          // stop when the component goes away
+)</pre>
+
+  <div class="choices">
+    <div class="segmented" role="radiogroup" aria-label="Server speed">
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="speed() === 'fast'"
+        (click)="speed.set('fast')"
+      >
+        Fast server (300 ms)
+      </button>
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="speed() === 'slow'"
+        (click)="speed.set('slow')"
+      >
+        Slow server (1500 ms)
+      </button>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label="Flattening operator">
+      <button
+        type="button"
+        role="radio"
+        class="mono"
+        [attr.aria-checked]="flatten() === 'switchMap'"
+        (click)="flatten.set('switchMap')"
+      >
+        switchMap
+      </button>
+      <button
+        type="button"
+        role="radio"
+        class="mono"
+        [attr.aria-checked]="flatten() === 'exhaustMap'"
+        (click)="flatten.set('exhaustMap')"
+      >
+        exhaustMap
+      </button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="polling()" (click)="start()">
+      Start polling
+    </button>
+    <button type="button" [disabled]="!polling()" (click)="stop()">Stop</button>
+  </div>
+
+  <p class="facts mono">
+    last status:
+    <strong class="last-status">{{ status() ?? (polling() ? 'waiting…' : '…') }}</strong>
+  </p>
+  <app-request-timeline [tracker]="tracker" [span]="4000" />
+</section>

@@ -142,6 +142,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/setup-cli/angular-json'],
   },
   {
+    slug: 'catch-error',
+    term: 'catchError',
+    short:
+      'An RxJS operator that catches an error in the stream and replaces it with a new Observable: a fallback value, `EMPTY`, or a clearer error from `throwError()`.',
+    body: 'The source is finished either way. In a long-lived stream like a search box, put it inside the [[switch-map|switchMap]], on the inner request, so one failure does not end the whole stream.',
+    example: {
+      lang: 'angular-ts',
+      code: 'this.api.getUsers().pipe(catchError(() => of([])));',
+    },
+    related: ['retry', 'observable', 'operator'],
+    lessons: ['/rxjs-errors-sharing/catch-error'],
+  },
+  {
     slug: 'change-detection',
     term: 'Change detection',
     short:
@@ -667,7 +680,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Memory that stays in use after it is no longer needed, like a timer or listener that keeps running after its component is removed.',
     body: "Removing a component does not stop what it started: `setInterval`, `window.addEventListener`, a long-lived subscription. Each one keeps the component's objects alive and keeps doing work. Clean them up in `ngOnDestroy`, with `DestroyRef`, or with `takeUntilDestroyed()`.",
     related: ['destroy-ref', 'lifecycle-hook', 'observable', 'subscription'],
-    lessons: ['/lifecycle-hooks/on-destroy', '/rxjs-basics/subscribe-unsubscribe'],
+    lessons: [
+      '/lifecycle-hooks/on-destroy',
+      '/rxjs-basics/subscribe-unsubscribe',
+      '/rxjs-errors-sharing/unsubscribe-patterns',
+    ],
   },
   {
     slug: 'metadata',
@@ -837,6 +854,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/pipes/built-in', '/pipes/custom-pipe'],
   },
   {
+    slug: 'polling',
+    term: 'Polling',
+    short:
+      'Asking the server again and again on a timer to keep data fresh, like a job status. In RxJS: `timer(0, ms)` plus `exhaustMap` or `switchMap`.',
+    body: 'Prefer `exhaustMap`: with a slow server, `switchMap` cancels every request before it answers. A timer never completes, so stop it with `takeUntilDestroyed()` or `toSignal()`, or it becomes a [[memory-leak|memory leak]].',
+    related: ['switch-map', 'memory-leak', 'observable'],
+    lessons: ['/rxjs-errors-sharing/polling'],
+  },
+  {
     slug: 'prerendering',
     term: 'Prerendering (SSG)',
     short:
@@ -930,6 +956,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-subjects/replay-subject', '/rxjs-subjects/late-subscriber-lab'],
   },
   {
+    slug: 'retry',
+    term: 'retry',
+    short:
+      'An RxJS operator that re-subscribes to the source up to n times if it errors. Useful for flaky network calls; after all retries fail, the error propagates.',
+    body: '`retry(2)` means 3 tries in total. With HTTP, every retry is a new request. `retry({ count, delay })` waits between tries, and a delay function can wait longer each time (backoff). Only retry safe requests like GETs.',
+    example: {
+      lang: 'angular-ts',
+      code: 'this.api.getUser().pipe(\n  retry({ count: 3, delay: 500 }),\n  catchError(() => of(null)),\n);',
+    },
+    related: ['catch-error', 'cold-observable', 'operator'],
+    lessons: ['/rxjs-errors-sharing/retry'],
+  },
+  {
     slug: 'rxjs',
     term: 'RxJS',
     short:
@@ -983,6 +1022,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A browser feature that attaches a separate, hidden DOM tree to an element, with styles that don't leak in or out.",
     related: ['view-encapsulation', 'dom'],
     lessons: ['/components/view-encapsulation'],
+  },
+  {
+    slug: 'share-replay',
+    term: 'shareReplay',
+    short:
+      'An RxJS operator that shares one execution across all subscribers and replays the last value to late ones. `shareReplay(1)` turns one HTTP response into a cache.',
+    body: '`share()` shares too, but has no cache, so a subscriber after the request finished starts a new one. For a stream that never completes, use `shareReplay({ bufferSize: 1, refCount: true })`, or the source keeps running after everyone leaves. Errors are not cached.',
+    example: {
+      lang: 'angular-ts',
+      code: "readonly user$ = this.http.get<User>('/api/user').pipe(shareReplay(1));",
+    },
+    related: ['hot-observable', 'cold-observable', 'replay-subject'],
+    lessons: ['/rxjs-errors-sharing/share-replay'],
   },
   {
     slug: 'signal',

@@ -1,0 +1,49 @@
+<section class="panel block" aria-labelledby="widgets-title">
+  <h3 id="widgets-title" class="block-title">Three widgets, one user$: how many requests?</h3>
+  <p class="muted note">
+    Header subscribes at 0 ms, Sidebar at 100 ms (the request is still running), Footer at 900 ms
+    (the request finished at 400 ms).
+  </p>
+  <div class="actions">
+    <button
+      type="button"
+      class="mono"
+      [class.is-active]="strategy() === 'none'"
+      (click)="run('none')"
+    >
+      user$
+    </button>
+    <button
+      type="button"
+      class="mono"
+      [class.is-active]="strategy() === 'share'"
+      (click)="run('share')"
+    >
+      user$.pipe(share())
+    </button>
+    <button
+      type="button"
+      class="mono"
+      [class.is-active]="strategy() === 'shareReplay'"
+      (click)="run('shareReplay')"
+    >
+      user$.pipe(shareReplay(1))
+    </button>
+  </div>
+  @if (widgets().length) {
+    <ul class="widgets">
+      @for (widget of widgets(); track widget.name) {
+        <li class="widget">
+          <span class="widget-name">{{ widget.name }}, subscribed at {{ widget.at }} ms</span>
+          <span class="mono got">{{ widget.got ?? 'waiting…' }}</span>
+        </li>
+      }
+    </ul>
+  }
+  <app-request-timeline [tracker]="tracker" [span]="1400" />
+</section>
+
+<section class="panel block" aria-labelledby="cases-title">
+  <h3 id="cases-title" class="block-title">refCount, and errors are not cached</h3>
+  <app-case-list [cases]="cases" />
+</section>

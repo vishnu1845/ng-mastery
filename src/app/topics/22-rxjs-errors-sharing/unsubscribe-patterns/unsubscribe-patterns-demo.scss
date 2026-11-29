@@ -1,0 +1,62 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  button {
+    font-size: var(--fs-xs);
+
+    &[aria-checked='true'] {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+  }
+}
+
+.widget {
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+
+  &.is-empty {
+    border-style: dashed;
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+
+  dt {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--fs-lg);
+  }
+}
+
+.is-leak,
+.leak {
+  color: var(--danger);
+}
+
+.leak {
+  margin: 0;
+  font-size: var(--fs-sm);
+}

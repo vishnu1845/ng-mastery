@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="flag-title">
+  <h3 id="flag-title" class="block-title">
+    A loading spinner: switched off in finalize, or in next
+  </h3>
+  <pre class="code mono">
+this.loading.set(true);
+loadProfile().pipe(finalize(() =&gt; this.loading.set(false))).subscribe(…);   // ✅
+loadProfile().subscribe(&#123; next: () =&gt; this.loading.set(false) &#125;);            // ❌</pre>
+  <div class="actions">
+    <button type="button" [disabled]="running()" (click)="load('succeeds')">Load: succeeds</button>
+    <button type="button" [disabled]="running()" (click)="load('fails')">Load: fails</button>
+    <button type="button" [disabled]="running()" (click)="load('cancel')">
+      Load, cancel at 200 ms
+    </button>
+  </div>
+  <dl class="flags">
+    <div>
+      <dt>loading (finalize)</dt>
+      <dd class="mono with-finalize" [class.is-on]="loadingFinalize()">
+        {{ loadingFinalize() ? '⟳ true' : 'false' }}
+      </dd>
+    </div>
+    <div>
+      <dt>loading (in next)</dt>
+      <dd class="mono in-next" [class.is-on]="loadingInNext()">
+        {{ loadingInNext() ? '⟳ true' : 'false' }}
+      </dd>
+    </div>
+  </dl>
+  <app-event-log
+    [lines]="recorder.lines()"
+    label="The finalize version, in order"
+    empty="Pick one of the three."
+  />
+</section>

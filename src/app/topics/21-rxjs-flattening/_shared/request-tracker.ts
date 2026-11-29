@@ -8,7 +8,7 @@ export interface TrackedRequest {
   /** ms since the tracker was reset */
   start: number;
   end: number | null;
-  status: 'running' | 'done' | 'cancelled';
+  status: 'running' | 'done' | 'cancelled' | 'failed';
 }
 
 /** Emits each value at its own time (ms), then completes after the last one. */
@@ -38,6 +38,7 @@ export class RequestTracker {
       started: requests.length,
       done: requests.filter((r) => r.status === 'done').length,
       cancelled: requests.filter((r) => r.status === 'cancelled').length,
+      failed: requests.filter((r) => r.status === 'failed').length,
       running: requests.filter((r) => r.status === 'running').length,
     };
   });
@@ -51,8 +52,11 @@ export class RequestTracker {
     this.now.set(0);
   }
 
-  /** A request that answers `value` after `ms`. Unsubscribing before that cancels it. */
-  request<T>(label: string, ms: number, value: T): Observable<T> {
+  /**
+   * A request that answers `value` after `ms`. Unsubscribing before that cancels it.
+   * With `failWith`, it errors with that message instead, like an HTTP 500.
+   */
+  request<T>(label: string, ms: number, value: T, failWith?: string): Observable<T> {
     return new Observable<T>((subscriber) => {
       // The first request starts the clock
       if (this.requests().length === 0) this.started = performance.now();
@@ -63,6 +67,11 @@ export class RequestTracker {
       ]);
       this.tick();
       const id = setTimeout(() => {
+        if (failWith) {
+          this.finish(index, 'failed');
+          subscriber.error(new Error(failWith));
+          return;
+        }
         this.finish(index, 'done');
         subscriber.next(value);
         subscriber.complete();
@@ -186,8 +195,13 @@ export class RequestTracker {
       color: var(--success);
     }
 
-    [data-status='cancelled'] .status {
+    [data-status='cancelled'] .status,
+    [data-status='failed'] .status {
       color: var(--danger);
+    }
+
+    [data-status='failed'] .bar {
+      background: var(--danger);
     }
 
     .empty {
@@ -228,6 +242,7 @@ export class RequestTimeline {
   protected statusText(request: TrackedRequest): string {
     if (request.status === 'running') return 'running…';
     const ms = (request.end ?? 0) - request.start;
+    if (request.status === 'failed') return `✗ failed`;
     return request.status === 'done' ? `✓ ${ms} ms` : `✗ cancelled`;
   }
 }

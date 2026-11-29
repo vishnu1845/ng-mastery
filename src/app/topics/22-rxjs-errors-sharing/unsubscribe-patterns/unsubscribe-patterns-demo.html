@@ -1,0 +1,73 @@
+<section class="panel block" aria-labelledby="patterns-title">
+  <h3 id="patterns-title" class="block-title">
+    One live price widget, seven ways to stop its feed
+  </h3>
+  <div class="options" role="radiogroup" aria-label="How the widget unsubscribes">
+    @for (option of options; track option.id) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="pattern() === option.id"
+        (click)="pick(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  <pre class="code mono">{{ codeOf(pattern()) }}</pre>
+
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="toggle()">
+      {{ shown() ? 'Hide' : 'Show' }} the widget
+    </button>
+  </div>
+
+  <div class="widget" [class.is-empty]="!shown()">
+    @if (shown()) {
+      @switch (pattern()) {
+        @case ('none') {
+          <app-price-none />
+        }
+        @case ('manual') {
+          <app-price-manual />
+        }
+        @case ('takeUntil') {
+          <app-price-take-until />
+        }
+        @case ('takeUntilEarly') {
+          <app-price-take-until-early />
+        }
+        @case ('destroyed') {
+          <app-price-destroyed />
+        }
+        @case ('async') {
+          <app-price-async />
+        }
+        @case ('toSignal') {
+          <app-price-to-signal />
+        }
+      }
+    } @else {
+      <p class="muted">Widget destroyed{{ timesShown() ? '' : ' (not shown yet)' }}</p>
+    }
+  </div>
+
+  <dl class="stats">
+    <div>
+      <dt>Times shown</dt>
+      <dd class="mono">{{ timesShown() }}</dd>
+    </div>
+    <div>
+      <dt>Feeds still running</dt>
+      <dd class="mono active" [class.is-leak]="!shown() && stats.active() > 0">
+        {{ stats.active() }}
+      </dd>
+    </div>
+  </dl>
+  @if (!shown() && stats.active() > 0) {
+    <p class="leak" role="status">
+      The widget is gone, but {{ stats.active() }} feed{{ stats.active() === 1 ? ' is' : 's are' }}
+      still running: a memory leak.
+    </p>
+  }
+</section>

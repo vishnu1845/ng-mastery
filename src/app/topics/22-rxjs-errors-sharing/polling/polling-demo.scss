@@ -1,0 +1,21 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+
+  button {
+    font-size: var(--fs-xs);
+    white-space: normal;
+  }
+}
+
+.last-status {
+  color: var(--success);
+}
