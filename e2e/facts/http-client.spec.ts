@@ -171,13 +171,24 @@ test('upload-progress: download over fetch, upload over XHR, NG02824', async ({ 
 test('http-context: only the flagged requests are cached', async ({ page }) => {
   await open(page, 'http-context');
   const cache = section(page, 0);
-  const last = cache.locator('.last');
-  for (const flag of [true, true, true, false, false]) {
+  // after each click: [reached the server, answered from the cache]
+  const steps: [boolean, string, string][] = [
+    [true, '1', '0'],
+    [true, '1', '1'],
+    [true, '1', '2'],
+    [false, '2', '2'],
+    [false, '3', '2'],
+  ];
+  let sent = '0';
+  for (const [flag, server, cached] of steps) {
     await button(cache, flag ? 'Load with CACHE: true' : 'Load without a context').click();
-    await expect(last).toHaveText('8 users', { timeout: 3000 });
+    // a request to the server takes 400 ms: wait for it to finish before the next click
+    if (server !== sent) await expect(cache.locator('.last')).toHaveText('…');
+    sent = server;
+    await expect(cache.locator('.from-server')).toHaveText(server);
+    await expect(cache.locator('.from-cache')).toHaveText(cached);
+    await expect(cache.locator('.last')).toHaveText('8 users', { timeout: 3000 });
   }
-  await expect(cache.locator('.from-server')).toHaveText('3');
-  await expect(cache.locator('.from-cache')).toHaveText('2');
 
   expect(await runCases(section(page, 1))).toEqual([
     "→ false: the token's default",

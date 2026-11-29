@@ -112,6 +112,7 @@ test('share-replay: three widgets, 3, 2 and 1 requests', async ({ page }) => {
   ];
   for (const [name, requests] of expected) {
     await button(widgets, name).click();
+    await expect(got.nth(2)).toHaveText('waiting…'); // the new run has started (Footer joins at 900 ms)
     await expect(got).toHaveText([/Asha/, /Asha/, /Asha/], { timeout: 4000 });
     await expect(counts(widgets).started).toHaveText(requests);
   }
