@@ -117,6 +117,7 @@ A lesson is done only when all of this is true:
 - [ ] **Definition** is the exact short one from the Notion notes.
 - [ ] **Live demo** shows real, measured behaviour (DOM changes, timings, counts), never a fake animation.
 - [ ] **Notes** follow: Definition → code → Key points → Say it like this. Simple English, one idea per sentence.
+- [ ] **Say it like this** is 80–90 words at most (about 40 seconds out loud): the definition, one measured result from the demo, one catch. Applies from topic 23 on.
 - [ ] **Facts are verified** against the installed Angular source or compiler output.
 - [ ] **Old vs new** is shown where interviewers still ask about the old way (`*ngIf`, `@Input()`, NgModules).
 - [ ] **Glossary:** new words are added, and the first mention of each known word is linked.
