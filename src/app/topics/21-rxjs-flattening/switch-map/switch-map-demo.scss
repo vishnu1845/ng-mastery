@@ -1,0 +1,29 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  justify-self: start;
+  font-size: var(--fs-sm);
+
+  input {
+    width: 16rem;
+    max-width: 100%;
+  }
+}
+
+.segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+
+  button {
+    font-size: var(--fs-xs);
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+.found {
+  margin-left: var(--space-2);
+  color: var(--success);
+}

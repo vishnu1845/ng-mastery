@@ -1,0 +1,47 @@
+<section class="panel block" aria-labelledby="clicks-title">
+  <h3 id="clicks-title" class="block-title">A new value cancels the running request</h3>
+  <app-marble-player [lanes]="lanes" [span]="2300" />
+  <app-request-timeline [tracker]="tracker" [span]="2300" />
+</section>
+
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">A search box (each request takes 600 ms)</h3>
+  <div class="segmented" role="radiogroup" aria-label="The search pipeline">
+    <button
+      type="button"
+      role="radio"
+      class="mono"
+      [attr.aria-checked]="mode() === 'plain'"
+      (click)="pick('plain', field)"
+    >
+      switchMap only
+    </button>
+    <button
+      type="button"
+      role="radio"
+      class="mono"
+      [attr.aria-checked]="mode() === 'debounced'"
+      (click)="pick('debounced', field)"
+    >
+      debounceTime + distinctUntilChanged + switchMap
+    </button>
+  </div>
+  <label class="field">
+    <span>Search topics</span>
+    <input
+      #field
+      type="search"
+      autocomplete="off"
+      placeholder="type quickly"
+      (input)="type(field.value)"
+    />
+  </label>
+  <p class="facts mono">
+    keys typed:
+    <strong class="keys">{{ keys() }}</strong>
+    @if (results(); as found) {
+      <span class="found">→ {{ found.length ? found.join(', ') : 'no topics found' }}</span>
+    }
+  </p>
+  <app-request-timeline [tracker]="searchTracker" span="auto" />
+</section>

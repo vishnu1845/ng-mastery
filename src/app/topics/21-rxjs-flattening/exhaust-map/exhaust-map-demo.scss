@@ -1,0 +1,7 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}

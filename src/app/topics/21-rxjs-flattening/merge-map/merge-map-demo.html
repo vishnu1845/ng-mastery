@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="clicks-title">
+  <h3 id="clicks-title" class="block-title">Every value starts a request, all run at once</h3>
+  <app-marble-player [lanes]="lanes" [span]="2300" />
+  <app-request-timeline [tracker]="tracker" [span]="2300" />
+</section>
+
+<section class="panel block" aria-labelledby="order-title">
+  <h3 id="order-title" class="block-title">Results come back in finishing order</h3>
+  <p class="muted note">User 1 takes 900 ms, user 2 takes 300 ms, user 3 takes 600 ms.</p>
+  <app-marble-player [lanes]="orderLanes" [span]="1100" />
+  <app-request-timeline [tracker]="orderTracker" [span]="1100" />
+</section>
+
+<section class="panel block" aria-labelledby="limit-title">
+  <h3 id="limit-title" class="block-title">A limit: at most two at a time</h3>
+  <p class="muted note">Five uploads of 400 ms each.</p>
+  <app-marble-player [lanes]="uploadLanes" [span]="1400" />
+  <app-request-timeline [tracker]="uploadTracker" [span]="1400" />
+</section>

@@ -1,0 +1,28 @@
+<section class="panel block" aria-labelledby="clicks-title">
+  <h3 id="clicks-title" class="block-title">Busy? New values are ignored, not queued</h3>
+  <app-marble-player [lanes]="lanes" [span]="2300" />
+  <app-request-timeline [tracker]="tracker" [span]="2300" />
+</section>
+
+<section class="panel block" aria-labelledby="pay-title">
+  <h3 id="pay-title" class="block-title">A Pay button: click it many times, fast</h3>
+  <pre class="code mono">payClicks$.pipe(exhaustMap(() =&gt; this.api.pay(order)))</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="pay()">Pay ₹499</button>
+  </div>
+  <p class="facts mono counts">
+    <span>
+      clicks:
+      <strong class="clicks">{{ clicks() }}</strong>
+    </span>
+    <span>
+      payments sent:
+      <strong class="sent">{{ payTracker.counts().started }}</strong>
+    </span>
+    <span>
+      ignored:
+      <strong class="ignored">{{ clicks() - payTracker.counts().started }}</strong>
+    </span>
+  </p>
+  <app-request-timeline [tracker]="payTracker" span="auto" />
+</section>

@@ -1,0 +1,18 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.note,
+.rule {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+// FOUR TIMELINES: two by two, one column on phones
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  @media (max-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

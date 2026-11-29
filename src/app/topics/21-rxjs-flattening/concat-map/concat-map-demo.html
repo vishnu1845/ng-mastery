@@ -1,0 +1,28 @@
+<section class="panel block" aria-labelledby="clicks-title">
+  <h3 id="clicks-title" class="block-title">One at a time: the next waits in a queue</h3>
+  <app-marble-player [lanes]="lanes" [span]="2300" />
+  <app-request-timeline [tracker]="tracker" [span]="2300" />
+</section>
+
+<section class="panel block" aria-labelledby="queue-title">
+  <h3 id="queue-title" class="block-title">A save queue: click Save quickly, several times</h3>
+  <pre class="code mono">saveClicks$.pipe(concatMap((version) =&gt; this.api.save(version)))</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="save()">Save</button>
+  </div>
+  <p class="facts mono queue">
+    <span>
+      clicks:
+      <strong class="clicks">{{ clicks() }}</strong>
+    </span>
+    <span>
+      waiting in the queue:
+      <strong class="waiting">{{ waiting() }}</strong>
+    </span>
+    <span>
+      saved, in order:
+      <strong class="saved">{{ saved().length ? saved().join(', ') : 'none yet' }}</strong>
+    </span>
+  </p>
+  <app-request-timeline [tracker]="saveTracker" span="auto" />
+</section>

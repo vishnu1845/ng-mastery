@@ -466,6 +466,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/typescript/generics'],
   },
   {
+    slug: 'higher-order-observable',
+    term: 'Higher-order Observable',
+    short:
+      'An Observable whose values are Observables, like `ids$.pipe(map((id) => getUser(id)))`. Flattening operators subscribe to the inner ones for you.',
+    body: 'The fix is a flattening operator: [[switch-map|switchMap]], `mergeMap`, `concatMap` or `exhaustMap`, instead of a `subscribe` inside a `subscribe`.',
+    related: ['switch-map', 'observable', 'operator'],
+    lessons: ['/rxjs-flattening/why-flatten'],
+  },
+  {
     slug: 'host-directives',
     term: 'Host directives',
     short:
@@ -1070,6 +1079,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['observable', 'observer', 'memory-leak'],
     lessons: ['/rxjs-basics/subscribe-unsubscribe'],
+  },
+  {
+    slug: 'switch-map',
+    term: 'switchMap',
+    short:
+      'An RxJS operator that maps each value to an inner Observable and cancels the previous one when a new value arrives. Only the latest result counts.',
+    body: 'The standard choice for search and route params. Its siblings: `mergeMap` runs all at once, `concatMap` queues, `exhaustMap` ignores new values while busy.',
+    example: {
+      lang: 'angular-ts',
+      code: "this.route.paramMap.pipe(\n  switchMap((params) => this.api.getUser(params.get('id')!)),\n);",
+    },
+    related: ['higher-order-observable', 'debouncing', 'operator'],
+    lessons: ['/rxjs-flattening/switch-map', '/rxjs-flattening/compared'],
   },
   {
     slug: 'template',

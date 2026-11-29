@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="map-title">
+  <h3 id="map-title" class="block-title">map gives you an Observable, not the data</h3>
+  <app-marble-player [lanes]="lanes" [span]="2200" />
+  <p class="muted note">
+    "Obs" is an Observable object: nobody subscribed to it, so no request was even sent.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="race-title">
+  <h3 id="race-title" class="block-title">Nested subscribe: the old answer can win</h3>
+  <pre class="code mono">
+// "an" takes 800 ms, "ang" takes 200 ms; "ang" is typed 100 ms after "an"
+terms$.subscribe((term) =&gt; search(term).subscribe((r) =&gt; (this.screen = r)));   // ❌
+terms$.pipe(switchMap((term) =&gt; search(term))).subscribe((r) =&gt; (this.screen = r)); // ✅</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="typing()" (click)="typeQuickly()">
+      Type "an", then "ang"
+    </button>
+  </div>
+  <dl class="screens">
+    <div>
+      <dt>Nested subscribe shows</dt>
+      <dd class="mono nested">{{ nestedScreen() || (typing() ? 'waiting…' : '…') }}</dd>
+    </div>
+    <div>
+      <dt>switchMap shows</dt>
+      <dd class="mono switched">{{ switchScreen() || (typing() ? 'waiting…' : '…') }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="stop-title">
+  <h3 id="stop-title" class="block-title">Stopping: only the outer subscription is yours</h3>
+  <app-case-list [cases]="cases" />
+</section>

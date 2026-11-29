@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="calls-title">
+  <h3 id="calls-title" class="block-title">
+    getUser() 300 ms, getOrders() 500 ms, getAddress() 400 ms
+  </h3>
+  <div class="approaches" role="list">
+    @for (approach of approaches; track approach.title; let index = $index) {
+      <div class="approach" role="listitem" [class.is-active]="active() === index">
+        <button type="button" class="run" (click)="start(index)">{{ approach.title }}</button>
+        <pre class="code mono">{{ approach.code }}</pre>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="result-title" aria-live="polite">
+  @let current = active();
+  <h3 id="result-title" class="block-title">
+    {{ current === null ? 'Pick one above' : approaches[current].title }}
+  </h3>
+  <app-request-timeline [tracker]="tracker" [span]="1400" />
+  <p class="facts mono">
+    result:
+    <span class="result">{{ result() ?? '…' }}</span>
+  </p>
+  <p class="facts mono">
+    total:
+    <strong class="total">{{ total() === null ? '…' : total() + ' ms' }}</strong>
+  </p>
+</section>

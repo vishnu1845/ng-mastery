@@ -14,5 +14,14 @@ export const rxjsFlatteningTopic: Topic = {
     'compared',
     'dependent-calls',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'why-flatten', title: 'Why flatten?' },
+    { slug: 'switch-map', title: 'switchMap' },
+    { slug: 'merge-map', title: 'mergeMap' },
+    { slug: 'concat-map', title: 'concatMap' },
+    { slug: 'exhaust-map', title: 'exhaustMap' },
+    { slug: 'compared', title: 'All four, side by side' },
+    { slug: 'dependent-calls', title: 'Dependent API calls' },
+  ],
+  content: () => import('./lessons'),
 };

@@ -1,0 +1,24 @@
+<section class="panel block" aria-labelledby="lab-title">
+  <h3 id="lab-title" class="block-title">The same clicks, four operators</h3>
+  <p class="muted note">
+    Every click starts a 500 ms request. Click quickly a few times, or play the example: clicks at
+    0, 300, 600 and 1600 ms.
+  </p>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="click()">Click</button>
+    <button type="button" [disabled]="run.running()" (click)="playExample()">
+      Play the example
+    </button>
+  </div>
+  <app-marble-diagram [run]="run" [span]="3200" />
+</section>
+
+<div class="grid">
+  @for (flattener of flatteners; track flattener.name) {
+    <section class="panel block" [attr.data-operator]="flattener.name">
+      <h3 class="block-title mono">{{ flattener.name }}</h3>
+      <p class="muted rule">{{ flattener.rule }}</p>
+      <app-request-timeline [tracker]="flattener.tracker" [span]="2300" />
+    </section>
+  }
+</div>

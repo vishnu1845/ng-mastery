@@ -1,0 +1,30 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.approaches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+
+  @media (max-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.approach {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  &.is-active {
+    border-color: var(--accent);
+  }
+}
+
+.run {
+  justify-self: start;
+  font-size: var(--fs-sm);
+}

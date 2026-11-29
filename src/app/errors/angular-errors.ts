@@ -1628,8 +1628,8 @@ export const appConfig: ApplicationConfig = {
     kind: 'build',
     summary: 'Code uses a property or method that the type does not have.',
     cause:
-      'TS2339 is TypeScript\'s "property does not exist". Three cases come up often in Angular:\n\n- **A typo in a `host` binding.** The strings in `host` are type-checked like a template, so a misspelled method name fails the build.\n- **`next()` on an Observable.** A service that keeps a private `Subject` and shares it with `asObservable()` hands out a plain `Observable`, which has no `next()`. That is the whole point: only the service can send values.\n- **RxJS `map` on a stream of arrays.** `http.get<User[]>()` emits one value, the whole array, so `map((user) => user.name)` receives `User[]`, which has no `name`.',
-    fix: 'Fix the name. For `asObservable()`, add a method to the service (like `notify()`) that calls `next()` on its private Subject, and call that. For a stream of arrays, use `Array.map` inside RxJS `map`: `map((users) => users.map((user) => user.name))`.',
+      'TS2339 is TypeScript\'s "property does not exist". Four cases come up often in Angular:\n\n- **A typo in a `host` binding.** The strings in `host` are type-checked like a template, so a misspelled method name fails the build.\n- **`next()` on an Observable.** A service that keeps a private `Subject` and shares it with `asObservable()` hands out a plain `Observable`, which has no `next()`. That is the whole point: only the service can send values.\n- **RxJS `map` on a stream of arrays.** `http.get<User[]>()` emits one value, the whole array, so `map((user) => user.name)` receives `User[]`, which has no `name`.\n- **`map` where `switchMap` belongs.** `map((id) => http.get<User>(…))` emits `Observable<User>` objects, not users, so the next operator sees an Observable.',
+    fix: 'Fix the name. For `asObservable()`, add a method to the service (like `notify()`) that calls `next()` on its private Subject, and call that. For a stream of arrays, use `Array.map` inside RxJS `map`: `map((users) => users.map((user) => user.name))`. When each value starts a request, use `switchMap` instead of `map`.',
     cases: [
       {
         label: 'Typo in a host binding',
@@ -1721,11 +1721,50 @@ export class UserApi {
     .pipe(map((users) => users.map((user) => user.name)));
 }`,
       },
+      {
+        label: 'map instead of switchMap',
+        message: "Property 'name' does not exist on type 'Observable<User>'.",
+        broken: `import { HttpClient } from '@angular/common/http';
+import { Subject, map } from 'rxjs';
+
+interface User {
+  name: string;
+}
+
+@Service()
+export class UserPage {
+  private readonly http = inject(HttpClient);
+  private readonly ids = new Subject<number>();
+
+  readonly name$ = this.ids.pipe(
+    map((id) => this.http.get<User>(\`/api/users/\${id}\`)),
+    map((user) => user.name),
+  );
+}`,
+        fixed: `import { HttpClient } from '@angular/common/http';
+import { Subject, map, switchMap } from 'rxjs';
+
+interface User {
+  name: string;
+}
+
+@Service()
+export class UserPage {
+  private readonly http = inject(HttpClient);
+  private readonly ids = new Subject<number>();
+
+  readonly name$ = this.ids.pipe(
+    switchMap((id) => this.http.get<User>(\`/api/users/\${id}\`)),
+    map((user) => user.name),
+  );
+}`,
+      },
     ],
     lessons: [
       '/directives/host-listeners',
       '/rxjs-subjects/subject',
       '/rxjs-basic-operators/map-filter',
+      '/rxjs-flattening/why-flatten',
     ],
   },
   {
