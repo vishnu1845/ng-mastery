@@ -36,6 +36,15 @@ export class MockDb {
     return row;
   }
 
+  /** PUT: the new data replaces the whole row; fields left out are gone. */
+  replace(collection: MockCollection, id: number, data: Record<string, unknown>): Row | undefined {
+    const rows = this.tables[collection];
+    const index = rows.findIndex((row) => row.id === id);
+    if (index === -1) return undefined;
+    rows[index] = { ...data, id };
+    return rows[index];
+  }
+
   remove(collection: MockCollection, id: number): boolean {
     const rows = this.tables[collection];
     const index = rows.findIndex((row) => row.id === id);

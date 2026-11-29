@@ -1,0 +1,9 @@
+<section class="panel block" aria-labelledby="params-title">
+  <h3 id="params-title" class="block-title">Query params: what URL went out?</h3>
+  <app-case-list [cases]="params" />
+</section>
+
+<section class="panel block" aria-labelledby="headers-title">
+  <h3 id="headers-title" class="block-title">Headers: what did the server receive?</h3>
+  <app-case-list [cases]="headers" />
+</section>

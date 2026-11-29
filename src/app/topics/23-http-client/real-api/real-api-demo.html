@@ -1,0 +1,36 @@
+<section class="panel block" aria-labelledby="github-title">
+  <h3 id="github-title" class="block-title">Look up a GitHub user</h3>
+  <p class="muted note">A real request to api.github.com, straight from your browser.</p>
+  <form class="search" (ngSubmit)="search()">
+    <label class="field">
+      <span>GitHub username</span>
+      <input name="login" [(ngModel)]="login" autocomplete="off" spellcheck="false" />
+    </label>
+    <button type="submit" class="btn-primary" [disabled]="loading()">
+      {{ loading() ? 'Searching…' : 'Search' }}
+    </button>
+  </form>
+
+  @if (result(); as result) {
+    @let user = result.profile;
+    <article class="profile">
+      <img [src]="user.avatar" alt="" width="64" height="64" />
+      <div>
+        <p class="name">
+          {{ user.name }}
+          <span class="muted mono">&#64;{{ user.login }}</span>
+        </p>
+        <p class="mono facts stats">
+          {{ user.repos }} repos · {{ user.followers }} followers · joined {{ user.joined }}
+        </p>
+        <a [href]="user.url" target="_blank" rel="noopener">Open on GitHub</a>
+      </div>
+    </article>
+    <p class="muted facts remaining">
+      Requests left this hour (x-ratelimit-remaining): {{ result.remaining ?? 'not readable' }}
+    </p>
+  }
+  @if (error(); as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+</section>

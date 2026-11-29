@@ -43,7 +43,7 @@ describe('Angular error index', () => {
   });
 
   it('has a runnable scenario for every case of every runtime error', async () => {
-    expect(Object.keys(REPROS).sort()).toEqual(runtime.map((entry) => entry.code));
+    expect(Object.keys(REPROS).sort()).toEqual(runtime.map((entry) => entry.code).sort());
     for (const entry of runtime) {
       const pairs = (await REPROS[entry.code]()).default;
       expect(pairs.length, entry.code).toBe(entry.cases.length);

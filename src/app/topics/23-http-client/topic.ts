@@ -17,5 +17,17 @@ export const httpClientTopic: Topic = {
     'real-api',
     'cors-proxy',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'provide-http-client', title: 'provideHttpClient()' },
+    { slug: 'crud', title: 'GET, POST, PUT, PATCH, DELETE' },
+    { slug: 'api-service', title: 'API service' },
+    { slug: 'params-headers', title: 'Params & headers' },
+    { slug: 'full-response', title: 'Full response & events' },
+    { slug: 'errors', title: 'HTTP errors' },
+    { slug: 'upload-progress', title: 'Upload & download progress' },
+    { slug: 'http-context', title: 'HttpContext' },
+    { slug: 'real-api', title: 'A real API' },
+    { slug: 'cors-proxy', title: 'CORS & the dev proxy' },
+  ],
+  content: () => import('./lessons'),
 };

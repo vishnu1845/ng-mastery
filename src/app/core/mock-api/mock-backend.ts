@@ -1,6 +1,13 @@
-import { HttpErrorResponse, HttpHeaders, HttpRequest, HttpResponse } from '@angular/common/http';
+import {
+  HttpErrorResponse,
+  HttpEvent,
+  HttpEventType,
+  HttpHeaders,
+  HttpRequest,
+  HttpResponse,
+} from '@angular/common/http';
 import { inject } from '@angular/core';
-import { map, mergeMap, Observable, throwError, timer } from 'rxjs';
+import { concat, map, mergeMap, Observable, of, take, throwError, timer } from 'rxjs';
 import { MockDb, Row } from './mock-db';
 
 const DEFAULT_DELAY_MS = 400;
@@ -14,10 +21,12 @@ const DEFAULT_DELAY_MS = 400;
  *   PUT    api/users/3            replace   (PATCH merges)
  *   DELETE api/users/3            delete
  *   POST   api/auth/login         { username, password: 'angular' } → fake JWT
+ *   ANY    api/echo               the request as the server saw it: method, URL, params, headers, body
+ *   POST   api/upload             accepts a file; reports upload progress when the request asks for it
  *
  * Any URL also accepts ?delay=2000 (slow network) and ?fail=500 (forced error).
  */
-export function answer(req: HttpRequest<unknown>): Observable<HttpResponse<unknown>> {
+export function answer(req: HttpRequest<unknown>): Observable<HttpEvent<unknown>> {
   const url = new URL(req.urlWithParams, 'http://mock.local');
   const path = url.pathname.replace(/^\/+/, '');
   const db = inject(MockDb);
@@ -34,6 +43,10 @@ export function answer(req: HttpRequest<unknown>): Observable<HttpResponse<unkno
   if (collection === 'auth' && idPart === 'login' && req.method === 'POST') {
     return login(req, latency);
   }
+
+  // ECHO AND UPLOAD
+  if (collection === 'echo') return ok(req, echo(req, url), latency);
+  if (collection === 'upload' && req.method === 'POST') return upload(req, latency);
 
   if (!db.has(collection)) {
     return fail(req, 404, `Unknown collection "${collection}"`, latency);
@@ -53,7 +66,13 @@ export function answer(req: HttpRequest<unknown>): Observable<HttpResponse<unkno
       return ok(req, db.insert(collection, body), latency, 201);
     case 'PUT':
     case 'PATCH': {
-      const row = id === undefined ? undefined : db.update(collection, id, body);
+      // PUT replaces the whole row, PATCH merges the fields sent
+      const row =
+        id === undefined
+          ? undefined
+          : req.method === 'PUT'
+            ? db.replace(collection, id, body)
+            : db.update(collection, id, body);
       return row ? ok(req, row, latency) : fail(req, 404, `${collection}/${id} not found`, latency);
     }
     case 'DELETE':
@@ -97,6 +116,32 @@ function login(req: HttpRequest<unknown>, latency: number): Observable<HttpRespo
   return ok(req, { token: fakeJwt(username), user: { name: username } }, latency);
 }
 
+function echo(req: HttpRequest<unknown>, url: URL) {
+  return {
+    method: req.method,
+    url: req.urlWithParams,
+    params: Object.fromEntries(url.searchParams),
+    headers: Object.fromEntries(req.headers.keys().map((name) => [name, req.headers.get(name)])),
+    body: req.body,
+  };
+}
+
+/** A pretend upload: 10 progress events spread over `latency` ms, like a slow network. */
+function upload(req: HttpRequest<unknown>, latency: number): Observable<HttpEvent<unknown>> {
+  const size = req.body instanceof Blob ? req.body.size : 0;
+  const progress$: Observable<HttpEvent<unknown>> = timer(0, latency / 10).pipe(
+    take(10),
+    map((step) => ({
+      type: HttpEventType.UploadProgress,
+      loaded: Math.round((size * (step + 1)) / 10),
+      total: size,
+    })),
+  );
+  const done = new HttpResponse({ body: { size }, status: 201, url: req.url });
+  const reports = req.reportUploadProgress || req.reportProgress;
+  return reports ? concat(progress$, of(done)) : timer(latency).pipe(map(() => done));
+}
+
 function ok(
   req: HttpRequest<unknown>,
   body: unknown,
@@ -104,7 +149,11 @@ function ok(
   status = 200,
   headers?: HttpHeaders,
 ): Observable<HttpResponse<unknown>> {
-  return timer(latency).pipe(map(() => new HttpResponse({ body, status, headers, url: req.url })));
+  // A COPY, like JSON from a real server: changing it must not change the "database"
+  const copy = structuredClone(body);
+  return timer(latency).pipe(
+    map(() => new HttpResponse({ body: copy, status, headers, url: req.url })),
+  );
 }
 
 function fail(

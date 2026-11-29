@@ -702,6 +702,51 @@ export class UserStore {
     related: ['NG0201', 'TS2729'],
   },
   {
+    code: 'NG02824',
+    title: 'Upload progress needs withXhr()',
+    kind: 'runtime',
+    summary:
+      'A request asked for upload progress, but the app sends requests with fetch, which cannot report it.',
+    cause:
+      "Since Angular 22, `provideHttpClient()` sends requests with the browser's `fetch` API. Fetch can report download progress, but not upload progress, so a request with `reportUploadProgress: true` fails before it is sent. The error reaches your `error` callback as an `HttpErrorResponse` with status 0, and the NG02824 error is inside its `error` property.",
+    fix: 'Add `withXhr()` to `provideHttpClient()` in the app (or in the lazy route that uploads), so requests use `XMLHttpRequest`, which reports upload progress. Download progress works with either backend.',
+    cases: [
+      {
+        message:
+          'The FetchBackend does not support upload progress reporting. Please use `withXhr()` on your `provideHttpClient()` configuration if you want to report upload progress.',
+        broken: `import { HttpClient, provideHttpClient } from '@angular/common/http';
+
+export const appConfig = { providers: [provideHttpClient()] }; // fetch, the default
+
+@Component({ selector: 'app-upload', template: '' })
+export class Upload {
+  private readonly http = inject(HttpClient);
+
+  send(file: File): void {
+    this.http
+      .post('/api/upload', file, { reportUploadProgress: true, observe: 'events' })
+      .subscribe((event) => console.log(event));
+  }
+}`,
+        fixed: `import { HttpClient, provideHttpClient, withXhr } from '@angular/common/http';
+
+export const appConfig = { providers: [provideHttpClient(withXhr())] }; // XMLHttpRequest
+
+@Component({ selector: 'app-upload', template: '' })
+export class Upload {
+  private readonly http = inject(HttpClient);
+
+  send(file: File): void {
+    this.http
+      .post('/api/upload', file, { reportUploadProgress: true, observe: 'events' })
+      .subscribe((event) => console.log(event));
+  }
+}`,
+      },
+    ],
+    lessons: ['/http-client/upload-progress', '/http-client/provide-http-client'],
+  },
+  {
     code: 'NG5002',
     title: 'Template syntax error',
     kind: 'build',

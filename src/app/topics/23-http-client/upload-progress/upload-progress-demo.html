@@ -1,0 +1,47 @@
+<section class="panel block" aria-labelledby="download-title">
+  <h3 id="download-title" class="block-title">Download progress, with the default fetch backend</h3>
+  <pre class="code mono">
+http.get('demo-data/catalog.json', &#123; reportDownloadProgress: true, observe: 'events' &#125;)</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="startDownload()">
+      Download a 633 KB JSON file
+    </button>
+  </div>
+  @let down = download();
+  <progress class="bar" max="100" [value]="percent(down)" aria-label="Download progress"></progress>
+  <p class="facts mono download">
+    DownloadProgress events:
+    <strong class="events">{{ down.events }}</strong>
+    · {{ down.loaded }} of {{ down.total ?? '?' }} bytes ·
+    <span class="done">{{ down.done ?? '…' }}</span>
+  </p>
+  <p class="muted note">
+    On a fast connection the file arrives in a few big chunks, so expect few events.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="upload-title">
+  <h3 id="upload-title" class="block-title">Upload progress, with withXhr()</h3>
+  <pre class="code mono">
+// provideHttpClient(withXhr())
+http.post('api/upload', file, &#123; reportUploadProgress: true, observe: 'events' &#125;)</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="startUpload()">Upload a 2 MB file</button>
+  </div>
+  @let up = upload();
+  <progress class="bar" max="100" [value]="percent(up)" aria-label="Upload progress"></progress>
+  <p class="facts mono upload">
+    UploadProgress events:
+    <strong class="events">{{ up.events }}</strong>
+    · {{ percent(up) }}% ·
+    <span class="done">{{ up.done ?? '…' }}</span>
+  </p>
+  <p class="muted note">
+    The mock server here reports progress over 1.5 seconds, like a slow network would.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="real-title">
+  <h3 id="real-title" class="block-title">A real 2 MB upload: fetch vs XHR</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="backend-title">
+  <h3 id="backend-title" class="block-title">The same GET, two setups: who really sent it?</h3>
+  <p class="muted note">
+    A real request for a JSON file on this site. The browser's Resource Timing API reports which API
+    made it.
+  </p>
+  <app-case-list [cases]="backends" />
+</section>
+
+<section class="panel block" aria-labelledby="missing-title">
+  <h3 id="missing-title" class="block-title">Forget provideHttpClient()</h3>
+  <app-case-list [cases]="missing" />
+</section>

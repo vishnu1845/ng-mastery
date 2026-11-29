@@ -1,0 +1,27 @@
+<section class="panel block" aria-labelledby="cors-title">
+  <h3 id="cors-title" class="block-title">Same file, different origin</h3>
+  <p class="muted note">
+    This page's origin is
+    <code class="mono origin">{{ origin() || '…' }}</code>
+    . Open the browser console before you run the second line.
+  </p>
+  <app-case-list [cases]="cases()" />
+</section>
+
+<section class="panel block" aria-labelledby="proxy-title">
+  <h3 id="proxy-title" class="block-title">The dev-server fix: a proxy</h3>
+  <pre class="code mono">
+// proxy.conf.json
+&#123;
+  "/api": &#123;
+    "target": "http://localhost:3000",
+    "secure": false
+  &#125;
+&#125;
+
+// angular.json → serve → options
+"proxyConfig": "proxy.conf.json"
+
+// the app calls its own origin; the dev server forwards it
+http.get('/api/users')   // browser → localhost:4200 → localhost:3000</pre>
+</section>

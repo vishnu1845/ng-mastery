@@ -1,0 +1,12 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.bar {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}

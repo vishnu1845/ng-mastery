@@ -150,8 +150,12 @@ Like MDN, a word in the notes can link to a short definition, so a beginner can 
 | `PUT` / `PATCH api/users/3` | Replace / merge                            |
 | `DELETE api/users/3`        | Delete                                     |
 | `POST api/auth/login`       | Fake JWT (the password is `angular`)       |
+| `GET api/echo`              | The request as the server saw it           |
+| `POST api/upload`           | Upload progress events, then 201           |
 
 Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL to simulate a slow network, or `?fail=500` to force an error.
+
+For demos that need a **real** network request (fetch vs XHR, progress, 404s, CORS), `public/demo-data/` holds static files served by the site itself: `users.json`, a 633 KB `catalog.json` and `not-json.txt`.
 
 ## SSR and prerendering
 

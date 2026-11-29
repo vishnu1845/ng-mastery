@@ -1,0 +1,30 @@
+<section class="panel block" aria-labelledby="observe-title">
+  <h3 id="observe-title" class="block-title">Same request, different things back</h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<section class="panel block" aria-labelledby="pager-title">
+  <h3 id="pager-title" class="block-title">Pagination: the total is in a header</h3>
+  <pre class="code mono">
+http.get&lt;User[]&gt;('api/users', &#123; params: &#123; page, limit: 3 &#125;, observe: 'response' &#125;)
+  .subscribe((response) =&gt; &#123;
+    this.users.set(response.body);
+    this.total.set(Number(response.headers.get('X-Total-Count')));
+  &#125;);</pre>
+  <div class="actions">
+    @if (total() === null) {
+      <button type="button" class="btn-primary" (click)="go(1)">Load page 1</button>
+    } @else {
+      <button type="button" [disabled]="page() === 1" (click)="go(page() - 1)">Previous</button>
+      <span class="mono range">{{ from() }}–{{ to() }} of {{ total() }}</span>
+      <button type="button" [disabled]="page() === pages()" (click)="go(page() + 1)">Next</button>
+    }
+  </div>
+  @if (users().length) {
+    <ul class="users">
+      @for (user of users(); track user.id) {
+        <li>{{ user.id }}. {{ user.name }}</li>
+      }
+    </ul>
+  }
+</section>

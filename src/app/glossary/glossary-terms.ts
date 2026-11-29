@@ -255,6 +255,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/control-flow/if-else', '/control-flow/for-track', '/control-flow/switch'],
   },
   {
+    slug: 'cors',
+    term: 'CORS',
+    short:
+      'Cross-Origin Resource Sharing: a browser rule that lets a page read a response from another origin only if that server allows it with an `Access-Control-Allow-Origin` header.',
+    body: 'An origin is protocol + host + port, so `localhost:4000` and `127.0.0.1:4000` are different origins. A blocked request reaches your code as status 0; the reason is only in the console. The fix is on the server, or a dev-server proxy during development.',
+    related: ['http-client', 'interceptor'],
+    lessons: ['/http-client/cors-proxy', '/http-client/real-api'],
+  },
+  {
     slug: 'custom-element',
     term: 'Custom element',
     short:
@@ -521,6 +530,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/data-binding/property-vs-attribute'],
   },
   {
+    slug: 'http-client',
+    term: 'HttpClient',
+    short:
+      "Angular's service for HTTP requests. Every method returns a cold Observable: nothing is sent until you subscribe, and it completes after one response.",
+    body: 'Enabled with `provideHttpClient()` in `app.config.ts`. Since Angular 22 it sends requests with `fetch` by default; `withXhr()` switches to `XMLHttpRequest`, which is needed for upload progress.',
+    example: {
+      lang: 'angular-ts',
+      code: "private readonly http = inject(HttpClient);\n\nusers$ = this.http.get<User[]>('api/users');",
+    },
+    related: ['observable', 'cold-observable', 'interceptor', 'service'],
+    lessons: ['/http-client/provide-http-client', '/http-client/crud'],
+  },
+  {
     slug: 'hydration',
     term: 'Hydration',
     short:
@@ -591,6 +613,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['output', 'model', 'property-binding', 'signal'],
     lessons: ['/component-communication/input-output', '/component-communication/input-options'],
+  },
+  {
+    slug: 'interceptor',
+    term: 'Interceptor',
+    short:
+      'A function that every HttpClient request passes through, on the way out and on the way back. Used for auth tokens, logging, errors, loaders and caching in one place.',
+    body: 'Registered with `provideHttpClient(withInterceptors([...]))`. Requests are immutable, so an interceptor changes one with `req.clone()`. An `HttpContext` token lets one request switch an interceptor on or off.',
+    example: {
+      lang: 'angular-ts',
+      code: "export const authInterceptor: HttpInterceptorFn = (req, next) =>\n  next(req.clone({ setHeaders: { Authorization: 'Bearer token' } }));",
+    },
+    related: ['http-client', 'cors'],
+    lessons: ['/http-client/http-context'],
   },
   {
     slug: 'interpolation',

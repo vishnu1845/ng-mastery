@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Itachi Uchiha",
+    "city": "Pune"
+  },
+  {
+    "id": 2,
+    "name": "Sakura Haruno",
+    "city": "Mumbai"
+  },
+  {
+    "id": 3,
+    "name": "Naruto Uzumaki",
+    "city": "Bengaluru"
+  }
+]

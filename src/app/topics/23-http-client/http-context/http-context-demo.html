@@ -1,0 +1,30 @@
+<section class="panel block" aria-labelledby="cache-title">
+  <h3 id="cache-title" class="block-title">One flag per request: cache this one?</h3>
+  <pre class="code mono">
+http.get&lt;User[]&gt;('api/users', &#123; context: new HttpContext().set(CACHE, true) &#125;)</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="load(true)">Load with CACHE: true</button>
+    <button type="button" (click)="load(false)">Load without a context</button>
+  </div>
+  <dl class="stats">
+    <div>
+      <dt>Reached the server</dt>
+      <dd class="mono from-server">{{ fromServer() }}</dd>
+    </div>
+    <div>
+      <dt>Answered from the cache</dt>
+      <dd class="mono from-cache">{{ fromCache() }}</dd>
+    </div>
+    <div>
+      <dt>Last result</dt>
+      <dd class="mono last">{{ last() ?? '…' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="token-title">
+  <h3 id="token-title" class="block-title">Reading a token</h3>
+  <pre class="code mono">
+export const CACHE = new HttpContextToken&lt;boolean&gt;(() =&gt; false);</pre>
+  <app-case-list [cases]="cases" />
+</section>

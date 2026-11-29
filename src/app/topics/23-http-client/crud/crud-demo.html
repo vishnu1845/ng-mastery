@@ -1,0 +1,62 @@
+<section class="panel block" aria-labelledby="crud-title">
+  <h3 id="crud-title" class="block-title">Five methods, one users API</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="busy()" (click)="load()">GET all</button>
+    <button type="button" [disabled]="busy() || !users().length" (click)="add()">
+      POST a user
+    </button>
+    <button type="button" [disabled]="busy() || !users().length" (click)="patch()">
+      PATCH user 1
+    </button>
+    <button type="button" [disabled]="busy() || !users().length" (click)="put()">PUT user 1</button>
+    <button type="button" [disabled]="busy() || !users().length" (click)="remove()">
+      DELETE the last
+    </button>
+  </div>
+
+  @if (users().length) {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">id</th>
+            <th scope="col">name</th>
+            <th scope="col">email</th>
+            <th scope="col">role</th>
+            <th scope="col">city</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.id) {
+            <tr [attr.data-id]="user.id">
+              <td class="mono">{{ user.id }}</td>
+              <td>{{ user.name }}</td>
+              <td class="mono email">{{ user.email ?? '—' }}</td>
+              <td class="role">{{ user.role ?? '—' }}</td>
+              <td class="city">{{ user.city }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="muted note">Start with GET.</p>
+  }
+
+  <ol class="log mono" reversed aria-label="Requests and responses, newest first">
+    @for (line of log(); track $index) {
+      <li>
+        <span class="request">{{ line.request }}</span>
+        <span class="status" [class.is-error]="line.status >= 400">→ {{ line.status }}</span>
+        <span class="body">{{ line.body }}</span>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="typed-title">
+  <h3 id="typed-title" class="block-title">
+    The type is a promise, and nothing is sent until subscribe
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

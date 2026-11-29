@@ -1,0 +1,13 @@
+<div class="cols">
+  <section class="panel block real" aria-labelledby="real-title">
+    <h3 id="real-title" class="block-title">The real UsersApi</h3>
+    <pre class="code mono">inject(UsersApi)   // GET api/users</pre>
+    <app-user-list />
+  </section>
+  <section class="panel block fake" aria-labelledby="fake-title">
+    <h3 id="fake-title" class="block-title">The same component, a fake service</h3>
+    <pre class="code mono">
+providers: [&#123; provide: UsersApi, useClass: FakeUsersApi &#125;]</pre>
+    <app-fake-users />
+  </section>
+</div>
