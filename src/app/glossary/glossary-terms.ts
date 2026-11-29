@@ -160,6 +160,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-basics/cold-vs-hot'],
   },
   {
+    slug: 'combine-latest',
+    term: 'combineLatest',
+    short:
+      'An RxJS function that emits the latest value of every source whenever any of them emits, once each has emitted at least once.',
+    body: 'Used for live combinations like filters plus a search term. A source that never emits blocks it, so form `valueChanges` usually get `startWith`. Compare [[fork-join|forkJoin]], which emits once at the end.',
+    related: ['fork-join', 'observable', 'operator'],
+    lessons: ['/rxjs-combination/combine-latest', '/rxjs-combination/compared'],
+  },
+  {
     slug: 'component',
     term: 'Component',
     short:
@@ -422,6 +431,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'const double = (n: number) => n * 2; // stored in a variable\n[1, 2, 3].map(double); // passed as an argument',
     },
     related: ['computed', 'lazy-loading'],
+  },
+  {
+    slug: 'fork-join',
+    term: 'forkJoin',
+    short:
+      'An RxJS function that runs several Observables in parallel and emits once, with the last value of each, when all of them complete. Like `Promise.all`.',
+    body: 'The usual way to load independent HTTP calls together. One error fails it and cancels the rest, and a source that never completes makes it wait forever. Compare [[combine-latest|combineLatest]].',
+    example: {
+      lang: 'angular-ts',
+      code: 'forkJoin({ user: this.api.getUser(id), orders: this.api.getOrders(id) })\n  .subscribe(({ user, orders }) => this.show(user, orders));',
+    },
+    related: ['combine-latest', 'observable', 'promise'],
+    lessons: ['/rxjs-combination/fork-join', '/rxjs-combination/compared'],
   },
   {
     slug: 'framework',
@@ -774,7 +796,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-ts',
       code: 'const names$ = users$.pipe(\n  filter((users) => users.length > 0),\n  map((users) => users.map((user) => user.name)),\n);',
     },
-    related: ['observable', 'rxjs', 'marble-diagram'],
+    related: ['observable', 'rxjs', 'marble-diagram', 'fork-join', 'combine-latest'],
     lessons: [
       '/rxjs-basics/pipe',
       '/rxjs-basic-operators/map-filter',

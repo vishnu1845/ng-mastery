@@ -1,0 +1,38 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">Only clicks trigger it; prices are just read</h3>
+  <app-marble-player [lanes]="lanes" [span]="2700" />
+</section>
+
+<section class="panel block" aria-labelledby="buy-title">
+  <h3 id="buy-title" class="block-title">Buy at the current price</h3>
+  <pre class="code mono">
+buys$.pipe(withLatestFrom(price$))
+     .subscribe(([, price]) =&gt; this.placeOrder(price));</pre>
+  <div class="ticker">
+    <p class="mono live-price">
+      price:
+      <strong>{{ price() === null ? 'waiting for the first tick…' : '₹' + price() }}</strong>
+    </p>
+    <button type="button" class="btn-primary" (click)="buy()">Buy</button>
+  </div>
+  <p class="facts mono counts">
+    <span>
+      clicks:
+      <strong class="clicks">{{ clicks() }}</strong>
+    </span>
+    <span>
+      orders:
+      <strong class="order-count">{{ orders().length }}</strong>
+    </span>
+    @if (clicks() > orders().length) {
+      <span class="muted">(clicks before the first price are dropped)</span>
+    }
+  </p>
+  @if (orders().length) {
+    <ol class="orders mono" aria-label="Latest orders">
+      @for (order of orders(); track $index) {
+        <li>{{ order.at }}: bought at ₹{{ order.price }}</li>
+      }
+    </ol>
+  }
+</section>

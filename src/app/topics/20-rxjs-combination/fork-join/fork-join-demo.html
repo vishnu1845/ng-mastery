@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">One answer, when every request is done</h3>
+  <app-marble-player [lanes]="lanes" [span]="1200" />
+</section>
+
+<section class="panel block" aria-labelledby="dashboard-title">
+  <h3 id="dashboard-title" class="block-title">Loading a dashboard: one by one, or all at once</h3>
+  <pre class="code mono">
+concat(user$, orders$, settings$)     // 400 + 900 + 600 ms, one after another
+forkJoin([user$, orders$, settings$]) // all three at once: as long as the slowest</pre>
+  <div class="actions">
+    <button type="button" [disabled]="loading()" (click)="loadDashboard()">
+      Load the dashboard both ways
+    </button>
+  </div>
+  @let time = timings();
+  <dl class="timings">
+    <div>
+      <dt>One by one (concat)</dt>
+      <dd class="mono one-by-one">{{ time.oneByOne === null ? '…' : time.oneByOne + ' ms' }}</dd>
+    </div>
+    <div>
+      <dt>All at once (forkJoin)</dt>
+      <dd class="mono together">{{ time.together === null ? '…' : time.together + ' ms' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="cases-title">
+  <h3 id="cases-title" class="block-title">Objects, errors, empty and endless sources</h3>
+  <app-case-list [cases]="cases" />
+</section>

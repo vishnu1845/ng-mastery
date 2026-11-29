@@ -1,9 +1,9 @@
 import { Component, input, signal } from '@angular/core';
 
-/** One line of code to run. `run` returns what happened, or throws. */
+/** One line of code to run. `run` returns what happened (now or later), or throws. */
 export interface Case {
   code: string;
-  run: () => string;
+  run: () => string | Promise<string>;
 }
 
 interface Result {
@@ -20,9 +20,13 @@ interface Result {
         <li class="case">
           <button type="button" class="mono run" (click)="run(index)">{{ item.code }}</button>
           @if (results()[index]; as result) {
-            <span class="mono result" [class.is-error]="!result.ok" role="status">
-              {{ result.ok ? '→ ' : '✗ ' }}{{ result.text }}
-            </span>
+            @if (result === 'waiting') {
+              <span class="mono muted result-waiting">waiting…</span>
+            } @else {
+              <span class="mono result" [class.is-error]="!result.ok" role="status">
+                {{ result.ok ? '→ ' : '✗ ' }}{{ result.text }}
+              </span>
+            }
           }
         </li>
       }
@@ -51,6 +55,10 @@ interface Result {
       overflow-wrap: anywhere;
     }
 
+    .result-waiting {
+      font-size: var(--fs-xs);
+    }
+
     .result {
       color: var(--success);
       font-size: var(--fs-xs);
@@ -64,12 +72,13 @@ interface Result {
 })
 export class CaseList {
   readonly cases = input.required<Case[]>();
-  protected readonly results = signal<Record<number, Result>>({});
+  protected readonly results = signal<Record<number, Result | 'waiting'>>({});
 
-  protected run(index: number): void {
+  protected async run(index: number): Promise<void> {
+    this.results.update((results) => ({ ...results, [index]: 'waiting' }));
     let result: Result;
     try {
-      result = { ok: true, text: this.cases()[index].run() };
+      result = { ok: true, text: await this.cases()[index].run() };
     } catch (error) {
       result = { ok: false, text: `throws ${(error as Error).name}: ${(error as Error).message}` };
     }

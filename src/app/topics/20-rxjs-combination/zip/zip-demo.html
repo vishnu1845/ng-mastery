@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">Pairs by position: 1st with 1st, 2nd with 2nd</h3>
+  <app-marble-player [lanes]="lanes" [span]="2400" />
+</section>
+
+<section class="panel block" aria-labelledby="spaced-title">
+  <h3 id="spaced-title" class="block-title">A use: spacing values out</h3>
+  <app-marble-player [lanes]="spacedLanes" [span]="1800" />
+</section>
+
+<section class="panel block" aria-labelledby="cases-title">
+  <h3 id="cases-title" class="block-title">The shorter one decides when it ends</h3>
+  <app-case-list [cases]="cases" />
+</section>

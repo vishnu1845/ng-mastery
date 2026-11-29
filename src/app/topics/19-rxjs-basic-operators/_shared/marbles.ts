@@ -45,6 +45,7 @@ export function marbleText(value: unknown): string {
 /**
  * DEMO ONLY: subscribes to every lane at the same moment and writes down
  * each value, the end, or the error, with its time.
+ * With the 'steps' clock, `at` is a step number instead: call `step()` before each action.
  */
 export class MarbleRun {
   readonly lanes = signal<Lane[]>([]);
@@ -55,10 +56,19 @@ export class MarbleRun {
   private subscriptions = new Subscription();
   private started = 0;
   private open = 0;
+  private steps = 0;
+
+  constructor(readonly clock: 'ms' | 'steps' = 'ms') {}
+
+  /** Steps clock only: the next values land one step further right. */
+  step(): void {
+    this.steps++;
+  }
 
   play(specs: LaneSpec[]): void {
     this.stop();
     this.started = performance.now();
+    this.steps = 0;
     this.runId.update((id) => id + 1);
     this.lanes.set(specs.map((spec) => ({ code: spec.code, input: !!spec.input, marbles: [] })));
     this.running.set(true);
@@ -90,7 +100,7 @@ export class MarbleRun {
   }
 
   private add(index: number, kind: Marble['kind'], value: string): void {
-    const at = Math.round(performance.now() - this.started);
+    const at = this.clock === 'steps' ? this.steps : Math.round(performance.now() - this.started);
     this.lanes.update((lanes) =>
       lanes.map((lane, i) =>
         i === index ? { ...lane, marbles: [...lane.marbles, { kind, value, at }] } : lane,
@@ -136,14 +146,14 @@ const MIN_GAP = 3.2;
           </div>
         </div>
       }
-      @if (run().running()) {
+      @if (run().running() && run().clock === 'ms') {
         @for (id of [run().runId()]; track id) {
           <span class="playhead" [style.animation-duration.ms]="span()"></span>
         }
       }
       <div class="axis mono" aria-hidden="true">
         <span>0</span>
-        <span>{{ span() }} ms</span>
+        <span>{{ span() }} {{ run().clock === 'ms' ? 'ms' : 'steps' }}</span>
       </div>
     </div>
   `,
@@ -276,7 +286,7 @@ const MIN_GAP = 3.2;
 })
 export class MarbleDiagram {
   readonly run = input.required<MarbleRun>();
-  /** How many ms the line stands for. */
+  /** How many ms (or steps) the line stands for. */
   readonly span = input(3000);
   readonly label = input('Marble diagram: each line is one Observable, time runs left to right');
 

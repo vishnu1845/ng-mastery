@@ -14,5 +14,14 @@ export const rxjsCombinationTopic: Topic = {
     'race',
     'compared',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'merge-vs-concat', title: 'merge vs concat' },
+    { slug: 'fork-join', title: 'forkJoin' },
+    { slug: 'combine-latest', title: 'combineLatest' },
+    { slug: 'zip', title: 'zip' },
+    { slug: 'with-latest-from', title: 'withLatestFrom' },
+    { slug: 'race', title: 'race' },
+    { slug: 'compared', title: 'All seven, side by side' },
+  ],
+  content: () => import('./lessons'),
 };

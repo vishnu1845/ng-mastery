@@ -1,0 +1,54 @@
+<section class="panel block" aria-labelledby="marbles-title">
+  <h3 id="marbles-title" class="block-title">The latest of each, whenever either changes</h3>
+  <app-marble-player [lanes]="lanes" [span]="2400" />
+</section>
+
+<section class="panel block" aria-labelledby="filter-title">
+  <h3 id="filter-title" class="block-title">Three filters, one list</h3>
+  <pre class="code mono">
+combineLatest(&#123; category: category$, sort: sort$, search: search$ &#125;).pipe(
+  map((&#123; category, sort, search &#125;) =&gt; filterAndSort(products, category, sort, search)),
+)</pre>
+  <div class="filters">
+    <label class="field">
+      <span>Category</span>
+      <select [formControl]="category">
+        <option value="All">All</option>
+        <option value="Books">Books</option>
+        <option value="Electronics">Electronics</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Price</span>
+      <select [formControl]="sort">
+        <option value="low">Low to high</option>
+        <option value="high">High to low</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Search</span>
+      <input type="search" autocomplete="off" [formControl]="search" />
+    </label>
+  </div>
+  @let view = view$ | async;
+  <ul class="products" aria-label="Products">
+    @for (product of view?.products; track product.name) {
+      <li>
+        <span>{{ product.name }}</span>
+        <span class="mono price">₹{{ product.price }}</span>
+      </li>
+    } @empty {
+      <li class="muted">No products match.</li>
+    }
+  </ul>
+  <p class="facts mono">
+    combineLatest emitted
+    <strong class="emissions">{{ view?.emissions }}</strong>
+    times
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="cases-title">
+  <h3 id="cases-title" class="block-title">A source that never emits, and the glitch</h3>
+  <app-case-list [cases]="cases" />
+</section>

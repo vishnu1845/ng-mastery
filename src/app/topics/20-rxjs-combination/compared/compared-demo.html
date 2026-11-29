@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="lab-title">
+  <h3 id="lab-title" class="block-title">Two sources you control, seven operators</h3>
+  <p class="muted note">
+    Every button is one step on the timeline. The example plays: a, b, a, a, b, complete a, b,
+    complete b.
+  </p>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="playing()" (click)="playExample()">
+      Play the example
+    </button>
+    <button type="button" class="mono" [disabled]="playing() || aDone()" (click)="act('a')">
+      a$.next('a{{ nextA() }}')
+    </button>
+    <button type="button" class="mono" [disabled]="playing() || bDone()" (click)="act('b')">
+      b$.next('b{{ nextB() }}')
+    </button>
+    <button type="button" class="mono" [disabled]="playing() || aDone()" (click)="act('completeA')">
+      a$.complete()
+    </button>
+    <button type="button" class="mono" [disabled]="playing() || bDone()" (click)="act('completeB')">
+      b$.complete()
+    </button>
+    <button type="button" [disabled]="playing()" (click)="reset()">Reset</button>
+  </div>
+  <app-marble-diagram [run]="run" [span]="steps() < 8 ? 9 : steps() + 1" />
+</section>
