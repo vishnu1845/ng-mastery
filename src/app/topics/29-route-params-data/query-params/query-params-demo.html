@@ -1,0 +1,40 @@
+<section class="panel block" aria-labelledby="query-title">
+  <h3 id="query-title" class="block-title">Filters in the URL, after the ?</h3>
+  <pre class="code mono">
+&lt;a routerLink="." [queryParams]="&#123; category: 'audio' &#125;"&gt;
+&lt;a routerLink="." [queryParams]="&#123; page: 2 &#125;" queryParamsHandling="merge"&gt;
+&lt;a routerLink="." [queryParams]="&#123; page: 2 &#125;"&gt;              // replaces all
+&lt;a routerLink="." [queryParams]="&#123; category: null &#125;" queryParamsHandling="merge"&gt;
+&lt;a routerLink="." fragment="reviews" queryParamsHandling="preserve"&gt;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink="." [queryParams]="{ category: 'audio' }">category=audio</a></li>
+        <li><a routerLink="." [queryParams]="{ category: 'laptops' }">category=laptops</a></li>
+        <li>
+          <a routerLink="." [queryParams]="{ page: 2 }" queryParamsHandling="merge">
+            page 2 (merge)
+          </a>
+        </li>
+        <li><a routerLink="." [queryParams]="{ page: 2 }">page 2 (replace)</a></li>
+        <li>
+          <a routerLink="." [queryParams]="{ category: null }" queryParamsHandling="merge">
+            remove category
+          </a>
+        </li>
+        <li>
+          <a routerLink="." fragment="reviews" queryParamsHandling="preserve">
+            #reviews (preserve)
+          </a>
+        </li>
+        <li><a routerLink=".">no query</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+</section>
+
+<section class="panel block" aria-labelledby="values-title">
+  <h3 id="values-title" class="block-title">Query param values, in a test app</h3>
+  <app-case-list [cases]="cases" />
+</section>

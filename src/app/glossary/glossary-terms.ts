@@ -31,6 +31,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/resources/cancellation'],
   },
   {
+    slug: 'activated-route',
+    term: 'ActivatedRoute',
+    short:
+      'The service that describes the route a component is on: its params, query params, data and fragment, as a `snapshot` and as Observables.',
+    body: 'The router reuses a component when only the params change, so a value copied from `snapshot` once can go stale. Read params as inputs or through `paramMap`.',
+    related: ['route-param', 'component-input-binding'],
+    lessons: [
+      '/route-params-data/snapshot-vs-observable',
+      '/route-params-data/relative-navigation',
+    ],
+  },
+  {
     slug: 'angular-cli',
     term: 'Angular CLI',
     short:
@@ -205,6 +217,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['decorator', 'metadata', 'template', 'selector', 'standalone-component'],
     lessons: ['/components/anatomy'],
+  },
+  {
+    slug: 'component-input-binding',
+    term: 'withComponentInputBinding()',
+    short:
+      "A router feature that sets a routed component's inputs from path params, query params, route data and resolvers, matched by name.",
+    body: "Inputs with no matching value are set to `undefined` by default, so a default value is lost; use a transform with a fallback or `unmatchedInputBehavior: 'undefinedIfStale'`.",
+    example: { lang: 'angular-ts', code: 'provideRouter(routes, withComponentInputBinding())' },
+    related: ['activated-route', 'route-param', 'input'],
+    lessons: ['/route-params-data/input-binding'],
   },
   {
     slug: 'component-ref',
@@ -1048,6 +1070,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/content-projection/view-queries'],
   },
   {
+    slug: 'query-param',
+    term: 'Query param',
+    short:
+      'An optional `key=value` pair after the `?` in a URL, like `?category=audio&page=2`. Used for filters, sorting, paging and search.',
+    body: 'Query params do not affect route matching. Set them with `[queryParams]` and keep the others with `queryParamsHandling="merge"`. Values are always strings.',
+    example: {
+      lang: 'angular-html',
+      code: '<a routerLink="." [queryParams]="{ page: 2 }" queryParamsHandling="merge">Next</a>',
+    },
+    related: ['route-param', 'router-link'],
+    lessons: ['/route-params-data/query-params', '/route-params-data/url-state'],
+  },
+  {
     slug: 'refresh-token',
     term: 'Refresh token',
     short:
@@ -1116,6 +1151,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['router-outlet', 'router-link', 'wildcard-route', 'spa'],
     lessons: ['/routing-basics/outlet-and-links', '/routing-basics/child-routes'],
+  },
+  {
+    slug: 'route-param',
+    term: 'Route param (path param)',
+    short:
+      'A variable part of a route path, written with a colon: `users/:id` matches `/users/2` and gives the page `id` as the string "2".',
+    body: 'Read it as an `input()` with `withComponentInputBinding()`, or from `ActivatedRoute.paramMap`. It is always a string, and it is required: `/users` does not match `users/:id`.',
+    example: { lang: 'angular-ts', code: "{ path: 'users/:id', component: UserCard }" },
+    related: ['route', 'query-param', 'activated-route'],
+    lessons: ['/route-params-data/path-params'],
   },
   {
     slug: 'router-link',

@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="snapshot-title">
+  <h3 id="snapshot-title" class="block-title">users/1 → users/2: same component, new id</h3>
+  <pre class="code mono">
+private readonly route = inject(ActivatedRoute);
+
+copied = this.route.snapshot.paramMap.get('id');                    // once
+id$ = this.route.paramMap.pipe(map((params) =&gt; params.get('id')));  // every change
+readonly id = input&lt;string&gt;();                                      // every change</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        @for (id of ids; track id) {
+          <li>
+            <a [routerLink]="['users', id]">users/{{ id }}</a>
+          </li>
+        }
+        <li><a routerLink=".">leave</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Open users/1, then users/2 and users/3. The component is reused, so its constructor runs once.
+  </p>
+</section>

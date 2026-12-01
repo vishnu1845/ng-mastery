@@ -1,0 +1,41 @@
+<div class="filters">
+  <div class="field">
+    <label for="product-q">Search</label>
+    <input id="product-q" type="search" [value]="q()" (input)="search($any($event.target).value)" />
+  </div>
+  <div class="field">
+    <label for="product-category">Category</label>
+    <select id="product-category" [value]="category()" (change)="filter($any($event.target).value)">
+      <option value="">All</option>
+      @for (name of categories; track name) {
+        <option [value]="name">{{ name }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<ul class="results">
+  @for (product of products.value(); track product.id) {
+    <li>
+      {{ product.name }}
+      <span class="muted">· {{ product.category }}</span>
+    </li>
+  } @empty {
+    <li class="muted">{{ products.isLoading() ? 'Loading…' : 'No products match.' }}</li>
+  }
+</ul>
+
+<div class="pager">
+  <button type="button" class="btn-ghost" [disabled]="page() <= 1" (click)="goToPage(page() - 1)">
+    Previous
+  </button>
+  <span class="mono page-info">page {{ page() }} of {{ pages() }} · {{ total() }} products</span>
+  <button
+    type="button"
+    class="btn-ghost"
+    [disabled]="page() >= pages()"
+    (click)="goToPage(page() + 1)"
+  >
+    Next
+  </button>
+</div>

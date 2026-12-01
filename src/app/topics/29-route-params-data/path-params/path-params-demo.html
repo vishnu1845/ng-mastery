@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="params-title">
+  <h3 id="params-title" class="block-title">One route, many users</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: 'users/:id', component: UserCard &#125;,
+  &#123; path: 'users/:id/posts/:postId', component: UserPost &#125;,
+];
+
+// UserCard
+readonly id = input.required&lt;string&gt;();   // withComponentInputBinding()
+user = httpResource&lt;User&gt;(() =&gt; `api/users/$&#123;this.id()&#125;`);</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        @for (id of ids; track id) {
+          <li>
+            <a [routerLink]="['users', id]">users/{{ id }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+</section>
+
+<section class="panel block" aria-labelledby="url-title">
+  <h3 id="url-title" class="block-title">What the router reads from a URL</h3>
+  <app-case-list [cases]="cases" />
+</section>

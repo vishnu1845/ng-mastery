@@ -1,0 +1,34 @@
+<section class="panel block" aria-labelledby="binding-title">
+  <h3 id="binding-title" class="block-title">The router fills the page's inputs</h3>
+  <pre class="code mono">
+provideRouter(routes, withComponentInputBinding())
+
+&#123; path: 'products/:id', component: ProductView, data: &#123; heading: 'Product details' &#125; &#125;
+
+// ProductView
+readonly id = input(0, &#123; transform: numberAttribute &#125;);  // :id
+readonly tab = input('details');                         // ?tab=
+readonly heading = input&lt;string&gt;();                     // data
+readonly color = input('blue');                          // not in the route</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink="products/2">products/2</a></li>
+        <li>
+          <a routerLink="products/2" [queryParams]="{ tab: 'reviews' }">products/2?tab=reviews</a>
+        </li>
+        <li><a routerLink="products/3">products/3</a></li>
+        <li><a routerLink="products/abc">products/abc</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Watch "color": its default is "blue", but the router still sets it, because it sets every input.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="rules-title">
+  <h3 id="rules-title" class="block-title">The rules, in test apps</h3>
+  <app-case-list [cases]="cases" />
+</section>

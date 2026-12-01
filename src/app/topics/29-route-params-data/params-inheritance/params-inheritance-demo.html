@@ -1,0 +1,31 @@
+<section class="panel block" aria-labelledby="inherit-title">
+  <h3 id="inherit-title" class="block-title">A child route reads its parent's :id</h3>
+  <pre class="code mono">
+&#123; path: 'users/:id', component: UserShell, children: [
+  &#123; path: 'profile', component: ProfileTab &#125;,   // no :id in its own path
+  &#123; path: 'posts', component: PostsTab &#125;,
+] &#125;
+
+// ProfileTab
+readonly id = input&lt;string&gt;();</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink="users/2/profile">users/2/profile</a></li>
+        <li><a routerLink="users/5/profile">users/5/profile</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    This lesson's own route inherited data keys:
+    <strong class="lesson-data">{{ lessonData }}</strong>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="strategy-title">
+  <h3 id="strategy-title" class="block-title">
+    'always' (v22) vs 'emptyOnly' (before), in test apps
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

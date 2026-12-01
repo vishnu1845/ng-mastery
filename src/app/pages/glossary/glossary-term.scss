@@ -8,6 +8,11 @@
 .term {
   display: grid;
   gap: var(--space-5);
+
+  // long API names ("withComponentInputBinding()") must wrap on a phone
+  h1 {
+    overflow-wrap: anywhere;
+  }
 }
 
 .short {

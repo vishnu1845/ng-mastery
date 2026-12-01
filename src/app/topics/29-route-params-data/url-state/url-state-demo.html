@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="state-title">
+  <h3 id="state-title" class="block-title">A search page that keeps its state in the URL</h3>
+  <app-mini-browser>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    navigations
+    <strong class="navigations">{{ navigations() }}</strong>
+    · history entries added
+    <strong class="history-added">{{ added() }}</strong>
+  </p>
+  <p class="muted note">
+    Type "phone", pick a category, go to page 2. Then reload, copy the URL, or press Back.
+  </p>
+</section>

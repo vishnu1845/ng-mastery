@@ -1,5 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+/** [{ id: '1' }, { id: '2' }] */
+const ids = (...values: string[]) => values.map((id) => ({ id }));
+
 export const serverRoutes: ServerRoute[] = [
   {
     path: 'glossary/:slug',
@@ -26,16 +29,29 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   // ROUTING DEMOS: the params their links use
-  ...[
-    ['routing-basics/active-links/products/:id', ['2']],
-    ['routing-basics/navigate/products/:id', ['2']],
-    ['routing-basics/redirects-404/sale/:id', ['42']],
-    ['routing-basics/child-routes/products/:id', ['1', '2', '3']],
-    ['routing-basics/route-title/message/:id', ['7']],
-  ].map(([path, ids]): ServerRoute => ({
-    path: path as string,
+  ...(
+    [
+      ['routing-basics/active-links/products/:id', [{ id: '2' }]],
+      ['routing-basics/navigate/products/:id', [{ id: '2' }]],
+      ['routing-basics/redirects-404/sale/:id', [{ id: '42' }]],
+      ['routing-basics/child-routes/products/:id', ids('1', '2', '3')],
+      ['routing-basics/route-title/message/:id', [{ id: '7' }]],
+      ['route-params-data/path-params/users/:id', ids('1', '2', '3', 'abc')],
+      ['route-params-data/path-params/users/:id/posts/:postId', [{ id: '3', postId: '1' }]],
+      ['route-params-data/snapshot-vs-observable/users/:id', ids('1', '2', '3')],
+      ['route-params-data/input-binding/products/:id', ids('2', '3', 'abc')],
+      ['route-params-data/route-data-state/orders/:id', [{ id: '7' }]],
+      ['route-params-data/relative-navigation/users/:id', ids('2', '3')],
+      ['route-params-data/relative-navigation/users/:id/profile', ids('2', '3')],
+      ['route-params-data/relative-navigation/users/:id/posts', ids('2', '3')],
+      ['route-params-data/params-inheritance/users/:id', ids('2', '5')],
+      ['route-params-data/params-inheritance/users/:id/profile', ids('2', '5')],
+      ['route-params-data/params-inheritance/users/:id/posts', ids('2', '5')],
+    ] satisfies [string, Record<string, string>[]][]
+  ).map(([path, params]): ServerRoute => ({
+    path,
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () => (ids as string[]).map((id) => ({ id })),
+    getPrerenderParams: async () => params,
   })),
   // Its guard always says no, so there is no page to prerender
   { path: 'routing-basics/router-events/blocked', renderMode: RenderMode.Client },

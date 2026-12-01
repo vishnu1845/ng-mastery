@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="data-title">
+  <h3 id="data-title" class="block-title">Route data and navigation state</h3>
+  <pre class="code mono">
+&#123; path: 'orders', data: &#123; breadcrumb: 'Orders' &#125;, children: [
+  &#123; path: ':id', component: OrderPage, data: &#123; breadcrumb: 'Order' &#125; &#125;,
+] &#125;
+
+// checkout
+router.navigate(['orders', 7], &#123; state: &#123; from: 'checkout', total: 499 &#125; &#125;);
+
+// OrderPage constructor
+state = inject(Router).currentNavigation()?.extras.state;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Shop</a></li>
+        <li><a routerLink="orders/7">orders/7 (a link)</a></li>
+        <li>
+          <button type="button" class="btn-ghost place-order" (click)="placeOrder()">
+            Place order (navigate with state)
+          </button>
+        </li>
+      </ul>
+    </nav>
+    <app-breadcrumbs />
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">Place the order, then reload the page. Then open orders/7 with the link.</p>
+</section>

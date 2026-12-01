@@ -1,0 +1,21 @@
+<section class="panel block" aria-labelledby="relative-title">
+  <h3 id="relative-title" class="block-title">From users/2/posts, where does each call land?</h3>
+  <pre class="code mono">
+&#123; path: 'users/:id', component: UserShell, children: [
+  &#123; path: 'profile', component: ProfileTab &#125;,
+  &#123; path: 'posts', component: PostsTab &#125;,      // the buttons live here
+] &#125;,
+&#123; path: '**', component: NoSuchPage &#125;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink="users/2/posts">users/2/posts</a></li>
+        <li><a routerLink="users/2">users/2 (declared here, relative to this lesson)</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Open users/2/posts, click a call, look at the address bar, then come back with the first link.
+  </p>
+</section>
