@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="snap-title">
+  <h3 id="snap-title" class="block-title">One source, two resources made from its snapshots</h3>
+  <div class="segmented" role="radiogroup" aria-label="Person id">
+    @for (value of [1, 2, 3, 4]; track value) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="id() === value"
+        (click)="id.set(value)"
+      >
+        {{ value }}
+      </button>
+    }
+  </div>
+  <p class="facts mono snapshot">person.snapshot(): {{ snapshotText() }}</p>
+
+  <div class="cols">
+    <div class="side source">
+      <pre class="code mono">person = resource(&#123; … &#125;)</pre>
+      <app-resource-panel [resource]="person" />
+    </div>
+    <div class="side greeting">
+      <pre class="code mono">
+resourceFromSnapshots(computed(() =&gt; &#123;
+  const snap = person.snapshot();
+  if (snap.status === 'error') return snap;
+  return &#123; ...snap, value: `Hello, $&#123;snap.value?.name&#125;!` &#125;;
+&#125;))</pre>
+      <app-resource-panel [resource]="greeting" />
+    </div>
+    <div class="side steady">
+      <pre class="code mono">
+// keeps the previous value while loading
+resourceFromSnapshots(linkedSignal(&#123;
+  source: person.snapshot,
+  computation: (snap, previous) =&gt; …,
+&#125;))</pre>
+      <app-resource-panel [resource]="steady" />
+    </div>
+  </div>
+</section>

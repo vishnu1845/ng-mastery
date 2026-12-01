@@ -1,0 +1,65 @@
+<section class="panel block" aria-labelledby="cancel-title">
+  <h3 id="cancel-title" class="block-title">
+    Pick 1, 2 and 3 within 200 ms (each load takes 600 ms)
+  </h3>
+  <div class="cols three">
+    <div class="side polite">
+      <pre class="code mono">
+loader: (&#123; params, abortSignal &#125;) =&gt;
+  fetchPerson(params, abortSignal)</pre>
+      <button type="button" class="btn-primary" (click)="clickThree(withSignalId)">
+        Pick 1, 2, 3
+      </button>
+      <p class="facts mono">
+        started
+        <strong class="started">{{ withSignal().started }}</strong>
+        · aborted
+        <strong class="aborted">{{ withSignal().aborted }}</strong>
+        · finished
+        <strong class="finished">{{ withSignal().finished }}</strong>
+      </p>
+      <p class="facts mono">
+        value:
+        <strong class="value">{{ polite.value()?.name ?? '…' }}</strong>
+      </p>
+    </div>
+
+    <div class="side stubborn">
+      <pre class="code mono">
+loader: (&#123; params &#125;) =&gt;
+  fetchPerson(params)   // signal ignored</pre>
+      <button type="button" class="btn-primary" (click)="clickThree(ignoreId)">Pick 1, 2, 3</button>
+      <p class="facts mono">
+        started
+        <strong class="started">{{ ignoring().started }}</strong>
+        · aborted
+        <strong class="aborted">{{ ignoring().aborted }}</strong>
+        · finished
+        <strong class="finished">{{ ignoring().finished }}</strong>
+      </p>
+      <p class="facts mono">
+        value:
+        <strong class="value">{{ stubborn.value()?.name ?? '…' }}</strong>
+      </p>
+    </div>
+
+    <div class="side http">
+      <pre class="code mono">
+httpResource&lt;User&gt;(() =&gt;
+  `api/users/$&#123;id()&#125;`)</pre>
+      <button type="button" class="btn-primary" (click)="clickThree(httpId)">Pick 1, 2, 3</button>
+      <p class="facts mono">
+        requests
+        <strong class="started">{{ http().started }}</strong>
+        · cancelled
+        <strong class="aborted">{{ http().aborted }}</strong>
+        · answered
+        <strong class="finished">{{ http().finished }}</strong>
+      </p>
+      <p class="facts mono">
+        value:
+        <strong class="value">{{ user.value()?.name ?? '…' }}</strong>
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<section class="panel block" aria-labelledby="page-title">
+  <h3 id="page-title" class="block-title">A details page built from resources</h3>
+  <div class="layout">
+    <nav class="list" aria-label="People">
+      @if (users.isLoading()) {
+        <p class="muted">Loading people…</p>
+      }
+      @for (person of users.value(); track person.id) {
+        <button
+          type="button"
+          [attr.aria-pressed]="selectedId() === person.id"
+          (click)="selectedId.set(person.id)"
+        >
+          {{ person.name }}
+        </button>
+      }
+      <button type="button" [attr.aria-pressed]="selectedId() === 99" (click)="selectedId.set(99)">
+        A deleted person
+      </button>
+    </nav>
+
+    <article class="details" aria-live="polite">
+      @switch (user.status()) {
+        @case ('idle') {
+          <p class="muted empty">Pick someone on the left.</p>
+        }
+        @case ('loading') {
+          <div class="skeleton" aria-label="Loading"></div>
+        }
+        @case ('error') {
+          <p class="error">Could not load this person.</p>
+          <button type="button" (click)="user.reload()">Try again</button>
+        }
+        @default {
+          @if (user.hasValue()) {
+            <h4 class="name">{{ user.value().name }}</h4>
+            <p class="muted">{{ user.value().email }} · {{ user.value().city }}</p>
+          }
+        }
+      }
+
+      <h5>
+        Posts
+        <span class="mono muted posts-status">{{ posts.status() }}</span>
+      </h5>
+      @if (posts.isLoading()) {
+        <p class="muted">Loading posts…</p>
+      } @else if (posts.error()) {
+        <p class="muted posts-error">No posts: the person could not be loaded.</p>
+      } @else {
+        <ul class="posts">
+          @for (post of posts.value(); track post.id) {
+            <li>{{ post.title }}</li>
+          } @empty {
+            <li class="muted">No posts.</li>
+          }
+        </ul>
+      }
+    </article>
+  </div>
+</section>

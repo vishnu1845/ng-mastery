@@ -18,6 +18,19 @@ export interface GlossaryTerm {
 // THE GLOSSARY: kept in A–Z order by slug
 export const GLOSSARY: GlossaryTerm[] = [
   {
+    slug: 'abort-signal',
+    term: 'AbortSignal',
+    short:
+      'A browser object that tells async work to stop. `fetch()`, timers you wrap, and resource loaders accept one and cancel when it fires.',
+    body: 'An `AbortController` owns the signal and calls `abort()`. A resource gives its loader an `abortSignal` and aborts it when a newer load starts, so pass it on to `fetch()` to really stop the old request.',
+    example: {
+      lang: 'angular-ts',
+      code: 'loader: ({ params, abortSignal }) =>\n  fetch(`/api/people/${params}`, { signal: abortSignal }).then((r) => r.json()),',
+    },
+    related: ['resource', 'promise'],
+    lessons: ['/resources/cancellation'],
+  },
+  {
     slug: 'angular-cli',
     term: 'Angular CLI',
     short:
@@ -543,6 +556,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/http-client/provide-http-client', '/http-client/crud'],
   },
   {
+    slug: 'http-resource',
+    term: 'httpResource',
+    short:
+      'A resource that loads JSON with an HttpClient GET. You return a URL (or request object) built from signals, and it sends a new request when they change.',
+    body: 'Stable since Angular 22. It runs through `HttpClient`, so interceptors apply, and adds `headers()`, `statusCode()` and `progress()`. The generic type checks nothing at runtime; pass `parse` to validate. Use it for reading; save with `HttpClient`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'user = httpResource<User>(() => `api/users/${this.id()}`);',
+    },
+    related: ['resource', 'rx-resource', 'http-client'],
+    lessons: ['/resources/http-resource', '/resources/details-page'],
+  },
+  {
     slug: 'hydration',
     term: 'Hydration',
     short:
@@ -891,6 +917,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'optimistic-update',
+    term: 'Optimistic update',
+    short:
+      'Showing a change on screen before the server confirms it, then undoing it if the save fails.',
+    body: 'The app feels instant. With a resource: `update()` the value, save with `HttpClient`, and call `reload()` in the error handler to bring back the server value.',
+    related: ['resource'],
+    lessons: ['/resources/local-updates'],
+  },
+  {
     slug: 'output',
     term: 'output()',
     short:
@@ -1026,6 +1061,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-subjects/replay-subject', '/rxjs-subjects/late-subscriber-lab'],
   },
   {
+    slug: 'resource',
+    term: 'Resource',
+    short:
+      "Angular's way to load async data into signals: `params` say what to load, a `loader` loads it, and `value()`, `status()`, `error()` and `isLoading()` show the result.",
+    body: 'When the params change it loads again and aborts the old load, so stale answers never win. Params that return `undefined` keep it `idle`. Reading `value()` in the error state throws, so check `error()` or `hasValue()` first.',
+    example: {
+      lang: 'angular-ts',
+      code: 'person = resource({\n  params: () => this.id(),\n  loader: ({ params, abortSignal }) => fetchPerson(params, abortSignal),\n});',
+    },
+    related: ['http-resource', 'rx-resource', 'signal', 'abort-signal'],
+    lessons: ['/resources/resource', '/resources/status-reload', '/resources/vs-subscribe'],
+  },
+  {
     slug: 'retry',
     term: 'retry',
     short:
@@ -1037,6 +1085,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['catch-error', 'cold-observable', 'operator'],
     lessons: ['/rxjs-errors-sharing/retry'],
+  },
+  {
+    slug: 'rx-resource',
+    term: 'rxResource',
+    short:
+      'A resource whose `stream` returns an Observable. Each emission becomes the new value, and a params change unsubscribes the old stream, like `switchMap`.',
+    body: 'From `@angular/core/rxjs-interop`. Use it when you already have services that return Observables.',
+    example: {
+      lang: 'angular-ts',
+      code: 'user = rxResource({\n  params: () => this.id(),\n  stream: ({ params }) => this.api.getUser(params),\n});',
+    },
+    related: ['resource', 'observable', 'switch-map'],
+    lessons: ['/resources/rx-resource'],
   },
   {
     slug: 'rxjs',

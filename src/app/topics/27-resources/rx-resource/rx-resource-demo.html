@@ -1,0 +1,49 @@
+<section class="panel block" aria-labelledby="http-title">
+  <h3 id="http-title" class="block-title">One value: an HTTP call</h3>
+  <pre class="code mono">
+user = rxResource(&#123;
+  params: () =&gt; (userId() === null ? undefined : &#123; id: userId() &#125;),
+  stream: (&#123; params &#125;) =&gt; http.get&lt;User&gt;(`api/users/$&#123;params.id&#125;`),
+&#125;);</pre>
+  <div class="segmented" role="radiogroup" aria-label="User id">
+    @for (value of [1, 2, 3, 99]; track value) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="userId() === value"
+        (click)="userId.set(value)"
+      >
+        {{ value }}
+      </button>
+    }
+  </div>
+  <app-resource-panel class="user-panel" [resource]="user" />
+</section>
+
+<section class="panel block" aria-labelledby="stream-title">
+  <h3 id="stream-title" class="block-title">Many values: each emission updates value()</h3>
+  <pre class="code mono">
+price = rxResource(&#123;
+  params: () =&gt; symbol(),   // undefined until you pick one: idle
+  stream: (&#123; params &#125;) =&gt; interval(400).pipe(take(5), map(…)),
+&#125;);</pre>
+  <div class="segmented" role="radiogroup" aria-label="Symbol">
+    @for (value of ['INFY', 'TCS']; track value) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="symbol() === value"
+        (click)="symbol.set(value)"
+      >
+        {{ value }}
+      </button>
+    }
+  </div>
+  <app-resource-panel class="price-panel" [resource]="price" />
+  <p class="facts mono">
+    emissions:
+    <strong class="emissions">{{ emissions() }}</strong>
+    · streams ended:
+    <strong class="stopped">{{ stopped() }}</strong>
+  </p>
+</section>

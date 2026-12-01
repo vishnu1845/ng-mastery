@@ -1,0 +1,23 @@
+<section class="panel block" aria-labelledby="status-title">
+  <h3 id="status-title" class="block-title">Six statuses, one resource</h3>
+  <pre class="code mono">
+person = resource(&#123;
+  params: () =&gt; id(),   // undefined = idle
+  loader: (&#123; params, abortSignal &#125;) =&gt; fetchPerson(params, abortSignal),
+&#125;);</pre>
+  <div class="actions">
+    <button type="button" (click)="id.set(1)">Load person 1</button>
+    <button type="button" (click)="id.set(2)">Load person 2</button>
+    <button type="button" (click)="id.set(4)">Load person 4 (missing)</button>
+    <button type="button" (click)="reload()">reload()</button>
+    <button type="button" (click)="setLocally()">set(…) locally</button>
+    <button type="button" (click)="id.set(undefined)">Clear (undefined)</button>
+  </div>
+  <app-resource-panel [resource]="person" />
+  <p class="facts mono reload-result">{{ lastReload() ?? 'reload() not called yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="value-title">
+  <h3 id="value-title" class="block-title">What value() shows during the next load</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -1,0 +1,23 @@
+<section class="panel block" aria-labelledby="optimistic-title">
+  <h3 id="optimistic-title" class="block-title">An optimistic rename</h3>
+  <pre class="code mono">
+profile.update((user) =&gt; (&#123; ...user, name &#125;));   // the screen changes now
+http.patch(url, &#123; name &#125;).subscribe(&#123;
+  error: () =&gt; profile.reload(),                  // the save failed: back to the server's value
+&#125;);</pre>
+  <div class="actions">
+    @if (!loaded()) {
+      <button type="button" class="btn-primary" (click)="loaded.set(true)">Load the profile</button>
+    } @else {
+      <button type="button" (click)="rename(false)">Rename and save</button>
+      <button type="button" (click)="rename(true)">Rename, the save fails</button>
+    }
+  </div>
+  <app-resource-panel [resource]="profile" />
+  <p class="facts mono save-result">{{ saveResult() ?? 'not saved yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="set-title">
+  <h3 id="set-title" class="block-title">set() and a running load</h3>
+  <app-case-list [cases]="cases" />
+</section>

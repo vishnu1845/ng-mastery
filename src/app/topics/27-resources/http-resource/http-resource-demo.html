@@ -1,0 +1,53 @@
+<section class="panel block" aria-labelledby="url-title">
+  <h3 id="url-title" class="block-title">A URL built from a signal</h3>
+  <pre class="code mono">
+user = httpResource&lt;User&gt;(() =&gt;
+  userId() === null ? undefined : `api/users/$&#123;userId()&#125;`,
+);</pre>
+  <div class="segmented" role="radiogroup" aria-label="User id">
+    @for (value of [1, 2, 99]; track value) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="userId() === value"
+        (click)="userId.set(value)"
+      >
+        {{ value }}
+      </button>
+    }
+  </div>
+  <app-resource-panel class="user-panel" [resource]="user" />
+  <p class="facts mono">
+    statusCode():
+    <strong class="status-code">{{ user.statusCode() ?? 'undefined' }}</strong>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="page-title">
+  <h3 id="page-title" class="block-title">A request object, a default, and headers()</h3>
+  <pre class="code mono">
+users = httpResource&lt;User[]&gt;(
+  () =&gt; (&#123; url: 'api/users', params: &#123; page: page(), limit: 3 &#125; &#125;),
+  &#123; defaultValue: [] &#125;,
+);
+total = computed(() =&gt; users.headers()?.get('X-Total-Count'));</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="page.set(page() + 1)">
+      {{ page() ? 'Next page' : 'Load page 1' }}
+    </button>
+  </div>
+  <p class="facts mono">
+    page {{ page() }} · {{ users.value().length }} users · X-Total-Count:
+    <strong class="total">{{ total() }}</strong>
+  </p>
+  <ul class="names">
+    @for (user of users.value(); track user.id) {
+      <li>{{ user.name }}</li>
+    }
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="parse-title">
+  <h3 id="parse-title" class="block-title">Other response types, and checking the JSON</h3>
+  <app-case-list [cases]="cases" />
+</section>

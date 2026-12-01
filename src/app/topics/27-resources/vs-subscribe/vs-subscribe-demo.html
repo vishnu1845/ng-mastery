@@ -1,0 +1,43 @@
+<section class="panel block" aria-labelledby="race-title">
+  <h3 id="race-title" class="block-title">The same feature three ways</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="running()" (click)="run([1, 2], 100)">
+      Pick 1 (slow), then 2
+    </button>
+    <button type="button" [disabled]="running()" (click)="run([99, 2], 400)">
+      Pick 99 (404), then 2
+    </button>
+  </div>
+  <div class="cols three">
+    <div class="side manual">
+      <pre class="code mono">
+this.loading.set(true);
+http.get(url).subscribe(&#123;
+  next: (u) =&gt; &#123; user.set(u); loading.set(false); &#125;,
+  error: (e) =&gt; &#123; … &#125;,
+&#125;);</pre>
+      <p class="facts mono">
+        shows:
+        <strong class="shown">{{ manualShown() }}</strong>
+      </p>
+    </div>
+    <div class="side stream">
+      <pre class="code mono">
+user = toSignal(toObservable(id).pipe(
+  switchMap((id) =&gt; http.get(url(id))),
+));</pre>
+      <p class="facts mono">
+        shows:
+        <strong class="shown">{{ streamShown() }}</strong>
+      </p>
+    </div>
+    <div class="side resource">
+      <pre class="code mono">user = httpResource&lt;User&gt;(() =&gt; url(id()));</pre>
+      <p class="facts mono">
+        shows:
+        <strong class="shown">{{ resourceShown() }}</strong>
+        · status {{ user.status() }}
+      </p>
+    </div>
+  </div>
+</section>

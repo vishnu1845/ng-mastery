@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="load-title">
+  <h3 id="load-title" class="block-title">Pick a person: the resource loads them</h3>
+  <pre class="code mono">
+person = resource(&#123;
+  params: () =&gt; (id() === null ? undefined : &#123; id: id() &#125;),
+  loader: (&#123; params, abortSignal &#125;) =&gt; fetchPerson(params.id, abortSignal),
+&#125;);</pre>
+  <div class="segmented" role="radiogroup" aria-label="Person id">
+    <button type="button" role="radio" [attr.aria-checked]="id() === null" (click)="pick(null)">
+      none
+    </button>
+    @for (value of ids; track value) {
+      <button type="button" role="radio" [attr.aria-checked]="id() === value" (click)="pick(value)">
+        {{ value }}
+      </button>
+    }
+  </div>
+  <app-resource-panel [resource]="person" />
+  <p class="muted note">Each load takes 600 ms. Person 4 does not exist.</p>
+</section>
+
+<section class="panel block" aria-labelledby="error-title">
+  <h3 id="error-title" class="block-title">Reading a resource that failed</h3>
+  <app-case-list [cases]="cases" />
+</section>

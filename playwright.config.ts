@@ -7,6 +7,7 @@ const TIMING = [
   '**/facts/rxjs-*.spec.ts',
   '**/facts/advanced-signals.spec.ts',
   '**/facts/signals-rxjs-interop.spec.ts',
+  '**/facts/resources.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

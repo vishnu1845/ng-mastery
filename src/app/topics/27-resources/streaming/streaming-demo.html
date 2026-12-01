@@ -1,0 +1,21 @@
+<section class="panel block" aria-labelledby="stream-title">
+  <h3 id="stream-title" class="block-title">An answer that arrives word by word</h3>
+  <pre class="code mono">
+answer = resource(&#123;
+  params: () =&gt; question(),
+  stream: async (&#123; params, abortSignal &#125;) =&gt; &#123;
+    const out = signal&lt;ResourceStreamItem&lt;string&gt;&gt;(&#123; value: '' &#125;);
+    writeWordsInto(out, abortSignal);   // out.set(&#123; value: text &#125;) … or &#123; error &#125;
+    return out;
+  &#125;,
+&#125;);</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="question.set({ fail: false })">Ask</button>
+    <button type="button" (click)="question.set({ fail: true })">Ask, the connection drops</button>
+  </div>
+  <app-resource-panel [resource]="answer" />
+  <p class="facts mono">
+    chunks written:
+    <strong class="chunks">{{ chunks() }}</strong>
+  </p>
+</section>

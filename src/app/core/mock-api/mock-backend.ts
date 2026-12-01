@@ -15,7 +15,7 @@ const DEFAULT_DELAY_MS = 400;
 /**
  * The fake backend itself. Loaded by mockApiInterceptor on the first "api/" request.
  *
- *   GET    api/users              list (supports ?q=, ?page=, ?limit=)
+ *   GET    api/users              list (supports ?q=, ?page=, ?limit=, and exact ?column=value)
  *   GET    api/users/3            one row
  *   POST   api/users              create
  *   PUT    api/users/3            replace   (PATCH merges)
@@ -103,11 +103,18 @@ function listRows(
   latency: number,
 ): Observable<HttpResponse<unknown>> {
   const query = params.get('q')?.trim().toLowerCase();
-  const matches = query
+  const searched = query
     ? rows.filter((row) =>
         Object.values(row).some((value) => String(value).toLowerCase().includes(query)),
       )
     : rows;
+
+  // EXACT FILTERS: ?userId=1 keeps rows whose userId is 1 (any column works)
+  const columns = new Set(rows.flatMap((row) => Object.keys(row)));
+  const filters = [...params].filter(([key]) => columns.has(key));
+  const matches = searched.filter((row) =>
+    filters.every(([key, value]) => String(row[key]) === value),
+  );
 
   const page = Number(params.get('page') ?? 0);
   const limit = Number(params.get('limit') ?? 0);

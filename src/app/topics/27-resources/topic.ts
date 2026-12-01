@@ -17,5 +17,17 @@ export const resourcesTopic: Topic = {
     'vs-subscribe',
     'details-page',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'resource', title: 'resource()' },
+    { slug: 'rx-resource', title: 'rxResource()' },
+    { slug: 'http-resource', title: 'httpResource()' },
+    { slug: 'status-reload', title: 'Status & reload()' },
+    { slug: 'local-updates', title: 'Local updates: set() & update()' },
+    { slug: 'cancellation', title: 'Cancellation (abortSignal)' },
+    { slug: 'streaming', title: 'Streaming resources' },
+    { slug: 'snapshots', title: 'snapshot() & resourceFromSnapshots()' },
+    { slug: 'vs-subscribe', title: 'Resource vs subscribe() vs toSignal()' },
+    { slug: 'details-page', title: 'Real example: a details page' },
+  ],
+  content: () => import('./lessons'),
 };
