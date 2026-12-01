@@ -403,6 +403,62 @@ export class Host {
     related: ['NG0303', 'NG0315'],
   },
   {
+    code: 'NG0600',
+    title: 'Writing to signals is not allowed here',
+    kind: 'runtime',
+    summary: 'A signal was set inside a computed(), or while Angular was rendering a template.',
+    cause:
+      'A `computed()` must only read signals and return a value, and a template must only read them. Setting a signal there would change state in the middle of working it out, so Angular throws. In a template it usually hides inside a method or getter the template calls.',
+    fix: 'Move the write out. A value that depends on other signals is a `computed()` of its own. A write that should happen when something changes goes in an event handler, or, for side effects, in an `effect()`. Methods called from a template should only read.',
+    cases: [
+      {
+        label: 'Inside computed()',
+        message: "Writing to signals is not allowed in a `computed`. Signal: 'lastTotal'.",
+        broken: `@Component({ selector: 'app-cart', template: '{{ total() }}' })
+export class Cart {
+  readonly items = signal([499, 1299]);
+  readonly lastTotal = signal(0);
+
+  readonly total = computed(() => {
+    const total = this.items().reduce((sum, price) => sum + price, 0);
+    this.lastTotal.set(total); // writes a signal
+    return total;
+  });
+}`,
+        fixed: `@Component({ selector: 'app-cart', template: '{{ total() }}' })
+export class Cart {
+  readonly items = signal([499, 1299]);
+
+  readonly total = computed(() => this.items().reduce((sum, price) => sum + price, 0));
+}`,
+      },
+      {
+        label: 'While the template renders',
+        message:
+          "Writing to signals is not allowed while Angular renders the template (eg. interpolations). Template location: '_Counter' component. Signal: 'views'.",
+        broken: `@Component({ selector: 'app-counter', template: '<p>{{ label() }}</p>' })
+export class Counter {
+  readonly views = signal(0);
+
+  label(): string {
+    this.views.update((views) => views + 1); // a template method that writes
+    return 'Viewed ' + this.views() + ' times';
+  }
+}`,
+        fixed: `@Component({ selector: 'app-counter', template: '<p>{{ label() }}</p>' })
+export class Counter {
+  readonly views = signal(0);
+  readonly label = computed(() => 'Viewed ' + this.views() + ' times');
+
+  ngOnInit(): void {
+    this.views.update((views) => views + 1); // write once, outside rendering
+  }
+}`,
+      },
+    ],
+    lessons: ['/advanced-signals/mistakes', '/signals-basics/computed'],
+  },
+  {
     code: 'NG0911',
     title: 'View has already been destroyed',
     kind: 'runtime',
@@ -1673,8 +1729,8 @@ export const appConfig: ApplicationConfig = {
     kind: 'build',
     summary: 'Code uses a property or method that the type does not have.',
     cause:
-      'TS2339 is TypeScript\'s "property does not exist". Four cases come up often in Angular:\n\n- **A typo in a `host` binding.** The strings in `host` are type-checked like a template, so a misspelled method name fails the build.\n- **`next()` on an Observable.** A service that keeps a private `Subject` and shares it with `asObservable()` hands out a plain `Observable`, which has no `next()`. That is the whole point: only the service can send values.\n- **RxJS `map` on a stream of arrays.** `http.get<User[]>()` emits one value, the whole array, so `map((user) => user.name)` receives `User[]`, which has no `name`.\n- **`map` where `switchMap` belongs.** `map((id) => http.get<User>(…))` emits `Observable<User>` objects, not users, so the next operator sees an Observable.',
-    fix: 'Fix the name. For `asObservable()`, add a method to the service (like `notify()`) that calls `next()` on its private Subject, and call that. For a stream of arrays, use `Array.map` inside RxJS `map`: `map((users) => users.map((user) => user.name))`. When each value starts a request, use `switchMap` instead of `map`.',
+      'TS2339 is TypeScript\'s "property does not exist". Five cases come up often in Angular:\n\n- **A typo in a `host` binding.** The strings in `host` are type-checked like a template, so a misspelled method name fails the build.\n- **`next()` on an Observable.** A service that keeps a private `Subject` and shares it with `asObservable()` hands out a plain `Observable`, which has no `next()`. That is the whole point: only the service can send values.\n- **`set()` on a read-only signal.** `asReadonly()` and `computed()` return a `Signal`, which has no `set()` or `update()`. Again on purpose: only the owner changes it.\n- **RxJS `map` on a stream of arrays.** `http.get<User[]>()` emits one value, the whole array, so `map((user) => user.name)` receives `User[]`, which has no `name`.\n- **`map` where `switchMap` belongs.** `map((id) => http.get<User>(…))` emits `Observable<User>` objects, not users, so the next operator sees an Observable.',
+    fix: 'Fix the name. For `asObservable()`, add a method to the service (like `notify()`) that calls `next()` on its private Subject, and call that. A read-only signal works the same way: add a method (like `clear()`) that sets the private writable signal. For a stream of arrays, use `Array.map` inside RxJS `map`: `map((users) => users.map((user) => user.name))`. When each value starts a request, use `switchMap` instead of `map`.',
     cases: [
       {
         label: 'Typo in a host binding',
@@ -1731,6 +1787,42 @@ export class Save {
 
   save(): void {
     this.bus.notify('Saved');
+  }
+}`,
+      },
+      {
+        label: 'set() on a read-only signal',
+        message: "Property 'set' does not exist on type 'Signal<string[]>'.",
+        broken: `@Service()
+export class CartStore {
+  private readonly _items = signal<string[]>([]);
+  readonly items = this._items.asReadonly();
+}
+
+@Component({ selector: 'app-cart', template: '<button (click)="clear()">Clear</button>' })
+export class Cart {
+  private readonly store = inject(CartStore);
+
+  clear(): void {
+    this.store.items.set([]);
+  }
+}`,
+        fixed: `@Service()
+export class CartStore {
+  private readonly _items = signal<string[]>([]);
+  readonly items = this._items.asReadonly();
+
+  clear(): void {
+    this._items.set([]);
+  }
+}
+
+@Component({ selector: 'app-cart', template: '<button (click)="clear()">Clear</button>' })
+export class Cart {
+  private readonly store = inject(CartStore);
+
+  clear(): void {
+    this.store.clear();
   }
 }`,
       },
@@ -1810,6 +1902,7 @@ export class UserPage {
       '/rxjs-subjects/subject',
       '/rxjs-basic-operators/map-filter',
       '/rxjs-flattening/why-flatten',
+      '/advanced-signals/readonly',
     ],
   },
   {

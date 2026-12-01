@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">Type fast, search once</h3>
+  <pre class="code mono">
+query = signal('');
+search = debounced(this.query, 300);   // search.value(), search.status()</pre>
+  <label class="field">
+    <span>Search packages</span>
+    <input [value]="query()" (input)="onInput($event)" autocomplete="off" spellcheck="false" />
+  </label>
+
+  <dl class="stats">
+    <div>
+      <dt>query() changed</dt>
+      <dd class="mono typed">{{ typedChanges() }}</dd>
+    </div>
+    <div>
+      <dt>search.value() changed</dt>
+      <dd class="mono settled">{{ debouncedChanges() }}</dd>
+    </div>
+    <div>
+      <dt>search.status()</dt>
+      <dd class="mono status" [class.is-loading]="search.isLoading()">{{ search.status() }}</dd>
+    </div>
+  </dl>
+  <p class="facts mono">
+    search.value(): "
+    <span class="value">{{ search.value() }}</span>
+    "
+  </p>
+  <ul class="results">
+    @for (name of results(); track name) {
+      <li>{{ name }}</li>
+    }
+  </ul>
+</section>

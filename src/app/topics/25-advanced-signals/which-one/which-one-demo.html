@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="derive-title">
+  <h3 id="derive-title" class="block-title">
+    Deriving a value: computed vs an effect that sets a signal
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<section class="panel block" aria-labelledby="quiz-title">
+  <h3 id="quiz-title" class="block-title">Which one would you use?</h3>
+  <ol class="scenarios">
+    @for (scenario of scenarios; track scenario.need; let index = $index) {
+      <li class="scenario">
+        <p class="need">{{ scenario.need }}</p>
+        <div class="segmented" role="radiogroup" [attr.aria-label]="scenario.need">
+          @for (tool of tools; track tool) {
+            <button
+              type="button"
+              role="radio"
+              class="mono"
+              [attr.aria-checked]="picks()[index] === tool"
+              (click)="pick(index, tool)"
+            >
+              {{ tool }}
+            </button>
+          }
+        </div>
+        @if (picks()[index]; as picked) {
+          <p class="verdict" [class.is-right]="picked === scenario.answer">
+            {{ picked === scenario.answer ? '✓' : '✗ ' + scenario.answer + ':' }} {{ scenario.why }}
+          </p>
+        }
+      </li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,17 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.panel-inner {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.options button {
+  font-size: var(--fs-xs);
+}

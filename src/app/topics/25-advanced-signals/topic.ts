@@ -15,5 +15,15 @@ export const advancedSignalsTopic: Topic = {
     'debounced',
     'mistakes',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'linked-signal', title: 'linkedSignal()' },
+    { slug: 'untracked', title: 'untracked()' },
+    { slug: 'equality', title: 'Signal equality' },
+    { slug: 'readonly', title: 'asReadonly()' },
+    { slug: 'effect-cleanup', title: 'Effect cleanup & EffectRef' },
+    { slug: 'which-one', title: 'computed vs effect vs linkedSignal' },
+    { slug: 'debounced', title: 'debounced() (experimental)' },
+    { slug: 'mistakes', title: 'Common signal mistakes' },
+  ],
+  content: () => import('./lessons'),
 };

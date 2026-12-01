@@ -1,0 +1,55 @@
+<section class="panel block" aria-labelledby="signal-title">
+  <h3 id="signal-title" class="block-title">A new object with the same data</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="reloadSame()">
+      Reload the same user (new object)
+    </button>
+    <button type="button" (click)="pickOther()">Pick the other user</button>
+  </div>
+  <div class="cols">
+    <div class="runs reference">
+      <pre class="code mono">signal&lt;User&gt;(asha)   // Object.is</pre>
+      <p class="facts mono">
+        effect runs:
+        <strong class="value">{{ referenceRuns() }}</strong>
+        · {{ byReference().name }}
+      </p>
+    </div>
+    <div class="runs by-id">
+      <pre class="code mono">
+signal&lt;User&gt;(asha, &#123; equal: (a, b) =&gt; a.id === b.id &#125;)</pre>
+      <p class="facts mono">
+        effect runs:
+        <strong class="value">{{ idRuns() }}</strong>
+        · {{ byId().name }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="computed-title">
+  <h3 id="computed-title" class="block-title">A computed that returns a new object each run</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="nextPage()">Next page</button>
+    <button type="button" (click)="switchCity()">Switch city</button>
+  </div>
+  <p class="facts mono">query: page {{ query().page }}, city {{ query().city }}</p>
+  <div class="cols">
+    <div class="runs filters">
+      <pre class="code mono">computed(() =&gt; (&#123; city: query().city &#125;))</pre>
+      <p class="facts mono">
+        effect runs:
+        <strong class="value">{{ filterRuns() }}</strong>
+      </p>
+    </div>
+    <div class="runs stable">
+      <pre class="code mono">
+computed(() =&gt; (&#123; city: query().city &#125;),
+  &#123; equal: (a, b) =&gt; a.city === b.city &#125;)</pre>
+      <p class="facts mono">
+        effect runs:
+        <strong class="value">{{ stableRuns() }}</strong>
+      </p>
+    </div>
+  </div>
+</section>

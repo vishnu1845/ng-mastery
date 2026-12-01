@@ -2,7 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 
 // FACTS MEASURED WITH REAL TIMERS (debounce, delays, intervals): a busy CPU shifts them,
 // so they run one at a time, after everything else has finished
-const TIMING = ['**/facts/typescript.spec.ts', '**/facts/rxjs-*.spec.ts'];
+const TIMING = [
+  '**/facts/typescript.spec.ts',
+  '**/facts/rxjs-*.spec.ts',
+  '**/facts/advanced-signals.spec.ts',
+];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)
 export default defineConfig({

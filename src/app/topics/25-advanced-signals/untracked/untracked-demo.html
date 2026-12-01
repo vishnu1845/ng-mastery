@@ -1,0 +1,67 @@
+<section class="panel block" aria-labelledby="read-title">
+  <h3 id="read-title" class="block-title">Read a signal without depending on it</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="count.update((c) => c + 1)">
+      count + 1
+    </button>
+    <button type="button" (click)="user.set(user() === 'Vishnu' ? 'Asha' : 'Vishnu')">
+      Change user
+    </button>
+  </div>
+  <p class="facts mono">count {{ count() }} · user {{ user() }}</p>
+  <div class="cols">
+    <div class="runs tracked">
+      <pre class="code mono">
+effect(() =&gt; save(`count $&#123;count()&#125; by $&#123;user()&#125;`))</pre>
+      <p class="facts mono">
+        runs:
+        <strong class="value">{{ tracked().runs }}</strong>
+      </p>
+      <p class="facts mono last">last: {{ tracked().last }}</p>
+    </div>
+    <div class="runs untracked">
+      <pre class="code mono">
+effect(() =&gt; &#123;
+  const c = count();
+  save(untracked(() =&gt; `count $&#123;c&#125; by $&#123;user()&#125;`));
+&#125;)</pre>
+      <p class="facts mono">
+        runs:
+        <strong class="value">{{ withUntracked().runs }}</strong>
+      </p>
+      <p class="facts mono last">last: {{ withUntracked().last }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="hidden-title">
+  <h3 id="hidden-title" class="block-title">A hidden dependency inside a function call</h3>
+  <div class="actions">
+    <button type="button" (click)="toggleTheme()">Change theme</button>
+  </div>
+  <p class="facts mono">theme {{ theme() }}</p>
+  <div class="cols">
+    <div class="runs hidden">
+      <pre class="code mono">
+effect(() =&gt; save(describe(count())))
+// describe() reads theme() inside</pre>
+      <p class="facts mono">
+        runs:
+        <strong class="value">{{ hidden().runs }}</strong>
+      </p>
+      <p class="facts mono last">last: {{ hidden().last }}</p>
+    </div>
+    <div class="runs guarded">
+      <pre class="code mono">
+effect(() =&gt; &#123;
+  const c = count();
+  save(untracked(() =&gt; describe(c)));
+&#125;)</pre>
+      <p class="facts mono">
+        runs:
+        <strong class="value">{{ guarded().runs }}</strong>
+      </p>
+      <p class="facts mono last">last: {{ guarded().last }}</p>
+    </div>
+  </div>
+</section>

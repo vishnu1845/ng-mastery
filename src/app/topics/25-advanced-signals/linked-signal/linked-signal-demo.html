@@ -1,0 +1,67 @@
+<section class="panel block" aria-labelledby="ship-title">
+  <h3 id="ship-title" class="block-title">Pick a delivery option, then change the country</h3>
+  <div class="segmented" role="radiogroup" aria-label="Country">
+    @for (name of countries; track name) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="country() === name"
+        (click)="country.set(name)"
+      >
+        {{ name }}
+      </button>
+    }
+  </div>
+
+  <div class="cols">
+    <div class="panel-inner reset-form">
+      <pre class="code mono">linkedSignal(() =&gt; options()[0])</pre>
+      <div class="segmented options" role="radiogroup" aria-label="Delivery (resets)">
+        @for (option of options(); track option.id) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="reset().id === option.id"
+            (click)="reset.set(option)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <p class="facts mono">
+        selected:
+        <strong class="selected">{{ reset().label }}</strong>
+      </p>
+    </div>
+
+    <div class="panel-inner keep-form">
+      <pre class="code mono">
+linkedSignal(&#123;
+  source: options,
+  computation: (options, previous) =&gt;
+    options.find((o) =&gt; o.id === previous?.value.id) ?? options[0],
+&#125;)</pre>
+      <div class="segmented options" role="radiogroup" aria-label="Delivery (kept)">
+        @for (option of options(); track option.id) {
+          <button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="kept().id === option.id"
+            (click)="kept.set(option)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+      <p class="facts mono">
+        selected:
+        <strong class="selected">{{ kept().label }}</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="why-title">
+  <h3 id="why-title" class="block-title">Why not computed, or an effect?</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -696,6 +696,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/lifecycle-hooks/visualizer'],
   },
   {
+    slug: 'linked-signal',
+    term: 'linkedSignal',
+    short:
+      'A writable signal whose value is derived from other signals. You can set it, but it resets to a newly computed value when its source changes.',
+    body: 'For "a default the user can override", like a selected option that depends on a list. The long form gets the previous value, so it can keep the choice if it is still valid. Unlike an effect that sets a signal, it is correct the moment you read it.',
+    example: {
+      lang: 'angular-ts',
+      code: 'selected = linkedSignal(() => this.options()[0]);',
+    },
+    related: ['signal', 'computed', 'effect'],
+    lessons: ['/advanced-signals/linked-signal', '/advanced-signals/which-one'],
+  },
+  {
     slug: 'lts',
     term: 'LTS (Long-Term Support)',
     short:
@@ -1308,6 +1321,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A type that can be one of several types, written with `|`, like `string | number` or `'sm' | 'md' | 'lg'`.",
     related: ['type-narrowing', 'typescript'],
     lessons: ['/typescript/union-intersection'],
+  },
+  {
+    slug: 'untracked',
+    term: 'untracked',
+    short:
+      'Reads signals without making them a dependency, so a computed or effect does not re-run when they change.',
+    body: 'Every signal read during a computed or effect run is tracked, including reads inside functions it calls. Read the signals you react to first, then do the rest inside `untracked(() => ...)`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'effect(() => {\n  const count = this.count();\n  untracked(() => this.log(count, this.user()));\n});',
+    },
+    related: ['signal', 'effect', 'computed'],
+    lessons: ['/advanced-signals/untracked'],
   },
   {
     slug: 'view-child',

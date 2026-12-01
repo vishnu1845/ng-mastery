@@ -1,0 +1,62 @@
+<section class="panel block" aria-labelledby="ticker-title">
+  <h3 id="ticker-title" class="block-title">An effect that starts an interval</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="shown.set(!shown())">
+      {{ shown() ? 'Hide' : 'Show' }} the tickers
+    </button>
+    <div class="segmented" role="radiogroup" aria-label="Symbol">
+      @for (name of symbols; track name) {
+        <button
+          type="button"
+          role="radio"
+          [attr.aria-checked]="symbol() === name"
+          (click)="symbol.set(name)"
+        >
+          {{ name }}
+        </button>
+      }
+    </div>
+    <button type="button" [disabled]="!shown()" (click)="stop()">effectRef.destroy()</button>
+  </div>
+
+  <div class="cols">
+    <div class="side leaky">
+      <pre class="code mono">
+effect(() =&gt; &#123;
+  void symbol();
+  setInterval(tick, 300);
+&#125;)</pre>
+      <div class="widget">
+        @if (shown()) {
+          <app-ticker-leaky [symbol]="symbol()" [stats]="leakyStats" />
+        } @else {
+          <p class="muted">hidden</p>
+        }
+      </div>
+      <p class="facts mono">
+        intervals running:
+        <strong class="running">{{ leakyStats.running() }}</strong>
+      </p>
+    </div>
+
+    <div class="side clean">
+      <pre class="code mono">
+effect((onCleanup) =&gt; &#123;
+  void symbol();
+  const id = setInterval(tick, 300);
+  onCleanup(() =&gt; clearInterval(id));
+&#125;)</pre>
+      <div class="widget">
+        @if (shown()) {
+          <app-ticker-clean [symbol]="symbol()" [stats]="cleanStats" />
+        } @else {
+          <p class="muted">hidden</p>
+        }
+      </div>
+      <p class="facts mono">
+        intervals running:
+        <strong class="running">{{ cleanStats.running() }}</strong>
+      </p>
+    </div>
+  </div>
+</section>
