@@ -1,0 +1,58 @@
+<section class="panel block" aria-labelledby="active-title">
+  <h3 id="active-title" class="block-title">
+    routerLinkActive adds a class to the open page's link
+  </h3>
+  <pre class="code mono">
+&lt;a routerLink="." routerLinkActive="active"&gt;Home&lt;/a&gt;
+&lt;a routerLink="." routerLinkActive="active"
+   [routerLinkActiveOptions]="&#123; exact: true &#125;"&gt;Home (exact)&lt;/a&gt;
+&lt;a routerLink="products" routerLinkActive="active"
+   ariaCurrentWhenActive="page"&gt;Products&lt;/a&gt;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink="." routerLinkActive="active" data-link="home">Home</a></li>
+        <li>
+          <a
+            routerLink="."
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            data-link="home-exact"
+          >
+            Home (exact)
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="products"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            data-link="products"
+          >
+            Products
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="products/2"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            data-link="product-2"
+          >
+            Product 2
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    isActive('…/products'):
+    <strong class="is-active">{{ productsOpen() }}</strong>
+    · with paths 'exact':
+    <strong class="is-active-exact">{{ productsExact() }}</strong>
+  </p>
+  <p class="muted note">
+    Open each page and watch which links light up. "Home" without exact stays lit on every page.
+  </p>
+</section>

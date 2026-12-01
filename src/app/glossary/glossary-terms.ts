@@ -320,6 +320,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/typescript/decorators', '/components/decorator-types'],
   },
   {
+    slug: 'deep-link',
+    term: 'Deep link',
+    short:
+      'A URL that opens a page inside the app directly, like `/products/2`, from a bookmark, a shared link or a reload.',
+    body: 'The browser asks the server for that exact path, so the server (or SSR, or a rewrite rule) must answer it with the app.',
+    related: ['location-strategy', 'spa', 'ssr'],
+    lessons: ['/routing-basics/location-strategies'],
+  },
+  {
     slug: 'dependency-injection',
     term: 'Dependency injection (DI)',
     short:
@@ -735,6 +744,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/advanced-signals/linked-signal', '/advanced-signals/which-one'],
   },
   {
+    slug: 'location-strategy',
+    term: 'Location strategy',
+    short:
+      'How the router writes URLs: normal paths (`/products/2`, the default) or hash URLs (`/#/products/2`, with `withHashLocation()`).',
+    body: 'Path URLs need the server to answer every deep link with the app. Hash URLs never send the route to the server, so any static host works.',
+    related: ['deep-link', 'route'],
+    lessons: ['/routing-basics/location-strategies'],
+  },
+  {
     slug: 'lts',
     term: 'LTS (Long-Term Support)',
     short:
@@ -1085,6 +1103,41 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['catch-error', 'cold-observable', 'operator'],
     lessons: ['/rxjs-errors-sharing/retry'],
+  },
+  {
+    slug: 'route',
+    term: 'Route',
+    short:
+      'One entry in the router config: a URL `path` and what to show for it (a `component`, a `redirectTo`, `children` or a lazy `loadChildren`).',
+    body: 'Routes are matched top to bottom, and paths have no leading slash. Register them with `provideRouter(routes)`.',
+    example: {
+      lang: 'angular-ts',
+      code: "export const routes: Routes = [\n  { path: '', component: HomePage },\n  { path: 'products/:id', component: ProductPage },\n  { path: '**', component: NotFoundPage },\n];",
+    },
+    related: ['router-outlet', 'router-link', 'wildcard-route', 'spa'],
+    lessons: ['/routing-basics/outlet-and-links', '/routing-basics/child-routes'],
+  },
+  {
+    slug: 'router-link',
+    term: 'routerLink',
+    short:
+      'A directive that makes a link navigate inside the app: it changes the URL and swaps the page without reloading.',
+    body: "Without a leading `/`, the path is relative to the current route. `routerLinkActive` adds a class while the link's URL is active.",
+    example: {
+      lang: 'angular-html',
+      code: '<a routerLink="/products" routerLinkActive="active">Products</a>',
+    },
+    related: ['route', 'router-outlet'],
+    lessons: ['/routing-basics/outlet-and-links', '/routing-basics/active-links'],
+  },
+  {
+    slug: 'router-outlet',
+    term: '<router-outlet>',
+    short:
+      'The placeholder where the router shows the page for the current URL. The page is inserted next to it, not inside it.',
+    body: 'A parent page with child routes has its own outlet. A named outlet (`<router-outlet name="panel" />`) shows a second, independent route.',
+    related: ['route', 'router-link'],
+    lessons: ['/routing-basics/outlet-and-links', '/routing-basics/named-outlets'],
   },
   {
     slug: 'rx-resource',
@@ -1446,6 +1499,15 @@ export const GLOSSARY: GlossaryTerm[] = [
       "How Angular keeps a component's styles inside that component: `Emulated` (the default), `None` or `ShadowDom`.",
     related: ['shadow-dom', 'component', 'host-element'],
     lessons: ['/components/view-encapsulation'],
+  },
+  {
+    slug: 'wildcard-route',
+    term: "Wildcard route ('**')",
+    short:
+      "A route with `path: '**'` that matches every URL. Put it last, to show a 404 page for URLs no other route matched.",
+    body: 'It keeps the wrong URL in the address bar. Placed first, it would hide every route after it.',
+    related: ['route'],
+    lessons: ['/routing-basics/redirects-404'],
   },
   {
     slug: 'zone-js',

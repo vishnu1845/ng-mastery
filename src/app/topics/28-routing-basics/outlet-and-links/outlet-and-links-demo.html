@@ -1,0 +1,42 @@
+<section class="panel block" aria-labelledby="app-title">
+  <h3 id="app-title" class="block-title">A small app: three routes and one outlet</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', component: HomePage &#125;,
+  &#123; path: 'products', component: ProductsPage &#125;,
+  &#123; path: 'about', component: AboutPage &#125;,
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="products">Products</a></li>
+        <li><a routerLink="about">About</a></li>
+        <li>
+          <a class="plain" href="/routing-basics/outlet-and-links/about">About (plain href)</a>
+        </li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    page loaded at
+    <strong class="started">{{ startedAt() }}</strong>
+    · router navigations
+    <strong class="navigations">{{ navigations() }}</strong>
+  </p>
+  <p class="facts mono">
+    created
+    <strong class="created">{{ log.text('created') }}</strong>
+    · destroyed
+    <strong class="destroyed">{{ log.text('destroyed') }}</strong>
+  </p>
+  <p class="muted note">
+    Click the links, then the plain href. Watch when the "page loaded at" time changes.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="outlet-title">
+  <h3 id="outlet-title" class="block-title">Two facts, in a separate test app</h3>
+  <app-case-list [cases]="cases" />
+</section>

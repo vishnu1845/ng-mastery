@@ -1,0 +1,46 @@
+<section class="panel block" aria-labelledby="scroll-title">
+  <h3 id="scroll-title" class="block-title">Fragment links, and scrolling on Back</h3>
+  <pre class="code mono">
+provideRouter(routes, withInMemoryScrolling(&#123;
+  anchorScrolling: 'enabled',             // #faq scrolls to id="faq"
+  scrollPositionRestoration: 'enabled',   // new page: top; Back: where you were
+&#125;))
+
+&lt;a routerLink="." fragment="faq"&gt;FAQ&lt;/a&gt;</pre>
+  <ul class="links">
+    @for (section of sections; track section) {
+      <li>
+        <a
+          routerLink="."
+          [fragment]="section.toLowerCase()"
+          [attr.data-section]="section.toLowerCase()"
+        >
+          #{{ section.toLowerCase() }}
+        </a>
+      </li>
+    }
+    <li><a routerLink="next" class="next-link">Next page (child route)</a></li>
+  </ul>
+  <p class="facts mono">
+    Scroll event:
+    <strong class="last-scroll">{{ lastScroll() }}</strong>
+  </p>
+</section>
+
+@for (section of sections; track section) {
+  <section class="panel block chapter" [id]="section.toLowerCase()">
+    <h3 class="block-title">{{ section }}</h3>
+    <p class="muted note">
+      A tall section, so the page can scroll. Its id is "{{ section.toLowerCase() }}".
+    </p>
+    <div class="actions">
+      <button type="button" class="btn-ghost" (click)="goTo('Intro')">
+        router.navigate([], &#123; fragment: 'intro' &#125;)
+      </button>
+    </div>
+  </section>
+}
+
+<section class="panel block next-page" aria-label="Child route">
+  <router-outlet />
+</section>

@@ -1,0 +1,12 @@
+<section class="panel block" aria-labelledby="strategy-title">
+  <h3 id="strategy-title" class="block-title">The same link in three test apps</h3>
+  <app-case-list [cases]="strategies" />
+  <p class="muted note">
+    Each line starts a small app with its own fake address bar, renders the link, and clicks it.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="server-title">
+  <h3 id="server-title" class="block-title">What the server sees</h3>
+  <app-case-list [cases]="server" />
+</section>

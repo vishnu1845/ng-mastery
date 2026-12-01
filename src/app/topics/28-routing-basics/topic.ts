@@ -17,5 +17,17 @@ export const routingBasicsTopic: Topic = {
     'location-strategies',
     'scroll-fragments',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'outlet-and-links', title: 'Routes, <router-outlet> & routerLink' },
+    { slug: 'active-links', title: 'routerLinkActive & isActive()' },
+    { slug: 'navigate', title: 'navigate() vs navigateByUrl()' },
+    { slug: 'redirects-404', title: 'Redirects & the 404 page' },
+    { slug: 'child-routes', title: 'Child (nested) routes' },
+    { slug: 'named-outlets', title: 'Named outlets' },
+    { slug: 'route-title', title: 'Route title' },
+    { slug: 'router-events', title: 'Router events' },
+    { slug: 'location-strategies', title: 'Location strategies & <base href>' },
+    { slug: 'scroll-fragments', title: 'Scrolling & #fragments' },
+  ],
+  content: () => import('./lessons'),
 };

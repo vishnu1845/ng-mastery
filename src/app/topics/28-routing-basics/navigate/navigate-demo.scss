@@ -1,0 +1,15 @@
+@use '../_shared/routing';
+
+.calls {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.call {
+  max-width: 100%;
+  font-size: var(--fs-xs);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,37 @@
+<section class="panel block" aria-labelledby="title-title">
+  <h3 id="title-title" class="block-title">Every route sets the tab title</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', title: 'Inbox', component: InboxPage &#125;,
+  &#123; path: 'sent', title: 'Sent mail', component: SentPage &#125;,
+  &#123; path: 'drafts', component: DraftsPage &#125;,                 // no title
+  &#123; path: 'message/:id', title: messageTitle, component: MessagePage &#125;,
+];
+
+export const messageTitle: ResolveFn&lt;string&gt; = (route) =&gt;
+  `Message #$&#123;route.paramMap.get('id')&#125;`;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Inbox</a></li>
+        <li><a routerLink="sent">Sent</a></li>
+        <li><a routerLink="drafts">Drafts</a></li>
+        <li><a routerLink="message/7">Message 7</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    document.title:
+    <strong class="tab-title">{{ tabTitle() }}</strong>
+  </p>
+  <p class="muted note">
+    This site adds " | NgMastery" with its own TitleStrategy. Drafts has no title, so the lesson's
+    title stays.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="resolve-title">
+  <h3 id="resolve-title" class="block-title">Which title wins, and when?</h3>
+  <app-case-list [cases]="cases" />
+</section>

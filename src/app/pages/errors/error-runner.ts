@@ -52,4 +52,9 @@ export class ErrorRunner {
   protected isBareCode(text: string): boolean {
     return /^(ERROR )?NG\d{4,5}$/.test(text.trim());
   }
+
+  /** A few production errors keep a short detail after the code: "NG04002: 'shop'". */
+  protected isShortForm(text: string): boolean {
+    return !this.devMode && /^(ERROR )?NG\d{4,5}: /.test(text.trim());
+  }
 }

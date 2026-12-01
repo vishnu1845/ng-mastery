@@ -1,0 +1,23 @@
+<section class="panel block" aria-labelledby="navigate-title">
+  <h3 id="navigate-title" class="block-title">Navigate from code, then look at the address bar</h3>
+  <app-mini-browser>
+    <router-outlet />
+  </app-mini-browser>
+  <div class="calls">
+    @for (call of calls; track call.code) {
+      <button type="button" class="mono call" (click)="run(call)">{{ call.code }}</button>
+    }
+  </div>
+  @if (last()) {
+    <p class="facts mono last" role="status">{{ last() }}</p>
+  }
+  <p class="muted note">
+    The last two leave history alone: replaceUrl swaps the current entry, skipLocationChange shows
+    the page but keeps the old address.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="relative-title">
+  <h3 id="relative-title" class="block-title">Absolute or relative? A test app on /shop</h3>
+  <app-case-list [cases]="cases" />
+</section>

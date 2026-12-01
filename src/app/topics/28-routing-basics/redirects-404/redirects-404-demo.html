@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="redirect-title">
+  <h3 id="redirect-title" class="block-title">Redirects and a 404 page, top to bottom</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', redirectTo: 'home', pathMatch: 'full' &#125;,
+  &#123; path: 'home', component: HomePage &#125;,
+  &#123; path: 'shop', component: ShopPage &#125;,
+  &#123; path: 'old-shop', redirectTo: 'shop' &#125;,
+  &#123; path: 'sale/:id', redirectTo: (&#123; params &#125;) =&gt; `/…/shop?item=$&#123;params['id']&#125;` &#125;,
+  &#123; path: '**', component: NotFoundPage &#125;,  // last: it matches everything
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">(empty)</a></li>
+        <li><a routerLink="shop">shop</a></li>
+        <li><a routerLink="old-shop">old-shop</a></li>
+        <li><a routerLink="sale/42">sale/42</a></li>
+        <li><a routerLink="no-such-page">no-such-page</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Each link shows the URL you asked for; the address bar shows where you landed.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="order-title">
+  <h3 id="order-title" class="block-title">Mistakes, in a separate test app</h3>
+  <app-case-list [cases]="cases" />
+</section>

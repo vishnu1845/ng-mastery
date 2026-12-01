@@ -867,6 +867,107 @@ export class Upload {
     lessons: ['/http-client/upload-progress', '/http-client/provide-http-client'],
   },
   {
+    code: 'NG04002',
+    title: 'Cannot match any routes',
+    kind: 'runtime',
+    summary: 'The router got a URL that none of the routes matches.',
+    cause:
+      'The router checks the routes top to bottom. When no `path` matches the URL and there is no wildcard route, the navigation fails with this error. `navigate()` and `navigateByUrl()` reject with it, and a `routerLink` click logs it. Typical causes: a typo in a path, a link that forgot to be relative (or absolute), or a page that was removed. Production builds keep the code and the URL segment, but drop the sentence.',
+    fix: "Fix the link or the path. To show a page for every unknown URL, add `{ path: '**', component: NotFoundPage }` as the **last** route.",
+    cases: [
+      {
+        message: "Cannot match any routes. URL Segment: 'shop'",
+        broken: `export const routes: Routes = [{ path: 'home', component: HomePage }];
+
+@Component({ selector: 'app-menu', template: '<button (click)="openShop()">Shop</button>' })
+export class Menu {
+  private readonly router = inject(Router);
+
+  openShop(): void {
+    this.router.navigateByUrl('/shop'); // no route has path 'shop'
+  }
+}`,
+        fixed: `export const routes: Routes = [
+  { path: 'home', component: HomePage },
+  { path: '**', component: NotFoundPage }, // last: catches every other URL
+];
+
+@Component({ selector: 'app-menu', template: '<button (click)="openShop()">Shop</button>' })
+export class Menu {
+  private readonly router = inject(Router);
+
+  openShop(): void {
+    this.router.navigateByUrl('/shop'); // shows NotFoundPage
+  }
+}`,
+        setup: `import { Router, Routes } from '@angular/router';
+@Component({ selector: 'app-home', template: '' }) class HomePage {}
+@Component({ selector: 'app-not-found', template: '' }) class NotFoundPage {}`,
+      },
+    ],
+    lessons: ['/routing-basics/outlet-and-links', '/routing-basics/redirects-404'],
+    related: ['NG04014'],
+  },
+  {
+    code: 'NG04014',
+    title: 'Invalid route configuration',
+    kind: 'runtime',
+    devOnly: true,
+    summary: 'A route in the config is set up in a way that can never work.',
+    cause:
+      "In development, the router checks every route when it starts (and when lazy routes load). NG04014 has many messages: a path that starts with `/`, `redirectTo` together with `component`, a route with no component, children or redirect. The most common one is below: an empty-path redirect without `pathMatch`. The default `pathMatch` is `'prefix'`, and every URL starts with an empty string, so that redirect would catch every URL. Production builds skip the check.",
+    fix: "Read the rest of the message: it names the route and the problem. For an empty path redirect, add `pathMatch: 'full'`.",
+    cases: [
+      {
+        message:
+          "Invalid configuration of route '{path: \"\", redirectTo: \"home\"}': please provide 'pathMatch'. The default value of 'pathMatch' is 'prefix', but often the intent is to use 'full'.",
+        broken: `export const routes: Routes = [
+  { path: '', redirectTo: 'home' },
+  { path: 'home', component: HomePage },
+];`,
+        fixed: `export const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', component: HomePage },
+];`,
+        setup: `import { Routes } from '@angular/router';
+@Component({ selector: 'app-home', template: '' }) class HomePage {}`,
+      },
+    ],
+    lessons: ['/routing-basics/redirects-404'],
+    related: ['NG04016'],
+  },
+  {
+    code: 'NG04016',
+    title: 'Possible infinite redirect',
+    kind: 'runtime',
+    devOnly: true,
+    summary: 'Redirects kept sending the router back and forth, more than 31 times.',
+    cause:
+      'Two (or more) routes redirect to each other with absolute URLs, so the router never reaches a page. After 31 absolute redirects, development builds throw. Production builds stop following redirects instead and match the URL as it is, often landing on the `**` page.',
+    fix: 'Make every redirect chain end at a route with a component. Check redirects that point at each other, and guards or redirect functions that return the URL they came from.',
+    cases: [
+      {
+        message: "Detected possible infinite redirect when redirecting from '/b' to '/a'.",
+        broken: `export const routes: Routes = [
+  { path: 'a', redirectTo: '/b' },
+  { path: 'b', redirectTo: '/a' },
+  { path: '**', component: NotFoundPage },
+];`,
+        fixed: `export const routes: Routes = [
+  { path: 'a', redirectTo: '/c' },
+  { path: 'b', redirectTo: '/c' },
+  { path: 'c', component: CPage },
+  { path: '**', component: NotFoundPage },
+];`,
+        setup: `import { Routes } from '@angular/router';
+@Component({ selector: 'app-c', template: '' }) class CPage {}
+@Component({ selector: 'app-not-found', template: '' }) class NotFoundPage {}`,
+      },
+    ],
+    lessons: ['/routing-basics/redirects-404'],
+    related: ['NG04014'],
+  },
+  {
     code: 'NG5002',
     title: 'Template syntax error',
     kind: 'build',

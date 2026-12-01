@@ -1,0 +1,38 @@
+<section class="panel block" aria-labelledby="outlets-title">
+  <h3 id="outlets-title" class="block-title">
+    A main outlet and a "panel" outlet, each with its own route
+  </h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', component: InboxPage &#125;,
+  &#123; path: 'sent', component: SentPage &#125;,
+  &#123; path: 'help', component: HelpPanel, outlet: 'panel' &#125;,
+  &#123; path: 'chat', component: ChatPanel, outlet: 'panel' &#125;,
+];
+
+&lt;router-outlet /&gt;
+&lt;router-outlet name="panel" /&gt;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Inbox</a></li>
+        <li><a routerLink="sent">Sent</a></li>
+        <li><a [routerLink]="[{ outlets: { panel: ['help'] } }]">Open help</a></li>
+        <li><a [routerLink]="[{ outlets: { panel: ['chat'] } }]">Open chat</a></li>
+        <li><a [routerLink]="[{ outlets: { panel: null } }]">Close panel</a></li>
+      </ul>
+    </nav>
+    <div class="outlets">
+      <div class="main-outlet">
+        <router-outlet />
+      </div>
+      <aside class="panel-outlet" aria-label="Panel outlet">
+        <router-outlet name="panel" />
+      </aside>
+    </div>
+  </app-mini-browser>
+  <p class="muted note">
+    Open help, then switch between Inbox and Sent: the panel stays. The part in brackets in the URL
+    is the panel's route.
+  </p>
+</section>

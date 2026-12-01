@@ -1,0 +1,21 @@
+@use '../_shared/routing';
+
+.outlets {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.main-outlet,
+.panel-outlet {
+  min-height: 4rem;
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 30rem) {
+  .outlets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

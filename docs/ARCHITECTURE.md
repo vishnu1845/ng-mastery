@@ -102,6 +102,8 @@ TOPICS ──► topicRoutes() ──► /rxjs-flattening/switch-map
 
 Optional fields in `lessons.ts`: `children` (child routes for routing demos), `providers` (route-level providers, e.g. an NgRx store), and no `component` for a theory-only lesson.
 
+Routing demos use the real router through `children`, so the address bar and Back button are real. Experiments that would break the site's router (bad configs, hash URLs, another base href) run in a separate tiny app: `sandbox()` in `src/app/topics/28-routing-basics/_shared/sandbox.ts` starts one with `createApplication()`, its own `provideRouter()` and a fake address bar (`MockPlatformLocation`), then destroys it.
+
 ## Glossary links
 
 Like MDN, a word in the notes can link to a short definition, so a beginner can look it up and come straight back.

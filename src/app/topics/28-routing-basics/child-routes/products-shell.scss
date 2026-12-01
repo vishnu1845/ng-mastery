@@ -1,0 +1,15 @@
+@use '../_shared/routing';
+
+:host {
+  display: grid;
+  gap: var(--space-2);
+}
+.shell-title {
+  margin: 0;
+  font-size: var(--fs-base);
+}
+.child {
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}

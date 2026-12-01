@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import { ANGULAR_ERRORS, errorUrl } from '../src/app/errors/angular-errors';
 
 // THE "RUN IT HERE" BUTTONS, in the production build:
-//   errors checked in production throw the bare code ("NG0201"), with no message,
+//   errors checked in production throw the bare code ("NG0201"), with no message
+//   (a few keep a short detail: "NG04002: 'shop'"),
 //   development-only checks stay silent,
 //   every fixed version runs clean.
 const runtime = ANGULAR_ERRORS.filter((entry) => entry.kind === 'runtime');
@@ -20,7 +21,9 @@ for (const entry of runtime) {
       if (entry.devOnly) {
         await expect(output).toContainText('No error, nothing in the console.');
       } else {
-        await expect(output.locator('.output-line')).toHaveText(`Threw ${entry.code}`);
+        await expect(output.locator('.output-line')).toHaveText(
+          new RegExp(`^Threw ${entry.code}(: .+)?$`),
+        );
       }
 
       await runner.getByRole('button', { name: 'Run the fixed code' }).click();

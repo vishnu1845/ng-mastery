@@ -47,6 +47,10 @@
           That is all a production build says: the code. Angular leaves the messages out of
           production bundles to keep them small, so the full message above comes from a development
           build. Looking up the code is how you find out what it means.
+        } @else if (current.result.thrown && isShortForm(current.result.thrown)) {
+          That is all a production build says: the code and a short detail. Angular leaves the
+          sentence out of production bundles to keep them small, so the full message above comes
+          from a development build.
         } @else {
           That is the message from above, produced live.
         }

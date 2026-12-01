@@ -1,0 +1,43 @@
+<section class="panel block" aria-labelledby="events-title">
+  <h3 id="events-title" class="block-title">router.events during one navigation</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', component: HomePage &#125;,
+  &#123; path: 'fast', component: FastPage &#125;,
+  &#123; path: 'lazy', loadChildren: () =&gt; import('./lazy.routes') &#125;,
+  &#123; path: 'slow', component: SlowPage, resolve: &#123; data: () =&gt; delay(600) &#125; &#125;,
+  &#123; path: 'blocked', component: SecretPage, canActivate: [() =&gt; false] &#125;,
+  &#123; path: 'moved', component: OldPage, canActivate: [() =&gt; router.parseUrl('…/fast')] &#125;,
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="fast">fast</a></li>
+        <li><a routerLink="lazy">lazy</a></li>
+        <li><a routerLink="slow">slow</a></li>
+        <li><a routerLink="blocked">blocked</a></li>
+        <li><a routerLink="moved">moved</a></li>
+      </ul>
+    </nav>
+    <div class="loading-bar" [class.on]="navigating()" aria-hidden="true"></div>
+    <router-outlet />
+  </app-mini-browser>
+  <ol class="event-log mono" aria-label="Router events">
+    @for (line of events(); track line.name) {
+      <li>{{ line.name }}{{ line.count > 1 ? ' ×' + line.count : '' }} +{{ line.ms }} ms</li>
+    } @empty {
+      <li class="muted">Click a link.</li>
+    }
+  </ol>
+  <p class="muted note">
+    The bar at the top is on while
+    <code>router.currentNavigation()</code>
+    is not null.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="error-title">
+  <h3 id="error-title" class="block-title">When a navigation fails</h3>
+  <app-case-list [cases]="cases" />
+</section>
