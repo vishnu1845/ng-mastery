@@ -167,6 +167,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/setup-cli/angular-json'],
   },
   {
+    slug: 'can-match',
+    term: 'canMatch',
+    short:
+      'A route guard that runs while the URL is matched. When it returns false the route counts as missing: its lazy code is not downloaded and the next route is tried.',
+    body: 'Use it for lazy areas a user may not open, and for two routes on one URL (admin and user dashboards). Guards shape the UI; the API must still check permissions.',
+    example: {
+      lang: 'angular-ts',
+      code: "{ path: 'admin', canMatch: [() => inject(Auth).isAdmin()], loadChildren: () => import('./admin.routes') }",
+    },
+    related: ['lazy-loading', 'route', 'preloading'],
+    lessons: ['/lazy-loading/can-match'],
+  },
+  {
     slug: 'catch-error',
     term: 'catchError',
     short:
@@ -187,6 +200,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'With Zone.js, Angular checked the component tree after every async event. With signals in a zoneless app, it refreshes only the components whose signals changed, that handled an event, or that called `markForCheck()`.',
     related: ['zone-js', 'zoneless', 'onpush', 'signal'],
     lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-vs-property'],
+  },
+  {
+    slug: 'chunk',
+    term: 'Chunk (code splitting)',
+    short:
+      'A separate JavaScript file the build makes for code reached through a dynamic `import()`, downloaded only when that code is needed.',
+    body: 'Code shared by several lazy files goes into a shared chunk. A normal (static) import from eager code pulls the file back into the eager bundle.',
+    related: ['lazy-loading', 'bundle'],
+    lessons: ['/lazy-loading/chunks', '/lazy-loading/why-lazy'],
   },
   {
     slug: 'cold-observable',
@@ -711,13 +733,17 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Lazy loading',
     short:
       "Downloading a piece of the app only when it's needed, like a route's component, instead of in the initial bundle.",
-    body: 'Routes lazy-load with `loadComponent` (topic 30), and `@defer` lazy-loads parts of a template (topic 37).',
+    body: 'Routes lazy-load with `loadComponent` or `loadChildren` and a dynamic `import()`; the build puts that code in its own chunk. `@defer` lazy-loads parts of a template (topic 37).',
     example: {
       lang: 'angular-ts',
       code: "{ path: 'admin', loadComponent: () => import('./admin') }",
     },
-    related: ['bundle', 'tree-shaking', 'first-class-function'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule'],
+    related: ['bundle', 'chunk', 'preloading', 'tree-shaking', 'first-class-function'],
+    lessons: [
+      '/lazy-loading/why-lazy',
+      '/lazy-loading/load-component',
+      '/bootstrapping/standalone-vs-ngmodule',
+    ],
   },
   {
     slug: 'let-declaration',
@@ -999,6 +1025,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-errors-sharing/polling'],
   },
   {
+    slug: 'preloading',
+    term: 'Preloading',
+    short:
+      'Downloading lazy routes in the background after the app has started, so the first visit to them is instant.',
+    body: 'Set with `withPreloading()`: `NoPreloading` (default), `PreloadAllModules`, or a custom `PreloadingStrategy` that decides per route.',
+    example: {
+      lang: 'angular-ts',
+      code: 'provideRouter(routes, withPreloading(PreloadAllModules))',
+    },
+    related: ['lazy-loading', 'chunk', 'can-match'],
+    lessons: ['/lazy-loading/preloading'],
+  },
+  {
     slug: 'prerendering',
     term: 'Prerendering (SSG)',
     short:
@@ -1161,6 +1200,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-ts', code: "{ path: 'users/:id', component: UserCard }" },
     related: ['route', 'query-param', 'activated-route'],
     lessons: ['/route-params-data/path-params'],
+  },
+  {
+    slug: 'route-reuse-strategy',
+    term: 'RouteReuseStrategy',
+    short:
+      'The router service that decides whether a page is reused, destroyed, or stored and put back when you navigate.',
+    body: 'By default a page you leave is destroyed. A custom strategy can store it and reattach the same instance on return, keeping its state, at the cost of memory.',
+    related: ['route', 'activated-route'],
+    lessons: ['/lazy-loading/route-reuse'],
   },
   {
     slug: 'router-link',

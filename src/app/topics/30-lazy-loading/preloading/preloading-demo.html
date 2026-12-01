@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="preload-title">
+  <h3 id="preload-title" class="block-title">Three lazy routes, four strategies</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: '', component: HomePage &#125;,
+  &#123; path: 'admin', loadChildren: …, data: &#123; preload: true &#125; &#125;,
+  &#123; path: 'reports', loadComponent: … &#125;,
+  &#123; path: 'settings', loadChildren: … &#125;,
+];</pre>
+  <app-case-list [cases]="cases" />
+  <p class="muted note">
+    Each line starts a test app on "/", waits a moment, and lists the lazy routes whose loader ran.
+  </p>
+</section>

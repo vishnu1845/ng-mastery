@@ -1,0 +1,23 @@
+<section class="panel block" aria-labelledby="lazy-title">
+  <h3 id="lazy-title" class="block-title">An eager page and a lazy page</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: 'eager', component: EagerPage &#125;,                          // in the same file
+  &#123; path: 'lazy', loadComponent: () =&gt; import('./lazy-page') &#125;,   // its own file
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="eager">Eager page</a></li>
+        <li><a routerLink="lazy">Lazy page</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <app-chunk-meter />
+  <p class="muted note">
+    Open the eager page, then the lazy page, then the lazy page again. Only one click downloads
+    anything.
+  </p>
+</section>

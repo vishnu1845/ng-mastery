@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="providers-title">
+  <h3 id="providers-title" class="block-title">A store that belongs to the cart pages</h3>
+  <pre class="code mono">
+&#123;
+  path: 'cart',
+  providers: [CartStore],      // one instance for cart and its children
+  children: [
+    &#123; path: '', component: CartItems &#125;,
+    &#123; path: 'checkout', component: CartCheckout &#125;,
+  ],
+&#125;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="cart">cart</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    CartStore instances created
+    <strong class="store-created">{{ log().created }}</strong>
+    · destroyed
+    <strong class="store-destroyed">{{ log().destroyed }}</strong>
+  </p>
+  <p class="muted note">
+    Add two items, go to checkout, then Home, then cart again. Is it the same store?
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="cleanup-title">
+  <h3 id="cleanup-title" class="block-title">When is a route's injector destroyed?</h3>
+  <app-case-list [cases]="cases" />
+</section>

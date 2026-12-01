@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="module-title">
+  <h3 id="module-title" class="block-title">The NgModule way, in test apps</h3>
+  <pre class="code mono">
+// app.module.ts (root, once)
+@NgModule(&#123; imports: [RouterModule.forRoot(appRoutes)] &#125;)
+export class AppModule &#123;&#125;
+
+// admin.module.ts (lazy feature)
+@NgModule(&#123; imports: [RouterModule.forChild(adminRoutes)] &#125;)
+export class AdminModule &#123;&#125;
+
+// app routes
+&#123; path: 'admin', loadChildren: () =&gt; import('./admin.module').then((m) =&gt; m.AdminModule) &#125;</pre>
+  <app-case-list [cases]="cases" />
+</section>

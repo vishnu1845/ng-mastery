@@ -1,0 +1,27 @@
+<section class="panel block" aria-labelledby="component-title">
+  <h3 id="component-title" class="block-title">Two lazy routes, one component each</h3>
+  <pre class="code mono">
+routes = [
+  // DEFAULT EXPORT: export default class ReportsPage
+  &#123; path: 'reports', loadComponent: () =&gt; import('./reports-page') &#125;,
+
+  // NAMED EXPORT: export class SettingsPage
+  &#123; path: 'settings', loadComponent: () =&gt; import('./settings-page').then((m) =&gt; m.SettingsPage) &#125;,
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="reports">Reports</a></li>
+        <li><a routerLink="settings">Settings</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <app-chunk-meter />
+</section>
+
+<section class="panel block" aria-labelledby="loader-title">
+  <h3 id="loader-title" class="block-title">How often does the loader run?</h3>
+  <app-case-list [cases]="cases" />
+</section>

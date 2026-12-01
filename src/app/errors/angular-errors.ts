@@ -909,6 +909,34 @@ export class Menu {
     related: ['NG04014'],
   },
   {
+    code: 'NG04007',
+    title: 'The Router was provided more than once',
+    kind: 'runtime',
+    devOnly: true,
+    summary:
+      '`RouterModule.forRoot()` was used outside the root, usually in a lazy-loaded NgModule.',
+    cause:
+      '`forRoot()` creates the Router and its services, so it belongs in the root module only. A lazy feature module that imports `RouterModule.forRoot()` would create a second set of router services in its own injector. In development, Angular checks for an existing Router when the module loads and throws. Production builds skip the check, so the mistake stays hidden.',
+    fix: 'In lazy feature modules, import `RouterModule.forChild(routes)`. In standalone apps, use `provideRouter()` once in `app.config.ts` and export plain `Routes` from feature files.',
+    cases: [
+      {
+        message:
+          "The Router was provided more than once. This can happen if 'forRoot' is used outside of the root injector. Lazy loaded modules should use RouterModule.forChild() instead.",
+        broken: `// admin.module.ts, loaded with loadChildren
+@NgModule({ imports: [RouterModule.forRoot(adminRoutes)] })
+export class AdminModule {}`,
+        fixed: `// admin.module.ts, loaded with loadChildren
+@NgModule({ imports: [RouterModule.forChild(adminRoutes)] })
+export class AdminModule {}`,
+        setup: `import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+declare const adminRoutes: Routes;`,
+      },
+    ],
+    lessons: ['/lazy-loading/ngmodule-lazy'],
+    related: ['NG04002'],
+  },
+  {
     code: 'NG04014',
     title: 'Invalid route configuration',
     kind: 'runtime',

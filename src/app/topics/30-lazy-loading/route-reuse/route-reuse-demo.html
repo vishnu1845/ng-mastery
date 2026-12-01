@@ -1,0 +1,11 @@
+<section class="panel block" aria-labelledby="reuse-title">
+  <h3 id="reuse-title" class="block-title">Leave a list, come back: same page or a new one?</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: 'list', component: ListPage, data: &#123; keepAlive: true &#125; &#125;,
+  &#123; path: 'item', component: ItemPage &#125;,
+];
+
+providers: [&#123; provide: RouteReuseStrategy, useClass: KeepAliveStrategy &#125;]</pre>
+  <app-case-list [cases]="cases" />
+</section>

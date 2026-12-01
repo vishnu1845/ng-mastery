@@ -53,8 +53,9 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => params,
   })),
-  // Its guard always says no, so there is no page to prerender
+  // Their guards always say no, so there is no page to prerender
   { path: 'routing-basics/router-events/blocked', renderMode: RenderMode.Client },
+  { path: 'lazy-loading/can-match/secret', renderMode: RenderMode.Client },
   // Side-panel routes: they only exist inside (panel:help), never as a page of their own
   { path: 'routing-basics/named-outlets/help', renderMode: RenderMode.Client },
   { path: 'routing-basics/named-outlets/chat', renderMode: RenderMode.Client },

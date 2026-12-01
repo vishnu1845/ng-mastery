@@ -1,0 +1,50 @@
+<section class="panel block" aria-labelledby="match-title">
+  <h3 id="match-title" class="block-title">One URL, two dashboards, one download</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: 'dashboard', canMatch: [() =&gt; inject(DemoRole).admin()], loadComponent: () =&gt; import('./admin-dashboard') &#125;,
+  &#123; path: 'dashboard', loadComponent: () =&gt; import('./user-dashboard') &#125;,
+  &#123; path: 'secret', canActivate: [() =&gt; false], loadComponent: () =&gt; import('./secret-page') &#125;,
+  &#123; path: 'hidden', canMatch: [() =&gt; false], loadComponent: () =&gt; import('./hidden-page') &#125;,
+  &#123; path: '**', component: NoSuchPage &#125;,
+];</pre>
+  <div class="segmented" role="radiogroup" aria-label="Logged in as">
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="!role.admin()"
+      (click)="role.admin.set(false)"
+    >
+      user
+    </button>
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="role.admin()"
+      (click)="role.admin.set(true)"
+    >
+      admin
+    </button>
+  </div>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="dashboard">dashboard</a></li>
+        <li><a routerLink="secret">secret (canActivate)</a></li>
+        <li><a routerLink="hidden">hidden (canMatch)</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <app-chunk-meter />
+  <p class="muted note">
+    As a user, open the dashboard, the secret page and the hidden page. Then switch to admin, go
+    Home, and open the dashboard again.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="guards-title">
+  <h3 id="guards-title" class="block-title">canActivate vs canMatch, in test apps</h3>
+  <app-case-list [cases]="cases" />
+</section>

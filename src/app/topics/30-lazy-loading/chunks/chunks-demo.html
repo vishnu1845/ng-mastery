@@ -1,0 +1,24 @@
+<section class="panel block" aria-labelledby="chunks-title">
+  <h3 id="chunks-title" class="block-title">Four lazy routes, three kinds of chunk</h3>
+  <pre class="code mono">
+routes = [
+  &#123; path: 'separate', loadComponent: () =&gt; import('./separate-page') &#125;,
+  &#123; path: 'also-static', loadComponent: () =&gt; import('./static-page') &#125;,  // AND imported statically by this demo
+  &#123; path: 'shared-a', loadComponent: () =&gt; import('./shared-a-page') &#125;,  // both import price-table.ts
+  &#123; path: 'shared-b', loadComponent: () =&gt; import('./shared-b-page') &#125;,
+];</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="separate">separate</a></li>
+        <li><a routerLink="also-static">also-static</a></li>
+        <li><a routerLink="shared-a">shared-a</a></li>
+        <li><a routerLink="shared-b">shared-b</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <app-chunk-meter />
+  <p class="muted note">Open them left to right and watch how many files each one downloads.</p>
+</section>

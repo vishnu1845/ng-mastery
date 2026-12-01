@@ -9,6 +9,7 @@ const TIMING = [
   '**/facts/signals-rxjs-interop.spec.ts',
   '**/facts/resources.spec.ts',
   '**/facts/routing-basics.spec.ts',
+  '**/facts/lazy-loading.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

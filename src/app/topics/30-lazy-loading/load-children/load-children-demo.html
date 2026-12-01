@@ -1,0 +1,28 @@
+<section class="panel block" aria-labelledby="children-title">
+  <h3 id="children-title" class="block-title">A lazy area: routes and pages in one file</h3>
+  <pre class="code mono">
+// lessons.ts
+&#123; path: 'admin', loadChildren: () =&gt; import('./admin.routes') &#125;
+
+// admin.routes.ts
+export default [
+  &#123; path: '', component: AdminShell, children: [
+    &#123; path: 'users', component: AdminUsers &#125;,
+    &#123; path: 'audit', component: AdminAudit &#125;,
+  ] &#125;,
+] satisfies Routes;</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="admin">admin</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <app-chunk-meter />
+  <p class="facts mono">
+    Router events:
+    <strong class="config-loads">{{ loads().length ? loads().join(', ') : 'none yet' }}</strong>
+  </p>
+</section>
