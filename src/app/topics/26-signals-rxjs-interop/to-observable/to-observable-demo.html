@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">A signal in, RxJS operators, a signal out</h3>
+  <pre class="code mono">
+results = toSignal(
+  toObservable(this.query).pipe(
+    debounceTime(300),
+    distinctUntilChanged(),
+    switchMap((q) =&gt; (q ? this.api.search(q) : of([]))),
+  ),
+  &#123; initialValue: [] &#125;,
+);</pre>
+  <label class="field">
+    <span>Search users</span>
+    <input [value]="query()" (input)="onInput($event)" autocomplete="off" spellcheck="false" />
+  </label>
+  <p class="facts mono">
+    keystrokes:
+    <strong class="keystrokes">{{ keystrokes() }}</strong>
+    · requests:
+    <strong class="requests">{{ requests() }}</strong>
+  </p>
+  <ul class="results">
+    @for (user of results(); track user.id) {
+      <li>{{ user.name }}, {{ user.city }}</li>
+    }
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="timing-title">
+  <h3 id="timing-title" class="block-title">When toObservable emits</h3>
+  <app-case-list [cases]="cases" />
+</section>

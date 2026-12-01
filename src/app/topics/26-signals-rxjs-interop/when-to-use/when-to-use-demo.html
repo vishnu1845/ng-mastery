@@ -1,0 +1,43 @@
+<section class="panel block" aria-labelledby="race-title">
+  <h3 id="race-title" class="block-title">Type "a", then "ab": the "a" search is slower</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" [disabled]="running()" (click)="type()">
+      Type "a", then "ab"
+    </button>
+    <span class="mono">query(): "{{ query() }}"</span>
+  </div>
+  <div class="cols">
+    <div class="side effect-side">
+      <pre class="code mono">
+effect(() =&gt; &#123;
+  const q = query();
+  untracked(() =&gt; api.search(q)
+    .subscribe((r) =&gt; result.set(r)));
+&#125;)</pre>
+      <p class="facts mono">
+        answers arrived:
+        <span class="arrivals">{{ effectArrivals().join(', ') || '…' }}</span>
+      </p>
+      <p class="facts mono">
+        screen shows:
+        <strong class="result">{{ effectResult() }}</strong>
+      </p>
+    </div>
+    <div class="side rx-side">
+      <pre class="code mono">
+result = toSignal(
+  toObservable(query).pipe(
+    switchMap((q) =&gt; api.search(q)),
+  ),
+)</pre>
+      <p class="facts mono">
+        answers arrived:
+        <span class="arrivals">{{ rxArrivals().join(', ') || '…' }}</span>
+      </p>
+      <p class="facts mono">
+        screen shows:
+        <strong class="result">{{ rxResult() }}</strong>
+      </p>
+    </div>
+  </div>
+</section>

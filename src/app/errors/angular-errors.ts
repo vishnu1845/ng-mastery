@@ -459,6 +459,70 @@ export class Counter {
     lessons: ['/advanced-signals/mistakes', '/signals-basics/computed'],
   },
   {
+    code: 'NG0601',
+    title: 'toSignal() with requireSync, but no value yet',
+    kind: 'runtime',
+    summary: '`toSignal()` was told the Observable has a value right away, and it did not.',
+    cause:
+      '`requireSync: true` promises that the Observable emits **synchronously**, the moment `toSignal()` subscribes. That is true for a `BehaviorSubject`, `of(...)` or `startWith(...)`, and lets the signal skip `undefined` in its type. An HTTP call, a timer or a plain `Subject` emits later, so `toSignal()` throws as soon as it is created.',
+    fix: 'Use `requireSync` only for streams that always have a current value. For anything async, give an `initialValue` instead (or accept `undefined`), or add `startWith(...)` to the stream.',
+    cases: [
+      {
+        message:
+          '`toSignal()` called with `requireSync` but `Observable` did not emit synchronously.',
+        broken: `import { HttpClient } from '@angular/common/http';
+import { toSignal } from '@angular/core/rxjs-interop';
+
+@Component({ selector: 'app-users', template: '{{ users().length }} users' })
+export class Users {
+  private readonly http = inject(HttpClient);
+  readonly users = toSignal(this.http.get<string[]>('/api/users'), { requireSync: true });
+}`,
+        fixed: `import { HttpClient } from '@angular/common/http';
+import { toSignal } from '@angular/core/rxjs-interop';
+
+@Component({ selector: 'app-users', template: '{{ users().length }} users' })
+export class Users {
+  private readonly http = inject(HttpClient);
+  readonly users = toSignal(this.http.get<string[]>('/api/users'), { initialValue: [] });
+}`,
+      },
+    ],
+    lessons: ['/signals-rxjs-interop/to-signal'],
+  },
+  {
+    code: 'NG0602',
+    title: 'toSignal() called in a reactive context',
+    kind: 'runtime',
+    devOnly: true,
+    summary: '`toSignal()` was called inside a `computed()`, an effect or a template expression.',
+    cause:
+      'Every call to `toSignal()` subscribes to the Observable. Inside a `computed()` or a method the template calls, that happens again on every run, so subscriptions pile up. Development builds throw to warn you. Production builds skip the check and quietly subscribe again each time.',
+    fix: 'Call `toSignal()` once, in a field or the constructor, and read the signal it returns wherever you need the value.',
+    cases: [
+      {
+        message:
+          'toSignal() cannot be called from within a reactive context. Invoking `toSignal` causes new subscriptions every time. Consider moving `toSignal` outside of the reactive context and read the signal value where needed.',
+        broken: `import { toSignal } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
+
+@Component({ selector: 'app-clock', template: '{{ seconds() }}' })
+export class Clock {
+  readonly seconds = computed(() => toSignal(interval(1000), { initialValue: 0 })());
+}`,
+        fixed: `import { toSignal } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
+
+@Component({ selector: 'app-clock', template: '{{ seconds() }}' })
+export class Clock {
+  private readonly tick = toSignal(interval(1000), { initialValue: 0 });
+  readonly seconds = computed(() => this.tick());
+}`,
+      },
+    ],
+    lessons: ['/signals-rxjs-interop/to-signal'],
+  },
+  {
     code: 'NG0911',
     title: 'View has already been destroyed',
     kind: 'runtime',

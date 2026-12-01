@@ -1,0 +1,50 @@
+<section class="panel block" aria-labelledby="ways-title">
+  <h3 id="ways-title" class="block-title">
+    Where you call takeUntilDestroyed() decides when it ends
+  </h3>
+  <div class="segmented ways" role="radiogroup" aria-label="Where it is called">
+    @for (option of options; track option.id) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="way() === option.id"
+        (click)="pick(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  <pre class="code mono">{{ codeOf(way()) }}</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="shown.set(!shown())">
+      {{ shown() ? 'Hide' : 'Show' }} the widget
+    </button>
+  </div>
+  <div class="widget">
+    @if (shown()) {
+      @switch (way()) {
+        @case ('constructor') {
+          <app-in-constructor />
+        }
+        @case ('onInit') {
+          <app-in-on-init />
+        }
+        @case ('destroyRef') {
+          <app-with-ref />
+        }
+        @case ('scoped') {
+          <app-scoped-service />
+        }
+        @case ('root') {
+          <app-root-service />
+        }
+      }
+    } @else {
+      <span class="muted">hidden</span>
+    }
+  </div>
+  <p class="facts mono">
+    subscriptions open:
+    <strong class="open">{{ counter.open() }}</strong>
+  </p>
+</section>

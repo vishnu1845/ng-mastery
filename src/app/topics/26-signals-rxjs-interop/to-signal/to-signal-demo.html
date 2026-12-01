@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="feed-title">
+  <h3 id="feed-title" class="block-title">A price feed, read like a signal</h3>
+  <pre class="code mono">
+price = toSignal(price$, &#123; initialValue: null &#125;);   // no subscribe(), no unsubscribe()</pre>
+  <p class="facts mono">
+    price():
+    <strong class="price">{{ change() }}</strong>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="cases-title">
+  <h3 id="cases-title" class="block-title">Before, during and after the first value</h3>
+  <app-case-list [cases]="cases" />
+</section>

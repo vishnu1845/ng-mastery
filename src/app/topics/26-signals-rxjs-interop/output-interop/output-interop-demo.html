@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="watch-title">
+  <h3 id="watch-title" class="block-title">A child whose output is an Observable</h3>
+  <pre class="code mono">
+// stopwatch.ts
+readonly tick = outputFromObservable(interval(500).pipe(map((n) =&gt; n + 1)));
+readonly lap = output&lt;number&gt;();
+
+// parent template
+&lt;app-stopwatch (tick)="ticks.set($event)" (lap)="laps.update((list) =&gt; [...list, $event])" /&gt;</pre>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="toggle()">
+      {{ shown() ? 'Remove' : 'Add' }} the stopwatch
+    </button>
+  </div>
+  @if (shown()) {
+    <app-stopwatch (tick)="ticks.set($event)" (lap)="laps.update((laps) => [...laps, $event])" />
+  }
+  <p class="facts mono">
+    ticks heard:
+    <strong class="ticks">{{ ticks() }}</strong>
+    · laps:
+    <span class="laps">{{ laps().join(', ') || 'none' }}</span>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="rules-title">
+  <h3 id="rules-title" class="block-title">How the two functions behave</h3>
+  <app-case-list [cases]="cases" />
+</section>

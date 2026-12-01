@@ -1252,6 +1252,32 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-basic-operators/debounce-throttle'],
   },
   {
+    slug: 'to-observable',
+    term: 'toObservable',
+    short:
+      'Turns a signal into an Observable, so RxJS operators like debounceTime and switchMap can work on it.',
+    body: 'Built on an effect, so it emits asynchronously, and several `set()` calls in a row become one emission with the last value. Often paired with `toSignal()` to turn the result back into a signal.',
+    example: {
+      lang: 'angular-ts',
+      code: 'results = toSignal(\n  toObservable(this.query).pipe(debounceTime(300), switchMap((q) => this.api.search(q))),\n);',
+    },
+    related: ['to-signal', 'signal', 'switch-map'],
+    lessons: ['/signals-rxjs-interop/to-observable', '/signals-rxjs-interop/when-to-use'],
+  },
+  {
+    slug: 'to-signal',
+    term: 'toSignal',
+    short:
+      'Turns an Observable into a signal that holds its latest value. It subscribes right away and unsubscribes when its component or service is destroyed.',
+    body: 'Until the first value the signal is `undefined`, or the `initialValue` you pass; `requireSync: true` is for streams that always have a value, like a BehaviorSubject. An error in the stream is thrown when the signal is read.',
+    example: {
+      lang: 'angular-ts',
+      code: 'users = toSignal(this.api.list(), { initialValue: [] });',
+    },
+    related: ['to-observable', 'signal', 'observable'],
+    lessons: ['/signals-rxjs-interop/to-signal', '/signals-rxjs-interop/when-to-use'],
+  },
+  {
     slug: 'track',
     term: 'track',
     short:
