@@ -155,7 +155,7 @@ Like MDN, a word in the notes can link to a short definition, so a beginner can 
 | `GET api/echo`              | The request as the server saw it                               |
 | `POST api/upload`           | Upload progress events, then 201                               |
 
-Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL to simulate a slow network, `?fail=500` to force an error, or `?flaky=2&key=abc` to fail the first 2 requests with that key.
+Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL to simulate a slow network, `?fail=500` to force an error, or `?flaky=2&key=abc` to fail the first 2 requests with that key. Any column works as an exact filter on lists: `api/posts?userId=1`.
 
 For demos that need a **real** network request (fetch vs XHR, progress, 404s, CORS), `public/demo-data/` holds static files served by the site itself: `users.json`, a 633 KB `catalog.json` and `not-json.txt`.
 
