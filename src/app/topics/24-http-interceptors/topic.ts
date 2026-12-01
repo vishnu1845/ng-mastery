@@ -17,5 +17,17 @@ export const httpInterceptorsTopic: Topic = {
     'refresh-token',
     'class-interceptors',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'auth-token', title: 'Auth token' },
+    { slug: 'logging', title: 'Logging' },
+    { slug: 'loader', title: 'Loader / spinner' },
+    { slug: 'error-handling', title: 'Global error handling' },
+    { slug: 'retry', title: 'Retry' },
+    { slug: 'caching', title: 'Caching' },
+    { slug: 'skip-context', title: 'Skipping with HttpContext' },
+    { slug: 'execution-order', title: 'Execution order' },
+    { slug: 'refresh-token', title: 'Refresh token' },
+    { slug: 'class-interceptors', title: 'Class interceptors' },
+  ],
+  content: () => import('./lessons'),
 };

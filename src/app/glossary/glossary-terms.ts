@@ -618,14 +618,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'interceptor',
     term: 'Interceptor',
     short:
-      'A function that every HttpClient request passes through, on the way out and on the way back. Used for auth tokens, logging, errors, loaders and caching in one place.',
-    body: 'Registered with `provideHttpClient(withInterceptors([...]))`. Requests are immutable, so an interceptor changes one with `req.clone()`. An `HttpContext` token lets one request switch an interceptor on or off.',
+      'Middleware that sits between your application and the backend, intercepting every outgoing HTTP request and incoming response globally, so you can handle cross-cutting concerns like auth tokens, logging, and error handling in one place.',
+    body: 'A function `(req, next)` registered with `provideHttpClient(withInterceptors([...]))`. Requests are immutable, so it changes one with `req.clone()`. Requests pass through in registration order, responses in reverse. An `HttpContext` token lets one request skip an interceptor.',
     example: {
       lang: 'angular-ts',
       code: "export const authInterceptor: HttpInterceptorFn = (req, next) =>\n  next(req.clone({ setHeaders: { Authorization: 'Bearer token' } }));",
     },
-    related: ['http-client', 'cors'],
-    lessons: ['/http-client/http-context'],
+    related: ['http-client', 'cors', 'jwt'],
+    lessons: [
+      '/http-interceptors/auth-token',
+      '/http-interceptors/execution-order',
+      '/http-client/http-context',
+    ],
   },
   {
     slug: 'interpolation',
@@ -635,6 +639,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-html', code: '<p>Hello {{ name() }}</p>' },
     related: ['data-binding', 'property-binding'],
     lessons: ['/data-binding/interpolation'],
+  },
+  {
+    slug: 'jwt',
+    term: 'JWT',
+    short:
+      'JSON Web Token: a signed token the server gives you at login. The app sends it on each request as `Authorization: Bearer <token>`, usually from an interceptor.',
+    body: 'It has three base64 parts: header, payload (like the user and an `exp` expiry time) and signature. The payload is readable by anyone, so it never holds secrets. A short-lived access token is renewed with a refresh token.',
+    related: ['interceptor', 'refresh-token'],
+    lessons: ['/http-interceptors/auth-token', '/http-interceptors/refresh-token'],
   },
   {
     slug: 'lazy-loading',
@@ -967,6 +980,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['view-child', 'content-query', 'observable'],
     lessons: ['/content-projection/view-queries'],
+  },
+  {
+    slug: 'refresh-token',
+    term: 'Refresh token',
+    short:
+      'A long-lived token used only to get a new access token when the short-lived one expires, so the user stays logged in.',
+    body: 'An interceptor catches the 401, calls the refresh endpoint once (shared by every request that failed at the same time), then sends the original requests again. If the refresh fails, the user is logged out. Best stored in an HttpOnly cookie.',
+    related: ['jwt', 'interceptor'],
+    lessons: ['/http-interceptors/refresh-token'],
   },
   {
     slug: 'renderer2',

@@ -142,18 +142,20 @@ Like MDN, a word in the notes can link to a short definition, so a beginner can 
 
 `core/mock-api/mock-api-interceptor.ts` answers every `api/...` request, so API demos work without a server, including on the deployed site.
 
-| Request                     | Result                                     |
-| --------------------------- | ------------------------------------------ |
-| `GET api/users`             | List (supports `?q=`, `?page=`, `?limit=`) |
-| `GET api/users/3`           | One row                                    |
-| `POST api/users`            | Create                                     |
-| `PUT` / `PATCH api/users/3` | Replace / merge                            |
-| `DELETE api/users/3`        | Delete                                     |
-| `POST api/auth/login`       | Fake JWT (the password is `angular`)       |
-| `GET api/echo`              | The request as the server saw it           |
-| `POST api/upload`           | Upload progress events, then 201           |
+| Request                     | Result                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| `GET api/users`             | List (supports `?q=`, `?page=`, `?limit=`)                     |
+| `GET api/users/3`           | One row                                                        |
+| `POST api/users`            | Create                                                         |
+| `PUT` / `PATCH api/users/3` | Replace / merge                                                |
+| `DELETE api/users/3`        | Delete                                                         |
+| `POST api/auth/login`       | Fake JWT + refresh token (password `angular`, `?ttl=` seconds) |
+| `POST api/auth/refresh`     | A new access token                                             |
+| `GET api/me`                | 401 without a valid, unexpired Bearer token                    |
+| `GET api/echo`              | The request as the server saw it                               |
+| `POST api/upload`           | Upload progress events, then 201                               |
 
-Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL to simulate a slow network, or `?fail=500` to force an error.
+Collections: `users`, `products`, `posts`, `todos`. Add `?delay=2000` to any URL to simulate a slow network, `?fail=500` to force an error, or `?flaky=2&key=abc` to fail the first 2 requests with that key.
 
 For demos that need a **real** network request (fetch vs XHR, progress, 404s, CORS), `public/demo-data/` holds static files served by the site itself: `users.json`, a 633 KB `catalog.json` and `not-json.txt`.
 

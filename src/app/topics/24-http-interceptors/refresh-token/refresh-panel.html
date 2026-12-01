@@ -1,0 +1,31 @@
+<div class="actions">
+  @if (loggedIn()) {
+    <button type="button" class="btn-primary" (click)="loadThree()">Send 3 requests at once</button>
+    <button type="button" (click)="breakSession()">Expire it, break the refresh token</button>
+  } @else {
+    <button type="button" class="btn-primary" (click)="login()">Log in (expired token)</button>
+  }
+</div>
+<ol class="results mono">
+  @for (result of results(); track $index) {
+    <li>{{ result }}</li>
+  }
+</ol>
+<dl class="facts mono counts">
+  <div>
+    <dt>GET api/me at the server</dt>
+    <dd class="me-calls">{{ meCalls() }}</dd>
+  </div>
+  <div>
+    <dt>Refresh calls</dt>
+    <dd class="refreshes">{{ refreshes() }}</dd>
+  </div>
+  <div>
+    <dt>Refresh token</dt>
+    <dd class="refresh-token">{{ refreshToken() ?? 'none' }}</dd>
+  </div>
+  <div>
+    <dt>Session</dt>
+    <dd class="session">{{ loggedIn() ? 'logged in' : 'logged out' }}</dd>
+  </div>
+</dl>

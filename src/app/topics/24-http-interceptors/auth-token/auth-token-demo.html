@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="login-title">
+  <h3 id="login-title" class="block-title">1. Log in to get a token</h3>
+  <div class="actions">
+    @if (token()) {
+      <button type="button" (click)="logout()">Log out</button>
+    } @else {
+      <button type="button" class="btn-primary" [disabled]="loggingIn()" (click)="login()">
+        Log in as vishnu
+      </button>
+    }
+  </div>
+  <p class="facts mono token">
+    token:
+    <span class="value">{{ token() ? token()!.slice(0, 32) + '…' : 'none' }}</span>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="calls-title">
+  <h3 id="calls-title" class="block-title">2. Call the protected route</h3>
+  <p class="muted note">The mock server answers 401 unless the request has a valid Bearer token.</p>
+  <app-case-list [cases]="cases" />
+</section>

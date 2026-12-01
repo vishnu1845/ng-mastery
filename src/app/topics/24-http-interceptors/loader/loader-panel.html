@@ -1,0 +1,18 @@
+<div class="actions">
+  <button type="button" class="btn-primary" (click)="fire()">Send 3 requests</button>
+  <span class="spinner-slot" aria-live="polite">
+    @if (visible()) {
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="spinner-text">Loading…</span>
+    }
+  </span>
+</div>
+<ul class="done mono">
+  @for (line of finished(); track line) {
+    <li>{{ line }}</li>
+  }
+</ul>
+<p class="facts mono hidden-at">
+  spinner hid at:
+  <strong>{{ hiddenAt() === null ? '…' : hiddenAt() + ' ms' }}</strong>
+</p>

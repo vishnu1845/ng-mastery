@@ -20,11 +20,15 @@ const DEFAULT_DELAY_MS = 400;
  *   POST   api/users              create
  *   PUT    api/users/3            replace   (PATCH merges)
  *   DELETE api/users/3            delete
- *   POST   api/auth/login         { username, password: 'angular' } → fake JWT
+ *   POST   api/auth/login         { username, password: 'angular' } → fake JWT + refresh token
+ *                                  (?ttl=5 makes the access token expire after 5 seconds)
+ *   POST   api/auth/refresh       { refreshToken } → a new access token (also takes ?ttl=)
+ *   GET    api/me                 the logged-in user; 401 without a valid, unexpired Bearer token
  *   ANY    api/echo               the request as the server saw it: method, URL, params, headers, body
  *   POST   api/upload             accepts a file; reports upload progress when the request asks for it
  *
- * Any URL also accepts ?delay=2000 (slow network) and ?fail=500 (forced error).
+ * Any URL also accepts ?delay=2000 (slow network), ?fail=500 (forced error), and
+ * ?flaky=2&key=abc (the first 2 requests with that key fail with 503, then it works).
  */
 export function answer(req: HttpRequest<unknown>): Observable<HttpEvent<unknown>> {
   const url = new URL(req.urlWithParams, 'http://mock.local');
@@ -36,13 +40,19 @@ export function answer(req: HttpRequest<unknown>): Observable<HttpEvent<unknown>
   if (forcedStatus >= 400) {
     return fail(req, forcedStatus, `Forced ${forcedStatus} error`, latency);
   }
+  if (isFlaky(url.searchParams)) return fail(req, 503, 'Service unavailable, try again', latency);
 
   const [, collection, idPart] = path.split('/');
 
   // AUTH
+  const ttl = Number(url.searchParams.get('ttl') ?? 3600);
   if (collection === 'auth' && idPart === 'login' && req.method === 'POST') {
-    return login(req, latency);
+    return login(req, ttl, latency);
   }
+  if (collection === 'auth' && idPart === 'refresh' && req.method === 'POST') {
+    return refresh(req, ttl, latency);
+  }
+  if (collection === 'me') return me(req, latency);
 
   // ECHO AND UPLOAD
   if (collection === 'echo') return ok(req, echo(req, url), latency);
@@ -108,12 +118,54 @@ function listRows(
   return ok(req, pageRows, latency, 200, headers);
 }
 
-function login(req: HttpRequest<unknown>, latency: number): Observable<HttpResponse<unknown>> {
+function login(
+  req: HttpRequest<unknown>,
+  ttl: number,
+  latency: number,
+): Observable<HttpResponse<unknown>> {
   const { username, password } = (req.body ?? {}) as { username?: string; password?: string };
   if (!username || password !== 'angular') {
     return fail(req, 401, 'Wrong username or password (hint: the password is "angular")', latency);
   }
-  return ok(req, { token: fakeJwt(username), user: { name: username } }, latency);
+  const body = {
+    token: fakeJwt(username, ttl),
+    refreshToken: `refresh-${username}`,
+    user: { name: username },
+  };
+  return ok(req, body, latency);
+}
+
+function refresh(
+  req: HttpRequest<unknown>,
+  ttl: number,
+  latency: number,
+): Observable<HttpResponse<unknown>> {
+  const { refreshToken } = (req.body ?? {}) as { refreshToken?: string };
+  if (!refreshToken?.startsWith('refresh-'))
+    return fail(req, 401, 'Invalid refresh token', latency);
+  return ok(req, { token: fakeJwt(refreshToken.slice('refresh-'.length), ttl) }, latency);
+}
+
+/** The protected route: reads the Bearer token like a real server would. */
+function me(req: HttpRequest<unknown>, latency: number): Observable<HttpResponse<unknown>> {
+  const token = req.headers.get('Authorization')?.replace(/^Bearer /, '');
+  if (!token) return fail(req, 401, 'Missing token', latency);
+  const payload = readJwt(token);
+  if (!payload) return fail(req, 401, 'Invalid token', latency);
+  if (payload.exp * 1000 < Date.now()) return fail(req, 401, 'Token expired', latency);
+  return ok(req, { name: payload.sub }, latency);
+}
+
+const flakyCalls = new Map<string, number>();
+
+/** ?flaky=2&key=abc: true for the first 2 requests with key "abc". */
+function isFlaky(params: URLSearchParams): boolean {
+  const failures = Number(params.get('flaky') ?? 0);
+  if (!failures) return false;
+  const key = params.get('key') ?? '';
+  const calls = (flakyCalls.get(key) ?? 0) + 1;
+  flakyCalls.set(key, calls);
+  return calls <= failures;
 }
 
 function echo(req: HttpRequest<unknown>, url: URL) {
@@ -172,10 +224,19 @@ function fail(
   );
 }
 
-function fakeJwt(username: string): string {
+function fakeJwt(username: string, ttlSeconds: number): string {
   const encode = (value: object) =>
     btoa(JSON.stringify(value)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
   const header = encode({ alg: 'none', typ: 'JWT' });
-  const payload = encode({ sub: username, exp: Math.floor(Date.now() / 1000) + 3600 });
+  const payload = encode({ sub: username, exp: Date.now() / 1000 + ttlSeconds });
   return `${header}.${payload}.mock-signature`;
+}
+
+function readJwt(token: string): { sub: string; exp: number } | null {
+  try {
+    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(part)) as { sub: string; exp: number };
+  } catch {
+    return null;
+  }
 }

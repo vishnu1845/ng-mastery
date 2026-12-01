@@ -1,0 +1,33 @@
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.spinner-state {
+  font-size: var(--fs-sm);
+}
+
+.result {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-2);
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .result div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

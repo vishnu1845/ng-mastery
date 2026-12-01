@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="global-title">
+  <h3 id="global-title" class="block-title">Load the profile, get an error</h3>
+  <div class="actions" role="group" aria-label="Rethrowing interceptor">
+    @for (status of statuses; track status) {
+      <button type="button" (click)="load(status)">{{ status }}</button>
+    }
+    <button type="button" class="swallow" (click)="load(500, true)">500, ❌ swallowed</button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+
+  <dl class="facts mono result">
+    <div>
+      <dt>The page saw</dt>
+      <dd class="page-saw">{{ pageSaw() ?? '…' }}</dd>
+    </div>
+    <div>
+      <dt>Current URL</dt>
+      <dd class="url">{{ shell.url() }}</dd>
+    </div>
+    <div>
+      <dt>Toasts</dt>
+      <dd class="toasts">{{ shell.toasts().length ? shell.toasts().join(' · ') : 'none' }}</dd>
+    </div>
+  </dl>
+</section>

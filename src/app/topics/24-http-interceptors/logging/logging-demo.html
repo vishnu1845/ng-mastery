@@ -1,0 +1,17 @@
+<section class="panel block" aria-labelledby="log-title">
+  <h3 id="log-title" class="block-title">One interceptor sees every request</h3>
+  <div class="actions">
+    <button type="button" (click)="get('api/users')">GET users</button>
+    <button type="button" (click)="get('api/users?delay=1200')">GET, slow</button>
+    <button type="button" (click)="get('api/users/99')">GET a missing user</button>
+    <button type="button" (click)="post()">POST a todo</button>
+    <button type="button" (click)="cancel()">GET, cancel at 300 ms</button>
+  </div>
+  <ol class="log mono" aria-label="The interceptor's log">
+    @for (line of log.lines(); track $index) {
+      <li>{{ line }}</li>
+    } @empty {
+      <li class="muted">Nothing yet. Send a request.</li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,12 @@
+<div class="cols">
+  <section class="panel block shared" aria-labelledby="shared-title">
+    <h3 id="shared-title" class="block-title">✅ One refresh, shared</h3>
+    <pre class="code mono">refreshing$ ??= refresh$.pipe(shareReplay(1))</pre>
+    <app-refresh-panel kind="shared" />
+  </section>
+  <section class="panel block naive" aria-labelledby="naive-title">
+    <h3 id="naive-title" class="block-title">❌ A refresh per failed request</h3>
+    <pre class="code mono">return callRefresh()</pre>
+    <app-refresh-panel kind="naive" />
+  </section>
+</div>

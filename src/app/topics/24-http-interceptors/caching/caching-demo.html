@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="cache-title">
+  <h3 id="cache-title" class="block-title">Cache GETs, clear on any write</h3>
+  <div class="actions">
+    <button type="button" class="btn-primary" (click)="load()">GET users</button>
+    <button type="button" (click)="add()">POST a user</button>
+  </div>
+  <dl class="stats">
+    <div>
+      <dt>Reached the server</dt>
+      <dd class="mono server-hits">{{ server.hits() }}</dd>
+    </div>
+    <div>
+      <dt>Answered from the cache</dt>
+      <dd class="mono cache-hits">{{ cacheHits() }}</dd>
+    </div>
+    <div>
+      <dt>Last result</dt>
+      <dd class="mono last">{{ last() ?? '…' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="ttl-title">
+  <h3 id="ttl-title" class="block-title">Entries expire</h3>
+  <app-case-list [cases]="cases" />
+</section>

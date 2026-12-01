@@ -1,0 +1,12 @@
+<div class="cols">
+  <section class="panel block counter" aria-labelledby="counter-title">
+    <h3 id="counter-title" class="block-title">✅ Count the running requests</h3>
+    <pre class="code mono">loader.show(); … finalize(() =&gt; loader.hide())   // active count</pre>
+    <app-loader-panel kind="counter" />
+  </section>
+  <section class="panel block flag" aria-labelledby="flag-title">
+    <h3 id="flag-title" class="block-title">❌ One true/false flag</h3>
+    <pre class="code mono">visible.set(true); … finalize(() =&gt; visible.set(false))</pre>
+    <app-loader-panel kind="flag" />
+  </section>
+</div>

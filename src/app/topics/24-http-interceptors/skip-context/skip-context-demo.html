@@ -1,0 +1,36 @@
+<section class="panel block" aria-labelledby="loader-title">
+  <h3 id="loader-title" class="block-title">SKIP_LOADER: a background refresh</h3>
+  <div class="actions">
+    <button type="button" (click)="load(false)">Load users</button>
+    <button type="button" (click)="load(true)">Refresh in the background</button>
+    <span class="spinner-state mono" aria-live="polite">
+      spinner:
+      <strong class="spinner-now">{{ loader.visible() ? 'visible' : 'hidden' }}</strong>
+    </span>
+  </div>
+  <p class="facts mono">
+    right after the last request started:
+    <strong class="spinner-seen">
+      {{ spinnerSeen() === null ? '…' : spinnerSeen() ? 'spinner visible' : 'no spinner' }}
+    </strong>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="toast-title">
+  <h3 id="toast-title" class="block-title">SKIP_ERROR_TOAST: the page handles it</h3>
+  <div class="actions">
+    <button type="button" (click)="save(false)">Save, fails with 422</button>
+    <button type="button" (click)="save(true)">Save with SKIP_ERROR_TOAST</button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+  <dl class="facts mono result">
+    <div>
+      <dt>Toasts</dt>
+      <dd class="toasts">{{ shell.toasts().length ? shell.toasts().join(' · ') : 'none' }}</dd>
+    </div>
+    <div>
+      <dt>Page message</dt>
+      <dd class="page-message">{{ pageMessage() ?? 'none' }}</dd>
+    </div>
+  </dl>
+</section>
