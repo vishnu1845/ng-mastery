@@ -1,0 +1,33 @@
+<section class="panel block" aria-labelledby="guard-title">
+  <h3 id="guard-title" class="block-title">Account needs a login, Admin needs the admin role</h3>
+  <pre class="code mono">
+&#123; path: 'account', component: AccountPage, canActivate: [authGuard] &#125;,
+&#123; path: 'admin', component: AdminPage, canActivate: [authGuard, roleGuard], data: &#123; roles: ['admin'] &#125; &#125;,
+
+export const authGuard: CanActivateFn = (route, state) =&gt;
+  inject(AuthState).user()
+    ? true
+    : inject(Router).createUrlTree(['/login'], &#123; queryParams: &#123; returnUrl: state.url &#125; &#125;);</pre>
+  <p class="facts mono">
+    Logged in as:
+    <strong class="who">
+      {{ auth.user() ? auth.user()!.name + ' (' + auth.user()!.role + ')' : 'nobody' }}
+    </strong>
+    @if (auth.user()) {
+      <button type="button" class="btn-ghost log-out" (click)="logOut()">Log out</button>
+    }
+  </p>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="account">Account</a></li>
+        <li><a routerLink="admin">Admin</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Logged out, open Account. Log in as a user: you land back on Account. Then try Admin.
+  </p>
+</section>

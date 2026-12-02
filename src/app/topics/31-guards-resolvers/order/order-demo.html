@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="order-title">
+  <h3 id="order-title" class="block-title">Who runs first?</h3>
+  <pre class="code mono">
+&#123; path: 'old', component: OldPage, canDeactivate: [...] &#125;,
+&#123;
+  path: 'parent', component: ParentPage,
+  canActivate: [slowGuard /* 100 ms */, fastGuard],
+  canActivateChild: [childGuard],
+  resolve: &#123; a: parentResolver &#125;,
+  children: [
+    &#123; path: 'child', component: ChildPage, canActivate: [...], resolve: &#123; b: childResolver &#125; &#125;,
+  ],
+&#125;</pre>
+  <app-case-list [cases]="orderCases" />
+</section>
+
+<section class="panel block" aria-labelledby="class-title">
+  <h3 id="class-title" class="block-title">Class-based guards</h3>
+  <pre class="code mono">
+@Injectable(&#123; providedIn: 'root' &#125;)
+class LegacyGuard implements CanActivate &#123;
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) &#123; return true; &#125;
+&#125;</pre>
+  <app-case-list [cases]="classCases" />
+</section>

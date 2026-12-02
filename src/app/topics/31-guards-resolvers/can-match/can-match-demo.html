@@ -1,0 +1,30 @@
+<section class="panel block" aria-labelledby="flag-title">
+  <h3 id="flag-title" class="block-title">A feature flag picks the checkout page</h3>
+  <pre class="code mono">
+&#123; path: 'checkout', canMatch: [() =&gt; inject(FeatureFlags).newCheckout()], loadComponent: () =&gt; import('./new-checkout') &#125;,
+&#123; path: 'checkout', loadComponent: () =&gt; import('./old-checkout') &#125;,</pre>
+  <label class="toggle">
+    <input
+      type="checkbox"
+      class="flag"
+      [checked]="flags.newCheckout()"
+      (change)="flags.newCheckout.set($any($event.target).checked)"
+    />
+    Flag: new checkout
+  </label>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="checkout">checkout</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">Open checkout, go Home, turn the flag on, open checkout again.</p>
+</section>
+
+<section class="panel block" aria-labelledby="canload-title">
+  <h3 id="canload-title" class="block-title">Why canLoad is deprecated: three visits to /admin</h3>
+  <app-case-list [cases]="cases" />
+</section>

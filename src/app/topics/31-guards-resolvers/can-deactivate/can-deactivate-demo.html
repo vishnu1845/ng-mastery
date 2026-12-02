@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="leave-title">
+  <h3 id="leave-title" class="block-title">Leaving the editor with unsaved changes</h3>
+  <pre class="code mono">
+&#123; path: 'editor', component: EditorPage, canDeactivate: [unsavedChangesGuard] &#125;
+
+export const unsavedChangesGuard: CanDeactivateFn&lt;HasUnsavedChanges&gt; = (page) =&gt;
+  !page.hasUnsavedChanges() || inject(ConfirmDialog).ask('Leave without saving your note?');</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="editor">Editor</a></li>
+      </ul>
+    </nav>
+    @if (dialog.question(); as question) {
+      <div class="confirm" role="alertdialog" aria-labelledby="confirm-text">
+        <p id="confirm-text">{{ question }}</p>
+        <div class="actions">
+          <button type="button" class="btn-ghost stay" (click)="dialog.reply(false)">Stay</button>
+          <button type="button" class="btn-ghost leave" (click)="dialog.reply(true)">Leave</button>
+        </div>
+      </div>
+    }
+    <router-outlet />
+  </app-mini-browser>
+  <p class="muted note">
+    Open the editor, type something, then click Home or the Back arrow. Try Stay, then Leave.
+  </p>
+</section>

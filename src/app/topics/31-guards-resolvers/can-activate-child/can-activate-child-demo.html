@@ -1,0 +1,37 @@
+<section class="panel block" aria-labelledby="child-title">
+  <h3 id="child-title" class="block-title">One guard for the area, one for each page in it</h3>
+  <pre class="code mono">
+&#123;
+  path: 'admin',
+  component: AdminShell,
+  canActivate: [adminEntryGuard],        // entering the area
+  canActivateChild: [adminChildGuard],   // every child page
+  children: [
+    &#123; path: 'users', component: UsersPage &#125;,
+    &#123; path: 'settings', component: SettingsPage &#125;,
+    &#123; path: 'audit', component: AuditPage &#125;,
+  ],
+&#125;</pre>
+  <label class="toggle">
+    <input
+      type="checkbox"
+      class="lock-settings"
+      [checked]="locks.settingsLocked()"
+      (change)="locks.settingsLocked.set($any($event.target).checked)"
+    />
+    Lock the settings page
+  </label>
+  <app-mini-browser>
+    <nav aria-label="Demo app">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="admin/users">admin/users</a></li>
+      </ul>
+    </nav>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    Guard runs:
+    <strong class="runs">{{ log.text() }}</strong>
+  </p>
+</section>

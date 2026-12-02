@@ -1,0 +1,20 @@
+<section class="panel block" aria-labelledby="resources-title">
+  <h3 id="resources-title" class="block-title">A resource on the route, blocking or not</h3>
+  <pre class="code mono">
+provideRouter(routes, withRouterResources(), withComponentInputBinding());
+
+&#123;
+  path: 'users/:id',
+  component: UserPage,
+  resources: (&#123; params &#125;) =&gt; (&#123;
+    user: resource(&#123; params: () =&gt; params()['id'], loader: (&#123; params: id &#125;) =&gt; loadName(id) &#125;),
+  &#125;),
+&#125;
+
+// UserPage
+readonly user = input&lt;…&gt;();   // the resource key, bound as an input</pre>
+  <app-case-list [cases]="cases" />
+  <p class="muted note">
+    Each line starts a test app, opens /users/1, then /users/2. The loader takes 300 ms.
+  </p>
+</section>

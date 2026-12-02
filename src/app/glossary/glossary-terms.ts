@@ -177,7 +177,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "{ path: 'admin', canMatch: [() => inject(Auth).isAdmin()], loadChildren: () => import('./admin.routes') }",
     },
     related: ['lazy-loading', 'route', 'preloading'],
-    lessons: ['/lazy-loading/can-match'],
+    lessons: ['/lazy-loading/can-match', '/guards-resolvers/can-match'],
   },
   {
     slug: 'catch-error',
@@ -1122,6 +1122,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/route-params-data/query-params', '/route-params-data/url-state'],
   },
   {
+    slug: 'redirect-command',
+    term: 'RedirectCommand',
+    short:
+      'A value a guard or resolver returns (or, since Angular 22, throws) to redirect the navigation, with options such as `skipLocationChange`.',
+    body: 'Like returning a `UrlTree`, plus navigation options. `skipLocationChange: true` shows the new page but keeps the old URL in the address bar.',
+    example: {
+      lang: 'angular-ts',
+      code: "return new RedirectCommand(inject(Router).parseUrl('/login'), { skipLocationChange: true });",
+    },
+    related: ['route-guard', 'resolver'],
+    lessons: ['/guards-resolvers/return-types', '/guards-resolvers/resolvers'],
+  },
+  {
     slug: 'refresh-token',
     term: 'Refresh token',
     short:
@@ -1151,6 +1164,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['subject', 'behavior-subject', 'async-subject'],
     lessons: ['/rxjs-subjects/replay-subject', '/rxjs-subjects/late-subscriber-lab'],
+  },
+  {
+    slug: 'resolver',
+    term: 'Resolver (ResolveFn)',
+    short:
+      'A function that loads data before a route opens. The router waits for it, and the page reads the result as an input or from route data.',
+    body: 'Resolvers run after all guards. The user waits on the old page meanwhile, so use them for fast, essential data and always catch errors.',
+    example: {
+      lang: 'angular-ts',
+      code: "{ path: 'users/:id', component: UserPage, resolve: { user: userResolver } }",
+    },
+    related: ['route-guard', 'redirect-command', 'resource'],
+    lessons: ['/guards-resolvers/resolvers', '/guards-resolvers/run-guards-resolvers'],
   },
   {
     slug: 'resource',
@@ -1190,6 +1216,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['router-outlet', 'router-link', 'wildcard-route', 'spa'],
     lessons: ['/routing-basics/outlet-and-links', '/routing-basics/child-routes'],
+  },
+  {
+    slug: 'route-guard',
+    term: 'Route guard',
+    short:
+      'A function the router runs before a navigation completes, to allow it, cancel it or redirect it: canActivate, canActivateChild, canDeactivate and canMatch.',
+    body: 'Guards return `true`, `false`, a `UrlTree` or a `RedirectCommand`, directly or through a Promise or Observable. They shape the UI; the server must still check permissions.',
+    example: {
+      lang: 'angular-ts',
+      code: "export const authGuard: CanActivateFn = () =>\n  inject(Auth).isLoggedIn() || inject(Router).parseUrl('/login');",
+    },
+    related: ['resolver', 'redirect-command', 'can-match'],
+    lessons: ['/guards-resolvers/can-activate', '/guards-resolvers/return-types'],
   },
   {
     slug: 'route-param',

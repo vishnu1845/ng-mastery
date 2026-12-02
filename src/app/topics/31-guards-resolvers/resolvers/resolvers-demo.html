@@ -1,0 +1,34 @@
+<section class="panel block" aria-labelledby="resolve-title">
+  <h3 id="resolve-title" class="block-title">Resolve first, or load inside the page?</h3>
+  <pre class="code mono">
+&#123; path: 'users/:id', component: ResolvedUser, resolve: &#123; user: userResolver &#125; &#125;,
+&#123; path: 'live/:id', component: LiveUser &#125;,   // httpResource inside
+
+export const userResolver: ResolveFn&lt;User&gt; = (route) =&gt;
+  inject(HttpClient).get&lt;User&gt;(`api/users/$&#123;route.paramMap.get('id')&#125;`).pipe(
+    catchError(() =&gt; of(new RedirectCommand(inject(Router).parseUrl('/not-found')))),
+  );
+
+// ResolvedUser
+readonly user = input.required&lt;User&gt;();   // the resolve key, bound as an input</pre>
+  <app-mini-browser>
+    <nav aria-label="Demo app" (pointerdown)="timer.click()">
+      <ul class="links">
+        <li><a routerLink=".">Home</a></li>
+        <li><a routerLink="users/2">users/2 (resolver)</a></li>
+        <li><a routerLink="live/3">live/3 (no resolver)</a></li>
+        <li><a routerLink="users/99">users/99 (missing)</a></li>
+      </ul>
+    </nav>
+    <div class="loading-bar" [class.on]="navigating()" aria-hidden="true"></div>
+    <router-outlet />
+  </app-mini-browser>
+  <p class="facts mono">
+    <strong class="shown-after">{{ timer.shown() || 'Click a link.' }}</strong>
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="fail-title">
+  <h3 id="fail-title" class="block-title">When a resolver fails, in test apps</h3>
+  <app-case-list [cases]="cases" />
+</section>

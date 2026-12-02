@@ -1,0 +1,46 @@
+## Definition
+
+**Route [[resource|resources]]** (Angular 22.2, **developer preview**) let a [[route|route]] create **resources** (topic 27) from its params with a **`resources`** function, enabled with **`withRouterResources()`**. By default each one is **blocking**: the navigation waits until it has loaded, like a [[resolver|resolver]], and the page's input gets the **value**. Wrapped in **`nonBlocking()`**, the navigation completes at once and the input gets the **Resource** itself, which fills in later. Unlike a resolver, the resource keeps following the params.
+
+## Example
+
+```ts
+provideRouter(routes, withRouterResources(), withComponentInputBinding());
+
+{
+  path: 'users/:id',
+  component: UserPage,
+  resources: ({ params }) => ({
+    // BLOCKING: the navigation waits, the input gets the value
+    user: httpResource<User>(() => `api/users/${params()['id']}`),
+
+    // NON-BLOCKING: the page opens at once, the input gets the Resource
+    posts: nonBlocking(httpResource<Post[]>(() => `api/posts?userId=${params()['id']}`)),
+  }),
+}
+
+export class UserPage {
+  readonly user = input.required<User>();
+  readonly posts = input.required<Resource<Post[] | undefined>>();
+}
+```
+
+## Key points
+
+- **Measured in test apps** (the loader takes 300 ms; open `/users/1`, then `/users/2`):
+
+  | Resource        | Navigation took | The page's input right away       | 400 ms later                 |
+  | --------------- | --------------- | --------------------------------- | ---------------------------- |
+  | blocking        | **~300 ms**     | the value "Asha"                  | "Asha"                       |
+  | `nonBlocking()` | **~0 ms**       | a Resource, its value `undefined` | a Resource, its value "Asha" |
+
+  The second navigation (`/users/2`) did the same: "Ravi" after ~300 ms, or at once and filled in later.
+
+- **Blocking ≈ a resolver** (data ready on the first render), **non-blocking ≈ loading in the page** (topic 27), chosen per resource, on the route.
+- **The `resources` function gets [[signal|signals]]**: `params`, `queryParams`, `fragment`, `data`. Resources built from them reload when they change, and a resource in the error state reloads on the next navigation.
+- **A blocking resource that fails** fails the navigation, like a throwing resolver.
+- **Developer preview**: the API may still change. Resolvers and resources inside [[component|components]] remain the stable choices.
+
+## Say it like this
+
+"Route resources, a developer preview in Angular 22.2, let a route create resources from its params, enabled with withRouterResources. By default they're blocking: the navigation waits like a resolver, and the page's input gets the value. Wrapped in nonBlocking, the page opens at once and the input gets the resource itself, which fills in later. In my test app the blocking route took about 300 ms and the page got 'Asha'; the non-blocking one took no time and showed the value 400 ms later. It's still a preview."

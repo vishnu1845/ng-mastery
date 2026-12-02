@@ -1,0 +1,10 @@
+<section class="panel block" aria-labelledby="rerun-title">
+  <h3 id="rerun-title" class="block-title">Five URLs, one route, five policies</h3>
+  <pre class="code mono">
+&#123; path: 'users/:id', component: UserPage, resolve: &#123; user: userResolver &#125;, runGuardsAndResolvers: … &#125;
+
+// visited in order:
+//   /users/1  →  /users/1?tab=posts  →  /users/2  →  /users/2;mode=edit  →  /users/2;mode=edit#top</pre>
+  <app-case-list [cases]="cases" />
+  <p class="muted note">✓ means the resolver ran for that URL; · means it did not.</p>
+</section>

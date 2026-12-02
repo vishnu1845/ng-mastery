@@ -31,7 +31,7 @@ import StaticPage from './static-page'; // in an eagerly loaded file
 - **A static import defeats [[lazy-loading|lazy loading]].** The "also-static" page's code was already in the demo's chunk, so the route only fetched an 89-byte re-export. In a real app, one stray `import { BigEditor } from './editor'` in an eager file puts the whole editor in the initial bundle. Check with `ng build --stats-json` and a bundle analyzer, or the build's chunk list.
 - **Shared chunks prevent duplicates:** the helper was downloaded once, by whichever page came first.
 - **Type-only imports are free:** `import type { User } from './user'` disappears at build time and doesn't pull code in.
-- **The build output lists the chunks:** this site has 608 lazy chunk files and an initial total of 497 kB. A named chunk (`error-page`) is named after the file a dynamic import points to; unnamed ones hold shared code.
+- **The build output lists the chunks:** this site has over 600 lazy chunk files and an initial total of about 500 kB. A named chunk (`error-page`) is named after the file a dynamic import points to; unnamed ones hold shared code.
 - **Chunk names change when the code changes** (a content hash), so browsers can cache them forever and still get new code after a deploy.
 
 ## Say it like this

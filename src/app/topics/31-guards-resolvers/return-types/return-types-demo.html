@@ -1,0 +1,10 @@
+<section class="panel block" aria-labelledby="types-title">
+  <h3 id="types-title" class="block-title">
+    Eight guards on /shop, in test apps that start on /home
+  </h3>
+  <pre class="code mono">
+type GuardResult = boolean | UrlTree | RedirectCommand;
+type MaybeAsync&lt;T&gt; = T | Observable&lt;T&gt; | Promise&lt;T&gt;;
+type CanActivateFn = (route, state) =&gt; MaybeAsync&lt;GuardResult&gt;;</pre>
+  <app-case-list [cases]="cases" />
+</section>

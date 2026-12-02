@@ -30,4 +30,4 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"Lazy loading means a page's code is downloaded only when the user first opens it, not at startup. I mark routes with loadComponent or loadChildren and a dynamic import, the build puts that code in its own chunk, and the router downloads it on the first visit. In my demo the eager page downloaded nothing, the lazy page downloaded one 0.4 kB file the first time and nothing after. On this site, the initial bundle is 497 kB out of 3.5 MB of JavaScript; the rest arrives as you navigate."
+"Lazy loading means a page's code is downloaded only when the user first opens it, not at startup. I mark routes with loadComponent or loadChildren and a dynamic import, the build puts that code in its own chunk, and the router downloads it on the first visit. In my demo the eager page downloaded nothing, the lazy page downloaded one 0.4 kB file the first time and nothing after. On this site, the initial bundle is about 500 kB out of 3.5 MB of JavaScript; the rest arrives as you navigate."
