@@ -1,0 +1,42 @@
+<form #f="ngForm" class="rows">
+  <div class="row">
+    <label class="mono" for="v-required">required</label>
+    <input id="v-required" name="required" ngModel required #a="ngModel" />
+    <code class="errors mono">errors: {{ a.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-minlength">minlength="3"</label>
+    <input id="v-minlength" name="minlength" ngModel minlength="3" #b="ngModel" />
+    <code class="errors mono">errors: {{ b.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-maxlength">maxlength="5"</label>
+    <input id="v-maxlength" name="maxlength" ngModel maxlength="5" #c="ngModel" />
+    <code class="errors mono">errors: {{ c.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-pattern">pattern="[A-Z]&#123;3&#125;"</label>
+    <input id="v-pattern" name="pattern" ngModel pattern="[A-Z]{3}" #d="ngModel" />
+    <code class="errors mono">errors: {{ d.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-email">email</label>
+    <input id="v-email" name="email" ngModel email #e="ngModel" />
+    <code class="errors mono">errors: {{ e.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-type-email">type="email" (no email attribute)</label>
+    <input id="v-type-email" name="typeEmail" type="email" ngModel #g="ngModel" />
+    <code class="errors mono">errors: {{ g.errors | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-number">type="number" min="1" max="10"</label>
+    <input id="v-number" name="number" type="number" ngModel min="1" max="10" #h="ngModel" />
+    <code class="errors mono">errors: {{ h.errors | json }} · value: {{ h.value | json }}</code>
+  </div>
+  <div class="row">
+    <label class="mono" for="v-terms">type="checkbox" required</label>
+    <input id="v-terms" name="terms" type="checkbox" ngModel required #i="ngModel" />
+    <code class="errors mono">errors: {{ i.errors | json }} · value: {{ i.value | json }}</code>
+  </div>
+</form>

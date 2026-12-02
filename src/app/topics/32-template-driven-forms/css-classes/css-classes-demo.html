@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="classes-title">
+  <h3 id="classes-title" class="block-title">The classes, live</h3>
+  <app-classes-form />
+  <pre class="code mono">
+/* this site's shared form styles (styles/_forms.scss) */
+input.ng-invalid.ng-touched,       /* the user left it wrong */
+.ng-submitted input.ng-invalid &#123;  /* or tried to submit   */
+  border-color: var(--danger);
+&#125;
+input.ng-pending &#123; border-color: var(--warning); &#125;</pre>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured: one step each, on a fresh form</h3>
+  <app-case-list [cases]="cases" />
+</section>

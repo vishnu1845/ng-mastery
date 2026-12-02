@@ -109,6 +109,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-subjects/async-subject', '/rxjs-subjects/late-subscriber-lab'],
   },
   {
+    slug: 'async-validator',
+    term: 'Async validator',
+    short:
+      'A validator that answers later, through an Observable or a Promise, usually after asking a server. While it runs, the control is `PENDING`.',
+    body: 'Async validators run only after every sync validator passes, and a new value cancels the check that is still running. In template-driven forms, a directive registers one in `NG_ASYNC_VALIDATORS`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'validate(control: AbstractControl) {\n  return this.api.isTaken(control.value).pipe(map((taken) => (taken ? { taken: true } : null)));\n}',
+    },
+    related: ['validator', 'observable'],
+    lessons: ['/template-driven-forms/custom-validators'],
+  },
+  {
     slug: 'attribute-binding',
     term: 'Attribute binding',
     short:
@@ -321,6 +334,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/http-client/cors-proxy', '/http-client/real-api'],
   },
   {
+    slug: 'cross-field-validation',
+    term: 'Cross-field validation',
+    short:
+      'A rule that compares two or more fields, like "the passwords match". The validator goes on the group that holds them, so the error belongs to the group.',
+    related: ['validator', 'ng-model-group'],
+    lessons: ['/template-driven-forms/custom-validators'],
+  },
+  {
     slug: 'custom-element',
     term: 'Custom element',
     short:
@@ -406,6 +427,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: '`ngModel` is an attribute directive. The built-in `@if` and `@for` blocks replaced the old structural directives `*ngIf` and `*ngFor`. Topic 09 covers writing our own.',
     related: ['component', 'attribute-directive', 'structural-directive', 'host-directives'],
     lessons: ['/directives/directive-types', '/data-binding/template-refs'],
+  },
+  {
+    slug: 'dirty',
+    term: 'Dirty / pristine',
+    short:
+      'A form control is `dirty` once the user has changed its value, and `pristine` until then. Setting the value from code keeps it pristine.',
+    body: 'Dirty never turns back by itself: typing a letter and deleting it leaves the control dirty. `markAsPristine()` or a reset clears it. Angular adds the `ng-dirty` or `ng-pristine` class.',
+    related: ['touched', 'form-control'],
+    lessons: ['/template-driven-forms/control-states', '/template-driven-forms/css-classes'],
   },
   {
     slug: 'dom',
@@ -532,6 +562,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['combine-latest', 'observable', 'promise'],
     lessons: ['/rxjs-combination/fork-join', '/rxjs-combination/compared'],
+  },
+  {
+    slug: 'form-control',
+    term: 'FormControl',
+    short:
+      'The object behind one form field: it holds the value, the validators, the errors and the states (valid, touched, dirty). Groups of them form a `FormGroup`.',
+    body: 'In template-driven forms, each `ngModel` creates one for you. In reactive forms, you create them in the class and connect them with `formControlName`.',
+    related: ['ng-model', 'validator', 'touched', 'dirty'],
+    lessons: ['/template-driven-forms/ng-model', '/template-driven-forms/three-approaches'],
   },
   {
     slug: 'framework',
@@ -883,6 +922,39 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'It is the right place for a directive when an extra `<div>` would break the layout.',
     related: ['ng-template', 'directive'],
     lessons: ['/control-flow/ng-template-container'],
+  },
+  {
+    slug: 'ng-form',
+    term: 'NgForm',
+    short:
+      'The directive `FormsModule` puts on every `<form>`. It holds a `FormGroup` with every named `ngModel` inside, and tracks `submitted`.',
+    body: 'Export it with `#f="ngForm"` to read `f.value`, `f.valid` and `f.submitted`, and to call `f.resetForm()`. It also adds `novalidate` and fires `(ngSubmit)`. `<form ngNoForm>` opts out.',
+    related: ['ng-model', 'template-driven-form', 'template-reference-variable'],
+    lessons: ['/template-driven-forms/ng-model', '/template-driven-forms/reset'],
+  },
+  {
+    slug: 'ng-model',
+    term: 'ngModel',
+    short:
+      "The `FormsModule` directive that connects an input to a `FormControl`. Inside a form it registers under the input's `name`; `[(ngModel)]` binds it two-way.",
+    example: {
+      lang: 'angular-html',
+      code: '<input name="email" [(ngModel)]="email" required email />',
+    },
+    related: ['ng-form', 'form-control', 'two-way-binding'],
+    lessons: ['/template-driven-forms/ng-model', '/template-driven-forms/ng-model-options'],
+  },
+  {
+    slug: 'ng-model-group',
+    term: 'ngModelGroup',
+    short:
+      'Groups the `ngModel` controls inside an element into a nested `FormGroup`, so the form value gets an object and the group has its own validity.',
+    example: {
+      lang: 'angular-html',
+      code: '<fieldset ngModelGroup="address">\n  <input name="city" ngModel required />\n</fieldset>',
+    },
+    related: ['ng-form', 'ng-model', 'cross-field-validation'],
+    lessons: ['/template-driven-forms/model-group'],
   },
   {
     slug: 'ng-template',
@@ -1469,6 +1541,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/anatomy'],
   },
   {
+    slug: 'template-driven-form',
+    term: 'Template-driven form',
+    short:
+      'A form written in the template with `ngModel` and HTML validation attributes; `FormsModule` directives build the form model for you.',
+    body: 'Quick for small forms. The model is created a microtask after the first render, and the rules live in the template, so large, dynamic or heavily tested forms usually go reactive or Signal Forms.',
+    related: ['ng-form', 'ng-model', 'validator'],
+    lessons: ['/template-driven-forms/three-approaches'],
+  },
+  {
     slug: 'template-ref',
     term: 'TemplateRef',
     short:
@@ -1522,6 +1603,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['to-observable', 'signal', 'observable'],
     lessons: ['/signals-rxjs-interop/to-signal', '/signals-rxjs-interop/when-to-use'],
+  },
+  {
+    slug: 'touched',
+    term: 'Touched / untouched',
+    short:
+      "A form control becomes `touched` when focus leaves it (blur), even if nothing was typed. Focusing alone doesn't count.",
+    body: 'The usual moment to show its errors: "touched or the form was submitted". Angular adds the `ng-touched` or `ng-untouched` class.',
+    related: ['dirty', 'form-control'],
+    lessons: ['/template-driven-forms/control-states', '/template-driven-forms/error-messages'],
   },
   {
     slug: 'track',
@@ -1606,6 +1696,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['signal', 'effect', 'computed'],
     lessons: ['/advanced-signals/untracked'],
+  },
+  {
+    slug: 'validator',
+    term: 'Validator',
+    short:
+      "A function that checks a control's value and returns `null` (valid) or an errors object like `{ minlength: { requiredLength: 3, actualLength: 2 } }`.",
+    body: 'Template-driven forms add the built-in ones with HTML attributes (`required`, `minlength`, `pattern`, `email`, `min`, `max`); a directive in `NG_VALIDATORS` adds your own.',
+    related: ['async-validator', 'cross-field-validation', 'form-control'],
+    lessons: ['/template-driven-forms/html-validation', '/template-driven-forms/custom-validators'],
   },
   {
     slug: 'view-child',

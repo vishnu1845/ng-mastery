@@ -1,0 +1,61 @@
+// FORMS
+// The shared look for every forms topic (template-driven, reactive, signal forms).
+// Field states come from Angular's own classes (ng-invalid, ng-touched, ng-pending, ng-submitted),
+// plus aria-invalid for forms that don't add classes, so every color has a reason you can inspect.
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 30rem;
+}
+
+.form .field > label {
+  font-weight: 500;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.form-group {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  > legend {
+    padding: 0 var(--space-1);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+// STATES: red once the user has had a chance (touched) or tried to submit; amber while checking
+input,
+select,
+textarea {
+  &.ng-invalid.ng-touched,
+  .ng-submitted &.ng-invalid,
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  &.ng-pending {
+    border-color: var(--warning);
+  }
+}
+
+.form-group.ng-invalid.ng-touched {
+  border-color: var(--danger);
+}

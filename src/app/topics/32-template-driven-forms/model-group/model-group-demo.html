@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="group-title">
+  <h3 id="group-title" class="block-title">A checkout form with an address group</h3>
+  <app-checkout-form />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: groups, and fields inside a child component
+  </h3>
+  <p class="note muted">
+    The child's input is required and left empty, so it decides f.valid when it counts.
+  </p>
+  <app-case-list [cases]="cases" />
+</section>

@@ -19,11 +19,11 @@ Every feature and lesson below is judged against these four.
 
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
-| Topics         | 31   | 52                    |
-| Lessons        | 242  | 398                   |
-| Glossary terms | 153  | grows with each topic |
+| Topics         | 32   | 52                    |
+| Lessons        | 252  | 402                   |
+| Glossary terms | 163  | grows with each topic |
 
-Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 53 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
+Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 55 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
 ## Syllabus check
 
@@ -79,12 +79,12 @@ The outlines were read again against three things: the Angular 22 source in `nod
 
 **Basics that were missing:**
 
-| Topic                    | Added                        | Why                                                                                      |
-| ------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------- |
-| 02 TypeScript            | `promises-async-await`       | Resource loaders, app initializers, `firstValueFrom()` and tests all use `async`/`await` |
-| 32 Template-Driven Forms | `custom-validator-directive` | A custom validator for `ngModel` needs a directive with `NG_VALIDATORS`                  |
-| 17 RxJS Basics           | `observable-to-promise`      | `firstValueFrom()` and `lastValueFrom()`, since `toPromise()` is deprecated              |
-| 52 Scenarios             | `websocket-live`             | Live updates with RxJS `webSocket()`: a common machine-test and system question          |
+| Topic                    | Added                   | Why                                                                                      |
+| ------------------------ | ----------------------- | ---------------------------------------------------------------------------------------- |
+| 02 TypeScript            | `promises-async-await`  | Resource loaders, app initializers, `firstValueFrom()` and tests all use `async`/`await` |
+| 32 Template-Driven Forms | `custom-validators`     | A custom validator for `ngModel` needs a directive with `NG_VALIDATORS` (built)          |
+| 17 RxJS Basics           | `observable-to-promise` | `firstValueFrom()` and `lastValueFrom()`, since `toPromise()` is deprecated              |
+| 52 Scenarios             | `websocket-live`        | Live updates with RxJS `webSocket()`: a common machine-test and system question          |
 
 **Duplicate removed:** topic 42 had an `environments` lesson that topic 03 already teaches. It is now `runtime-config`: loading settings from a JSON file when the app starts, so one build can be deployed to every environment.
 

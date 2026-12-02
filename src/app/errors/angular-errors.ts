@@ -727,6 +727,100 @@ class UserRow {
     docs: `${OFFICIAL}NG0956`,
   },
   {
+    code: 'NG01352',
+    title: 'ngModel in a form needs a name',
+    kind: 'runtime',
+    devOnly: true,
+    summary:
+      'An input with `ngModel` inside a `<form>` has no `name`, so the form has no key to store it under.',
+    cause:
+      'Inside a form, every `ngModel` registers its `FormControl` in the form under its `name`, which becomes its key in `f.value`. Without a name there is no key. Development builds throw when the input is first set up. Production builds skip the check and store the control under the key `""`, so a second unnamed input would share it.',
+    fix: 'Give the input a unique `name`. If the control should not be part of the form (a "show password" checkbox, a filter box), mark it `[ngModelOptions]="{ standalone: true }"` instead.',
+    cases: [
+      {
+        message: `If ngModel is used within a form tag, either the name attribute must be set or the form
+    control must be defined as 'standalone' in ngModelOptions.
+
+    Example 1: <input [(ngModel)]="person.firstName" name="first">
+    Example 2: <input [(ngModel)]="person.firstName" [ngModelOptions]="{standalone: true}">`,
+        broken: `@Component({
+  selector: 'app-profile',
+  imports: [FormsModule],
+  template: \`
+    <form>
+      <input [(ngModel)]="city" />
+    </form>
+  \`,
+})
+export class Profile {
+  readonly city = signal('Pune');
+}`,
+        fixed: `@Component({
+  selector: 'app-profile',
+  imports: [FormsModule],
+  template: \`
+    <form>
+      <input name="city" [(ngModel)]="city" />
+    </form>
+  \`,
+})
+export class Profile {
+  readonly city = signal('Pune');
+}`,
+        setup: `import { FormsModule } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/template-driven-forms/ng-model'],
+    related: ['NG01354'],
+  },
+  {
+    code: 'NG01354',
+    title: 'ngModel in a child component is cut off from the form',
+    kind: 'runtime',
+    devOnly: true,
+    summary:
+      "An `ngModel` inside a child component can't register with the parent component's form, so the form ignores it.",
+    cause:
+      '`ngModel` looks for its form with `@Host()`, and that lookup stops at the boundary of the component it lives in. A field moved into a child component (an address block, say) therefore becomes a standalone control: its value is missing from `f.value` and its validators no longer make the form invalid. Development builds print this warning; production builds stay silent.',
+    fix: 'Give the child component `viewProviders: [{ provide: ControlContainer, useExisting: NgForm }]` (or `useFactory: () => inject(ControlContainer, { skipSelf: true })` to accept any parent container). If the field really is separate, mark it `[ngModelOptions]="{ standalone: true }"`.',
+    cases: [
+      {
+        message:
+          'ngModel on a form control inside a child component cannot register with the NgForm in the parent component because @Host() stops injection at the component boundary. To register this control with the parent form, add viewProviders to the child component: @Component({ ..., viewProviders: [{ provide: ControlContainer, useExisting: NgForm }] }). Or, to opt out of form registration, use [ngModelOptions]="{standalone: true}".',
+        broken: `@Component({
+  selector: 'app-address-fields',
+  imports: [FormsModule],
+  template: '<input name="city" ngModel required />',
+})
+export class AddressFields {}
+
+@Component({
+  selector: 'app-checkout',
+  imports: [FormsModule, AddressFields],
+  template: '<form><input name="name" ngModel /><app-address-fields /></form>',
+})
+export class Checkout {}`,
+        fixed: `@Component({
+  selector: 'app-address-fields',
+  imports: [FormsModule],
+  viewProviders: [{ provide: ControlContainer, useExisting: NgForm }],
+  template: '<input name="city" ngModel required />',
+})
+export class AddressFields {}
+
+@Component({
+  selector: 'app-checkout',
+  imports: [FormsModule, AddressFields],
+  template: '<form><input name="name" ngModel /><app-address-fields /></form>',
+})
+export class Checkout {}`,
+        setup: `import { ControlContainer, FormsModule, NgForm } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/template-driven-forms/model-group'],
+    related: ['NG01352'],
+  },
+  {
     code: 'NG2014',
     title: 'Host directive is not standalone',
     kind: 'build',

@@ -1,0 +1,70 @@
+<form #f="ngForm" #formElement class="form" (ngSubmit)="create()" (reset)="clear()">
+  <div class="field">
+    <label for="su-name">Name</label>
+    <input
+      id="su-name"
+      name="name"
+      autocomplete="name"
+      ngModel
+      required
+      minlength="2"
+      #name="ngModel"
+      [attr.aria-invalid]="show(name)"
+      aria-describedby="su-name-errors"
+    />
+    <app-field-errors id="su-name-errors" label="Name" [errors]="name.errors" [show]="show(name)" />
+  </div>
+
+  <div class="field">
+    <label for="su-email">Email</label>
+    <input
+      id="su-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      ngModel
+      required
+      email
+      #email="ngModel"
+      [attr.aria-invalid]="show(email)"
+      aria-describedby="su-email-errors"
+    />
+    <app-field-errors
+      id="su-email-errors"
+      label="Email"
+      [errors]="email.errors"
+      [show]="show(email)"
+    />
+  </div>
+
+  <div class="field">
+    <label for="su-password">Password</label>
+    <input
+      id="su-password"
+      name="password"
+      type="password"
+      autocomplete="new-password"
+      ngModel
+      required
+      minlength="8"
+      #password="ngModel"
+      [attr.aria-invalid]="show(password)"
+      aria-describedby="su-password-hint su-password-errors"
+    />
+    <p id="su-password-hint" class="field-hint">At least 8 characters.</p>
+    <app-field-errors
+      id="su-password-errors"
+      label="Password"
+      [errors]="password.errors"
+      [show]="show(password)"
+    />
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Create account</button>
+    <button type="reset" class="btn btn-ghost">Clear</button>
+  </div>
+  @if (created()) {
+    <p class="text-success created" role="status">{{ created() }}</p>
+  }
+</form>

@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="three-title">
+  <h3 id="three-title" class="block-title">One field, required and an email, three ways</h3>
+  <div class="sides">
+    <div class="side">
+      <h4 class="side-title">Template-driven</h4>
+      <app-td-form />
+    </div>
+    <div class="side">
+      <h4 class="side-title">Reactive</h4>
+      <app-reactive-form />
+    </div>
+    <div class="side">
+      <h4 class="side-title">Signal Forms</h4>
+      <app-signal-form />
+    </div>
+  </div>
+  <p class="note muted">
+    Type in each one and leave the field. The first two turn red (they get Angular's ng-invalid
+    class); Signal Forms adds no classes by default.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured: each form mounted fresh, off-screen</h3>
+  <app-case-list [cases]="cases" />
+</section>

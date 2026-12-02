@@ -1,0 +1,27 @@
+<section class="panel block" aria-labelledby="signup-title">
+  <h3 id="signup-title" class="block-title">A signup form: pick when messages appear</h3>
+  <div class="segmented" role="radiogroup" aria-label="Show messages when">
+    @for (option of rules; track option) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="rule() === option"
+        (click)="rule.set(option)"
+      >
+        {{ option }}
+      </button>
+    }
+  </div>
+  <app-signup-form [showWhen]="rule()" />
+  <p class="note muted">
+    The red border comes from Angular's classes (touched, or the form submitted); the messages
+    follow the rule you picked. Screen readers hear them through aria-describedby and aria-live.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: visible messages (3 fields, all empty at first)
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

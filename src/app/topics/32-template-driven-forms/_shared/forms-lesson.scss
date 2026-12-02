@@ -1,0 +1,21 @@
+// SHARED LAYOUT for the template-driven forms lessons
+@use './form-parts'; // first, so the blocks layout below wins for :host
+@use '../../18-rxjs-subjects/_shared/blocks';
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.side-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
