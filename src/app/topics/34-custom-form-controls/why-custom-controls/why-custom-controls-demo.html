@@ -1,0 +1,27 @@
+<section class="panel block" aria-labelledby="two-title">
+  <h3 id="two-title" class="block-title">Two custom controls bound with [formControl]</h3>
+  <div class="sides">
+    <div class="side">
+      <h4 class="side-title">ControlValueAccessor</h4>
+      <app-star-rating [formControl]="cvaRating" label="Rating (ControlValueAccessor)" />
+      <p class="note mono">control value: {{ cvaRating.value }}</p>
+    </div>
+    <div class="side">
+      <h4 class="side-title">value = model() (Angular 22)</h4>
+      <app-model-rating [formControl]="modelRating" />
+      <p class="note mono">control value: {{ modelRating.value }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="custom-title">
+  <h3 id="custom-title" class="block-title">Measured: formControlName on three components</h3>
+  <app-case-list [cases]="customCases" />
+</section>
+
+<section class="panel block" aria-labelledby="native-title">
+  <h3 id="native-title" class="block-title">
+    Measured: the built-in accessors turn each native element's value into the right type
+  </h3>
+  <app-case-list [cases]="nativeCases" />
+</section>

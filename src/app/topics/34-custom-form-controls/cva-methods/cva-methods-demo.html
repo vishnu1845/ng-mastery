@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="log-title">
+  <h3 id="log-title" class="block-title">Type, leave, disable: every call is logged</h3>
+  <app-logged-input [formControl]="name" label="Name" />
+  <div class="form-actions">
+    <button type="button" class="btn" (click)="name.setValue('Goku')">name.setValue('Goku')</button>
+    <button type="button" class="btn" (click)="toggle()">
+      {{ name.disabled ? 'name.enable()' : 'name.disable()' }}
+    </button>
+    <button type="button" class="btn" (click)="name.reset()">name.reset()</button>
+  </div>
+  <pre class="live mono">{{ logged().log().join('\n') }}</pre>
+  <p class="note mono">
+    control: {{ name.value | json }} · dirty {{ name.dirty }} · touched {{ name.touched }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: fresh controls, only the calls each step causes
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

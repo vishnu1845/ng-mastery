@@ -13,6 +13,7 @@ const TIMING = [
   '**/facts/guards-resolvers.spec.ts',
   '**/facts/template-driven-forms.spec.ts',
   '**/facts/reactive-forms.spec.ts',
+  '**/facts/custom-form-controls.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

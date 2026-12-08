@@ -100,10 +100,11 @@ export class Status implements AfterViewInit {
     code: 'NG0200',
     title: 'Circular dependency in DI',
     kind: 'runtime',
-    summary: 'Two services inject each other, so Angular can never finish creating either one.',
+    summary:
+      'Two classes inject each other (directly or through a token), so Angular can never finish creating either one.',
     cause:
       'To create `AuthStore`, Angular must first create `UserStore`. But `UserStore` needs `AuthStore`, which is still being created. The injector notices the loop and stops.',
-    fix: 'Move what both services need into a third service that both inject. A loop between two services usually means one of them is doing two jobs.',
+    fix: 'Move what both services need into a third service that both inject. A loop between two services usually means one of them is doing two jobs. For a custom form control that needs its `NgControl`, drop the `NG_VALUE_ACCESSOR` provider and set `ngControl.valueAccessor = this` instead.',
     cases: [
       {
         message:
@@ -132,7 +133,41 @@ export class UserStore {
   private readonly session = inject(SessionStore);
 }`,
       },
+      {
+        message:
+          'Circular dependency detected for `_GuestStepper`. Path: _GuestStepper -> unknown -> FormControlDirective -> InjectionToken NgValueAccessor -> _GuestStepper.',
+        broken: `// a custom form control that provides NG_VALUE_ACCESSOR AND injects NgControl
+@Component({
+  selector: 'app-guest-stepper',
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: GuestStepper, multi: true }],
+  template: '…',
+})
+export class GuestStepper implements ControlValueAccessor {
+  private readonly ngControl = inject(NgControl); // NgControl needs the accessor, which is this
+  writeValue(): void {}
+  registerOnChange(): void {}
+  registerOnTouched(): void {}
+}`,
+        fixed: `// inject NgControl and hand yourself over; no NG_VALUE_ACCESSOR provider
+@Component({
+  selector: 'app-guest-stepper',
+  template: '…',
+})
+export class GuestStepper implements ControlValueAccessor {
+  private readonly ngControl = inject(NgControl, { self: true, optional: true });
+
+  constructor() {
+    if (this.ngControl) this.ngControl.valueAccessor = this;
+  }
+
+  writeValue(): void {}
+  registerOnChange(): void {}
+  registerOnTouched(): void {}
+}`,
+        setup: `import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';`,
+      },
     ],
+    lessons: ['/custom-form-controls/cva-validation'],
     related: ['NG0201'],
     docs: `${OFFICIAL}NG0200`,
   },
@@ -867,6 +902,42 @@ const username = new FormControl('', { validators: rules['username'] });`,
       },
     ],
     lessons: ['/reactive-forms/async-validators'],
+  },
+  {
+    code: 'NG01203',
+    title: 'No value accessor for a form control',
+    kind: 'runtime',
+    devOnly: true,
+    crashesInProduction: true,
+    summary:
+      "`formControlName`, `[formControl]` or `ngModel` is on an element that forms don't know how to read or write.",
+    cause:
+      'Forms talk to an element through a value accessor. Native inputs, selects and checkboxes have built-in ones. A component of your own needs either to implement `ControlValueAccessor` and provide `NG_VALUE_ACCESSOR`, or (Angular 22) to have a `value` or `checked` model. A component with only an `input()` has neither. Development builds throw this error; production builds fail with a `TypeError` about `writeValue`.',
+    fix: 'Make the component a form control: give it `value = model()` (or `checked = model()` for a boolean), or implement `ControlValueAccessor` and provide `NG_VALUE_ACCESSOR` with `useExisting` and `multi: true`. Also check for a typo that put `formControlName` on the wrong element.',
+    cases: [
+      {
+        message: "No value accessor for form control name: 'rating'.",
+        broken: `@Component({
+  selector: 'app-rating',
+  template: '{{ value() }} stars',
+})
+export class Rating {
+  readonly value = input(0); // only an input: forms can't write or listen
+}
+
+// <form [formGroup]="form"><app-rating formControlName="rating" /></form>`,
+        fixed: `@Component({
+  selector: 'app-rating',
+  template: '{{ value() }} stars',
+})
+export class Rating {
+  readonly value = model(0); // a model: forms can write it and hear valueChange
+}
+
+// <form [formGroup]="form"><app-rating formControlName="rating" /></form>`,
+      },
+    ],
+    lessons: ['/custom-form-controls/why-custom-controls'],
   },
   {
     code: 'NG01352',

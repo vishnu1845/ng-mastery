@@ -1,0 +1,46 @@
+<section class="panel block" aria-labelledby="all-title">
+  <h3 id="all-title" class="block-title">The same two controls, four ways to bind them</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Binding</th>
+          <th scope="col">Star rating (ControlValueAccessor)</th>
+          <th scope="col">Toggle switch (checked = model())</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>[formControl]</code></th>
+          <td><app-stars-form-control /></td>
+          <td><app-switch-form-control /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>formControlName</code></th>
+          <td><app-stars-form-control-name /></td>
+          <td><app-switch-form-control-name /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>[(ngModel)]</code></th>
+          <td><app-stars-ng-model /></td>
+          <td><app-switch-ng-model /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>[formField]</code></th>
+          <td><app-stars-form-field /></td>
+          <td><app-switch-form-field /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="stars-title">
+  <h3 id="stars-title" class="block-title">Measured: the star rating (starts at 2)</h3>
+  <app-case-list [cases]="starCases" />
+</section>
+
+<section class="panel block" aria-labelledby="switch-title">
+  <h3 id="switch-title" class="block-title">Measured: the toggle switch (starts off)</h3>
+  <app-case-list [cases]="switchCases" />
+</section>

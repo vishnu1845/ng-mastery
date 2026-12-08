@@ -325,6 +325,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/control-flow/if-else', '/control-flow/for-track', '/control-flow/switch'],
   },
   {
+    slug: 'control-value-accessor',
+    term: 'ControlValueAccessor',
+    short:
+      'The interface that connects a component to the forms API: `writeValue`, `registerOnChange`, `registerOnTouched` and `setDisabledState`. The component provides itself as `NG_VALUE_ACCESSOR`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: StarRating, multi: true }]',
+    },
+    related: ['custom-form-control', 'ng-control'],
+    lessons: ['/custom-form-controls/cva-methods', '/custom-form-controls/star-rating'],
+  },
+  {
     slug: 'cors',
     term: 'CORS',
     short:
@@ -353,6 +365,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['component', 'dynamic-component'],
     lessons: ['/dynamic-components/angular-elements'],
+  },
+  {
+    slug: 'custom-form-control',
+    term: 'Custom form control',
+    short:
+      'A component you write (a star rating, a date picker) that works with `formControlName`, `ngModel` and `formField` like a native input.',
+    body: 'It implements `ControlValueAccessor`, or, since Angular 22, simply has a `value` or `checked` model (`FormValueControl`, `FormCheckboxControl`).',
+    related: ['control-value-accessor', 'form-value-control'],
+    lessons: [
+      '/custom-form-controls/why-custom-controls',
+      '/custom-form-controls/works-everywhere',
+    ],
   },
   {
     slug: 'data-binding',
@@ -608,6 +632,14 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A `FormGroup` whose keys are known only at runtime and whose controls all have the same type. Add and remove them with `addControl()` and `removeControl()`.',
     related: ['form-group', 'typed-form'],
     lessons: ['/reactive-forms/typed-forms', '/reactive-forms/dynamic-json-form'],
+  },
+  {
+    slug: 'form-value-control',
+    term: 'FormValueControl',
+    short:
+      'The Angular 22 contract for a custom form control without `ControlValueAccessor`: a `value = model()` (or `checked = model()` for `FormCheckboxControl`), plus optional inputs like `disabled` and a `touch` output.',
+    related: ['custom-form-control', 'model'],
+    lessons: ['/custom-form-controls/toggle-switch'],
   },
   {
     slug: 'framework',
@@ -959,6 +991,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'It is the right place for a directive when an extra `<div>` would break the layout.',
     related: ['ng-template', 'directive'],
     lessons: ['/control-flow/ng-template-container'],
+  },
+  {
+    slug: 'ng-control',
+    term: 'NgControl',
+    short:
+      'The base class of `ngModel`, `formControlName` and `[formControl]`. A custom control can inject it to read its own errors and touched state, and set `valueAccessor = this`.',
+    related: ['control-value-accessor', 'ng-model'],
+    lessons: ['/custom-form-controls/cva-validation'],
   },
   {
     slug: 'ng-form',
