@@ -93,7 +93,11 @@ export class Status implements AfterViewInit {
 }`,
       },
     ],
-    lessons: ['/lifecycle-hooks/content-vs-view'],
+    lessons: [
+      '/lifecycle-hooks/content-vs-view',
+      '/change-detection/ng0100',
+      '/change-detection/onpush-vs-eager',
+    ],
     docs: `${OFFICIAL}NG0100`,
   },
   {
@@ -561,6 +565,35 @@ export class Clock {
       },
     ],
     lessons: ['/signals-rxjs-interop/to-signal'],
+  },
+  {
+    code: 'NG0908',
+    title: 'Zone.js is required but not loaded',
+    kind: 'runtime',
+    summary: 'The app asked for Zone.js change detection, but Zone.js is not on the page.',
+    cause:
+      '`provideZoneChangeDetection()` creates an `NgZone`, and `NgZone` needs Zone.js to be loaded first. Apps made before v21 load it through `"polyfills": ["zone.js"]` in `angular.json`. Apps made with v21 or later are zoneless and have no such line, so copying `provideZoneChangeDetection()` from an older app, or removing the polyfill but keeping the provider, throws as soon as the app starts.',
+    fix: 'Pick one: remove `provideZoneChangeDetection()` and go zoneless (the default, but timers and promises that change plain fields then need signals or `markForCheck()`), or keep it and add `zone.js` back to `polyfills` in `angular.json`.',
+    cases: [
+      {
+        message: 'In this configuration Angular requires Zone.js',
+        broken: `// main.ts, with no zone.js in angular.json "polyfills"
+bootstrapApplication(App, {
+  providers: [provideZoneChangeDetection()],
+});`,
+        fixed: `// main.ts: zoneless, the default since v21
+bootstrapApplication(App, {
+  providers: [],
+});`,
+        setup: `import { provideZoneChangeDetection } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+
+@Component({ selector: 'app-root', template: '' })
+class App {}`,
+      },
+    ],
+    lessons: ['/change-detection/zone-vs-zoneless'],
+    related: ['NG0100'],
   },
   {
     code: 'NG0911',

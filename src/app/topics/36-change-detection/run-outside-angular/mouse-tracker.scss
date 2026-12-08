@@ -1,0 +1,12 @@
+@use '../_shared/cd-lesson';
+
+.pad {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  touch-action: none;
+}

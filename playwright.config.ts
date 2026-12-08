@@ -15,6 +15,7 @@ const TIMING = [
   '**/facts/reactive-forms.spec.ts',
   '**/facts/custom-form-controls.spec.ts',
   '**/facts/signal-forms.spec.ts',
+  '**/facts/change-detection.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

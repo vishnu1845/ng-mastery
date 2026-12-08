@@ -10,7 +10,7 @@ interface Message {
   text: string;
 }
 
-const startUser = (): User => ({ name: 'Vishnu', address: { city: 'Pune' } });
+const startUser = (): User => ({ name: 'Alex', address: { city: 'Pune' } });
 
 /** Same reference = no update. The child components only update when they get a new one. */
 @Component({

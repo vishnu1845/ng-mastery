@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="tree-title">
+  <h3 id="tree-title" class="block-title">
+    A component tree: each box counts how many times its template ran
+  </h3>
+  <div class="actions">
+    <button type="button" class="btn" (click)="tree.store.count.update(addTwo)">count +2</button>
+    <button type="button" class="btn" (click)="tree.store.count.update(addOne)">count +1</button>
+    <button type="button" class="btn" (click)="rename()">title.set()</button>
+  </div>
+  <app-render-tree #tree />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

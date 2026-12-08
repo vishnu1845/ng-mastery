@@ -27,11 +27,11 @@ async function runCases(scope: Locator): Promise<string[]> {
 
 test('auth-token: the token is added, only for our API, only with clone()', async ({ page }) => {
   await open(page, 'auth-token');
-  await button(section(page, 0), 'Log in as vishnu').click();
+  await button(section(page, 0), 'Log in as alex').click();
   await expect(section(page, 0).locator('.token')).toContainText('eyJ', { timeout: 3000 });
   expect(await runCases(section(page, 1))).toEqual([
     '→ 401 Missing token',
-    '→ 200 {"name":"vishnu"}',
+    '→ 200 {"name":"alex"}',
     '→ 200 {"headers":{}}',
     '→ 401 Missing token',
   ]);
@@ -173,9 +173,9 @@ test('refresh-token: one shared refresh vs one per request, and logout', async (
   for (const [selector, refreshes, afterBroken] of panels) {
     const panel = demo(page).locator(selector);
     await button(panel, 'Log in (expired token)').click();
-    await expect(panel.locator('.refresh-token')).toHaveText('refresh-vishnu', { timeout: 3000 });
+    await expect(panel.locator('.refresh-token')).toHaveText('refresh-alex', { timeout: 3000 });
     await button(panel, 'Send 3 requests at once').click();
-    await expect(panel.locator('.results li')).toHaveText(Array(3).fill('200 {"name":"vishnu"}'), {
+    await expect(panel.locator('.results li')).toHaveText(Array(3).fill('200 {"name":"alex"}'), {
       timeout: 4000,
     });
     await expect(panel.locator('.me-calls')).toHaveText('6');

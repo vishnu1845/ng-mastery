@@ -14,7 +14,7 @@ interface Runs {
 export default class UntrackedDemo {
   // STATE
   protected readonly count = signal(0);
-  protected readonly user = signal('Vishnu');
+  protected readonly user = signal('Alex');
   protected readonly theme = signal<'dark' | 'light'>('dark');
 
   // WHAT EACH EFFECT DID

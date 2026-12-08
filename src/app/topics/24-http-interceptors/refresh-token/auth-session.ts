@@ -19,7 +19,7 @@ export class AuthSession {
   async login(ttlSeconds: number): Promise<void> {
     const tokens = await firstValueFrom(
       this.http.post<Tokens>(`api/auth/login?ttl=${ttlSeconds}`, {
-        username: 'vishnu',
+        username: 'alex',
         password: 'angular',
       }),
     );

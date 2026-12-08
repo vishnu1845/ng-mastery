@@ -6,7 +6,7 @@ Signals compare values with **`Object.is`** by default. For objects and arrays, 
 
 ```ts
 items = signal(['Milk', 'Bread']);
-user = signal({ name: 'Vishnu', address: { city: 'Pune' } });
+user = signal({ name: 'Alex', address: { city: 'Pune' } });
 
 // ❌ same reference: nobody is notified
 this.items().push('Eggs');

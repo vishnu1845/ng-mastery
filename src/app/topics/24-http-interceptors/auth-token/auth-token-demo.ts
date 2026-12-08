@@ -41,7 +41,7 @@ export default class AuthTokenDemo {
     this.loggingIn.set(true);
     const response = await firstValueFrom(
       this.plain.http.post<LoginResponse>('api/auth/login', {
-        username: 'vishnu',
+        username: 'alex',
         password: 'angular',
       }),
     );

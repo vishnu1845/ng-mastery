@@ -30,7 +30,7 @@ provideHttpClient(withInterceptors([authInterceptor]));
   | Request                                     | Result                                       |
   | ------------------------------------------- | -------------------------------------------- |
   | `api/me`, no interceptor                    | **401** Missing token                        |
-  | `api/me`, `authInterceptor`                 | **200** `{"name":"vishnu"}`                  |
+  | `api/me`, `authInterceptor`                 | **200** `{"name":"alex"}`                    |
   | another site, `authInterceptor`             | 200, headers sent: `{}`: **no token leaked** |
   | ❌ `req.headers.set(...)`, then `next(req)` | **401** Missing token                        |
 

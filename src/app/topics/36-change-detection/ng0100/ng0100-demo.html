@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="build-title">
+  <h3 id="build-title" class="block-title">This page runs a {{ mode }} build</h3>
+  <p class="note">
+    NG0100 is a development-only check: after each update, Angular reads the bindings a second time.
+    A production build skips that second read, so the same bug shows the old value instead, with no
+    error. Run the cases in both builds to compare. The error page has the full message:
+    <a routerLink="/errors/ng0100">NG0100</a>
+    .
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -1,0 +1,16 @@
+<div class="sides">
+  <section class="panel block side" aria-labelledby="zoneless-title">
+    <h3 id="zoneless-title" class="block-title">This app: zoneless (the Angular 22 default)</h3>
+    <app-live-timer data-testid="zoneless-timer" />
+  </section>
+
+  <section class="panel block side" aria-labelledby="zone-title">
+    <h3 id="zone-title" class="block-title">A small app with Zone.js</h3>
+    <app-zone-app-host [component]="liveTimer" data-testid="zone-timer" />
+  </section>
+</div>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -212,7 +212,24 @@ export const GLOSSARY: GlossaryTerm[] = [
       'How Angular keeps the screen in sync with the data: it re-checks templates and updates the DOM where values changed.',
     body: 'With Zone.js, Angular checked the component tree after every async event. With signals in a zoneless app, it refreshes only the components whose signals changed, that handled an event, or that called `markForCheck()`.',
     related: ['zone-js', 'zoneless', 'onpush', 'signal'],
-    lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-vs-property'],
+    lessons: [
+      '/signals-basics/what-is-a-signal',
+      '/signals-basics/signal-vs-property',
+      '/change-detection/how-it-works',
+      '/change-detection/signals-precision',
+    ],
+  },
+  {
+    slug: 'change-detector-ref',
+    term: 'ChangeDetectorRef',
+    short:
+      "A component's handle on its own change detection: `markForCheck()` asks for a refresh, `detectChanges()` refreshes now, `detach()` and `reattach()` take the view out of automatic updates and back.",
+    example: {
+      lang: 'angular-ts',
+      code: 'private readonly cdr = inject(ChangeDetectorRef);\n\nthis.price = next;\nthis.cdr.markForCheck();',
+    },
+    related: ['change-detection', 'onpush', 'tick'],
+    lessons: ['/change-detection/change-detector-ref'],
   },
   {
     slug: 'chunk',
@@ -490,6 +507,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['component-ref', 'view-container-ref', 'lazy-loading'],
     lessons: ['/dynamic-components/create-component'],
+  },
+  {
+    slug: 'eager-change-detection',
+    term: 'Eager (change detection)',
+    short:
+      '`ChangeDetectionStrategy.Eager`: the component is checked every time its parent is. It was the default (named `Default`) until Angular 22 made OnPush the default.',
+    related: ['onpush', 'change-detection'],
+    lessons: ['/change-detection/onpush-vs-eager'],
   },
   {
     slug: 'effect',
@@ -774,7 +799,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Never changing an existing object or array, and creating a new one with the change instead, so reference checks like `Object.is` can see it.',
     example: { lang: 'angular-ts', code: "items.update((list) => [...list, 'Eggs']);" },
     related: ['signal'],
-    lessons: ['/signals-basics/immutable-updates'],
+    lessons: ['/signals-basics/immutable-updates', '/change-detection/immutability'],
   },
   {
     slug: 'injection-context',
@@ -1088,6 +1113,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/content-projection/template-outlet'],
   },
   {
+    slug: 'ng-zone',
+    term: 'NgZone',
+    short:
+      'The Angular service around Zone.js. In a Zone.js app, code that runs inside its zone starts change detection when it finishes; `runOutsideAngular()` opts out and `run()` steps back in.',
+    body: 'In a zoneless app (the default since v21) `NgZone` is a stand-in: `run()` and `runOutsideAngular()` just call your function.',
+    example: {
+      lang: 'angular-ts',
+      code: "this.zone.runOutsideAngular(() => {\n  window.addEventListener('scroll', this.onScroll);\n});",
+    },
+    related: ['zone-js', 'zoneless', 'change-detection'],
+    lessons: ['/change-detection/run-outside-angular', '/change-detection/zone-vs-zoneless'],
+  },
+  {
     slug: 'ngmodule',
     term: 'NgModule',
     short:
@@ -1142,7 +1180,12 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A change detection strategy: Angular refreshes a component only when its inputs change, an event fires in it, a signal it reads changes, or `markForCheck()` is called. The default in Angular 22.',
     related: ['change-detection', 'signal', 'zoneless'],
-    lessons: ['/components/metadata', '/signals-basics/signal-vs-property'],
+    lessons: [
+      '/components/metadata',
+      '/signals-basics/signal-vs-property',
+      '/change-detection/onpush-vs-eager',
+      '/change-detection/immutability',
+    ],
   },
   {
     slug: 'operator',
@@ -1706,6 +1749,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-basic-operators/debounce-throttle'],
   },
   {
+    slug: 'tick',
+    term: 'tick (ApplicationRef.tick())',
+    short:
+      'One change detection run of the whole app: Angular walks the component tree from the root and refreshes the views that need it. The scheduler calls it for you.',
+    body: 'Zoneless apps schedule a tick when a signal a template reads changes, a template event fires, or `markForCheck()` is called. Zone.js apps tick after every event, timer and promise in the Angular zone.',
+    related: ['change-detection', 'zoneless', 'zone-js'],
+    lessons: ['/change-detection/how-it-works'],
+  },
+  {
     slug: 'to-observable',
     term: 'toObservable',
     short:
@@ -1895,7 +1947,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A library that patched browser async APIs (timers, events, HTTP) so Angular knew when to run change detection. New apps no longer use it.',
     body: 'Since v21, new apps are zoneless by default. Older apps can keep Zone.js with `provideZoneChangeDetection()`.',
     related: ['zoneless', 'change-detection'],
-    lessons: ['/signals-basics/signal-vs-property'],
+    lessons: [
+      '/signals-basics/signal-vs-property',
+      '/change-detection/zone-vs-zoneless',
+      '/change-detection/run-outside-angular',
+    ],
   },
   {
     slug: 'zoneless',
@@ -1903,7 +1959,12 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'Running Angular without Zone.js. Angular updates the screen when signals change, events fire or `markForCheck()` is called. The default for new apps since v21.',
     related: ['zone-js', 'signal', 'change-detection', 'onpush'],
-    lessons: ['/signals-basics/signal-vs-property', '/signals-basics/what-is-a-signal'],
+    lessons: [
+      '/signals-basics/signal-vs-property',
+      '/signals-basics/what-is-a-signal',
+      '/change-detection/zone-vs-zoneless',
+      '/change-detection/how-it-works',
+    ],
   },
 ];
 

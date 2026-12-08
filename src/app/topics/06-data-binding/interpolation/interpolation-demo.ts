@@ -24,7 +24,7 @@ export default class InterpolationDemo {
   protected readonly notAllowed = NOT_ALLOWED;
 
   // COMPONENT STATE
-  protected readonly name = signal('Vishnu');
+  protected readonly name = signal('Alex');
   protected readonly qty = signal(2);
   protected readonly price = signal(499);
   protected readonly user = signal<User | null>(null);

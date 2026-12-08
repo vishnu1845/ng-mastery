@@ -7,7 +7,7 @@
 ```ts
 export class Counter {
   readonly count = signal(0);
-  readonly user = signal('Vishnu');
+  readonly user = signal('Alex');
 
   constructor() {
     // ❌ re-runs when count OR user changes

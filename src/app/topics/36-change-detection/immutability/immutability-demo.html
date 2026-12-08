@@ -1,0 +1,16 @@
+<div class="sides">
+  <section class="panel block side" aria-labelledby="input-title">
+    <h3 id="input-title" class="block-title">An input on an OnPush child</h3>
+    <app-list-owner />
+  </section>
+
+  <section class="panel block side" aria-labelledby="signal-title">
+    <h3 id="signal-title" class="block-title">A signal with a computed() count</h3>
+    <app-signal-list />
+  </section>
+</div>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
