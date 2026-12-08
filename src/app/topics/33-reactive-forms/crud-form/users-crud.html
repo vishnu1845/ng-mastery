@@ -1,0 +1,97 @@
+<div class="crud">
+  <section class="list" aria-label="Users">
+    <ul class="rows">
+      @for (user of users(); track user.id) {
+        <li class="row" [class.editing]="editingId() === user.id">
+          <span class="who">
+            <strong>{{ user.name }}</strong>
+            <span class="muted">{{ user.role }} · {{ user.city }}</span>
+          </span>
+          <button type="button" class="btn btn-ghost" (click)="edit(user)">Edit</button>
+          <button type="button" class="btn btn-ghost" (click)="remove(user)">Delete</button>
+        </li>
+      } @empty {
+        <li class="muted">Loading…</li>
+      }
+    </ul>
+  </section>
+
+  <form #formElement [formGroup]="form" class="form" (ngSubmit)="save()">
+    <h4 class="form-title">{{ editingId() ? 'Edit user ' + editingId() : 'New user' }}</h4>
+    <div class="field">
+      <label for="cr-name">Name</label>
+      <input
+        id="cr-name"
+        formControlName="name"
+        [attr.aria-invalid]="show('name')"
+        aria-describedby="cr-name-errors"
+      />
+      <app-field-errors
+        id="cr-name-errors"
+        label="Name"
+        [errors]="form.controls.name.errors"
+        [show]="show('name')"
+      />
+    </div>
+    <div class="field">
+      <label for="cr-email">Email</label>
+      <input
+        id="cr-email"
+        type="email"
+        formControlName="email"
+        [attr.aria-invalid]="show('email')"
+        aria-describedby="cr-email-errors"
+      />
+      <app-field-errors
+        id="cr-email-errors"
+        label="Email"
+        [errors]="form.controls.email.errors"
+        [show]="show('email')"
+      />
+    </div>
+    <div class="field">
+      <label for="cr-role">Role</label>
+      <select id="cr-role" formControlName="role">
+        <option value="viewer">viewer</option>
+        <option value="editor">editor</option>
+        <option value="admin">admin</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cr-city">City</label>
+      <input
+        id="cr-city"
+        formControlName="city"
+        [attr.aria-invalid]="show('city')"
+        aria-describedby="cr-city-errors"
+      />
+      <app-field-errors
+        id="cr-city-errors"
+        label="City"
+        [errors]="form.controls.city.errors"
+        [show]="show('city')"
+      />
+    </div>
+    <label class="toggle">
+      <input
+        type="checkbox"
+        [checked]="failNextSave()"
+        (change)="failNextSave.set(!failNextSave())"
+      />
+      Make the next save fail (500)
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editingId() ? 'Save changes' : 'Create user' }}
+      </button>
+      <button type="button" class="btn btn-ghost" (click)="startNew()">New user</button>
+      @if (form.dirty) {
+        <span class="muted unsaved">Unsaved changes</span>
+      }
+    </div>
+    @if (message()) {
+      <p class="message" role="status">{{ message() }}</p>
+    }
+  </form>
+</div>
+<pre class="live mono log">{{ requests().join('\n') || 'no requests yet' }}</pre>

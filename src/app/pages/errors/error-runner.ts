@@ -24,6 +24,8 @@ export class ErrorRunner {
   /** Which case of the error, when it has several. */
   readonly index = input.required<number>();
   readonly devOnly = input(false);
+  /** A development-only check whose bug still crashes production, with a plain JavaScript error. */
+  readonly crashesInProduction = input(false);
 
   private readonly env = inject(EnvironmentInjector);
 

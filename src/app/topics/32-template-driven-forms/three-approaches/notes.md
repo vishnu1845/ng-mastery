@@ -3,7 +3,7 @@
 Angular has **three ways to build a form**, all in `@angular/forms`:
 
 - **Template-driven forms** (`FormsModule`): you write the form in the [[template|template]] with [[ng-model|`ngModel`]] and [[html-attribute|HTML attributes]] like `required`; [[directive|directives]] create the form model for you.
-- **Reactive forms** (`ReactiveFormsModule`): you create a `FormGroup` of [[form-control|`FormControl`]]s in the class and connect the template to it.
+- **[[reactive-form|Reactive forms]]** (`ReactiveFormsModule`): you create a [[form-group|`FormGroup`]] of [[form-control|`FormControl`]]s in the class and connect the template to it.
 - **Signal Forms** (`@angular/forms/signals`, stable since Angular 22): your own [[signal|signal]] is the model; `form()` adds state and validation around it.
 
 ## Example

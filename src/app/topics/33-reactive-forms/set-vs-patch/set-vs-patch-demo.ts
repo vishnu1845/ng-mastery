@@ -1,0 +1,78 @@
+import { Component } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { Case, CaseList } from '../../18-rxjs-subjects/_shared/case-list';
+import { UserEdit } from './user-edit';
+
+// THE FORM: an edit form for a user
+function userForm() {
+  return new FormGroup({
+    name: new FormControl('Asha', { nonNullable: true }),
+    email: new FormControl('asha@pune.in', { nonNullable: true }),
+    role: new FormControl('viewer', { nonNullable: true }),
+  });
+}
+
+/** Counts valueChanges while `run` changes the form. */
+function countChanges(run: (form: ReturnType<typeof userForm>) => void): string {
+  const form = userForm();
+  let changes = 0;
+  form.valueChanges.subscribe(() => changes++);
+  run(form);
+  return `value ${JSON.stringify(form.value)} · valueChanges fired ${changes}×`;
+}
+
+/** setValue, patchValue, value and getRawValue, measured. */
+@Component({
+  imports: [CaseList, UserEdit],
+  selector: 'app-set-vs-patch-demo',
+  styleUrl: '../../32-template-driven-forms/_shared/forms-lesson.scss',
+  templateUrl: './set-vs-patch-demo.html',
+})
+export default class SetVsPatchDemo {
+  protected readonly cases: Case[] = [
+    {
+      code: "form.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin' })",
+      run: () =>
+        countChanges((f) => f.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin' })),
+    },
+    {
+      code: "form.setValue({ name: 'Ravi' })  // keys missing",
+      run: () => countChanges((f) => f.setValue({ name: 'Ravi' } as never)),
+    },
+    {
+      code: 'form.setValue({ …all three, id: 7 })  // an extra key',
+      run: () =>
+        countChanges((f) =>
+          f.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin', id: 7 } as never),
+        ),
+    },
+    {
+      code: "form.patchValue({ name: 'Ravi' })",
+      run: () => countChanges((f) => f.patchValue({ name: 'Ravi' })),
+    },
+    {
+      code: "form.patchValue({ name: 'Ravi', id: 7 })  // a server object with more fields",
+      run: () => countChanges((f) => f.patchValue({ name: 'Ravi', id: 7 } as never)),
+    },
+    {
+      code: "form.patchValue({ name: 'Ravi' }, { emitEvent: false })",
+      run: () => countChanges((f) => f.patchValue({ name: 'Ravi' }, { emitEvent: false })),
+    },
+    {
+      code: 'form.controls.email.disable(); form.value vs form.getRawValue()',
+      run: () => {
+        const form = userForm();
+        form.controls.email.disable();
+        return `value ${JSON.stringify(form.value)} · getRawValue() ${JSON.stringify(form.getRawValue())}`;
+      },
+    },
+    {
+      code: "form.patchValue({ name: 'Ravi' }); form.dirty",
+      run: () => {
+        const form = userForm();
+        form.patchValue({ name: 'Ravi' });
+        return `dirty ${form.dirty} (only the user makes a form dirty)`;
+      },
+    },
+  ];
+}

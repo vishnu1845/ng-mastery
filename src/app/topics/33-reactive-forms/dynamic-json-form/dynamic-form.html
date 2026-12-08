@@ -1,0 +1,45 @@
+<form [formGroup]="form()" class="form" (ngSubmit)="form().markAllAsTouched()">
+  @for (field of fields(); track field.name) {
+    @let id = 'df-' + field.name;
+    @switch (field.type) {
+      @case ('checkbox') {
+        <label class="toggle">
+          <input type="checkbox" [id]="id" [formControlName]="field.name" />
+          {{ field.label }}
+        </label>
+      }
+      @case ('select') {
+        <div class="field">
+          <label [for]="id">{{ field.label }}</label>
+          <select [id]="id" [formControlName]="field.name">
+            @for (option of field.options; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+      }
+      @default {
+        <div class="field">
+          <label [for]="id">{{ field.label }}{{ field.required ? ' *' : '' }}</label>
+          <input
+            [id]="id"
+            [type]="field.type"
+            [formControlName]="field.name"
+            [attr.aria-invalid]="show(field.name)"
+            [attr.aria-describedby]="id + '-errors'"
+          />
+          <app-field-errors
+            [id]="id + '-errors'"
+            [label]="field.label"
+            [errors]="control(field.name).errors"
+            [show]="show(field.name)"
+          />
+        </div>
+      }
+    }
+  }
+  <div class="form-actions">
+    <button type="submit" class="btn">Submit</button>
+  </div>
+</form>
+<pre class="live mono">form.value: {{ form().value | json }}  valid: {{ form().valid }}</pre>

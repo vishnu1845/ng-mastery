@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="username-title">
+  <h3 id="username-title" class="block-title">
+    Try: "asha p", "admin", "9lives", then leave the field
+  </h3>
+  <app-username-form />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: required, noSpaces, startsWithLetter, forbiddenNames(['admin', 'root'])
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

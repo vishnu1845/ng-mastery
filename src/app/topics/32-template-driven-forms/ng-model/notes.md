@@ -1,6 +1,6 @@
 ## Definition
 
-Importing **`FormsModule`** adds two [[directive|directives]]. **`NgForm`** attaches itself to **every `<form>`** automatically and holds a `FormGroup`. **`ngModel`** creates a `FormControl` for one input and, inside a form, **registers it under the input's `name`**. With `[(ngModel)]="name"` the control and your property (or [[signal|signal]]) stay in sync both ways; with plain `ngModel` the value lives only in the form.
+Importing **`FormsModule`** adds two [[directive|directives]]. **`NgForm`** attaches itself to **every `<form>`** automatically and holds a [[form-group|`FormGroup`]]. **`ngModel`** creates a `FormControl` for one input and, inside a form, **registers it under the input's `name`**. With `[(ngModel)]="name"` the control and your property (or [[signal|signal]]) stay in sync both ways; with plain `ngModel` the value lives only in the form.
 
 ## Example
 

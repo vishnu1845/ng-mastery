@@ -61,7 +61,12 @@
         </div>
 
         @if (entry.kind === 'runtime') {
-          <app-error-runner [code]="entry.code" [index]="index" [devOnly]="!!entry.devOnly" />
+          <app-error-runner
+            [code]="entry.code"
+            [index]="index"
+            [devOnly]="!!entry.devOnly"
+            [crashesInProduction]="!!entry.crashesInProduction"
+          />
         }
       </section>
     }

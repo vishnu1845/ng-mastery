@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="rules-title">
+  <h3 id="rules-title" class="block-title">A validator added and removed at runtime</h3>
+  <app-business-form />
+</section>
+
+<section class="panel block" aria-labelledby="builtin-title">
+  <h3 id="builtin-title" class="block-title">Measured: built-in Validators on edge values</h3>
+  <app-case-list [cases]="builtIn" />
+</section>
+
+<section class="panel block" aria-labelledby="runtime-title">
+  <h3 id="runtime-title" class="block-title">Measured: adding and removing validators</h3>
+  <app-case-list [cases]="runtime" />
+</section>

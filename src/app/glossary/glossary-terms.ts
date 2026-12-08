@@ -564,13 +564,50 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-combination/fork-join', '/rxjs-combination/compared'],
   },
   {
+    slug: 'form-array',
+    term: 'FormArray',
+    short:
+      'A list of controls whose length changes at runtime (phone numbers, order lines). Change it with `push()`, `removeAt()` and `clear()`.',
+    body: '`patchValue()` never adds items and `reset()` never removes them: to load a list of another length, `clear()` and `push()` one control per item.',
+    related: ['form-group', 'form-control'],
+    lessons: ['/reactive-forms/form-array'],
+  },
+  {
+    slug: 'form-builder',
+    term: 'FormBuilder',
+    short:
+      'A service that builds `FormGroup`, `FormControl` and `FormArray` objects with less code. `fb.nonNullable` makes `reset()` return to the start values instead of `null`.',
+    related: ['form-group', 'reactive-form'],
+    lessons: ['/reactive-forms/form-builder'],
+  },
+  {
     slug: 'form-control',
     term: 'FormControl',
     short:
       'The object behind one form field: it holds the value, the validators, the errors and the states (valid, touched, dirty). Groups of them form a `FormGroup`.',
     body: 'In template-driven forms, each `ngModel` creates one for you. In reactive forms, you create them in the class and connect them with `formControlName`.',
     related: ['ng-model', 'validator', 'touched', 'dirty'],
-    lessons: ['/template-driven-forms/ng-model', '/template-driven-forms/three-approaches'],
+    lessons: ['/template-driven-forms/ng-model', '/reactive-forms/controls-groups'],
+  },
+  {
+    slug: 'form-group',
+    term: 'FormGroup',
+    short:
+      'A set of named controls with one combined value, validity and state. Groups can nest; a group validator can compare its controls.',
+    example: {
+      lang: 'angular-ts',
+      code: "readonly profile = new FormGroup({\n  name: new FormControl('', Validators.required),\n  address: new FormGroup({ city: new FormControl('') }),\n});",
+    },
+    related: ['form-control', 'form-array', 'form-record', 'reactive-form'],
+    lessons: ['/reactive-forms/controls-groups', '/reactive-forms/cross-field'],
+  },
+  {
+    slug: 'form-record',
+    term: 'FormRecord',
+    short:
+      'A `FormGroup` whose keys are known only at runtime and whose controls all have the same type. Add and remove them with `addControl()` and `removeControl()`.',
+    related: ['form-group', 'typed-form'],
+    lessons: ['/reactive-forms/typed-forms', '/reactive-forms/dynamic-json-form'],
   },
   {
     slug: 'framework',
@@ -1194,6 +1231,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/route-params-data/query-params', '/route-params-data/url-state'],
   },
   {
+    slug: 'reactive-form',
+    term: 'Reactive form',
+    short:
+      'A form whose model (`FormGroup`, `FormControl`, `FormArray`) is built in the class; the template only connects to it with `[formGroup]` and `formControlName`.',
+    body: 'The model exists before anything renders, every change is synchronous, and it is fully typed. It suits large, dynamic and tested forms. Import `ReactiveFormsModule`.',
+    related: ['form-group', 'form-control', 'template-driven-form'],
+    lessons: ['/reactive-forms/controls-groups'],
+  },
+  {
     slug: 'redirect-command',
     term: 'RedirectCommand',
     short:
@@ -1669,6 +1715,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/typescript/narrowing'],
   },
   {
+    slug: 'typed-form',
+    term: 'Typed forms',
+    short:
+      'Since Angular 14, reactive form controls know their value type, inferred from the start value, so the compiler catches wrong values and control-name typos.',
+    body: '`form.value` is `Partial<…>` because disabled controls are left out; `getRawValue()` has the full type. A plain control is `T | null` because `reset()` sets `null`, unless it is `nonNullable`.',
+    related: ['form-control', 'form-record'],
+    lessons: ['/reactive-forms/typed-forms'],
+  },
+  {
     slug: 'typescript',
     term: 'TypeScript',
     short:
@@ -1705,6 +1760,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Template-driven forms add the built-in ones with HTML attributes (`required`, `minlength`, `pattern`, `email`, `min`, `max`); a directive in `NG_VALIDATORS` adds your own.',
     related: ['async-validator', 'cross-field-validation', 'form-control'],
     lessons: ['/template-driven-forms/html-validation', '/template-driven-forms/custom-validators'],
+  },
+  {
+    slug: 'value-changes',
+    term: 'valueChanges',
+    short:
+      'An Observable on every control, group and array that emits the new value on each change (not the current one). `statusChanges` and `events` report the rest.',
+    example: {
+      lang: 'angular-ts',
+      code: 'this.search.valueChanges.pipe(debounceTime(300), switchMap((q) => this.api.find(q)));',
+    },
+    related: ['observable', 'form-control'],
+    lessons: ['/reactive-forms/value-changes'],
   },
   {
     slug: 'view-child',

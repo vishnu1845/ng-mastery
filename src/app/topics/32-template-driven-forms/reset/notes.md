@@ -1,6 +1,6 @@
 ## Definition
 
-A [[template-driven-form|template-driven form]] has two ways to reset. **`f.reset(value?)`** (from the form's `FormGroup`) sets the values (to `null`, or to the values you pass) and makes every control pristine and untouched. **`f.resetForm(value?)`** does the same **and clears `submitted`**. A `<button type="reset">` calls `resetForm()`.
+A [[template-driven-form|template-driven form]] has two ways to reset. **`f.reset(value?)`** (from the form's [[form-group|`FormGroup`]]) sets the values (to `null`, or to the values you pass) and makes every control pristine and untouched. **`f.resetForm(value?)`** does the same **and clears `submitted`**. A `<button type="reset">` calls `resetForm()`.
 
 ## Example
 

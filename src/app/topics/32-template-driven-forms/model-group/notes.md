@@ -1,6 +1,6 @@
 ## Definition
 
-**`ngModelGroup`** groups the controls inside an element into a nested **`FormGroup`**: `f.value` gets an object under the group's name, and the group has its own `valid`, [[touched|`touched`]] and `errors`. A [[ng-model|`ngModel`]] inside a **child [[component|component]]** can't reach the parent's form by itself; the child must pass the form on with **`viewProviders`**.
+**`ngModelGroup`** groups the controls inside an element into a nested **[[form-group|`FormGroup`]]**: `f.value` gets an object under the group's name, and the group has its own `valid`, [[touched|`touched`]] and `errors`. A [[ng-model|`ngModel`]] inside a **child [[component|component]]** can't reach the parent's form by itself; the child must pass the form on with **`viewProviders`**.
 
 ## Example
 

@@ -39,6 +39,13 @@
           } @else {
             The fix works.
           }
+        } @else if (
+          crashesInProduction() && current.result.thrown && !current.result.thrown.includes(code())
+        ) {
+          A plain JavaScript error, not {{ code() }}. The check that explains the mistake exists
+          only in development builds; in production the code runs on and crashes later, with a
+          message that doesn't say what went wrong. Run the app in development to see the real
+          cause.
         } @else if (!lines(current.result).length && devOnly()) {
           Nothing at all. This check exists only in development builds, so in production the bug is
           still there, just silent. That is why it is worth running the app in development before

@@ -1,0 +1,21 @@
+<section class="panel block" aria-labelledby="json-title">
+  <h3 id="json-title" class="block-title">The same component, two JSON configs</h3>
+  <div class="segmented" role="radiogroup" aria-label="Form config">
+    @for (name of names; track name) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="chosen() === name"
+        (click)="chosen.set(name)"
+      >
+        {{ name }}
+      </button>
+    }
+  </div>
+  <app-dynamic-form [fields]="configs[chosen()]" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

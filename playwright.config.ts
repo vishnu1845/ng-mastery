@@ -12,6 +12,7 @@ const TIMING = [
   '**/facts/lazy-loading.spec.ts',
   '**/facts/guards-resolvers.spec.ts',
   '**/facts/template-driven-forms.spec.ts',
+  '**/facts/reactive-forms.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

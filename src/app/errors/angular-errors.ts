@@ -28,6 +28,11 @@ export interface AngularError {
   kind: ErrorKind;
   /** Runtime checks that exist only in development builds. Production stays silent. */
   devOnly?: boolean;
+  /**
+   * For a development-only check: production isn't silent, the bug still crashes there,
+   * later and with a plain JavaScript error (a TypeError) instead of this code.
+   */
+  crashesInProduction?: boolean;
   /** One sentence, in plain words: what the error means. */
   summary: string;
   /** Markdown: why it happens. */
@@ -725,6 +730,143 @@ class UserRow {
     lessons: ['/control-flow/for-track'],
     related: ['NG0955'],
     docs: `${OFFICIAL}NG0956`,
+  },
+  {
+    code: 'NG01001',
+    title: 'setValue() got a key the form does not have',
+    kind: 'runtime',
+    summary: '`setValue()` on a `FormGroup` received a key that has no control in the group.',
+    cause:
+      '`setValue()` is strict: the object must have exactly the keys of the group. A server object usually has more fields than the form (an `id`, a `createdAt`), and each extra key throws. In production the message is cut to the bare code.',
+    fix: 'Use `patchValue()`, which ignores unknown keys and accepts missing ones, or pick the fields first (`const { id, ...fields } = user`). To also clear touched and dirty, use `reset(fields)`.',
+    cases: [
+      {
+        message: "Cannot find form control with name: 'id'",
+        broken: `const form = new FormGroup({
+  name: new FormControl(''),
+  email: new FormControl(''),
+});
+
+form.setValue({ id: 7, name: 'Ravi', email: 'ravi@goa.in' } as never);`,
+        fixed: `const form = new FormGroup({
+  name: new FormControl(''),
+  email: new FormControl(''),
+});
+
+form.patchValue({ id: 7, name: 'Ravi', email: 'ravi@goa.in' } as never);`,
+        setup: `import { FormControl, FormGroup } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/reactive-forms/set-vs-patch'],
+    related: ['NG01002'],
+  },
+  {
+    code: 'NG01002',
+    title: 'setValue() is missing a value',
+    kind: 'runtime',
+    summary: '`setValue()` on a `FormGroup` or `FormArray` did not get a value for every control.',
+    cause:
+      '`setValue()` replaces the whole value, so it needs one entry for every control: every key of a group, every index of an array. A partial object, or an array shorter than the `FormArray`, throws. In production the message is cut to the bare code.',
+    fix: 'Use `patchValue()` to change only some controls. For a `FormArray` that must take a list of a different length, `clear()` it and `push()` a control per item.',
+    cases: [
+      {
+        message: "Must supply a value for form control with name: 'email'.",
+        broken: `const form = new FormGroup({
+  name: new FormControl(''),
+  email: new FormControl(''),
+});
+
+form.setValue({ name: 'Ravi' } as never);`,
+        fixed: `const form = new FormGroup({
+  name: new FormControl(''),
+  email: new FormControl(''),
+});
+
+form.patchValue({ name: 'Ravi' });`,
+        setup: `import { FormControl, FormGroup } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/reactive-forms/set-vs-patch', '/reactive-forms/form-array'],
+    related: ['NG01001'],
+  },
+  {
+    code: 'NG01050',
+    title: 'formControlName without a parent formGroup',
+    kind: 'runtime',
+    devOnly: true,
+    crashesInProduction: true,
+    summary:
+      'An input uses `formControlName`, but no `[formGroup]` (or `formArrayName`) element is around it.',
+    cause:
+      '`formControlName` is only a name: it looks up its control in the nearest parent group. Without a `[formGroup]` above it there is nothing to look in. This happens when the `[formGroup]` is on another element than you think, or when the input moved into a child component. Development builds throw this error; production builds fail with a `TypeError` about `addControl`.',
+    fix: 'Wrap the inputs in an element with `[formGroup]="form"`. For a single control with no group, bind the control itself with `[formControl]="control"`. In a child component, pass the group in as an input and put `[formGroup]` in the child\'s template.',
+    cases: [
+      {
+        message: `formControlName must be used with a parent formGroup or formArray directive. You'll want to add a formGroup/formArray
+      directive and pass it an existing FormGroup/FormArray instance (you can create one in your class).
+
+      Affected Form Control name: "email"
+
+    Example:
+
+    
+  <div [formGroup]="myGroup">
+    <input formControlName="firstName">
+  </div>
+
+  In your class:
+
+  this.myGroup = new FormGroup({
+      firstName: new FormControl()
+  });`,
+        broken: `@Component({
+  selector: 'app-signup',
+  imports: [ReactiveFormsModule],
+  template: '<input formControlName="email" />',
+})
+export class Signup {
+  readonly form = new FormGroup({ email: new FormControl('') });
+}`,
+        fixed: `@Component({
+  selector: 'app-signup',
+  imports: [ReactiveFormsModule],
+  template: '<form [formGroup]="form"><input formControlName="email" /></form>',
+})
+export class Signup {
+  readonly form = new FormGroup({ email: new FormControl('') });
+}`,
+        setup: `import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/reactive-forms/controls-groups'],
+  },
+  {
+    code: 'NG01101',
+    title: 'An async validator did not return a Promise or an Observable',
+    kind: 'runtime',
+    devOnly: true,
+    crashesInProduction: true,
+    summary:
+      'A function in `asyncValidators` returned a plain value (an errors object or `null`) instead of an Observable or a Promise.',
+    cause:
+      'Angular subscribes to whatever an async validator returns. TypeScript normally stops a sync validator from going into `asyncValidators`, but untyped code lets it through: validators picked from a config typed `any`, or an async validator that returns `null` early. Development builds throw this error; production builds fail with a `TypeError` about `subscribe`.',
+    fix: 'Put sync validators in `validators`. In an async validator, return `of(null)` for an early exit, not `null`.',
+    cases: [
+      {
+        message:
+          'Expected async validator to return Promise or Observable. Are you using a synchronous validator where an async validator is expected?',
+        broken: `// validators picked from a config typed any
+const rules: Record<string, any> = { username: Validators.required };
+
+const username = new FormControl('', { asyncValidators: rules['username'] });`,
+        fixed: `// validators picked from a config typed any
+const rules: Record<string, any> = { username: Validators.required };
+
+const username = new FormControl('', { validators: rules['username'] });`,
+        setup: `import { FormControl, Validators } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/reactive-forms/async-validators'],
   },
   {
     code: 'NG01352',

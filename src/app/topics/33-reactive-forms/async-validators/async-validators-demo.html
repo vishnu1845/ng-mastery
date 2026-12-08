@@ -1,0 +1,11 @@
+<section class="panel block" aria-labelledby="async-title">
+  <h3 id="async-title" class="block-title">A username checked on the server (debounced)</h3>
+  <app-signup-async />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: required + minLength(3), then a 400 ms pretend server
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

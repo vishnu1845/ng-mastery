@@ -4,7 +4,7 @@ import { ANGULAR_ERRORS, errorUrl } from '../src/app/errors/angular-errors';
 // THE "RUN IT HERE" BUTTONS, in the production build:
 //   errors checked in production throw the bare code ("NG0201"), with no message
 //   (a few keep a short detail: "NG04002: 'shop'"),
-//   development-only checks stay silent,
+//   development-only checks stay silent (or, for a few, crash later with a plain JavaScript error),
 //   every fixed version runs clean.
 const runtime = ANGULAR_ERRORS.filter((entry) => entry.kind === 'runtime');
 
@@ -18,7 +18,10 @@ for (const entry of runtime) {
       const output = runner.locator('.output');
 
       await runner.getByRole('button', { name: 'Run the broken code' }).click();
-      if (entry.devOnly) {
+      if (entry.crashesInProduction) {
+        await expect(output.locator('.output-line')).toHaveText(/^Threw (?!NG)/);
+        await expect(output).toContainText(`A plain JavaScript error, not ${entry.code}.`);
+      } else if (entry.devOnly) {
         await expect(output).toContainText('No error, nothing in the console.');
       } else {
         await expect(output.locator('.output-line')).toHaveText(

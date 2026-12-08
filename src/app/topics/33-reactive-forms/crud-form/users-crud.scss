@@ -1,0 +1,55 @@
+// CRUD LAYOUT: the list and the form side by side, stacked on phones
+@use '../../32-template-driven-forms/_shared/form-parts';
+
+.crud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  &.editing {
+    border-color: var(--accent);
+  }
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+  font-size: var(--fs-sm);
+
+  .muted {
+    font-size: var(--fs-xs);
+  }
+}
+
+.form-title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.unsaved {
+  font-size: var(--fs-xs);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
