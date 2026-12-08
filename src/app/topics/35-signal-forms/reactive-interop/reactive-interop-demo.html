@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="bottom-title">
+  <h3 id="bottom-title" class="block-title">
+    Bottom-up: a SignalFormControl inside a reactive FormGroup
+  </h3>
+  <app-signal-in-reactive />
+</section>
+
+<section class="panel block" aria-labelledby="top-title">
+  <h3 id="top-title" class="block-title">
+    Top-down: compatForm with an old FormControl in the model
+  </h3>
+  <app-reactive-in-signal />
+</section>
+
+<section class="panel block" aria-labelledby="classes-title">
+  <h3 id="classes-title" class="block-title">
+    The ng-* classes, switched on with provideSignalFormsConfig(&#123; classes: NG_STATUS_CLASSES
+    &#125;)
+  </h3>
+  <app-with-status-classes />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

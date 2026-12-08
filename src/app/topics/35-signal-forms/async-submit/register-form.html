@@ -1,0 +1,48 @@
+<form [formRoot]="register" class="form">
+  <div class="field">
+    <label for="rg-name">Display name (try "Naruto Uzumaki", it exists)</label>
+    <input
+      id="rg-name"
+      [formField]="register.name"
+      [attr.aria-invalid]="register.name().touched() && register.name().invalid()"
+      aria-describedby="rg-name-errors"
+    />
+    @if (register.name().pending()) {
+      <p class="field-hint" role="status">Checking…</p>
+    }
+    <app-field-errors
+      id="rg-name-errors"
+      label="Name"
+      [errors]="register.name().errors()"
+      [show]="register.name().touched()"
+    />
+  </div>
+  <div class="field">
+    <label for="rg-email">Email</label>
+    <input
+      id="rg-email"
+      type="email"
+      [formField]="register.email"
+      [attr.aria-invalid]="register.email().touched() && register.email().invalid()"
+      aria-describedby="rg-email-errors"
+    />
+    <app-field-errors
+      id="rg-email-errors"
+      label="Email"
+      [errors]="register.email().errors()"
+      [show]="register.email().touched()"
+    />
+  </div>
+  <label class="toggle">
+    <input type="checkbox" [checked]="emailTaken()" (change)="emailTaken.set(!emailTaken())" />
+    The server says the email is taken (409)
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="register().submitting()">
+      {{ register().submitting() ? 'Registering…' : 'Register' }}
+    </button>
+  </div>
+  @if (saved()) {
+    <p class="note" role="status">{{ saved() }}</p>
+  }
+</form>

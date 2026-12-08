@@ -1,0 +1,47 @@
+<form [formRoot]="order" class="form">
+  <div class="field">
+    <label for="co-delivery">Delivery</label>
+    <select id="co-delivery" [formField]="order.delivery">
+      <option value="pickup">Pick up at the shop</option>
+      <option value="ship">Ship it</option>
+    </select>
+  </div>
+
+  @if (!order.address().hidden()) {
+    <fieldset class="form-group">
+      <legend>address (required when shipping)</legend>
+      <div class="field">
+        <label for="co-street">Street</label>
+        <input id="co-street" [formField]="order.address.street" />
+      </div>
+      <div class="field">
+        <label for="co-city">City</label>
+        <input id="co-city" [formField]="order.address.city" />
+      </div>
+    </fieldset>
+  }
+
+  <label class="toggle">
+    <input type="checkbox" [formField]="order.gift" />
+    This is a gift
+  </label>
+  <div class="field">
+    <label for="co-message">Gift message</label>
+    <input id="co-message" [formField]="order.giftMessage" aria-describedby="co-message-hint" />
+    @for (reason of order.giftMessage().disabledReasons(); track $index) {
+      <p id="co-message-hint" class="field-hint">{{ reason.message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="co-coupon">Coupon</label>
+    <input id="co-coupon" [formField]="order.coupon" />
+  </div>
+  <label class="toggle">
+    <input type="checkbox" [formField]="order.couponLocked" />
+    Coupon locked
+  </label>
+</form>
+<pre class="live mono">
+model():       {{ model() | json }}
+order().valid(): {{ order().valid() }}</pre>

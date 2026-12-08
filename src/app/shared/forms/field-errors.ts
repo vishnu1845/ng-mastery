@@ -11,10 +11,14 @@ export function errorMessage(key: string, value: unknown, label: string): string
       return `Enter at least ${detail['requiredLength']} characters (now ${detail['actualLength']}).`;
     case 'maxlength':
       return `Use at most ${detail['requiredLength']} characters (now ${detail['actualLength']}).`;
+    case 'minLength': // Signal Forms spell the kinds in camelCase
+      return `Enter at least ${detail['minLength']} characters.`;
+    case 'maxLength':
+      return `Use at most ${detail['maxLength']} characters.`;
     case 'email':
       return 'Enter a valid email address.';
     case 'pattern':
-      return `Use the format ${detail['requiredPattern']}.`;
+      return `Use the format ${detail['requiredPattern'] ?? detail['pattern']}.`;
     case 'min':
       return `Enter ${detail['min']} or more.`;
     case 'max':
@@ -23,6 +27,12 @@ export function errorMessage(key: string, value: unknown, label: string): string
       // custom validators: a string value is the message
       return typeof value === 'string' ? value : `${label} is not valid (${key}).`;
   }
+}
+
+/** A Signal Forms error: a kind, an optional message and details. */
+interface SignalError {
+  kind: string;
+  message?: string;
 }
 
 /**
@@ -55,14 +65,21 @@ export function errorMessage(key: string, value: unknown, label: string): string
   `,
 })
 export class FieldErrors {
-  readonly errors = input<ValidationErrors | null | undefined>();
+  /** Reactive and template-driven errors (an object), or Signal Forms errors (an array). */
+  readonly errors = input<ValidationErrors | readonly SignalError[] | null | undefined>();
   readonly show = input(true);
   /** Used in messages: "Name is required." */
   readonly label = input('This field');
 
-  protected readonly messages = computed(() =>
-    Object.entries(this.errors() ?? {}).map(([key, value]) =>
-      errorMessage(key, value, this.label()),
-    ),
-  );
+  protected readonly messages = computed(() => {
+    const errors = this.errors() ?? {};
+    // SIGNAL FORMS: a list of { kind, message } (not always a plain Array: anything with a length)
+    if (typeof (errors as { length?: unknown }).length === 'number') {
+      return Array.from(errors as ArrayLike<SignalError>).map(
+        (error) => error.message ?? errorMessage(error.kind, error, this.label()),
+      );
+    }
+    // REACTIVE AND TEMPLATE-DRIVEN: an object, one key per error
+    return Object.entries(errors).map(([key, value]) => errorMessage(key, value, this.label()));
+  });
 }

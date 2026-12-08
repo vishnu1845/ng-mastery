@@ -33,7 +33,7 @@ input.ng-pending {
 - **Disabled means no `ng-valid` and no `ng-invalid`.** Style disabled fields with `:disabled`.
 - **Combine classes for the right moment:** `.ng-invalid` alone turns a fresh form red on load. `.ng-invalid.ng-touched` waits until the user leaves the field.
 - **`ng-pending`** shows while an [[async-validator|async validator]] runs (lesson "Custom & async [[validator|validator]] [[directive|directives]]").
-- **No Bootstrap needed:** a few rules on these classes and `[aria-invalid='true']` cover every form on this site. Signal Forms don't add these classes by default (topic 35).
+- **No Bootstrap needed:** a few rules on these classes and `[aria-invalid='true']` cover every form on this site. [[signal-forms|Signal Forms]] don't add these classes by default (topic 35).
 
 ## Say it like this
 

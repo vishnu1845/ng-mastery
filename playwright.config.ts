@@ -14,6 +14,7 @@ const TIMING = [
   '**/facts/template-driven-forms.spec.ts',
   '**/facts/reactive-forms.spec.ts',
   '**/facts/custom-form-controls.spec.ts',
+  '**/facts/signal-forms.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

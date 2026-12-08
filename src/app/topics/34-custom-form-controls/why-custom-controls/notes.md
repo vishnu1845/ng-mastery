@@ -45,7 +45,7 @@ export class StarRating implements ControlValueAccessor { … }
   | `<select>` with `[ngValue]="2"`  | pick "two"  | `2` (a number, thanks to `ngValue`) |
 
 - **Why build one:** a custom control is reusable in every form, validates like any control, and keeps the form value clean (`rating: 4`, not a click handler and a hidden input).
-- **Which way in Angular 22:** a `value`/`checked` **model** is the simplest and also works with Signal Forms; **`ControlValueAccessor`** is what every Angular version and most libraries use, and what interviews ask about. Both are covered next.
+- **Which way in Angular 22:** a `value`/`checked` **model** is the simplest and also works with [[signal-forms|Signal Forms]]; **`ControlValueAccessor`** is what every Angular version and most libraries use, and what interviews ask about. Both are covered next.
 - **Use `[ngValue]`**, not `[value]`, on `<option>` for non-string values: `[value]` always gives a string.
 
 ## Say it like this

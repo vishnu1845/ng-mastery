@@ -1,6 +1,8 @@
 ## Definition
 
-A well-built [[custom-form-control|custom control]] works with **every forms API** without changes: **`[formControl]`**, **`formControlName`** ([[reactive-form|reactive forms]]), **`[(ngModel)]`** ([[template-driven-form|template-driven forms]]) and **`[formField]`** (Signal Forms). That holds for both kinds: a **[[control-value-accessor|`ControlValueAccessor`]]** [[component|component]] and an Angular 22 **model-based** component. The form decides how the value is stored; the control only shows and edits it.
+A well-built [[custom-form-control|custom control]] works with **every forms API** without changes: **`[formControl]`**, **`formControlName`** ([[reactive-form|reactive forms]]), **`[(ngModel)]`** ([[template-driven-form|template-driven forms]]) and **[[form-field|`[formField]`
+
+]]** ([[signal-forms|Signal Forms]]). That holds for both kinds: a **[[control-value-accessor|`ControlValueAccessor`]]** [[component|component]] and an Angular 22 **model-based** component. The form decides how the value is stored; the control only shows and edits it.
 
 ## Example
 

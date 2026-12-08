@@ -563,6 +563,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/export-as'],
   },
   {
+    slug: 'field-tree',
+    term: 'Field tree',
+    short:
+      'What `form()` returns: one field for every property of the model, nested like the model. Call a field to get its state: `profile.address.city().value()`.',
+    related: ['signal-forms', 'form-field'],
+    lessons: ['/signal-forms/basic-form', '/signal-forms/field-state'],
+  },
+  {
     slug: 'first-class-function',
     term: 'First-class function',
     short:
@@ -614,6 +622,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/template-driven-forms/ng-model', '/reactive-forms/controls-groups'],
   },
   {
+    slug: 'form-field',
+    term: '[formField]',
+    short:
+      'The Signal Forms directive that binds an input (or a custom control) to a field, both ways, and sets attributes like `required` and `min` from the rules.',
+    example: { lang: 'angular-html', code: '<input [formField]="profile.email" />' },
+    related: ['signal-forms', 'field-tree', 'form-value-control'],
+    lessons: ['/signal-forms/basic-form', '/signal-forms/custom-control'],
+  },
+  {
     slug: 'form-group',
     term: 'FormGroup',
     short:
@@ -632,6 +649,18 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A `FormGroup` whose keys are known only at runtime and whose controls all have the same type. Add and remove them with `addControl()` and `removeControl()`.',
     related: ['form-group', 'typed-form'],
     lessons: ['/reactive-forms/typed-forms', '/reactive-forms/dynamic-json-form'],
+  },
+  {
+    slug: 'form-schema',
+    term: 'Schema (Signal Forms)',
+    short:
+      "The function given to `form()` that lists a form's rules: validators like `required`, logic like `disabled` and `hidden`. `schema()` and `apply()` make sets of rules reusable.",
+    related: ['signal-forms', 'validator'],
+    lessons: [
+      '/signal-forms/validation',
+      '/signal-forms/custom-validate',
+      '/signal-forms/conditional-logic',
+    ],
   },
   {
     slug: 'form-value-control',
@@ -1518,6 +1547,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-ts', code: 'count = signal(0);\nthis.count.update((n) => n + 1);' },
     related: ['computed', 'effect', 'change-detection', 'zoneless'],
     lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-set-update'],
+  },
+  {
+    slug: 'signal-forms',
+    term: 'Signal Forms',
+    short:
+      'The forms API stable since Angular 22 (`@angular/forms/signals`): `form()` wraps your own signal model in a tree of fields whose state are signals, with rules in a schema function.',
+    example: {
+      lang: 'angular-ts',
+      code: "readonly model = signal({ email: '' });\nreadonly login = form(this.model, (path) => required(path.email));",
+    },
+    related: ['field-tree', 'form-field', 'reactive-form', 'template-driven-form'],
+    lessons: ['/signal-forms/basic-form', '/signal-forms/forms-compared'],
   },
   {
     slug: 'singleton',

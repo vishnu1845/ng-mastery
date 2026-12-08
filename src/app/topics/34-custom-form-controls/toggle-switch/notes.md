@@ -1,6 +1,6 @@
 ## Definition
 
-**Since Angular 22**, a [[component|component]] becomes a form control **without** [[control-value-accessor|`ControlValueAccessor`]]: it only needs a **`value = model()`** (or **`checked = model()`** for a boolean). `formControl`, `formControlName`, [[ng-model|`ngModel`]] and Signal Forms' `[formField]` all write the model and listen to its change. Optional members join in when they exist: a **`disabled`** input (set by `disable()`), a **`touch`** output (marks it touched), and inputs like `errors`, `required`, `invalid`, [[touched|`touched`]]. The contracts are typed as **`FormValueControl<T>`** and **`FormCheckboxControl`**.
+**Since Angular 22**, a [[component|component]] becomes a form control **without** [[control-value-accessor|`ControlValueAccessor`]]: it only needs a **`value = model()`** (or **`checked = model()`** for a boolean). `formControl`, `formControlName`, [[ng-model|`ngModel`]] and [[signal-forms|Signal Forms]]' [[form-field|`[formField]`]] all write the model and listen to its change. Optional members join in when they exist: a **`disabled`** input (set by `disable()`), a **`touch`** output (marks it touched), and inputs like `errors`, `required`, `invalid`, [[touched|`touched`]]. The contracts are typed as **`FormValueControl<T>`** and **`FormCheckboxControl`**.
 
 ## Example
 

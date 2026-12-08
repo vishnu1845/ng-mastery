@@ -1,0 +1,60 @@
+<section class="panel block" aria-labelledby="compare-title">
+  <h3 id="compare-title" class="block-title">At a glance</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Template-driven</th>
+          <th scope="col">Reactive</th>
+          <th scope="col">Signal Forms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Model lives in</th>
+          <td>the directives (your bound properties)</td>
+          <td>FormGroup / FormControl</td>
+          <td>your own signal</td>
+        </tr>
+        <tr>
+          <th scope="row">Rules written in</th>
+          <td>the template (attributes, directives)</td>
+          <td>the class (Validators)</td>
+          <td>a schema function</td>
+        </tr>
+        <tr>
+          <th scope="row">Reading changes</th>
+          <td>events, ngModelChange</td>
+          <td>valueChanges, events (Observables)</td>
+          <td>signals: computed, effect</td>
+        </tr>
+        <tr>
+          <th scope="row">Types</th>
+          <td>loose</td>
+          <td>typed (v14+)</td>
+          <td>typed from the model</td>
+        </tr>
+        <tr>
+          <th scope="row">Async validation</th>
+          <td>AsyncValidator directive</td>
+          <td>AsyncValidatorFn</td>
+          <td>validateAsync / validateHttp (resources)</td>
+        </tr>
+        <tr>
+          <th scope="row">Best for</th>
+          <td>small, simple forms</td>
+          <td>large and dynamic forms, existing apps</td>
+          <td>new code in signal-based apps</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured: email (required, email) and a disabled nickname "Kyuubi", built three ways
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

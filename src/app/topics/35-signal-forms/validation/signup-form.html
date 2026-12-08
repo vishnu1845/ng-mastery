@@ -1,0 +1,49 @@
+<form [formRoot]="signup" class="form">
+  <div class="field">
+    <label for="sv-username">Username (required, 3 to 12 characters)</label>
+    <input id="sv-username" [formField]="signup.username" aria-describedby="sv-username-errors" />
+    <app-field-errors
+      id="sv-username-errors"
+      label="Username"
+      [errors]="signup.username().errors()"
+      [show]="signup.username().touched()"
+    />
+  </div>
+  <div class="field">
+    <label for="sv-email">Email</label>
+    <input
+      id="sv-email"
+      type="email"
+      [formField]="signup.email"
+      aria-describedby="sv-email-errors"
+    />
+    <app-field-errors
+      id="sv-email-errors"
+      label="Email"
+      [errors]="signup.email().errors()"
+      [show]="signup.email().touched()"
+    />
+  </div>
+  <div class="field">
+    <label for="sv-age">Age (18 to 120)</label>
+    <input id="sv-age" type="number" [formField]="signup.age" aria-describedby="sv-age-errors" />
+    <app-field-errors
+      id="sv-age-errors"
+      label="Age"
+      [errors]="signup.age().errors()"
+      [show]="signup.age().touched()"
+    />
+  </div>
+  <div class="field">
+    <label for="sv-code">Invite code (optional)</label>
+    <input id="sv-code" [formField]="signup.code" aria-describedby="sv-code-errors" />
+    <app-field-errors
+      id="sv-code-errors"
+      label="Code"
+      [errors]="signup.code().errors()"
+      [show]="signup.code().touched()"
+    />
+  </div>
+</form>
+<pre class="live mono">
+errors: {{ signup().errorSummary().length }} · valid: {{ signup().valid() }}</pre>

@@ -1,4 +1,10 @@
-import { ComponentRef, createComponent, EnvironmentInjector, Type } from '@angular/core';
+import {
+  ApplicationRef,
+  ComponentRef,
+  createComponent,
+  EnvironmentInjector,
+  Type,
+} from '@angular/core';
 
 /** A component mounted off-screen for a measurement. */
 export interface Mounted<T> {
@@ -15,16 +21,22 @@ export interface Mounted<T> {
   classes(selector: string): string;
 }
 
-/** Mounts a component in a hidden box, runs `measure`, and always cleans up. */
+/**
+ * Mounts a component in a hidden box, runs `measure`, and always cleans up.
+ * `attach` joins the app's change detection, so effects and resources inside run on their own.
+ */
 export async function measure<T, R>(
   type: Type<T>,
   env: EnvironmentInjector,
   run: (mounted: Mounted<T>) => R | Promise<R>,
+  options: { attach?: boolean } = {},
 ): Promise<R> {
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:-9999px;top:0;width:300px';
   document.body.append(box);
   const ref = createComponent(type, { environmentInjector: env, hostElement: box });
+  const appRef = options.attach ? env.get(ApplicationRef) : null;
+  appRef?.attachView(ref.hostView);
   const find = (selector: string) => {
     const found = box.querySelector<HTMLInputElement>(selector);
     if (!found) throw new Error(`no ${selector}`);
@@ -57,6 +69,7 @@ export async function measure<T, R>(
     ref.changeDetectorRef.detectChanges();
     return await run(mounted);
   } finally {
+    appRef?.detachView(ref.hostView);
     ref.destroy();
     box.remove();
   }

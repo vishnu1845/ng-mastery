@@ -1,0 +1,46 @@
+// TAGS: chips and a text box in one bordered row
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+
+  &.invalid {
+    border-color: var(--danger);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  font-size: var(--fs-sm);
+}
+
+.remove {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.entry {
+  flex: 1;
+  min-width: 8rem;
+  border: 0;
+  background: none;
+}
+
+.field-error {
+  margin: var(--space-1) 0 0;
+  color: var(--danger);
+  font-size: var(--fs-xs);
+}
