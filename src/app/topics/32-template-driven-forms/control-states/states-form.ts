@@ -23,7 +23,7 @@ import { StateTable } from '../_shared/state-table';
       </div>
       <div class="form-actions">
         <button type="submit" class="btn">Submit</button>
-        <button type="button" class="btn" (click)="name.set('Ravi')">name.set('Ravi')</button>
+        <button type="button" class="btn" (click)="name.set('Goku')">name.set('Goku')</button>
         <button type="button" class="btn" (click)="off.set(!off())">
           {{ off() ? 'Enable' : 'Disable' }}
         </button>

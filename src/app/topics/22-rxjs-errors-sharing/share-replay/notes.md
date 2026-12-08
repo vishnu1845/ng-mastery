@@ -33,7 +33,7 @@ user = toSignal(inject(UserService).user$);
 
 - **Why:** an `HttpClient` call is a [[cold-observable|cold Observable]]: every `subscribe` sends a new request. `share` and `shareReplay` make it [[hot-observable|hot]]. Under the hood, `shareReplay` is `share()` with a [[replay-subject|`ReplaySubject`]].
 - ⚠️ **The leak:** with a stream that never ends, plain `shareReplay(1)` **keeps the source running after every subscriber has left**. Measured with `interval(100)`: **10 ticks** in the second after everyone unsubscribed. With `shareReplay({ bufferSize: 1, refCount: true })`: **0**. For HTTP it does not matter, because the request completes.
-- **Errors are not cached.** A failed request is dropped, so the next subscriber tries again. Measured: "first: error HTTP 500, second: "Asha". The request ran 2 times". Good: one failure does not stick forever.
+- **Errors are not cached.** A failed request is dropped, so the next subscriber tries again. Measured: "first: error HTTP 500, second: "Naruto". The request ran 2 times". Good: one failure does not stick forever.
 - **The cache lives as long as the [[observable|Observable]].** In a root [[service|service]] that is the whole app session. To refresh, make a new Observable (or use a [[subject|Subject]] as a refresh trigger with a [[switch-map|`switchMap`]]).
 - Use `share()` for a **live stream** many parts watch at once (WebSocket, timer). Use `shareReplay(1)` for **data to load once and reuse**.
 

@@ -39,7 +39,7 @@ this.http.get<User[]>('/api/users').pipe(
   | Code                                            | Emitted                                  |
   | ----------------------------------------------- | ---------------------------------------- |
   | `map((users) => users.length)`                  | `3`                                      |
-  | `map((users) => users.map((u) => u.name))`      | `["Asha","Ravi","Meera"]`                |
+  | `map((users) => users.map((u) => u.name))`      | `["Naruto","Goku","Mikasa"]`             |
   | `map((users) => users.filter((u) => u.active))` | 2 users                                  |
   | `filter((users) => users.length > 5)`           | **nothing**: the whole array was dropped |
 

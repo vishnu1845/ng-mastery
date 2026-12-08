@@ -40,7 +40,7 @@ readonly signup = form(this.model, (path) => {
   | `value` one microtask later          | `{"email":""}`                                  | `{"email":""}` | `{"email":""}`       |
   | Input classes on the first render    | `ng-valid`, then `ng-invalid` a microtask later | `ng-invalid`   | **none**             |
   | `novalidate` on the `<form>`         | added                                           | added          | added (`formRoot`)   |
-  | `'asha@pune'` (no dot) is valid      | true                                            | true           | true                 |
+  | `'naruto@example'` (no dot) is valid | true                                            | true           | true                 |
 
 - **Template-driven forms build their model a microtask late.** Each `ngModel` registers itself in a `Promise.then()`, so code that reads the form during the first render sees `{}` and a briefly valid field. Read it later, on submit or on events.
 - **Signal Forms add no `ng-*` classes** by default (you can add them with `provideSignalFormsConfig({ classes })`), so style them with your own bindings.

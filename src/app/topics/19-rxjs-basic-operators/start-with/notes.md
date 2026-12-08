@@ -28,7 +28,7 @@ this.city.valueChanges.pipe(startWith(this.city.value));
   | `EMPTY.pipe(defaultIfEmpty('none'))` | none                        |
 
 - ⚠️ **`valueChanges` misses the starting value.** Measured with a field that starts as "Pune": `city.valueChanges` showed **nothing** until I typed, while `valueChanges.pipe(startWith(city.value))` showed **Pune** at once. Without `startWith`, a filter based on a form shows nothing on the first load.
-- **The loading state, measured:** the [[template|template]] received `loading: true` at **0 ms** and `loading: false, name: Asha` at **801 ms**: one stream, two states, no extra flag.
+- **The loading state, measured:** the [[template|template]] received `loading: true` at **0 ms** and `loading: false, name: Naruto` at **801 ms**: one stream, two states, no extra flag.
 - **`startWith` is synchronous:** the first value arrives during `subscribe()`, like a [[behavior-subject|BehaviorSubject]]'s.
 - **`startWith(1, 2)`** emits several values first.
 - With [[signal|signals]], `toSignal(obs$, { initialValue })` covers the same need (topic 26).

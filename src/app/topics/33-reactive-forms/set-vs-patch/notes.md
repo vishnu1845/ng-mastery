@@ -6,17 +6,17 @@
 
 ```ts
 form = new FormGroup({
-  name: new FormControl('Asha', { nonNullable: true }),
-  email: new FormControl('asha@pune.in', { nonNullable: true }),
+  name: new FormControl('Naruto', { nonNullable: true }),
+  email: new FormControl('naruto@example.dev', { nonNullable: true }),
   role: new FormControl('viewer', { nonNullable: true }),
 });
 
-form.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin' }); // ✅ all keys
-form.setValue({ name: 'Ravi' }); // ❌ NG01002
-form.patchValue({ name: 'Ravi' }); // ✅ only name
+form.setValue({ name: 'Goku', email: 'goku@example.dev', role: 'admin' }); // ✅ all keys
+form.setValue({ name: 'Goku' }); // ❌ NG01002
+form.patchValue({ name: 'Goku' }); // ✅ only name
 form.patchValue(serverUser); // ✅ extra keys ignored
 
-form.patchValue({ name: 'Ravi' }, { emitEvent: false }); // no valueChanges
+form.patchValue({ name: 'Goku' }, { emitEvent: false }); // no valueChanges
 
 form.controls.email.disable();
 form.value; // { name, role }        (no email)
@@ -30,13 +30,13 @@ form.getRawValue(); // { name, email, role }
   | Code                                              | Result                                                                        |
   | ------------------------------------------------- | ----------------------------------------------------------------------------- |
   | `setValue({ name, email, role })`                 | all three changed; `valueChanges` fired **once**                              |
-  | `setValue({ name: 'Ravi' })`                      | **throws NG01002**: "Must supply a value for form control with name: 'email'" |
+  | `setValue({ name: 'Goku' })`                      | **throws NG01002**: "Must supply a value for form control with name: 'email'" |
   | `setValue({ …all three, id: 7 })`                 | **throws NG01001**: "Cannot find form control with name: 'id'"                |
-  | `patchValue({ name: 'Ravi' })`                    | name changed, the rest kept; fired once                                       |
-  | `patchValue({ name: 'Ravi', id: 7 })`             | `id` ignored                                                                  |
+  | `patchValue({ name: 'Goku' })`                    | name changed, the rest kept; fired once                                       |
+  | `patchValue({ name: 'Goku', id: 7 })`             | `id` ignored                                                                  |
   | `patchValue(…, { emitEvent: false })`             | changed, `valueChanges` fired **0** times                                     |
-  | `email.disable()`: `value` vs `getRawValue()`     | `{"name":"Asha","role":"viewer"}` vs all three                                |
-  | `patchValue({ name: 'Ravi' })`, then `form.dirty` | **false**: only the user makes a form dirty                                   |
+  | `email.disable()`: `value` vs `getRawValue()`     | `{"name":"Naruto","role":"viewer"}` vs all three                              |
+  | `patchValue({ name: 'Goku' })`, then `form.dirty` | **false**: only the user makes a form dirty                                   |
 
 - **In production the messages are cut** to "NG01002" and "NG01001", so learn the codes.
 - **When to use which:** `setValue()` when you mean "replace everything" and want a loud error if the shape drifts; `patchValue()` for partial updates and for server objects with extra fields.

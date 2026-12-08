@@ -19,13 +19,13 @@ forkJoin({
 
 ## Key points
 
-- **Measured in the demo**: `user$` answers at 400 ms, `orders$` at 900, `settings$` at 600. `forkJoin` emitted **once**, `Asha,3,dark`, at **901 ms** (the slowest), then completed.
+- **Measured in the demo**: `user$` answers at 400 ms, `orders$` at 900, `settings$` at 600. `forkJoin` emitted **once**, `Naruto,3,dark`, at **901 ms** (the slowest), then completed.
 - **Loading a dashboard, measured:** the same three calls one by one with `concat` took **1901 ms**; all at once with `forkJoin`, **901 ms**.
 - **The edge cases, measured:**
 
   | Code                                       | Result                                                            |
   | ------------------------------------------ | ----------------------------------------------------------------- |
-  | `forkJoin({ user: user$, count: count$ })` | `{"user":"Asha","count":3}`, then complete                        |
+  | `forkJoin({ user: user$, count: count$ })` | `{"user":"Naruto","count":3}`, then complete                      |
   | one call fails at 300 ms                   | ✗ error: HTTP 500, **no value**. The other two were **cancelled** |
   | `forkJoin([user$, EMPTY])`                 | **no value**, then complete                                       |
   | `forkJoin([])`                             | no value, then complete, at once                                  |

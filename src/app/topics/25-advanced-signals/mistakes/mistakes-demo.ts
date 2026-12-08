@@ -48,7 +48,7 @@ export default class MistakesDemo {
     {
       code: 'effect(async () => {\n  await save();\n  log(user());   // ❌ read after await\n});\nuser.set(…)',
       run: async () => {
-        const user = signal('Asha');
+        const user = signal('Naruto');
         let runs = 0;
         const ref = runInInjectionContext(this.injector, () =>
           effect(async () => {
@@ -58,7 +58,7 @@ export default class MistakesDemo {
           }),
         );
         await pause();
-        user.set('Ravi');
+        user.set('Goku');
         await pause();
         ref.destroy();
         return `the effect ran ${runs} time: user() after await was not tracked`;

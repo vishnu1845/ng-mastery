@@ -21,8 +21,8 @@ readonly person = resource({
 
   | Loader                                | Started | Aborted / cancelled | Finished | Shown      |
   | ------------------------------------- | ------- | ------------------- | -------- | ---------- |
-  | `resource()`, passes `abortSignal` on | 3       | **2**               | 1        | Meera (3)  |
-  | `resource()`, ignores `abortSignal`   | 3       | 0                   | **3**    | Meera (3)  |
+  | `resource()`, passes `abortSignal` on | 3       | **2**               | 1        | Mikasa (3) |
+  | `resource()`, ignores `abortSignal`   | 3       | 0                   | **3**    | Mikasa (3) |
   | `httpResource()`                      | 3       | **2**               | 1        | Naruto (3) |
 
 - **The screen was right in all three.** Ignoring `abortSignal` doesn't show stale data; it only wastes work: two loads ran to the end and their answers were dropped.

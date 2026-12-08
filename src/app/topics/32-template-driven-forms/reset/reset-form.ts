@@ -22,8 +22,8 @@ import { StateTable } from '../_shared/state-table';
         <button type="submit" class="btn">Submit</button>
         <button type="button" class="btn" (click)="f.reset()">f.reset()</button>
         <button type="button" class="btn" (click)="f.resetForm()">f.resetForm()</button>
-        <button type="button" class="btn" (click)="f.resetForm({ name: 'Asha', city: 'Pune' })">
-          f.resetForm(&#123; name: 'Asha', city: 'Pune' &#125;)
+        <button type="button" class="btn" (click)="f.resetForm({ name: 'Naruto', city: 'Pune' })">
+          f.resetForm(&#123; name: 'Naruto', city: 'Pune' &#125;)
         </button>
         <button type="reset" class="btn">&lt;button type="reset"&gt;</button>
       </div>

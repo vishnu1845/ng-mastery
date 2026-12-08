@@ -56,10 +56,10 @@ export default class ControlStatesDemo {
         }),
     },
     {
-      code: "name.set('Ravi') from code",
+      code: "name.set('Goku') from code",
       run: () =>
         after(this.env, async (box) => {
-          box.instance.name.set('Ravi');
+          box.instance.name.set('Goku');
           box.ref.changeDetectorRef.detectChanges();
           await box.settle();
         }),

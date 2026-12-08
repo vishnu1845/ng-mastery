@@ -29,11 +29,11 @@ export class AddressFields {}
 
 - **Measured in the demo** (production build; console warnings in development in brackets):
 
-  | Form                                         | `f.value`                                                | `f.valid`                            | Console warnings |
-  | -------------------------------------------- | -------------------------------------------------------- | ------------------------------------ | ---------------- |
-  | Checkout: name, city, PIN "4110"             | `{"name":"Asha","address":{"city":"Pune","pin":"4110"}}` | false                                | 0                |
-  | Parent form + child component with `ngModel` | `{"name":""}`: **the child's field is missing**          | **true** (its `required` is ignored) | 0 (1: NG01354)   |
-  | The same, child with `viewProviders`         | `{"name":"","city":""}`                                  | false                                | 0                |
+  | Form                                         | `f.value`                                                  | `f.valid`                            | Console warnings |
+  | -------------------------------------------- | ---------------------------------------------------------- | ------------------------------------ | ---------------- |
+  | Checkout: name, city, PIN "4110"             | `{"name":"Naruto","address":{"city":"Pune","pin":"4110"}}` | false                                | 0                |
+  | Parent form + child component with `ngModel` | `{"name":""}`: **the child's field is missing**            | **true** (its `required` is ignored) | 0 (1: NG01354)   |
+  | The same, child with `viewProviders`         | `{"name":"","city":""}`                                    | false                                | 0                |
 
   The PIN's errors were `{"pattern":{"requiredPattern":"^[0-9]{6}$","actualValue":"4110"}}`, and the address group's `valid` was false too.
 

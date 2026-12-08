@@ -37,11 +37,11 @@ readonly steady = resourceFromSnapshots(
 
 - **Measured in the demo**, after person 1 loaded:
 
-  | Moment           | `person` (source)      | `greeting`                 | `steady`                   |
-  | ---------------- | ---------------------- | -------------------------- | -------------------------- |
-  | pick 2, loading  | `loading`, `undefined` | `loading`, `undefined`     | `loading`, **Asha** (kept) |
-  | pick 2, done     | `resolved`, Ravi       | `resolved`, "Hello, Ravi!" | `resolved`, Ravi           |
-  | pick 4 (missing) | `error`                | `error`                    | `error`                    |
+  | Moment           | `person` (source)      | `greeting`                 | `steady`                     |
+  | ---------------- | ---------------------- | -------------------------- | ---------------------------- |
+  | pick 2, loading  | `loading`, `undefined` | `loading`, `undefined`     | `loading`, **Naruto** (kept) |
+  | pick 2, done     | `resolved`, Goku       | `resolved`, "Hello, Goku!" | `resolved`, Goku             |
+  | pick 4 (missing) | `error`                | `error`                    | `error`                      |
 
   The source's snapshot read `{ status: 'loading', value: undefined }`, then `{ status: 'error', error: Error("Person 4 not found") }`.
 
@@ -52,4 +52,4 @@ readonly steady = resourceFromSnapshots(
 
 ## Say it like this
 
-"snapshot() gives a resource's whole state as one value: status plus value, or status error plus the error. resourceFromSnapshots turns a signal of snapshots back into a read-only resource. So I can build resources with computed or linkedSignal. In my demo, a greeting resource followed the source's status, and a linkedSignal version kept Asha on screen while person 2 loaded, where the source showed undefined. resourceFromSnapshots is still experimental in Angular 22; snapshot() is stable."
+"snapshot() gives a resource's whole state as one value: status plus value, or status error plus the error. resourceFromSnapshots turns a signal of snapshots back into a read-only resource. So I can build resources with computed or linkedSignal. In my demo, a greeting resource followed the source's status, and a linkedSignal version kept Naruto on screen while person 2 loaded, where the source showed undefined. resourceFromSnapshots is still experimental in Angular 22; snapshot() is stable."

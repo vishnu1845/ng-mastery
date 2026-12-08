@@ -6,7 +6,7 @@ Since Angular 14, [[reactive-form|reactive forms]] are **typed**: each `FormCont
 
 ```ts
 const profile = new FormGroup({
-  name: new FormControl('Asha', { nonNullable: true }), // FormControl<string>
+  name: new FormControl('Naruto', { nonNullable: true }), // FormControl<string>
   age: new FormControl(30), // FormControl<number | null>
 });
 
@@ -16,7 +16,7 @@ profile.getRawValue(); // { name: string; age: number | null }
 
 profile.controls.name.setValue(5); // ❌ compile error: number into string
 profile.controls.nmae; // ❌ compile error: no such control
-profile.setValue({ name: 'Ravi' }); // ❌ compile error: age missing
+profile.setValue({ name: 'Goku' }); // ❌ compile error: age missing
 
 // keys from data: all controls have the same type
 const consents = new FormRecord({ email: new FormControl(true, { nonNullable: true }) });
@@ -29,7 +29,7 @@ consents.addControl('sms', new FormControl(false, { nonNullable: true }));
 
   | Expression                                                 | Type                                                             |
   | ---------------------------------------------------------- | ---------------------------------------------------------------- |
-  | `new FormControl('Asha', { nonNullable: true })`           | `FormControl<string>`                                            |
+  | `new FormControl('Naruto', { nonNullable: true })`         | `FormControl<string>`                                            |
   | `new FormControl(30)`                                      | `FormControl<number \| null>`                                    |
   | `form.value`                                               | `Partial<{ name: string; age: number \| null; tags: string[] }>` |
   | `form.getRawValue()`                                       | `{ name: string; age: number \| null; tags: string[] }`          |
@@ -39,13 +39,13 @@ consents.addControl('sms', new FormControl(false, { nonNullable: true }));
 
 - **Measured: the runtime reasons behind the types:**
 
-  | Code                                                           | Result                                                   |
-  | -------------------------------------------------------------- | -------------------------------------------------------- |
-  | `age.disable(); form.value`                                    | `{"name":"Asha","tags":["angular"]}`: **age is missing** |
-  | `age.disable(); form.getRawValue()`                            | `{"name":"Asha","age":30,"tags":["angular"]}`            |
-  | `name.reset()` (nonNullable) / `age.reset()` (nullable)        | `"Asha"` / **`null`**                                    |
-  | `consents.addControl('sms', …)`, then `removeControl('email')` | `{"email":true,"sms":false}`, then `{"sms":false}`       |
-  | `new UntypedFormGroup(…).get('typo')?.value`                   | `undefined`: no compile error                            |
+  | Code                                                           | Result                                                     |
+  | -------------------------------------------------------------- | ---------------------------------------------------------- |
+  | `age.disable(); form.value`                                    | `{"name":"Naruto","tags":["angular"]}`: **age is missing** |
+  | `age.disable(); form.getRawValue()`                            | `{"name":"Naruto","age":30,"tags":["angular"]}`            |
+  | `name.reset()` (nonNullable) / `age.reset()` (nullable)        | `"Naruto"` / **`null`**                                    |
+  | `consents.addControl('sms', …)`, then `removeControl('email')` | `{"email":true,"sms":false}`, then `{"sms":false}`         |
+  | `new UntypedFormGroup(…).get('typo')?.value`                   | `undefined`: no compile error                              |
 
 - **Why `| null`:** a plain [[form-control|`FormControl`]] can be reset to `null`, so its type says so. `nonNullable` removes it.
 - **Why `Partial`:** disabled controls disappear from `value`. For a save request, use `getRawValue()` when you want every field.

@@ -32,11 +32,11 @@ export default class DistinctUntilChangedDemo {
   protected readonly userLanes = (): LaneSpec[] => {
     const users$ = emitEvery<User>(
       [
-        { id: 1, name: 'Asha' },
-        { id: 1, name: 'Asha' },
-        { id: 2, name: 'Ravi' },
-        { id: 2, name: 'Ravi' },
-        { id: 1, name: 'Asha' },
+        { id: 1, name: 'Naruto' },
+        { id: 1, name: 'Naruto' },
+        { id: 2, name: 'Goku' },
+        { id: 2, name: 'Goku' },
+        { id: 1, name: 'Naruto' },
       ],
       350,
     );

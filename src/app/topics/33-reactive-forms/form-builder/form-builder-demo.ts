@@ -22,47 +22,47 @@ export default class FormBuilderDemo {
 
   protected readonly cases: Case[] = [
     {
-      code: "new FormControl('Asha') → setValue('Ravi') → reset()",
+      code: "new FormControl('Naruto') → setValue('Goku') → reset()",
       run: () => {
-        const name = new FormControl('Asha');
-        name.setValue('Ravi');
+        const name = new FormControl('Naruto');
+        name.setValue('Goku');
         name.reset();
         return `value ${JSON.stringify(name.value)}`;
       },
     },
     {
-      code: "new FormControl('Asha', { nonNullable: true }) → setValue('Ravi') → reset()",
+      code: "new FormControl('Naruto', { nonNullable: true }) → setValue('Goku') → reset()",
       run: () => {
-        const name = new FormControl('Asha', { nonNullable: true });
-        name.setValue('Ravi');
+        const name = new FormControl('Naruto', { nonNullable: true });
+        name.setValue('Goku');
         name.reset();
         return `value ${JSON.stringify(name.value)} · defaultValue ${JSON.stringify(name.defaultValue)}`;
       },
     },
     {
-      code: "fb.group({ name: 'Asha', plan: 'free' }) → change both → reset()",
+      code: "fb.group({ name: 'Naruto', plan: 'free' }) → change both → reset()",
       run: () => {
-        const form = this.fb.group({ name: 'Asha', plan: 'free' });
-        form.setValue({ name: 'Ravi', plan: 'pro' });
+        const form = this.fb.group({ name: 'Naruto', plan: 'free' });
+        form.setValue({ name: 'Goku', plan: 'pro' });
         form.reset();
         return `value ${JSON.stringify(form.value)}`;
       },
     },
     {
-      code: "fb.nonNullable.group({ name: 'Asha', plan: 'free' }) → change both → reset()",
+      code: "fb.nonNullable.group({ name: 'Naruto', plan: 'free' }) → change both → reset()",
       run: () => {
-        const form = this.fb.nonNullable.group({ name: 'Asha', plan: 'free' });
-        form.setValue({ name: 'Ravi', plan: 'pro' });
+        const form = this.fb.nonNullable.group({ name: 'Naruto', plan: 'free' });
+        form.setValue({ name: 'Goku', plan: 'pro' });
         form.reset();
         return `value ${JSON.stringify(form.value)}`;
       },
     },
     {
-      code: "inject(NonNullableFormBuilder).group({ name: 'Asha' }) → reset()",
+      code: "inject(NonNullableFormBuilder).group({ name: 'Naruto' }) → reset()",
       run: () =>
         runInInjectionContext(this.injector, () => {
-          const form = inject(NonNullableFormBuilder).group({ name: 'Asha' });
-          form.setValue({ name: 'Ravi' });
+          const form = inject(NonNullableFormBuilder).group({ name: 'Naruto' });
+          form.setValue({ name: 'Goku' });
           form.reset();
           return `value ${JSON.stringify(form.value)}`;
         }),
@@ -77,19 +77,19 @@ export default class FormBuilderDemo {
     {
       code: 'fb.group(…) and new FormGroup(…): the same thing?',
       run: () => {
-        const built = this.fb.group({ name: 'Asha' });
-        const manual = new FormGroup({ name: new FormControl('Asha') });
+        const built = this.fb.group({ name: 'Naruto' });
+        const manual = new FormGroup({ name: new FormControl('Naruto') });
         return `both FormGroup: ${built instanceof FormGroup && manual instanceof FormGroup} · values ${JSON.stringify(built.value)} and ${JSON.stringify(manual.value)}`;
       },
     },
     {
-      code: "fb.nonNullable.group({ name: 'Asha' }) → reset({ name: 'Meera' }) → reset()",
+      code: "fb.nonNullable.group({ name: 'Naruto' }) → reset({ name: 'Mikasa' }) → reset()",
       run: () => {
-        const form = this.fb.nonNullable.group({ name: 'Asha' });
-        form.reset({ name: 'Meera' });
+        const form = this.fb.nonNullable.group({ name: 'Naruto' });
+        form.reset({ name: 'Mikasa' });
         const after = JSON.stringify(form.value);
         form.reset();
-        return `after reset({ name: 'Meera' }) ${after} · after reset() ${JSON.stringify(form.value)}`;
+        return `after reset({ name: 'Mikasa' }) ${after} · after reset() ${JSON.stringify(form.value)}`;
       },
     },
   ];

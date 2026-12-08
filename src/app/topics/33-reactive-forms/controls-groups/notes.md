@@ -21,7 +21,7 @@ In **reactive forms** (`ReactiveFormsModule`) you build the form **model in the 
 })
 export class ProfileForm {
   readonly profile = new FormGroup({
-    name: new FormControl('Asha', Validators.required),
+    name: new FormControl('Naruto', Validators.required),
     email: new FormControl('', [Validators.required, Validators.email]),
     address: new FormGroup({ city: new FormControl('Pune') }),
   });
@@ -35,8 +35,8 @@ export class ProfileForm {
 
   | What                                                       | Result                                                                           |
   | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
-  | `profile.value` with **no template rendered**              | `{"name":"Asha","email":"","address":{"city":"Pune"}}`                           |
-  | `setValue('Ravi')`, read the input before change detection | the input already shows "Ravi"                                                   |
+  | `profile.value` with **no template rendered**              | `{"name":"Naruto","email":"","address":{"city":"Pune"}}`                         |
+  | `setValue('Goku')`, read the input before change detection | the input already shows "Goku"                                                   |
   | Type "x@y.in" in Email, read the model at once             | email "x@y.in", valid true                                                       |
   | `get('address.city')` and `controls.address.controls.city` | both "Pune"; `get('address.town')` is `null`                                     |
   | A `FormGroup` used with no template at all                 | works: value, `dirty`, `touched`                                                 |

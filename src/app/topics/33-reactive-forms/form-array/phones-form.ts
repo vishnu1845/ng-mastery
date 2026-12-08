@@ -59,7 +59,7 @@ export class PhonesForm {
   private readonly fb = inject(NonNullableFormBuilder);
 
   readonly form = this.fb.group({
-    name: ['Asha', Validators.required],
+    name: ['Naruto', Validators.required],
     phones: this.fb.array([this.phone('98220 11111')], oneToThree),
   });
 

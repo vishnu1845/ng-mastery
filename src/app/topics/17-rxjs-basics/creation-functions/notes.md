@@ -26,7 +26,7 @@ EMPTY; // completes at once, no values
   | `of(1, 2, 3)`                              | 1, 2, 3 at 0 ms                | complete at 0 ms   |
   | `of([1, 2, 3])`                            | **one** value: `[1,2,3]`       | complete           |
   | `from([1, 2, 3])`                          | **three** values: 1, 2, 3      | complete           |
-  | `from(fetchUserName())`                    | `"Asha"` at 400 ms             | complete at 400 ms |
+  | `from(fetchUserName())`                    | `"Naruto"` at 400 ms           | complete at 400 ms |
   | `interval(500)`                            | 0, 1, 2… at 500, 1000, 1500 ms | **never**          |
   | `timer(1000)`                              | 0 at 1001 ms                   | complete           |
   | `timer(1000, 500)`                         | 0 at 1001 ms, then every 500   | **never**          |

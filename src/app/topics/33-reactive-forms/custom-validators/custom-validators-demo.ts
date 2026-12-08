@@ -27,7 +27,10 @@ function username(value: string): FormControl<string> {
 export default class CustomValidatorsDemo {
   protected readonly cases: Case[] = [
     { code: "username(''): errors", run: () => JSON.stringify(username('').errors) },
-    { code: "username('asha p'): errors", run: () => JSON.stringify(username('asha p').errors) },
+    {
+      code: "username('naruto p'): errors",
+      run: () => JSON.stringify(username('naruto p').errors),
+    },
     { code: "username('ADMIN'): errors", run: () => JSON.stringify(username('ADMIN').errors) },
     { code: "username('9 lives'): errors", run: () => JSON.stringify(username('9 lives').errors) },
     {

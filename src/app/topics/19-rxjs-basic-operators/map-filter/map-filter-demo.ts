@@ -10,9 +10,9 @@ interface User {
 }
 
 const USERS: User[] = [
-  { name: 'Asha', active: true },
-  { name: 'Ravi', active: false },
-  { name: 'Meera', active: true },
+  { name: 'Naruto', active: true },
+  { name: 'Goku', active: false },
+  { name: 'Mikasa', active: true },
 ];
 
 /** The same numbers through map, filter, and both. */

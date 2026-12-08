@@ -33,7 +33,7 @@ export default class DependentCallsDemo {
 
   // THE API: user 300 ms, orders 500 ms, address 400 ms
   private getUser(): Observable<User> {
-    return this.tracker.request('getUser()', 300, { id: 7, name: 'Asha' });
+    return this.tracker.request('getUser()', 300, { id: 7, name: 'Naruto' });
   }
 
   private getOrders(userId: number): Observable<string[]> {

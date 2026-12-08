@@ -38,12 +38,12 @@ export class PersonCard {
 - **Why it exists:** before resources, loading data from a signal meant an [[effect|`effect()`]] that subscribes, plus your own `loading` and `error` signals, plus code to drop old answers. A resource does all of that in one object, and the [[template|template]] reads plain signals.
 - **Measured in the demo** (the fake API takes 600 ms; person 4 does not exist):
 
-  | Picked          | `status()` | `isLoading()` | `value()` / `error()`                   |
-  | --------------- | ---------- | ------------- | --------------------------------------- |
-  | none            | `idle`     | `false`       | `undefined` (loader not called)         |
-  | 1, at once      | `loading`  | `true`        | `undefined`                             |
-  | 1, after 600 ms | `resolved` | `false`       | `{ id: 1, name: 'Asha', city: 'Pune' }` |
-  | 4               | `error`    | `false`       | `error()`: "Person 4 not found"         |
+  | Picked          | `status()` | `isLoading()` | `value()` / `error()`                     |
+  | --------------- | ---------- | ------------- | ----------------------------------------- |
+  | none            | `idle`     | `false`       | `undefined` (loader not called)           |
+  | 1, at once      | `loading`  | `true`        | `undefined`                               |
+  | 1, after 600 ms | `resolved` | `false`       | `{ id: 1, name: 'Naruto', city: 'Pune' }` |
+  | 4               | `error`    | `false`       | `error()`: "Person 4 not found"           |
 
 - **Reading `value()` in the error state throws.** In dev the demo got "Resource is currently in an error state (see Error.cause for details): Person 4 not found". So check first: `hasValue()` was `false` and `error()?.message` was "Person 4 not found".
 - **The loader gets** `params`, an [[abort-signal|`abortSignal`]] (lesson "Cancellation") and `previous.status`. It must return a Promise; for an [[observable|Observable]] use [[rx-resource|`rxResource()`]], for HTTP use [[http-resource|`httpResource()`]].

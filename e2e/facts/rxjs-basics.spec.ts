@@ -49,7 +49,7 @@ test('creation-functions: of vs from, sync and endless', async ({ page }) => {
     ['of(1, 2, 3)', ['next(1)', 'next(2)', 'next(3)', 'complete']],
     ['of([1, 2, 3])', ['next([1,2,3])', 'complete']],
     ['from([1, 2, 3])', ['next(1)', 'next(2)', 'next(3)', 'complete']],
-    ['from(fetchUserName())', ['next("Asha")', 'complete']],
+    ['from(fetchUserName())', ['next("Naruto")', 'complete']],
     ['timer(1000)', ['next(0)', 'complete']],
     ["throwError(() => new Error('Not found'))", ['error: Not found']],
     ['EMPTY', ['complete']],

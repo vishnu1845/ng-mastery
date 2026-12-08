@@ -6,7 +6,7 @@ A [[signal|signal]] **notifies** its readers only when its value **changes**. By
 
 ```ts
 // SAME USER = SAME ID, even if it is a new object
-readonly user = signal<User>(asha, { equal: (a, b) => a.id === b.id });
+readonly user = signal<User>(naruto, { equal: (a, b) => a.id === b.id });
 
 // A COMPUTED that builds a new object each run, but only notifies when the city really changes
 readonly filters = computed(() => ({ city: this.query().city }), {

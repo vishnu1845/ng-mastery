@@ -7,9 +7,9 @@ interface User {
 }
 
 const fetchUsers = (): User[] => [
-  { id: 1, name: 'Asha' },
-  { id: 2, name: 'Ravi' },
-  { id: 3, name: 'Meera' },
+  { id: 1, name: 'Naruto' },
+  { id: 2, name: 'Goku' },
+  { id: 3, name: 'Mikasa' },
 ];
 
 @Component({ selector: 'app-user-row', template: '{{ user().name }}' })

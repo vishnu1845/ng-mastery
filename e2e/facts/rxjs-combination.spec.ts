@@ -56,10 +56,10 @@ test('merge-vs-concat: by time, one after another, and the edge cases', async ({
 test('fork-join: one answer, the dashboard, and the edge cases', async ({ page }) => {
   await page.goto('/rxjs-combination/fork-join');
   expect(await lanes(demo(page).locator('section').first(), 4)).toEqual([
-    'Asha |',
+    'Naruto |',
     '3 |',
     'dark |',
-    'Asha,3,dark |',
+    'Naruto,3,dark |',
   ]);
 
   await button(demo(page), 'Load the dashboard both ways').click();
@@ -74,7 +74,7 @@ test('fork-join: one answer, the dashboard, and the edge cases', async ({ page }
   await runCases(cases);
   await expect(cases.locator('.result')).toHaveText(
     [
-      /\{"user":"Asha","count":3\}, then complete/,
+      /\{"user":"Naruto","count":3\}, then complete/,
       /no value, then error: HTTP 500\. Cancelled: user\$, orders\$/,
       /no value, then complete/,
       /no value, then complete/,
@@ -125,8 +125,8 @@ test('zip: pairs by position, spacing out, the shorter ends it', async ({ page }
     'a2,b1 a3,b1 a4,b1 a4,b2 a4,b3 |',
   ]);
   expect(await lanes(demo(page).locator('section').nth(1), 2)).toEqual([
-    'Asha Ravi Meera |',
-    'Asha Ravi Meera |',
+    'Naruto Goku Mikasa |',
+    'Naruto Goku Mikasa |',
   ]);
   const cases = demo(page).locator('section').nth(2);
   await runCases(cases);

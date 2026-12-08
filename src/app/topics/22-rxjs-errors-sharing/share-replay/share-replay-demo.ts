@@ -54,7 +54,7 @@ export default class ShareReplayDemo {
     const started = performance.now();
 
     // ONE user$ for all three widgets: a 400 ms request
-    const request$ = this.tracker.request('GET /api/user', 400, 'Asha');
+    const request$ = this.tracker.request('GET /api/user', 400, 'Naruto');
     const user$ =
       strategy === 'share'
         ? request$.pipe(share())
@@ -108,7 +108,8 @@ export default class ShareReplayDemo {
           calls++;
           const call = calls;
           setTimeout(
-            () => (call === 1 ? subscriber.error(new Error('HTTP 500')) : subscriber.next('Asha')),
+            () =>
+              call === 1 ? subscriber.error(new Error('HTTP 500')) : subscriber.next('Naruto'),
             100,
           );
         }).pipe(shareReplay(1));

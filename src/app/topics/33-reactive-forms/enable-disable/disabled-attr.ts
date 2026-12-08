@@ -8,5 +8,5 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   template: `<input [formControl]="name" [disabled]="true" />`,
 })
 export class DisabledAttr {
-  readonly name = new FormControl('Asha');
+  readonly name = new FormControl('Naruto');
 }

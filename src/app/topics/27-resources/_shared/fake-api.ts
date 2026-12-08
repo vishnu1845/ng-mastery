@@ -5,9 +5,9 @@ export interface Person {
 }
 
 export const PEOPLE: Person[] = [
-  { id: 1, name: 'Asha', city: 'Pune' },
-  { id: 2, name: 'Ravi', city: 'Goa' },
-  { id: 3, name: 'Meera', city: 'Delhi' },
+  { id: 1, name: 'Naruto', city: 'Pune' },
+  { id: 2, name: 'Goku', city: 'Goa' },
+  { id: 3, name: 'Mikasa', city: 'Delhi' },
 ];
 
 /** Waits, like a network call. Rejects with an AbortError when the signal is aborted. */

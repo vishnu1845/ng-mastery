@@ -6,8 +6,13 @@ import { UsersCrud } from './users-crud';
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-const ASHA = { name: 'Asha', email: 'asha@pune.in', role: 'viewer' as const, city: 'Pune' };
-const RAVI = { name: 'Ravi', email: 'ravi@goa.in', role: 'editor' as const, city: 'Goa' };
+const NARUTO = {
+  name: 'Naruto',
+  email: 'naruto@example.dev',
+  role: 'viewer' as const,
+  city: 'Pune',
+};
+const GOKU = { name: 'Goku', email: 'goku@example.dev', role: 'editor' as const, city: 'Goa' };
 
 /** A users CRUD screen on the mock API, live and measured. */
 @Component({
@@ -31,26 +36,26 @@ export default class CrudFormDemo {
 
   protected readonly cases: Case[] = [
     {
-      code: 'Edit Asha, change her name (touched, dirty), then open Ravi with patchValue(ravi)',
+      code: 'Edit Naruto, change her name (touched, dirty), then open Goku with patchValue(goku)',
       run: () => {
         const form = this.userForm();
-        form.patchValue(ASHA);
-        form.controls.name.setValue('Asha B');
+        form.patchValue(NARUTO);
+        form.controls.name.setValue('Naruto B');
         form.controls.name.markAsTouched();
         form.controls.name.markAsDirty();
-        form.patchValue(RAVI);
-        return `name "${form.value.name}" · dirty ${form.dirty} · touched ${form.touched}: Ravi looks edited already`;
+        form.patchValue(GOKU);
+        return `name "${form.value.name}" · dirty ${form.dirty} · touched ${form.touched}: Goku looks edited already`;
       },
     },
     {
-      code: 'The same, but open Ravi with reset(ravi)',
+      code: 'The same, but open Goku with reset(goku)',
       run: () => {
         const form = this.userForm();
-        form.patchValue(ASHA);
-        form.controls.name.setValue('Asha B');
+        form.patchValue(NARUTO);
+        form.controls.name.setValue('Naruto B');
         form.controls.name.markAsTouched();
         form.controls.name.markAsDirty();
-        form.reset(RAVI);
+        form.reset(GOKU);
         return `name "${form.value.name}" · dirty ${form.dirty} · touched ${form.touched}`;
       },
     },
@@ -73,8 +78,8 @@ export default class CrudFormDemo {
           const crud = box.instance;
           const before = crud.users().length;
           crud.form.setValue({
-            name: 'Meera',
-            email: 'meera@nashik.in',
+            name: 'Mikasa',
+            email: 'mikasa@example.dev',
             role: 'editor',
             city: 'Nashik',
           });

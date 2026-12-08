@@ -33,10 +33,10 @@ export default class CustomValidatorsDemo {
 
   protected readonly cases: Case[] = [
     {
-      code: "Username 'asha p'",
+      code: "Username 'naruto p'",
       run: () =>
         run(this.env, async (box, api) => {
-          await box.type('#ac-username', 'asha p');
+          await box.type('#ac-username', 'naruto p');
           await wait(600);
           return `errors ${JSON.stringify(username(box).errors)} · server checks ${api.started()}`;
         }),
@@ -53,10 +53,10 @@ export default class CustomValidatorsDemo {
         }),
     },
     {
-      code: "Type 'm', 'me', 'mee', 'meer', 'meera' quickly (50 ms apart)",
+      code: "Type 'm', 'mi', 'mik', 'mika', 'mikasa' quickly (50 ms apart)",
       run: () =>
         run(this.env, async (box, api) => {
-          for (const value of ['m', 'me', 'mee', 'meer', 'meera']) {
+          for (const value of ['m', 'mi', 'mik', 'mika', 'mikasa']) {
             await box.type('#ac-username', value);
             await wait(50);
           }

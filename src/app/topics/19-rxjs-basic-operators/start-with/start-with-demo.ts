@@ -20,7 +20,7 @@ interface ProfileState {
 
 /** A pretend HTTP call: one value after 800 ms, then complete. */
 function loadProfile(): Observable<string> {
-  return timer(800).pipe(map(() => 'Asha'));
+  return timer(800).pipe(map(() => 'Naruto'));
 }
 
 @Component({

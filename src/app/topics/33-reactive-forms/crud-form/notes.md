@@ -40,13 +40,13 @@ save() {
 
 - **Measured in the demo** (the mock API answers in 400 ms):
 
-  | Case                                                         | Result                                                                                  |
-  | ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-  | Edit Asha, change her name, then open Ravi with `patchValue` | name "Ravi", **dirty true, touched true**: Ravi looks edited already                    |
-  | The same with `reset(ravi)`                                  | dirty false, touched false                                                              |
-  | Press Create user with the form empty                        | **no request**; all touched; 3 messages; focus moved to Name                            |
-  | Fill and create                                              | saving true while waiting; `POST api/users → ok`; list 8 → 9; form back to start values |
-  | Edit, rename, save with a forced 500                         | `PUT api/users/1?fail=500 → 500`; name still "Renamed", still dirty; an error message   |
+  | Case                                                           | Result                                                                                  |
+  | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+  | Edit Naruto, change her name, then open Goku with `patchValue` | name "Goku", **dirty true, touched true**: Goku looks edited already                    |
+  | The same with `reset(goku)`                                    | dirty false, touched false                                                              |
+  | Press Create user with the form empty                          | **no request**; all touched; 3 messages; focus moved to Name                            |
+  | Fill and create                                                | saving true while waiting; `POST api/users → ok`; list 8 → 9; form back to start values |
+  | Edit, rename, save with a forced 500                           | `PUT api/users/1?fail=500 → 500`; name still "Renamed", still dirty; an error message   |
 
 - **Open records with `reset(record)`, not `patchValue`:** both set the values, but only `reset` clears touched and dirty from the previous record.
 - **Strip the id:** `const { id, ...fields } = user` keeps `reset` and `setValue` from meeting an unknown key (NG01001 with `setValue`).

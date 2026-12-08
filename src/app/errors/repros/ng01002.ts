@@ -5,7 +5,7 @@ const form = () => new FormGroup({ name: new FormControl(''), email: new FormCon
 
 export default [
   {
-    broken: () => form().setValue({ name: 'Ravi' } as never), // BROKEN: email missing
-    fixed: () => form().patchValue({ name: 'Ravi' }), // FIXED: patchValue takes a subset
+    broken: () => form().setValue({ name: 'Goku' } as never), // BROKEN: email missing
+    fixed: () => form().patchValue({ name: 'Goku' }), // FIXED: patchValue takes a subset
   },
 ] satisfies ReproPair[];

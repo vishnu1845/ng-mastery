@@ -72,7 +72,7 @@ export default class RetryDemo {
     const request$ = defer(() => {
       attempt++;
       const fails = attempt <= strategy.failures;
-      return this.tracker.request(`try ${attempt}`, 150, 'Asha', fails ? 'HTTP 503' : undefined);
+      return this.tracker.request(`try ${attempt}`, 150, 'Naruto', fails ? 'HTTP 503' : undefined);
     });
 
     this.subscription = strategy.build(request$).subscribe({

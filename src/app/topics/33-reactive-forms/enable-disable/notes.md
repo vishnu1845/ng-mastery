@@ -23,17 +23,17 @@ constructor() {
 
 ## Key points
 
-- **Measured in the demo** (a group `{ name: 'Asha', phone: '' }`, phone required):
+- **Measured in the demo** (a group `{ name: 'Naruto', phone: '' }`, phone required):
 
-  | Code                                                    | Result                                                                           |
-  | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
-  | `phone.disable()`                                       | form INVALID → **VALID**; phone DISABLED, errors `null`; value `{"name":"Asha"}` |
-  | `form.disable()`                                        | form DISABLED, `valid` and `invalid` both false; value **keeps both fields**     |
-  | `phone.disable(); phone.setValue('99'); phone.enable()` | a disabled control still takes values; after enable: VALID, phone "99"           |
-  | `new FormControl({ value: 'x', disabled: true })`       | value "x", DISABLED                                                              |
-  | `<input [formControl]="name" [disabled]="true" />`      | **control not disabled, input not disabled**; development warns                  |
-  | Type "MG Road" in Address (`updateOn: 'blur'`)          | model `""` until blur, then "MG Road"                                            |
-  | Tick "This is a gift"                                   | message DISABLED → INVALID (required, empty); input enabled; now in `value`      |
+  | Code                                                    | Result                                                                             |
+  | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+  | `phone.disable()`                                       | form INVALID → **VALID**; phone DISABLED, errors `null`; value `{"name":"Naruto"}` |
+  | `form.disable()`                                        | form DISABLED, `valid` and `invalid` both false; value **keeps both fields**       |
+  | `phone.disable(); phone.setValue('99'); phone.enable()` | a disabled control still takes values; after enable: VALID, phone "99"             |
+  | `new FormControl({ value: 'x', disabled: true })`       | value "x", DISABLED                                                                |
+  | `<input [formControl]="name" [disabled]="true" />`      | **control not disabled, input not disabled**; development warns                    |
+  | Type "MG Road" in Address (`updateOn: 'blur'`)          | model `""` until blur, then "MG Road"                                              |
+  | Tick "This is a gift"                                   | message DISABLED → INVALID (required, empty); input enabled; now in `value`        |
 
 - **Disable in the model, never with `[disabled]`:** the binding does nothing to the control (the demo measured it) and only prints a warning in development. Use `{ value, disabled: true }` at creation, or `disable()`/`enable()`.
 - **A disabled field is not sent**: `value` leaves it out. Use `getRawValue()` when the server needs it (a read-only id, say).

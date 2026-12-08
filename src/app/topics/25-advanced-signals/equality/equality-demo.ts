@@ -6,8 +6,8 @@ interface User {
 }
 
 const USERS: User[] = [
-  { id: 1, name: 'Asha' },
-  { id: 2, name: 'Ravi' },
+  { id: 1, name: 'Naruto' },
+  { id: 2, name: 'Goku' },
 ];
 
 // SAME USER = SAME ID, even if it is a new object

@@ -43,7 +43,7 @@ export default class ModelGroupDemo {
       run: () =>
         measure(CheckoutForm, this.env, async (box) => {
           await box.settle();
-          await box.type('#co-name', 'Asha');
+          await box.type('#co-name', 'Naruto');
           await box.type('#co-city', 'Pune');
           await box.type('#co-pin', '4110');
           const form = box.instance.ngForm();

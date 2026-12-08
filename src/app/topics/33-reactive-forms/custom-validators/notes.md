@@ -32,12 +32,12 @@ username.getError('noSpaces'); // 'Use no spaces.'
 
 - **Measured in the demo** (`required`, `noSpaces`, `startsWithLetter`, `forbiddenNames(['admin', 'root'])`):
 
-  | Value       | `errors`                                                                |
-  | ----------- | ----------------------------------------------------------------------- |
-  | `''`        | `{"required":true}` only: the custom ones skip empty values             |
-  | `'asha p'`  | `{"noSpaces":"Use no spaces."}`                                         |
-  | `'ADMIN'`   | `{"forbidden":"\"ADMIN\" is reserved."}`: compared in lower case        |
-  | `'9 lives'` | `noSpaces` **and** `startsWithLetter`: every validator adds its own key |
+  | Value        | `errors`                                                                |
+  | ------------ | ----------------------------------------------------------------------- |
+  | `''`         | `{"required":true}` only: the custom ones skip empty values             |
+  | `'naruto p'` | `{"noSpaces":"Use no spaces."}`                                         |
+  | `'ADMIN'`    | `{"forbidden":"\"ADMIN\" is reserved."}`: compared in lower case        |
+  | `'9 lives'`  | `noSpaces` **and** `startsWithLetter`: every validator adds its own key |
 
   `hasError('noSpaces')` was true and `getError('noSpaces')` returned the message. `forbiddenNames(['admin']) === forbiddenNames(['admin'])` was **false**: each factory call makes a new function. A validator that **throws** made `new FormControl(…)` throw.
 
@@ -48,4 +48,4 @@ username.getError('noSpaces'); // 'Use no spaces.'
 
 ## Say it like this
 
-"A custom validator is a plain function that gets the control and returns null when the value is valid, or an errors object when it isn't. A factory takes settings and returns a validator. In my demo 'asha p' gave a noSpaces error, ADMIN matched the forbidden list in lower case, and '9 lives' got two errors at once, one per validator. I return null for empty values so only required reports them, and I put the message in the error's value so one shared component can show it."
+"A custom validator is a plain function that gets the control and returns null when the value is valid, or an errors object when it isn't. A factory takes settings and returns a validator. In my demo 'naruto p' gave a noSpaces error, ADMIN matched the forbidden list in lower case, and '9 lives' got two errors at once, one per validator. I return null for empty values so only required reports them, and I put the message in the error's value so one shared component can show it."

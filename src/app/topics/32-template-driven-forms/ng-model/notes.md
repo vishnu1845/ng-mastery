@@ -19,7 +19,7 @@ Importing **`FormsModule`** adds two [[directive|directives]]. **`NgForm`** atta
   `,
 })
 export class ProfileForm {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
   readonly news = signal(false);
 }
 ```
@@ -31,9 +31,9 @@ export class ProfileForm {
   | What                                   | Result                                                                                                    |
   | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
   | `f.value` right after the first render | **`{}`**                                                                                                  |
-  | `f.value` one microtask later          | `{"name":"Asha","city":""}` (the standalone checkbox is not in it)                                        |
-  | Type "Ravi" in Name                    | `name()` is "Ravi"                                                                                        |
-  | `name.set('Meera')` from code          | the input still shows "Asha" right after change detection, "Meera" a microtask later                      |
+  | `f.value` one microtask later          | `{"name":"Naruto","city":""}` (the standalone checkbox is not in it)                                      |
+  | Type "Goku" in Name                    | `name()` is "Goku"                                                                                        |
+  | `name.set('Mikasa')` from code         | the input still shows "Naruto" right after change detection, "Mikasa" a microtask later                   |
   | `ngModel` inside a form, **no `name`** | development: **throws NG01352**; production: no error, the control is saved under the key `""`: `{"":""}` |
   | Two inputs with `name="city"`          | **one shared `FormControl`**; typing in the first left the second showing ""                              |
   | `ngModel` outside any form, no `name`  | works: a standalone control                                                                               |

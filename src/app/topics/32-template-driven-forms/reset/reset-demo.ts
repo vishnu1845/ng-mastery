@@ -13,7 +13,7 @@ function afterSubmitThen(
     await box.settle();
     const form = box.host.querySelector('form')!;
     form.dispatchEvent(new Event('submit', { cancelable: true }));
-    await box.type('#rs-name', 'Ravi');
+    await box.type('#rs-name', 'Goku');
     await box.type('#rs-city', 'Goa');
     const f = box.instance.ngForm();
     reset(box, f);
@@ -36,8 +36,8 @@ export default class ResetDemo {
     { code: 'f.reset()', run: () => afterSubmitThen(this.env, (_, f) => f.reset()) },
     { code: 'f.resetForm()', run: () => afterSubmitThen(this.env, (_, f) => f.resetForm()) },
     {
-      code: "f.resetForm({ name: 'Asha', city: 'Pune' })",
-      run: () => afterSubmitThen(this.env, (_, f) => f.resetForm({ name: 'Asha', city: 'Pune' })),
+      code: "f.resetForm({ name: 'Naruto', city: 'Pune' })",
+      run: () => afterSubmitThen(this.env, (_, f) => f.resetForm({ name: 'Naruto', city: 'Pune' })),
     },
     {
       code: '<button type="reset"> (a native reset event)',

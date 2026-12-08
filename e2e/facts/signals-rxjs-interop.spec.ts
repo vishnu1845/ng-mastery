@@ -35,7 +35,7 @@ test('to-signal: undefined, initialValue, requireSync, errors, eager, reactive c
   expect(results.slice(0, 3)).toEqual([
     '→ undefined at once, loaded after 400 ms',
     '→ loading at once, loaded after 400 ms',
-    '→ "Asha" at once, typed Signal<string> (no undefined)',
+    '→ "Naruto" at once, typed Signal<string> (no undefined)',
   ]);
   expect(results[3]).toMatch(/NG0601/);
   expect(results[4]).toMatch(/API down/);

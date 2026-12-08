@@ -29,11 +29,11 @@ const cases = (page: Page, index = 0) => demo(page).locator('app-case-list').nth
 test('controls-groups: a model in the class, synchronous both ways', async ({ page }) => {
   await open(page, 'controls-groups');
   expect(await runCases(cases(page))).toEqual([
-    '→ {"name":"Asha","email":"","address":{"city":"Pune"}}',
-    '→ input shows "Ravi" right away',
+    '→ {"name":"Naruto","email":"","address":{"city":"Pune"}}',
+    '→ input shows "Goku" right away',
     '→ right away: email "x@y.in", valid true',
     `→ "Pune" and "Pune" · get('address.town') is null`,
-    '→ value {"email":"asha@pune.in"} · dirty false · touched true',
+    '→ value {"email":"naruto@example.dev"} · dirty false · touched true',
     // production: the development checks are gone, so these fail with TypeErrors
     "✗ throws TypeError: Cannot read properties of null (reading '_rawValidators')",
     "✗ throws TypeError: Cannot read properties of null (reading 'addControl')",
@@ -44,13 +44,13 @@ test('form-builder: what reset() goes back to', async ({ page }) => {
   await open(page, 'form-builder');
   expect(await runCases(cases(page))).toEqual([
     '→ value null',
-    '→ value "Asha" · defaultValue "Asha"',
+    '→ value "Naruto" · defaultValue "Naruto"',
     '→ value {"name":null,"plan":null}',
-    '→ value {"name":"Asha","plan":"free"}',
-    '→ value {"name":"Asha"}',
+    '→ value {"name":"Naruto","plan":"free"}',
+    '→ value {"name":"Naruto"}',
     '→ name is a FormControl: true, errors {"required":true}',
-    '→ both FormGroup: true · values {"name":"Asha"} and {"name":"Asha"}',
-    `→ after reset({ name: 'Meera' }) {"name":"Meera"} · after reset() {"name":"Asha"}`,
+    '→ both FormGroup: true · values {"name":"Naruto"} and {"name":"Naruto"}',
+    `→ after reset({ name: 'Mikasa' }) {"name":"Mikasa"} · after reset() {"name":"Naruto"}`,
   ]);
 });
 
@@ -58,9 +58,9 @@ test('typed-forms: the runtime reasons behind the types', async ({ page }) => {
   await open(page, 'typed-forms');
   await expect(demo(page).locator('.data-table tbody tr')).toHaveCount(8);
   expect(await runCases(cases(page))).toEqual([
-    `→ {"name":"Asha","tags":["angular"]} · age is missing: that's why value is Partial`,
-    '→ {"name":"Asha","age":30,"tags":["angular"]}',
-    '→ name "Asha"',
+    `→ {"name":"Naruto","tags":["angular"]} · age is missing: that's why value is Partial`,
+    '→ {"name":"Naruto","age":30,"tags":["angular"]}',
+    '→ name "Naruto"',
     '→ age null',
     '→ after add {"email":true,"sms":false} · after remove {"sms":false}',
     '→ undefined: no compile error, the typo shows up at runtime',
@@ -70,13 +70,13 @@ test('typed-forms: the runtime reasons behind the types', async ({ page }) => {
 test('set-vs-patch: strict setValue, forgiving patchValue', async ({ page }) => {
   await open(page, 'set-vs-patch');
   expect(await runCases(cases(page))).toEqual([
-    '→ value {"name":"Ravi","email":"ravi@goa.in","role":"admin"} · valueChanges fired 1×',
+    '→ value {"name":"Goku","email":"goku@example.dev","role":"admin"} · valueChanges fired 1×',
     '✗ throws Error: NG01002',
     '✗ throws Error: NG01001',
-    '→ value {"name":"Ravi","email":"asha@pune.in","role":"viewer"} · valueChanges fired 1×',
-    '→ value {"name":"Ravi","email":"asha@pune.in","role":"viewer"} · valueChanges fired 1×',
-    '→ value {"name":"Ravi","email":"asha@pune.in","role":"viewer"} · valueChanges fired 0×',
-    '→ value {"name":"Asha","role":"viewer"} · getRawValue() {"name":"Asha","email":"asha@pune.in","role":"viewer"}',
+    '→ value {"name":"Goku","email":"naruto@example.dev","role":"viewer"} · valueChanges fired 1×',
+    '→ value {"name":"Goku","email":"naruto@example.dev","role":"viewer"} · valueChanges fired 1×',
+    '→ value {"name":"Goku","email":"naruto@example.dev","role":"viewer"} · valueChanges fired 0×',
+    '→ value {"name":"Naruto","role":"viewer"} · getRawValue() {"name":"Naruto","email":"naruto@example.dev","role":"viewer"}',
     '→ dirty false (only the user makes a form dirty)',
   ]);
   // the live edit form: setValue with a server object throws, patchValue doesn't
@@ -85,7 +85,7 @@ test('set-vs-patch: strict setValue, forgiving patchValue', async ({ page }) => 
   await expect(edit.getByRole('alert')).toHaveText('Threw: NG01001');
   await edit.getByRole('button', { name: 'patchValue({ name })' }).click();
   await expect(edit.getByRole('alert')).toHaveCount(0);
-  await expect(edit.locator('#ue-name')).toHaveValue('Meera');
+  await expect(edit.locator('#ue-name')).toHaveValue('Mikasa');
 });
 
 test('validators: built-in edge cases and runtime changes', async ({ page }) => {
@@ -168,7 +168,7 @@ test('async-validators: pending, sync first, debounce', async ({ page }) => {
   // live: the debounced check, with "Checking…" while pending (a fresh page: the counter restarts)
   await open(page, 'async-validators');
   const form = demo(page).locator('app-signup-async');
-  await form.locator('#sa-username').pressSequentially('asha', { delay: 40 });
+  await form.locator('#sa-username').pressSequentially('naruto', { delay: 40 });
   await expect(form.getByText('Checking…')).toBeVisible();
   await form.locator('#sa-username').blur();
   await expect(form.locator('#sa-username-errors')).toHaveText('That username is taken.');
@@ -178,9 +178,9 @@ test('async-validators: pending, sync first, debounce', async ({ page }) => {
 test('enable-disable: disabled in the model, not with [disabled]', async ({ page }) => {
   await open(page, 'enable-disable');
   expect(await runCases(cases(page))).toEqual([
-    '→ form INVALID → VALID · phone DISABLED, errors null · value {"name":"Asha"}',
-    '→ form DISABLED · valid false, invalid false · value {"name":"Asha","phone":""}',
-    '→ a disabled control still takes values: "99" · after enable VALID {"name":"Asha","phone":"99"}',
+    '→ form INVALID → VALID · phone DISABLED, errors null · value {"name":"Naruto"}',
+    '→ form DISABLED · valid false, invalid false · value {"name":"Naruto","phone":""}',
+    '→ a disabled control still takes values: "99" · after enable VALID {"name":"Naruto","phone":"99"}',
     '→ value "x" · DISABLED',
     '→ control.disabled false · input.disabled false',
     '→ address before blur "" · after blur "MG Road"',
@@ -196,12 +196,12 @@ test('value-changes: order, timing and the events stream', async ({ page }) => {
   await open(page, 'value-changes');
   expect(await runCases(cases(page))).toEqual([
     '→ name.value → name.status → form.value → form.status',
-    '→ name emitted "Asha" · form.value.name is still ""',
+    '→ name emitted "Naruto" · form.value.name is still ""',
     '→ emitted 0×: only changes, not the start value',
     '→ undefined: use { initialValue: form.value } or startWith',
-    '→ Value({"name":"Asha","city":"Pune"}) · Status(VALID) · Touched(true) · Pristine(false)',
+    '→ Value({"name":"Naruto","city":"Pune"}) · Status(VALID) · Touched(true) · Pristine(false)',
     '→ Touched(false) · Value({"name":null,"city":null}) · Status(INVALID) · Reset',
-    '→ events 0 · but value {"name":"Asha","city":"Pune"}, status VALID',
+    '→ events 0 · but value {"name":"Naruto","city":"Pune"}, status VALID',
     '→ name VALID · form still INVALID, form.value.name ""',
   ]);
   // live: typing quickly sends one request after the pause
@@ -245,10 +245,10 @@ test('dynamic-json-form: one component, any config', async ({ page }) => {
 test('crud-form: reset(record), invalid submits, server errors', async ({ page }) => {
   await open(page, 'crud-form');
   expect(await runCases(cases(page))).toEqual([
-    '→ name "Ravi" · dirty true · touched true: Ravi looks edited already',
-    '→ name "Ravi" · dirty false · touched false',
+    '→ name "Goku" · dirty true · touched true: Goku looks edited already',
+    '→ name "Goku" · dirty false · touched false',
     '→ requests ["GET api/users → ok"] · touched true · messages 3 · focus on cr-name',
-    `→ saving while waiting true · POST api/users → ok · users 8 → 9 · form after {"name":"","email":"","role":"viewer","city":""} · "Created Meera."`,
+    `→ saving while waiting true · POST api/users → ok · users 8 → 9 · form after {"name":"","email":"","role":"viewer","city":""} · "Created Mikasa."`,
     `→ PUT api/users/1?fail=500 → 500 · form name still "Renamed", dirty true · "Couldn't save: the server said 500. Your changes are still here."`,
   ]);
   // live: edit the first user and save

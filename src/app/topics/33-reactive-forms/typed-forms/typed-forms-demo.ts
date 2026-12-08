@@ -6,7 +6,7 @@ import './typed-checks'; // the type checks, compiled with every build
 /** A fresh profile group, the same shape as typed-checks.ts. */
 function newProfile() {
   return new FormGroup({
-    name: new FormControl('Asha', { nonNullable: true }),
+    name: new FormControl('Naruto', { nonNullable: true }),
     age: new FormControl<number | null>(30),
     tags: new FormArray([new FormControl('angular', { nonNullable: true })]),
   });
@@ -14,7 +14,7 @@ function newProfile() {
 
 /** What the compiler infers (checked in typed-checks.ts on every build). */
 const INFERRED = [
-  ["new FormControl('Asha', { nonNullable: true })", 'FormControl<string>'],
+  ["new FormControl('Naruto', { nonNullable: true })", 'FormControl<string>'],
   ['new FormControl(30)', 'FormControl<number | null>'],
   ['form.value', 'Partial<{ name: string; age: number | null; tags: string[] }>'],
   ['form.value.name', 'string | undefined'],
@@ -55,7 +55,7 @@ export default class TypedFormsDemo {
       code: 'form.controls.name.reset()  // nonNullable',
       run: () => {
         const form = newProfile();
-        form.controls.name.setValue('Ravi');
+        form.controls.name.setValue('Goku');
         form.controls.name.reset();
         return `name ${JSON.stringify(form.controls.name.value)}`;
       },

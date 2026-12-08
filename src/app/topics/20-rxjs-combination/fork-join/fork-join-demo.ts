@@ -14,7 +14,7 @@ import { failingRequest, fakeRequest, joined, outcome } from '../_shared/request
 })
 export default class ForkJoinDemo {
   protected readonly lanes = (): LaneSpec[] => {
-    const user$ = fakeRequest('Asha', 400);
+    const user$ = fakeRequest('Naruto', 400);
     const orders$ = fakeRequest(3, 900);
     const settings$ = fakeRequest('dark', 600);
     return [
@@ -40,7 +40,7 @@ export default class ForkJoinDemo {
     this.loading.set(true);
     this.timings.set({ oneByOne: null, together: null });
     const requests = () => [
-      fakeRequest('Asha', 400),
+      fakeRequest('Naruto', 400),
       fakeRequest(3, 900),
       fakeRequest('dark', 600),
     ];
@@ -64,7 +64,8 @@ export default class ForkJoinDemo {
   protected readonly cases: Case[] = [
     {
       code: 'forkJoin({ user: user$, count: count$ })',
-      run: () => outcome(forkJoin({ user: fakeRequest('Asha', 400), count: fakeRequest(3, 200) })),
+      run: () =>
+        outcome(forkJoin({ user: fakeRequest('Naruto', 400), count: fakeRequest(3, 200) })),
     },
     {
       code: 'forkJoin([user$ (400), orders$ (900), fails$ (300)])',
@@ -72,7 +73,7 @@ export default class ForkJoinDemo {
         const cancelled: string[] = [];
         const result = await outcome(
           forkJoin([
-            fakeRequest('Asha', 400, () => cancelled.push('user$')),
+            fakeRequest('Naruto', 400, () => cancelled.push('user$')),
             fakeRequest(3, 900, () => cancelled.push('orders$')),
             failingRequest('HTTP 500', 300),
           ]),
@@ -82,7 +83,7 @@ export default class ForkJoinDemo {
     },
     {
       code: 'forkJoin([user$, EMPTY])',
-      run: () => outcome(forkJoin([fakeRequest('Asha', 200), EMPTY])),
+      run: () => outcome(forkJoin([fakeRequest('Naruto', 200), EMPTY])),
     },
     {
       code: 'forkJoin([])',
@@ -90,7 +91,7 @@ export default class ForkJoinDemo {
     },
     {
       code: 'forkJoin([user$, interval(100)])',
-      run: () => outcome(forkJoin([fakeRequest('Asha', 200), interval(100)]), 1500),
+      run: () => outcome(forkJoin([fakeRequest('Naruto', 200), interval(100)]), 1500),
     },
   ];
 }

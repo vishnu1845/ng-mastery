@@ -31,7 +31,7 @@ export class SignupBuilder {
   private readonly fb = inject(FormBuilder);
 
   readonly signup = this.fb.nonNullable.group({
-    name: ['Asha', [Validators.required, Validators.minLength(2)]],
+    name: ['Naruto', [Validators.required, Validators.minLength(2)]],
     plan: 'free',
   });
 }

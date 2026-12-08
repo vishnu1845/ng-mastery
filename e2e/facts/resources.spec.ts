@@ -36,7 +36,7 @@ test('resource: idle, loading, resolved, error, and value() throws on error', as
   await expect(panel(box).locator('.status')).toHaveText('loading');
   await expect(panel(box).locator('.loading')).toHaveText('true');
   await expect(panel(box).locator('.status')).toHaveText('resolved', { timeout: 3000 });
-  await expect(panel(box).locator('.value')).toContainText('"name":"Asha"');
+  await expect(panel(box).locator('.value')).toContainText('"name":"Naruto"');
 
   await radio(box, '4').click();
   await expect(panel(box).locator('.status')).toHaveText('error', { timeout: 3000 });
@@ -108,7 +108,7 @@ test('status-reload: every status, and reload() keeps the value', async ({ page 
   await button(box, 'reload()').click();
   await expect(status).toHaveText('reloading');
   await expect(box.locator('.reload-result')).toHaveText('reload() returned true');
-  await expect(panel(box).locator('.value')).toContainText('Asha');
+  await expect(panel(box).locator('.value')).toContainText('Naruto');
   await expect(status).toHaveText('resolved', { timeout: 3000 });
   await button(box, 'set(…) locally').click();
   await expect(status).toHaveText('local');
@@ -121,7 +121,7 @@ test('status-reload: every status, and reload() keeps the value', async ({ page 
   );
 
   expect(await runCases(section(page, 1))).toEqual([
-    '→ status reloading, value Asha',
+    '→ status reloading, value Naruto',
     '→ status loading, value undefined',
   ]);
 });
@@ -147,7 +147,7 @@ test('local-updates: optimistic rename, reload() after a failed save', async ({ 
 
   expect(await runCases(section(page, 1))).toEqual([
     '→ status local, value Set by hand, the load was aborted: true',
-    '→ local "Set by hand", then resolved "Ravi": new params win',
+    '→ local "Set by hand", then resolved "Goku": new params win',
   ]);
 });
 
@@ -156,8 +156,8 @@ test('cancellation: abortSignal stops old loads, httpResource cancels requests',
 }) => {
   await open(page, 'cancellation');
   const expected: [string, string, string, string, string][] = [
-    ['polite', '3', '2', '1', 'Meera'],
-    ['stubborn', '3', '0', '3', 'Meera'],
+    ['polite', '3', '2', '1', 'Mikasa'],
+    ['stubborn', '3', '0', '3', 'Mikasa'],
     ['http', '3', '2', '1', 'Naruto Uzumaki'],
   ];
   for (const [column, started, aborted, finished, value] of expected) {
@@ -197,13 +197,13 @@ test('snapshots: a derived resource, and one that keeps the old value', async ({
   await radio(demo(page), '2').click();
   await expect(status('source')).toHaveText('loading');
   await expect(value('source')).toHaveText('undefined');
-  await expect(value('steady')).toContainText('Asha');
+  await expect(value('steady')).toContainText('Naruto');
   await expect(demo(page).locator('.snapshot')).toHaveText(
     "person.snapshot(): { status: 'loading', value: undefined }",
   );
 
-  await expect(value('greeting')).toHaveText('"Hello, Ravi!"', { timeout: 3000 });
-  await expect(value('steady')).toContainText('Ravi');
+  await expect(value('greeting')).toHaveText('"Hello, Goku!"', { timeout: 3000 });
+  await expect(value('steady')).toContainText('Goku');
 
   await radio(demo(page), '4').click();
   for (const name of ['source', 'greeting', 'steady']) {

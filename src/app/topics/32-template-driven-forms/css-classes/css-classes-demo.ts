@@ -33,8 +33,8 @@ export default class CssClassesDemo {
       run: () => after(this.env, (box) => box.blur('#cl-email')),
     },
     {
-      code: "Type 'asha@pune.in'",
-      run: () => after(this.env, (box) => box.type('#cl-email', 'asha@pune.in')),
+      code: "Type 'naruto@example.dev'",
+      run: () => after(this.env, (box) => box.type('#cl-email', 'naruto@example.dev')),
     },
     {
       code: 'Press Submit with the input empty',

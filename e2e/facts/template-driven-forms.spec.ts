@@ -31,7 +31,7 @@ test('three-approaches: the model is late in template-driven forms only', async 
     '→ right away {}, classes ng-untouched ng-pristine ng-valid · after a microtask {"email":""}, classes ng-untouched ng-pristine ng-invalid · form novalidate: true',
     '→ right away {"email":""}, classes ng-untouched ng-pristine ng-invalid · after a microtask {"email":""}, classes ng-untouched ng-pristine ng-invalid · form novalidate: true',
     '→ right away {"email":""}, classes (none) · after a microtask {"email":""}, classes (none) · form novalidate: true',
-    '→ template-driven true · reactive true · signal forms true (model {"email":"asha@pune"})',
+    '→ template-driven true · reactive true · signal forms true (model {"email":"naruto@example"})',
   ]);
   // Signal Forms add no ng-* classes, so only the first two turn red
   for (const id of ['#td-email', '#rf-email', '#sf-email']) {
@@ -46,9 +46,9 @@ test('three-approaches: the model is late in template-driven forms only', async 
 test('ng-model: late registration, missing and duplicate names', async ({ page }) => {
   await open(page, 'ng-model');
   expect(await runCases(cases(page))).toEqual([
-    '→ right away {} · after a microtask {"name":"Asha","city":""}',
-    '→ name() is "Ravi" · f.value {"name":"Ravi","city":""}',
-    '→ right after detectChanges "Asha" · after a microtask "Meera"',
+    '→ right away {} · after a microtask {"name":"Naruto","city":""}',
+    '→ name() is "Goku" · f.value {"name":"Goku","city":""}',
+    '→ right after detectChanges "Naruto" · after a microtask "Mikasa"',
     '→ no error · f.value {"":""}', // production: the NG01352 check is development-only
     '→ one shared FormControl: true · the second input still shows "" · f.value {"city":"Pune"}',
     '→ works · city is "Goa"',
@@ -60,7 +60,7 @@ test('model-group: nested values, and a child component cut off from the form', 
 }) => {
   await open(page, 'model-group');
   expect(await runCases(cases(page))).toEqual([
-    `→ f.value {"name":"Asha","address":{"city":"Pune","pin":"4110"}} · f.valid false · address valid false · f.form.get('address.pin').errors {"pattern":{"requiredPattern":"^[0-9]{6}$","actualValue":"4110"}}`,
+    `→ f.value {"name":"Naruto","address":{"city":"Pune","pin":"4110"}} · f.valid false · address valid false · f.form.get('address.pin').errors {"pattern":{"requiredPattern":"^[0-9]{6}$","actualValue":"4110"}}`,
     '→ f.value {"name":""} · f.valid true · console warnings: 0',
     '→ f.value {"name":"","city":""} · f.valid false · console warnings: 0',
   ]);
@@ -110,11 +110,11 @@ test('error-messages: when each rule shows messages; submit focuses the first er
   ]);
   await expect(form.locator('#su-name')).toBeFocused();
   await expect(form.locator('#su-name')).toHaveAttribute('aria-invalid', 'true');
-  await form.locator('#su-name').fill('Asha');
-  await form.locator('#su-email').fill('asha@pune.in');
+  await form.locator('#su-name').fill('Naruto');
+  await form.locator('#su-email').fill('naruto@example.dev');
   await form.locator('#su-password').fill('longenough');
   await form.getByRole('button', { name: 'Create account' }).click();
-  await expect(form.locator('.created')).toHaveText('Account created for Asha.');
+  await expect(form.locator('.created')).toHaveText('Account created for Naruto.');
   await form.getByRole('button', { name: 'Clear' }).click();
   await expect(form.locator('.created')).toHaveCount(0);
   await expect(form.locator('#su-name')).toHaveValue('');
@@ -127,7 +127,7 @@ test('control-states: touched on blur, dirty for good, submitted on the form', a
     '→ INVALID · touched false · dirty false · f.value {"name":""} · f.submitted false',
     '→ INVALID · touched true · dirty false · f.value {"name":""} · f.submitted false',
     '→ INVALID · touched false · dirty true · f.value {"name":""} · f.submitted false',
-    '→ VALID · touched false · dirty false · f.value {"name":"Ravi"} · f.submitted false',
+    '→ VALID · touched false · dirty false · f.value {"name":"Goku"} · f.submitted false',
     '→ INVALID · touched false · dirty false · f.value {"name":""} · f.submitted true',
     '→ DISABLED · touched false · dirty false · f.value {"name":""} · f.submitted false',
   ]);
@@ -180,7 +180,7 @@ test('reset: reset() keeps submitted, resetForm() clears it, values become null'
   expect(await runCases(cases(page))).toEqual([
     '→ f.value {"name":null,"city":null} · name() null · submitted true · touched false · dirty false · form classes ng-untouched ng-submitted ng-pristine ng-invalid',
     '→ f.value {"name":null,"city":null} · name() null · submitted false · touched false · dirty false · form classes ng-untouched ng-pristine ng-invalid',
-    '→ f.value {"name":"Asha","city":"Pune"} · name() "Asha" · submitted false · touched false · dirty false · form classes ng-untouched ng-valid ng-pristine',
+    '→ f.value {"name":"Naruto","city":"Pune"} · name() "Naruto" · submitted false · touched false · dirty false · form classes ng-untouched ng-valid ng-pristine',
     '→ f.value {"name":null,"city":null} · name() null · submitted false · touched false · dirty false · form classes ng-untouched ng-pristine ng-invalid',
   ]);
 });

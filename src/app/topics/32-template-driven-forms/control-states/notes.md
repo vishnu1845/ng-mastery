@@ -31,7 +31,7 @@ f.value | json }}
   | Focus the field              | INVALID      | **false** | false     | `{"name":""}`     | false         |
   | Focus, then leave it         | INVALID      | **true**  | false     | `{"name":""}`     | false         |
   | Type "a", then delete it     | INVALID      | false     | **true**  | `{"name":""}`     | false         |
-  | `name.set('Ravi')` from code | VALID        | false     | **false** | `{"name":"Ravi"}` | false         |
+  | `name.set('Goku')` from code | VALID        | false     | **false** | `{"name":"Goku"}` | false         |
   | Submit with the field empty  | INVALID      | false     | false     | `{"name":""}`     | **true**      |
   | Disable it                   | **DISABLED** | false     | false     | `{"name":""}`     | false         |
 

@@ -34,7 +34,7 @@ export default class AsyncValidatorsDemo {
   private async typeQuickly(make: () => AsyncValidatorFn): Promise<string> {
     const control = this.control(make);
     const before = this.server.requests();
-    for (const value of ['m', 'me', 'mee', 'meer', 'meera']) {
+    for (const value of ['m', 'mi', 'mik', 'mika', 'mikasa']) {
       control.setValue(value);
       await wait(50);
     }
@@ -66,7 +66,7 @@ export default class AsyncValidatorsDemo {
       },
     },
     {
-      code: "Without a debounce: 'm', 'me', 'mee', 'meer', 'meera', 50 ms apart",
+      code: "Without a debounce: 'm', 'mi', 'mik', 'mika', 'mikasa', 50 ms apart",
       run: () => this.typeQuickly(usernameFree),
     },
     {
@@ -77,7 +77,7 @@ export default class AsyncValidatorsDemo {
       code: 'While PENDING: valid, invalid, pending of the control',
       run: () => {
         const control = this.control(usernameFree);
-        control.setValue('meera');
+        control.setValue('mikasa');
         return `valid ${control.valid} · invalid ${control.invalid} · pending ${control.pending}`;
       },
     },

@@ -11,7 +11,7 @@ import { UsernameServer, usernameFreeDebounced } from './username-check';
   styleUrl: '../../32-template-driven-forms/_shared/form-parts.scss',
   template: `
     <div class="field">
-      <label for="sa-username">Username (taken: admin, asha, ravi)</label>
+      <label for="sa-username">Username (taken: admin, naruto, goku)</label>
       <input
         id="sa-username"
         [formControl]="username"

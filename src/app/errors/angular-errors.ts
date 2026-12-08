@@ -202,7 +202,7 @@ export class Profile {
           'effect() can only be used within an injection context such as a constructor, a factory function, a field initializer, or a function used with `runInInjectionContext`.',
         broken: `@Component({ selector: 'app-profile', template: '' })
 export class Profile implements OnInit {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
 
   ngOnInit(): void {
     effect(() => console.log(this.name()));
@@ -210,7 +210,7 @@ export class Profile implements OnInit {
 }`,
         fixed: `@Component({ selector: 'app-profile', template: '' })
 export class Profile implements OnInit {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
   private readonly injector = inject(Injector);
 
   ngOnInit(): void {
@@ -747,13 +747,13 @@ class UserRow {
   email: new FormControl(''),
 });
 
-form.setValue({ id: 7, name: 'Ravi', email: 'ravi@goa.in' } as never);`,
+form.setValue({ id: 7, name: 'Goku', email: 'goku@example.dev' } as never);`,
         fixed: `const form = new FormGroup({
   name: new FormControl(''),
   email: new FormControl(''),
 });
 
-form.patchValue({ id: 7, name: 'Ravi', email: 'ravi@goa.in' } as never);`,
+form.patchValue({ id: 7, name: 'Goku', email: 'goku@example.dev' } as never);`,
         setup: `import { FormControl, FormGroup } from '@angular/forms';`,
       },
     ],
@@ -776,13 +776,13 @@ form.patchValue({ id: 7, name: 'Ravi', email: 'ravi@goa.in' } as never);`,
   email: new FormControl(''),
 });
 
-form.setValue({ name: 'Ravi' } as never);`,
+form.setValue({ name: 'Goku' } as never);`,
         fixed: `const form = new FormGroup({
   name: new FormControl(''),
   email: new FormControl(''),
 });
 
-form.patchValue({ name: 'Ravi' });`,
+form.patchValue({ name: 'Goku' });`,
         setup: `import { FormControl, FormGroup } from '@angular/forms';`,
       },
     ],
@@ -1622,7 +1622,7 @@ export class Greeting {
 @Component({
   selector: 'app-home',
   imports: [Greeting],
-  template: '<app-greeting name="Asha" />',
+  template: '<app-greeting name="Naruto" />',
 })
 export class Home {}`,
       },
@@ -1998,7 +1998,7 @@ export class Toolbar {
   template: '<p>{{ fullName }}</p>',
 })
 export class User {
-  first = 'Asha';
+  first = 'Naruto';
   last = 'Rao';
 
   fullName(): string {
@@ -2010,7 +2010,7 @@ export class User {
   template: '<p>{{ fullName() }}</p>',
 })
 export class User {
-  first = 'Asha';
+  first = 'Naruto';
   last = 'Rao';
 
   fullName(): string {

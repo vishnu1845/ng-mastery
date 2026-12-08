@@ -18,7 +18,7 @@ class ProfileFixed {
 // CASE 2, BROKEN: effect() in ngOnInit
 @Component({ selector: 'app-profile-effect', template: '' })
 class ProfileEffect implements OnInit {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
 
   ngOnInit(): void {
     effect(() => this.name());
@@ -28,7 +28,7 @@ class ProfileEffect implements OnInit {
 // CASE 2, FIXED: effect() with the injector saved earlier
 @Component({ selector: 'app-profile-effect-fixed', template: '' })
 class ProfileEffectFixed implements OnInit {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
   private readonly injector = inject(Injector);
 
   ngOnInit(): void {

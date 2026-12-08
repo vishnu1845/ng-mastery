@@ -27,7 +27,7 @@ export default [
     },
     fixed: (env) => {
       const ref = mount(GreetingFixed, env);
-      ref.setInput('name', 'Asha'); // what the parent's [name] binding does
+      ref.setInput('name', 'Naruto'); // what the parent's [name] binding does
       ref.changeDetectorRef.detectChanges();
       ref.destroy();
     },

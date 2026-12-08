@@ -10,7 +10,7 @@ import { interval, of, zip } from 'rxjs';
 zip([of(1, 2, 3), of('a', 'b')]); // [1,'a'], [2,'b'], complete
 
 // SPACE VALUES OUT: one name every 500 ms
-zip([of('Asha', 'Ravi', 'Meera'), interval(500)]).pipe(map(([name]) => name));
+zip([of('Naruto', 'Goku', 'Mikasa'), interval(500)]).pipe(map(([name]) => name));
 ```
 
 ## Key points

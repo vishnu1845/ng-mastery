@@ -40,15 +40,15 @@ export class UsernameFree implements AsyncValidator {
 
 - **Measured in the demo** (fresh forms; the pretend server answers after 500 ms):
 
-  | Step                                           | Result                                                                            |
-  | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-  | Username "asha p"                              | `{"noSpaces":"Use no spaces."}` and **0 server checks**                           |
-  | Username "admin", right away                   | status **PENDING**, class `ng-pending`                                            |
-  | 600 ms later                                   | INVALID, `{"taken":"That username is taken."}`                                    |
-  | "m", "me", "mee", "meer", "meera", 50 ms apart | **5 checks started, 1 answer used**, then VALID                                   |
-  | Passwords "secret1" and "secret2"              | the group: `{"mismatch":"The passwords don't match."}`; the confirm field: `null` |
+  | Step                                            | Result                                                                            |
+  | ----------------------------------------------- | --------------------------------------------------------------------------------- |
+  | Username "naruto p"                             | `{"noSpaces":"Use no spaces."}` and **0 server checks**                           |
+  | Username "admin", right away                    | status **PENDING**, class `ng-pending`                                            |
+  | 600 ms later                                    | INVALID, `{"taken":"That username is taken."}`                                    |
+  | "m", "mi", "mik", "mika", "mikasa", 50 ms apart | **5 checks started, 1 answer used**, then VALID                                   |
+  | Passwords "secret1" and "secret2"               | the group: `{"mismatch":"The passwords don't match."}`; the confirm field: `null` |
 
-- **Async validators run only when every sync validator passes.** "asha p" failed `appNoSpaces`, so the server was never asked. Put cheap checks first, as sync validators.
+- **Async validators run only when every sync validator passes.** "naruto p" failed `appNoSpaces`, so the server was never asked. Put cheap checks first, as sync validators.
 - **A new value cancels the running check:** Angular unsubscribes from the old Observable. With HTTP, the old requests are cancelled, but they were still **sent**. To send fewer, wait first: `timer(300).pipe(switchMap(() => this.api.isTaken(value)))`, or use `updateOn: 'blur'`.
 - **While checking**, the control is `PENDING`: `f.valid` and `f.invalid` are both false, and the field gets `ng-pending`. Show "Checking…" and don't treat the form as invalid yet.
 - **Cross-field errors live on the group**, not on the fields: show them under the group (the demo's `[errors]="passwords.errors"`).

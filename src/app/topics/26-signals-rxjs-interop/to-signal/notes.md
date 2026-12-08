@@ -31,7 +31,7 @@ export class Dashboard {
   | ------------------------------------------------ | ------------------------------------------------------- |
   | `toSignal(timer(300).pipe(map(() => 'loaded')))` | `undefined` at once, `loaded` after 400 ms              |
   | the same with `{ initialValue: 'loading' }`      | `loading` at once, `loaded` after 400 ms                |
-  | a `BehaviorSubject` with `{ requireSync: true }` | `"Asha"` at once, typed `Signal<string>`                |
+  | a `BehaviorSubject` with `{ requireSync: true }` | `"Naruto"` at once, typed `Signal<string>`              |
   | an async `timer` with `{ requireSync: true }`    | throws **NG0601**                                       |
   | `toSignal(throwError(…))`, then read it          | **reading the signal throws** "API down"                |
   | created but never read                           | subscribed **1** time anyway                            |

@@ -27,10 +27,10 @@ this.api.getUser().pipe(
   | Strategy                          | Server            | Tries | Result     |
   | --------------------------------- | ----------------- | ----- | ---------- |
   | no retry                          | fails once        | 1     | ✗ HTTP 503 |
-  | `retry(2)`                        | fails twice       | **3** | ✓ Asha     |
+  | `retry(2)`                        | fails twice       | **3** | ✓ Naruto   |
   | `retry(2)`                        | down              | **3** | ✗ HTTP 503 |
-  | `retry({ count: 3, delay: 500 })` | fails twice       | 3     | ✓ Asha     |
-  | backoff, `timer(n * 300)`         | fails three times | 4     | ✓ Asha     |
+  | `retry({ count: 3, delay: 500 })` | fails twice       | 3     | ✓ Naruto   |
+  | backoff, `timer(n * 300)`         | fails three times | 4     | ✓ Naruto   |
 
   `retry(2)` means **2 retries, so 3 tries** in total. When the server is down, you get the **same** error, just later.
 

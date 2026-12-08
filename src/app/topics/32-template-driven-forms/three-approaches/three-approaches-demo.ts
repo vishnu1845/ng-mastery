@@ -50,19 +50,19 @@ export default class ThreeApproachesDemo {
         }),
     },
     {
-      code: "All three: type 'asha@pune' (no dot) and read valid",
+      code: "All three: type 'naruto@example' (no dot) and read valid",
       run: async () => {
         const td = await measure(TdForm, this.env, async (box) => {
           await box.settle();
-          await box.type('input', 'asha@pune');
+          await box.type('input', 'naruto@example');
           return box.instance.ngForm().valid;
         });
         const reactive = await measure(ReactiveForm, this.env, async (box) => {
-          await box.type('input', 'asha@pune');
+          await box.type('input', 'naruto@example');
           return box.instance.form.valid;
         });
         const signals = await measure(SignalForm, this.env, async (box) => {
-          await box.type('input', 'asha@pune');
+          await box.type('input', 'naruto@example');
           return `${box.instance.signup().valid()} (model ${JSON.stringify(box.instance.model())})`;
         });
         return `template-driven ${td} · reactive ${reactive} · signal forms ${signals}`;

@@ -20,13 +20,13 @@ input.ng-pending {
 
 - **Measured in the demo** (an email input inside a `ngModelGroup` fieldset; one step on a fresh form):
 
-  | Step                  | input                                             | fieldset (`ngModelGroup`)   | form                              |
-  | --------------------- | ------------------------------------------------- | --------------------------- | --------------------------------- |
-  | On load               | `ng-untouched ng-pristine ng-invalid`             | same as the input           | same as the input                 |
-  | Leave it empty (blur) | `ng-pristine ng-invalid ng-touched`               | same                        | same                              |
-  | Type "asha@pune.in"   | `ng-untouched ng-dirty ng-valid`                  | same                        | same                              |
-  | Submit with it empty  | `ng-untouched ng-pristine ng-invalid`             | same: **no `ng-submitted`** | `… ng-invalid` **`ng-submitted`** |
-  | Disable the input     | `ng-untouched ng-pristine`: **no validity class** | same                        | same                              |
+  | Step                      | input                                             | fieldset (`ngModelGroup`)   | form                              |
+  | ------------------------- | ------------------------------------------------- | --------------------------- | --------------------------------- |
+  | On load                   | `ng-untouched ng-pristine ng-invalid`             | same as the input           | same as the input                 |
+  | Leave it empty (blur)     | `ng-pristine ng-invalid ng-touched`               | same                        | same                              |
+  | Type "naruto@example.dev" | `ng-untouched ng-dirty ng-valid`                  | same                        | same                              |
+  | Submit with it empty      | `ng-untouched ng-pristine ng-invalid`             | same: **no `ng-submitted`** | `… ng-invalid` **`ng-submitted`** |
+  | Disable the input         | `ng-untouched ng-pristine`: **no validity class** | same                        | same                              |
 
 - **States bubble up:** a touched, dirty or invalid field makes its group and form touched, dirty or invalid too.
 - **Only the `<form>` gets `ng-submitted`**, so write `.ng-submitted .ng-invalid` to mark every invalid field after a submit.

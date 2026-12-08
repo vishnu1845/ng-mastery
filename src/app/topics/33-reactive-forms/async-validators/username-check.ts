@@ -6,7 +6,7 @@ import { defer, map, Observable, switchMap, timer } from 'rxjs';
 @Service()
 export class UsernameServer {
   readonly requests = signal(0);
-  private readonly taken = ['admin', 'asha', 'ravi'];
+  private readonly taken = ['admin', 'naruto', 'goku'];
 
   isTaken(name: string): Observable<boolean> {
     return defer(() => {

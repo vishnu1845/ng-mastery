@@ -21,10 +21,10 @@ export default class ControlsGroupsDemo {
       run: () => JSON.stringify(new ProfileForm().profile.value),
     },
     {
-      code: "Mounted: profile.controls.name.setValue('Ravi'), read the input before change detection",
+      code: "Mounted: profile.controls.name.setValue('Goku'), read the input before change detection",
       run: () =>
         measure(ProfileForm, this.env, (box) => {
-          box.instance.profile.controls.name.setValue('Ravi');
+          box.instance.profile.controls.name.setValue('Goku');
           const input = box.host.querySelector<HTMLInputElement>('#rp-name')!;
           return `input shows "${input.value}" right away`;
         }),
@@ -51,7 +51,7 @@ export default class ControlsGroupsDemo {
       code: 'A FormGroup with no template: setValue, validity, touched',
       run: () => {
         const group = new FormGroup({ email: new FormControl('') });
-        group.controls.email.setValue('asha@pune.in');
+        group.controls.email.setValue('naruto@example.dev');
         group.controls.email.markAsTouched();
         return `value ${JSON.stringify(group.value)} · dirty ${group.dirty} · touched ${group.touched}`;
       },

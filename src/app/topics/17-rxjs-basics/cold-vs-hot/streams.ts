@@ -37,7 +37,7 @@ export function fakeGet$(url: string, onRequest: (url: string) => void): Observa
   return new Observable<string[]>((subscriber) => {
     onRequest(url); // what HttpClient does here: send the request
     const id = setTimeout(() => {
-      subscriber.next(['Asha', 'Ravi']);
+      subscriber.next(['Naruto', 'Goku']);
       subscriber.complete();
     }, 300);
     return () => clearTimeout(id);

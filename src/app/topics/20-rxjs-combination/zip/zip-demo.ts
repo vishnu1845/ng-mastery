@@ -30,9 +30,9 @@ export default class ZipDemo {
 
   // SPACING VALUES OUT: pair each name with a tick
   protected readonly spacedLanes = (): LaneSpec[] => {
-    const names$ = of('Asha', 'Ravi', 'Meera');
+    const names$ = of('Naruto', 'Goku', 'Mikasa');
     return [
-      { code: "of('Asha', 'Ravi', 'Meera')   // all at once", source$: names$, input: true },
+      { code: "of('Naruto', 'Goku', 'Mikasa')   // all at once", source$: names$, input: true },
       {
         code: 'zip([names$, interval(500)])',
         source$: zip([names$, interval(500)]),

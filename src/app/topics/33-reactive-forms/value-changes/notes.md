@@ -30,14 +30,14 @@ this.form.events.pipe(takeUntilDestroyed()).subscribe((event) => {
 
   | Case                                                | Result                                                           |
   | --------------------------------------------------- | ---------------------------------------------------------------- |
-  | `name.setValue('Asha')`: emission order             | name.value → name.status → form.value → form.status              |
+  | `name.setValue('Naruto')`: emission order           | name.value → name.status → form.value → form.status              |
   | Inside `name.valueChanges`, read `form.value.name`  | **still `""`**: the parent updates after the child emits         |
   | Subscribe, change nothing                           | emitted **0** times: no current value                            |
   | `toSignal(form.valueChanges)` before a change       | **`undefined`**                                                  |
   | `form.events`: setValue, markAsTouched, markAsDirty | Value · Status(VALID) · Touched(true) · Pristine(false)          |
   | `form.events`: `reset()`                            | Touched(false) · Value(nulls) · Status(INVALID) · Reset          |
-  | `setValue('Asha', { emitEvent: false })`            | **0 events**, but the value and status did change                |
-  | `name.setValue('Asha', { onlySelf: true })`         | name VALID; form **still INVALID**, `form.value.name` still `""` |
+  | `setValue('Naruto', { emitEvent: false })`          | **0 events**, but the value and status did change                |
+  | `name.setValue('Naruto', { onlySelf: true })`       | name VALID; form **still INVALID**, `form.value.name` still `""` |
 
 - **Read the emitted value, not the parent:** in a child's `valueChanges`, `form.value` is one step behind. Use the argument, or subscribe to the group.
 - **Start with the current value** when you need it: `toSignal(form.valueChanges, { initialValue: form.value })` or `startWith(form.value)`.

@@ -71,9 +71,9 @@ export default class ToSignalDemo {
       },
     },
     {
-      code: "const user$ = new BehaviorSubject('Asha');\ntoSignal(user$, { requireSync: true })",
+      code: "const user$ = new BehaviorSubject('Naruto');\ntoSignal(user$, { requireSync: true })",
       run: () => {
-        const user$ = new BehaviorSubject('Asha');
+        const user$ = new BehaviorSubject('Naruto');
         const user = this.make(() => toSignal(user$, { requireSync: true }));
         return `"${user()}" at once, typed Signal<string> (no undefined)`;
       },
@@ -98,7 +98,7 @@ export default class ToSignalDemo {
         let subscriptions = 0;
         const request$ = defer(() => {
           subscriptions++;
-          return of(['Asha', 'Ravi']);
+          return of(['Naruto', 'Goku']);
         });
         this.make(() => toSignal(request$)); // created, never read
         await pause(50);

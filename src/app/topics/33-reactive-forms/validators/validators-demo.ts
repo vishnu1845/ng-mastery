@@ -40,8 +40,8 @@ export default class ValidatorsDemo {
     { code: "Validators.min(18), '17'  // a string", run: () => check(Validators.min(18), '17') },
     { code: "Validators.min(18), ''", run: () => check(Validators.min(18), '') },
     {
-      code: "Validators.email, 'asha@pune'",
-      run: () => check(Validators.email, 'asha@pune'),
+      code: "Validators.email, 'naruto@example'",
+      run: () => check(Validators.email, 'naruto@example'),
     },
     {
       code: "Validators.compose([required, minLength(3)]), ''",

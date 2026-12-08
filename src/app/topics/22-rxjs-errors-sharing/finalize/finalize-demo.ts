@@ -12,7 +12,7 @@ function loadProfile(fails: boolean): Observable<string> {
           throw new Error('HTTP 500');
         }),
       )
-    : of('Asha').pipe(delay(600));
+    : of('Naruto').pipe(delay(600));
 }
 
 /** The same request three ways, and a loading flag turned off in two different places. */

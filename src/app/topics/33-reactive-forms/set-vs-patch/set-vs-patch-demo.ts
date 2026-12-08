@@ -6,8 +6,8 @@ import { UserEdit } from './user-edit';
 // THE FORM: an edit form for a user
 function userForm() {
   return new FormGroup({
-    name: new FormControl('Asha', { nonNullable: true }),
-    email: new FormControl('asha@pune.in', { nonNullable: true }),
+    name: new FormControl('Naruto', { nonNullable: true }),
+    email: new FormControl('naruto@example.dev', { nonNullable: true }),
     role: new FormControl('viewer', { nonNullable: true }),
   });
 }
@@ -31,32 +31,32 @@ function countChanges(run: (form: ReturnType<typeof userForm>) => void): string 
 export default class SetVsPatchDemo {
   protected readonly cases: Case[] = [
     {
-      code: "form.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin' })",
+      code: "form.setValue({ name: 'Goku', email: 'goku@example.dev', role: 'admin' })",
       run: () =>
-        countChanges((f) => f.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin' })),
+        countChanges((f) => f.setValue({ name: 'Goku', email: 'goku@example.dev', role: 'admin' })),
     },
     {
-      code: "form.setValue({ name: 'Ravi' })  // keys missing",
-      run: () => countChanges((f) => f.setValue({ name: 'Ravi' } as never)),
+      code: "form.setValue({ name: 'Goku' })  // keys missing",
+      run: () => countChanges((f) => f.setValue({ name: 'Goku' } as never)),
     },
     {
       code: 'form.setValue({ …all three, id: 7 })  // an extra key',
       run: () =>
         countChanges((f) =>
-          f.setValue({ name: 'Ravi', email: 'ravi@goa.in', role: 'admin', id: 7 } as never),
+          f.setValue({ name: 'Goku', email: 'goku@example.dev', role: 'admin', id: 7 } as never),
         ),
     },
     {
-      code: "form.patchValue({ name: 'Ravi' })",
-      run: () => countChanges((f) => f.patchValue({ name: 'Ravi' })),
+      code: "form.patchValue({ name: 'Goku' })",
+      run: () => countChanges((f) => f.patchValue({ name: 'Goku' })),
     },
     {
-      code: "form.patchValue({ name: 'Ravi', id: 7 })  // a server object with more fields",
-      run: () => countChanges((f) => f.patchValue({ name: 'Ravi', id: 7 } as never)),
+      code: "form.patchValue({ name: 'Goku', id: 7 })  // a server object with more fields",
+      run: () => countChanges((f) => f.patchValue({ name: 'Goku', id: 7 } as never)),
     },
     {
-      code: "form.patchValue({ name: 'Ravi' }, { emitEvent: false })",
-      run: () => countChanges((f) => f.patchValue({ name: 'Ravi' }, { emitEvent: false })),
+      code: "form.patchValue({ name: 'Goku' }, { emitEvent: false })",
+      run: () => countChanges((f) => f.patchValue({ name: 'Goku' }, { emitEvent: false })),
     },
     {
       code: 'form.controls.email.disable(); form.value vs form.getRawValue()',
@@ -67,10 +67,10 @@ export default class SetVsPatchDemo {
       },
     },
     {
-      code: "form.patchValue({ name: 'Ravi' }); form.dirty",
+      code: "form.patchValue({ name: 'Goku' }); form.dirty",
       run: () => {
         const form = userForm();
-        form.patchValue({ name: 'Ravi' });
+        form.patchValue({ name: 'Goku' });
         return `dirty ${form.dirty} (only the user makes a form dirty)`;
       },
     },

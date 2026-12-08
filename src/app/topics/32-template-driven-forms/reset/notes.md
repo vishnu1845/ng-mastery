@@ -22,14 +22,14 @@ this.ngForm().resetForm({ name: '', city: '' });
 
 ## Key points
 
-- **Measured in the demo** (submit with Name empty, type "Ravi" and "Goa", then reset):
+- **Measured in the demo** (submit with Name empty, type "Goku" and "Goa", then reset):
 
-  | Reset with                                    | `f.value`                       | `name()` signal | `submitted` | Form classes                           |
-  | --------------------------------------------- | ------------------------------- | --------------- | ----------- | -------------------------------------- |
-  | `f.reset()`                                   | `{"name":null,"city":null}`     | **`null`**      | **true**    | still **`ng-submitted`**, `ng-invalid` |
-  | `f.resetForm()`                               | `{"name":null,"city":null}`     | `null`          | false       | `ng-invalid`                           |
-  | `f.resetForm({ name: 'Asha', city: 'Pune' })` | `{"name":"Asha","city":"Pune"}` | "Asha"          | false       | `ng-valid`                             |
-  | `<button type="reset">`                       | `{"name":null,"city":null}`     | `null`          | false       | `ng-invalid`                           |
+  | Reset with                                      | `f.value`                         | `name()` signal | `submitted` | Form classes                           |
+  | ----------------------------------------------- | --------------------------------- | --------------- | ----------- | -------------------------------------- |
+  | `f.reset()`                                     | `{"name":null,"city":null}`       | **`null`**      | **true**    | still **`ng-submitted`**, `ng-invalid` |
+  | `f.resetForm()`                                 | `{"name":null,"city":null}`       | `null`          | false       | `ng-invalid`                           |
+  | `f.resetForm({ name: 'Naruto', city: 'Pune' })` | `{"name":"Naruto","city":"Pune"}` | "Naruto"        | false       | `ng-valid`                             |
+  | `<button type="reset">`                         | `{"name":null,"city":null}`       | `null`          | false       | `ng-invalid`                           |
 
   In every case [[touched|`touched`]] and [[dirty|`dirty`]] went back to false.
 

@@ -13,7 +13,7 @@ type Equal<A, B> =
   (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 
 export const profile = new FormGroup({
-  name: new FormControl('Asha', { nonNullable: true }),
+  name: new FormControl('Naruto', { nonNullable: true }),
   age: new FormControl(30),
   tags: new FormArray([new FormControl('angular', { nonNullable: true })]),
 });
@@ -56,6 +56,6 @@ export function mistakes(): void {
   // @ts-expect-error a typo in a control name
   void profile.controls.nmae;
   // @ts-expect-error setValue needs every key
-  profile.setValue({ name: 'Ravi' });
+  profile.setValue({ name: 'Goku' });
   profile.patchValue({ age: 31 }); // patchValue takes any subset
 }

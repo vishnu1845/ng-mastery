@@ -199,9 +199,9 @@ test('route-resources: blocking waits, nonBlocking does not', async ({ page }) =
   await open(page, 'route-resources');
   const results = await runCases(section(page, 0));
   expect(results[0]).toMatch(
-    /^→ \/users\/1: ~[34]00 ms, the page got the value "Asha"; 400 ms later: got the value "Asha" · \/users\/2: ~[34]00 ms, the page got the value "Ravi"/,
+    /^→ \/users\/1: ~[34]00 ms, the page got the value "Naruto"; 400 ms later: got the value "Naruto" · \/users\/2: ~[34]00 ms, the page got the value "Goku"/,
   );
   expect(results[1]).toMatch(
-    /^→ \/users\/1: ~0 ms, the page got a Resource, its value: undefined; 400 ms later: got a Resource, its value: Asha · \/users\/2: ~0 ms, the page got a Resource, its value: undefined; 400 ms later: got a Resource, its value: Ravi$/,
+    /^→ \/users\/1: ~0 ms, the page got a Resource, its value: undefined; 400 ms later: got a Resource, its value: Naruto · \/users\/2: ~0 ms, the page got a Resource, its value: undefined; 400 ms later: got a Resource, its value: Goku$/,
   );
 });

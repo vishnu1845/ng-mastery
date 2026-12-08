@@ -33,7 +33,7 @@ f.value:     {{ f.value | json }}</pre>
   `,
 })
 export class ProfileForm {
-  readonly name = signal('Asha');
+  readonly name = signal('Naruto');
   readonly news = signal(false);
   readonly ngForm = viewChild.required(NgForm);
 }

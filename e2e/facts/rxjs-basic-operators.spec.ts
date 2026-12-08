@@ -48,8 +48,8 @@ test('map-filter: four pipes, and a stream of arrays', async ({ page }) => {
   await runCases(arrays);
   await expect(arrays.locator('.result')).toHaveText([
     /emitted 3/,
-    /emitted \["Asha","Ravi","Meera"\]/,
-    /emitted \["Asha","Meera"\]/,
+    /emitted \["Naruto","Goku","Mikasa"\]/,
+    /emitted \["Naruto","Mikasa"\]/,
     /emitted nothing/,
   ]);
 });
@@ -181,7 +181,7 @@ test('start-with: first, last, if empty, a form and a loading state', async ({ p
   await button(demo(page), 'Load the profile (800 ms)').click();
   const states = demo(page).locator('.states li');
   await expect(states).toHaveCount(2);
-  await expect(states).toHaveText([/^0 ms: loading: true$/, /ms: loading: false, name: Asha$/]);
+  await expect(states).toHaveText([/^0 ms: loading: true$/, /ms: loading: false, name: Naruto$/]);
 });
 
 test('custom-operator: our operators, and the leak', async ({ page }) => {

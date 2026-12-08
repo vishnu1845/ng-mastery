@@ -20,20 +20,20 @@ business.valueChanges.subscribe((isBusiness) => {
 
 - **Measured in the demo** (one validator, one value):
 
-  | Validator                                     | Value             | `errors`                                                    |
-  | --------------------------------------------- | ----------------- | ----------------------------------------------------------- |
-  | `required`                                    | `'   '`           | `null`: spaces count                                        |
-  | `required`                                    | `false`           | `null`: only `requiredTrue` wants true                      |
-  | `required`                                    | `[]`              | `{"required":true}`: an empty array counts as empty         |
-  | `requiredTrue`                                | `false`           | `{"required":true}`                                         |
-  | `minLength(3)`                                | `['a', 'b']`      | `{"minlength":…"actualLength":2}`: arrays have a length too |
-  | `minLength(3)`                                | `12` (a number)   | `null`: numbers have no length                              |
-  | `pattern('[A-Z]{3}')` (a string)              | `'ABCD'`          | error: a string is anchored as `^[A-Z]{3}$`                 |
-  | `pattern(/[A-Z]{3}/)` (a RegExp)              | `'ABCD'`          | **`null`**: a RegExp is used as written, not anchored       |
-  | `min(18)`                                     | `'17'` (a string) | `{"min":{"min":18,"actual":"17"}}`                          |
-  | `min(18)`                                     | `''`              | `null`: empty is `required`'s job                           |
-  | `email`                                       | `'asha@pune'`     | `null`                                                      |
-  | `[required, minLength(3), pattern('[0-9]+')]` | `'ab'`            | **both** `minlength` and `pattern`: every validator runs    |
+  | Validator                                     | Value              | `errors`                                                    |
+  | --------------------------------------------- | ------------------ | ----------------------------------------------------------- |
+  | `required`                                    | `'   '`            | `null`: spaces count                                        |
+  | `required`                                    | `false`            | `null`: only `requiredTrue` wants true                      |
+  | `required`                                    | `[]`               | `{"required":true}`: an empty array counts as empty         |
+  | `requiredTrue`                                | `false`            | `{"required":true}`                                         |
+  | `minLength(3)`                                | `['a', 'b']`       | `{"minlength":…"actualLength":2}`: arrays have a length too |
+  | `minLength(3)`                                | `12` (a number)    | `null`: numbers have no length                              |
+  | `pattern('[A-Z]{3}')` (a string)              | `'ABCD'`           | error: a string is anchored as `^[A-Z]{3}$`                 |
+  | `pattern(/[A-Z]{3}/)` (a RegExp)              | `'ABCD'`           | **`null`**: a RegExp is used as written, not anchored       |
+  | `min(18)`                                     | `'17'` (a string)  | `{"min":{"min":18,"actual":"17"}}`                          |
+  | `min(18)`                                     | `''`               | `null`: empty is `required`'s job                           |
+  | `email`                                       | `'naruto@example'` | `null`                                                      |
+  | `[required, minLength(3), pattern('[0-9]+')]` | `'ab'`             | **both** `minlength` and `pattern`: every validator runs    |
 
 - **Measured: changing validators:**
 

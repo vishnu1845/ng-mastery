@@ -10,7 +10,7 @@ import { Case, CaseList } from '../../18-rxjs-subjects/_shared/case-list';
 import { inSandbox } from '../../28-routing-basics/_shared/sandbox';
 import { HomePage } from '../../28-routing-basics/_shared/sandbox-pages';
 
-const NAMES: Record<string, string> = { '1': 'Asha', '2': 'Ravi' };
+const NAMES: Record<string, string> = { '1': 'Naruto', '2': 'Goku' };
 
 /** A fake API: 300 ms per user. */
 const loadName = (id: string) =>

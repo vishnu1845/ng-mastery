@@ -45,7 +45,7 @@ export default class ValueChangesDemo {
 
   protected readonly cases: Case[] = [
     {
-      code: "name.setValue('Asha'): the order of valueChanges and statusChanges",
+      code: "name.setValue('Naruto'): the order of valueChanges and statusChanges",
       run: () => {
         const form = contact();
         const log: string[] = [];
@@ -53,7 +53,7 @@ export default class ValueChangesDemo {
         form.controls.name.statusChanges.subscribe(() => log.push('name.status'));
         form.valueChanges.subscribe(() => log.push('form.value'));
         form.statusChanges.subscribe(() => log.push('form.status'));
-        form.controls.name.setValue('Asha');
+        form.controls.name.setValue('Naruto');
         return log.join(' → ');
       },
     },
@@ -65,7 +65,7 @@ export default class ValueChangesDemo {
         form.controls.name.valueChanges.subscribe((name) => {
           seen = `name emitted "${name}" · form.value.name is still ${JSON.stringify(form.value.name)}`;
         });
-        form.controls.name.setValue('Asha');
+        form.controls.name.setValue('Naruto');
         return seen;
       },
     },
@@ -87,12 +87,12 @@ export default class ValueChangesDemo {
         }),
     },
     {
-      code: "form.events: name.setValue('Asha'), markAsTouched(), markAsDirty()",
+      code: "form.events: name.setValue('Naruto'), markAsTouched(), markAsDirty()",
       run: () => {
         const form = contact();
         const log: string[] = [];
         form.events.subscribe((event) => log.push(describe(event)));
-        form.controls.name.setValue('Asha');
+        form.controls.name.setValue('Naruto');
         form.controls.name.markAsTouched();
         form.controls.name.markAsDirty();
         return log.join(' · ');
@@ -109,20 +109,20 @@ export default class ValueChangesDemo {
       },
     },
     {
-      code: "setValue('Asha', { emitEvent: false })",
+      code: "setValue('Naruto', { emitEvent: false })",
       run: () => {
         const form = contact();
         let count = 0;
         form.events.subscribe(() => count++);
-        form.controls.name.setValue('Asha', { emitEvent: false });
+        form.controls.name.setValue('Naruto', { emitEvent: false });
         return `events ${count} · but value ${JSON.stringify(form.value)}, status ${form.status}`;
       },
     },
     {
-      code: "name.setValue('Asha', { onlySelf: true })",
+      code: "name.setValue('Naruto', { onlySelf: true })",
       run: () => {
         const form = contact();
-        form.controls.name.setValue('Asha', { onlySelf: true });
+        form.controls.name.setValue('Naruto', { onlySelf: true });
         return `name ${form.controls.name.status} · form still ${form.status}, form.value.name ${JSON.stringify(form.value.name)}`;
       },
     },

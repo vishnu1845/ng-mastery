@@ -25,19 +25,19 @@ In a [[template-driven-form|template-driven form]], you add **validation with pl
 
 - **Measured in the demo** (one value into one input, fresh form each time):
 
-  | Attribute                        | Value                     | `errors`                                                            |
-  | -------------------------------- | ------------------------- | ------------------------------------------------------------------- |
-  | `required`                       | `'   '` (three spaces)    | **`null`**: spaces count as a value                                 |
-  | `minlength="3"`                  | `''`                      | **`null`**: empty is `required`'s job                               |
-  | `minlength="3"`                  | `'ab'`                    | `{"minlength":{"requiredLength":3,"actualLength":2}}`               |
-  | `maxlength="5"`                  | typing `abcdefg`          | **the browser stops at "abcde"**                                    |
-  | `maxlength="5"`                  | `'abcdefg'` set from code | `{"maxlength":{"requiredLength":5,"actualLength":7}}`               |
-  | `pattern="[A-Z]{3}"`             | `'ABCD'`                  | `{"pattern":{"requiredPattern":"^[A-Z]{3}$","actualValue":"ABCD"}}` |
-  | `email`                          | `'asha@pune'` (no dot)    | `null`: the HTML standard allows it                                 |
-  | `email`                          | `'asha'`                  | `{"email":true}`                                                    |
-  | `type="email"`, no `email`       | `'asha'`                  | **`null`**: `type` alone adds no Angular validator                  |
-  | `type="number" min="1" max="10"` | `'11'`                    | `{"max":{"max":10,"actual":11}}`                                    |
-  | `type="checkbox" required`       | unchecked                 | `{"required":true}`; checked: `null`                                |
+  | Attribute                        | Value                       | `errors`                                                            |
+  | -------------------------------- | --------------------------- | ------------------------------------------------------------------- |
+  | `required`                       | `'   '` (three spaces)      | **`null`**: spaces count as a value                                 |
+  | `minlength="3"`                  | `''`                        | **`null`**: empty is `required`'s job                               |
+  | `minlength="3"`                  | `'ab'`                      | `{"minlength":{"requiredLength":3,"actualLength":2}}`               |
+  | `maxlength="5"`                  | typing `abcdefg`            | **the browser stops at "abcde"**                                    |
+  | `maxlength="5"`                  | `'abcdefg'` set from code   | `{"maxlength":{"requiredLength":5,"actualLength":7}}`               |
+  | `pattern="[A-Z]{3}"`             | `'ABCD'`                    | `{"pattern":{"requiredPattern":"^[A-Z]{3}$","actualValue":"ABCD"}}` |
+  | `email`                          | `'naruto@example'` (no dot) | `null`: the HTML standard allows it                                 |
+  | `email`                          | `'naruto'`                  | `{"email":true}`                                                    |
+  | `type="email"`, no `email`       | `'naruto'`                  | **`null`**: `type` alone adds no Angular validator                  |
+  | `type="number" min="1" max="10"` | `'11'`                      | `{"max":{"max":10,"actual":11}}`                                    |
+  | `type="checkbox" required`       | unchecked                   | `{"required":true}`; checked: `null`                                |
 
 - **The form got `novalidate`**, yet the browser's `checkValidity()` still said false: the attributes keep working for the browser, Angular just stops its popups. Add **`ngNativeValidate`** to the form to keep the browser's popups.
 - **A string `pattern` is anchored:** Angular wraps it in `^…$`, so it must match the whole value.
@@ -47,4 +47,4 @@ In a [[template-driven-form|template-driven form]], you add **validation with pl
 
 ## Say it like this
 
-"In template-driven forms I validate with HTML attributes like required, minlength, pattern and email; FormsModule turns each one into an Angular validator, and failures appear in the control's errors object with details like requiredLength. Angular also adds novalidate to the form. My demo showed some surprises: three spaces pass required, an empty value passes minlength, type email alone validates nothing, a pattern is anchored so ABCD fails [A-Z]{3}, and the email validator accepts asha@pune. The browser itself stops typing at maxlength."
+"In template-driven forms I validate with HTML attributes like required, minlength, pattern and email; FormsModule turns each one into an Angular validator, and failures appear in the control's errors object with details like requiredLength. Angular also adds novalidate to the form. My demo showed some surprises: three spaces pass required, an empty value passes minlength, type email alone validates nothing, a pattern is anchored so ABCD fails [A-Z]{3}, and the email validator accepts naruto@example. The browser itself stops typing at maxlength."

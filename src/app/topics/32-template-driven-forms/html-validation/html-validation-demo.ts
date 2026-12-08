@@ -44,16 +44,16 @@ export default class HtmlValidationDemo {
       run: () => errorsFor(this.env, 'v-pattern', 'pattern', 'ABCD'),
     },
     {
-      code: "email, value 'asha@pune'  // no dot",
-      run: () => errorsFor(this.env, 'v-email', 'email', 'asha@pune'),
+      code: "email, value 'naruto@example'  // no dot",
+      run: () => errorsFor(this.env, 'v-email', 'email', 'naruto@example'),
     },
     {
-      code: "email, value 'asha'",
-      run: () => errorsFor(this.env, 'v-email', 'email', 'asha'),
+      code: "email, value 'naruto'",
+      run: () => errorsFor(this.env, 'v-email', 'email', 'naruto'),
     },
     {
-      code: 'type="email" only, value \'asha\'',
-      run: () => errorsFor(this.env, 'v-type-email', 'typeEmail', 'asha'),
+      code: 'type="email" only, value \'naruto\'',
+      run: () => errorsFor(this.env, 'v-type-email', 'typeEmail', 'naruto'),
     },
     {
       code: 'type="number" min="1" max="10", value \'11\'',

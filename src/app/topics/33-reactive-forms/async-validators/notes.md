@@ -31,7 +31,7 @@ readonly username = new FormControl('', {
   | ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
   | `setValue('admin')`                                     | **PENDING** right away; INVALID `{"taken":…}` later; `statusChanges`: PENDING → INVALID |
   | `setValue('ab')` (fails `minLength(3)`)                 | INVALID, **0** requests: async waits for sync validators                                |
-  | Five values 50 ms apart, **no debounce**                | **3 requests** sent (for "mee", "meer", "meera"), 1 answer used                         |
+  | Five values 50 ms apart, **no debounce**                | **3 requests** sent (for "mik", "mika", "mikasa"), 1 answer used                        |
   | The same with `timer(300)` + `switchMap`                | **1 request**                                                                           |
   | While PENDING                                           | `valid` false, `invalid` false, `pending` true                                          |
   | An async validator returning `null` (not an Observable) | development: **NG01101**; production: a `TypeError` about `subscribe`                   |

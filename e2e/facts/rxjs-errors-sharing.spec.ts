@@ -57,10 +57,10 @@ test('catch-error: fallback, EMPTY, rethrow, and where it goes', async ({ page }
 
 const RETRIES = [
   { title: 'No retry, the server fails once', outcome: '✗ HTTP 503 after 1 tries' },
-  { title: 'retry(2), the server fails twice', outcome: '✓ got "Asha" after 3 tries' },
+  { title: 'retry(2), the server fails twice', outcome: '✓ got "Naruto" after 3 tries' },
   { title: 'retry(2), the server is down', outcome: '✗ HTTP 503 after 3 tries' },
-  { title: 'Wait 500 ms between tries', outcome: '✓ got "Asha" after 3 tries' },
-  { title: 'Wait longer each time (backoff)', outcome: '✓ got "Asha" after 4 tries' },
+  { title: 'Wait 500 ms between tries', outcome: '✓ got "Naruto" after 3 tries' },
+  { title: 'Wait longer each time (backoff)', outcome: '✓ got "Naruto" after 4 tries' },
 ];
 
 test('retry: five strategies, counted tries', async ({ page }) => {
@@ -80,7 +80,7 @@ test('finalize: the flag goes off on success, error and cancel', async ({ page }
 
   // each run clears the log, so each pattern only matches its own run
   await button(demo(page), 'Load: succeeds').click();
-  await expect(log).toHaveText(/next\("Asha"\)[\s\S]*complete[\s\S]*finalize: loading = false/, {
+  await expect(log).toHaveText(/next\("Naruto"\)[\s\S]*complete[\s\S]*finalize: loading = false/, {
     timeout: 3000,
   });
   await expect(withFinalize).toHaveText('false');
@@ -113,7 +113,7 @@ test('share-replay: three widgets, 3, 2 and 1 requests', async ({ page }) => {
   for (const [name, requests] of expected) {
     await button(widgets, name).click();
     await expect(got.nth(2)).toHaveText('waiting…'); // the new run has started (Footer joins at 900 ms)
-    await expect(got).toHaveText([/Asha/, /Asha/, /Asha/], { timeout: 4000 });
+    await expect(got).toHaveText([/Naruto/, /Naruto/, /Naruto/], { timeout: 4000 });
     await expect(counts(widgets).started).toHaveText(requests);
   }
   // the cached user reached the Footer at once, when it subscribed at 900 ms
@@ -127,7 +127,7 @@ test('share-replay: three widgets, 3, 2 and 1 requests', async ({ page }) => {
   await expect(result(0)).toHaveText(/after everyone left: (9|10|11)\s*$/, { timeout: 5000 });
   await expect(result(1)).toHaveText(/after everyone left: 0\s*$/, { timeout: 5000 });
   await expect(result(2)).toHaveText(
-    /first: error HTTP 500, second: "Asha". The request ran 2 times\s*$/,
+    /first: error HTTP 500, second: "Naruto". The request ran 2 times\s*$/,
     { timeout: 5000 },
   );
 });

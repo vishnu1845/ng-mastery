@@ -38,7 +38,7 @@ profile.valid: {{ profile.valid }}   search.value: {{ search.value | json }}</pr
 })
 export class ProfileForm {
   readonly profile = new FormGroup({
-    name: new FormControl('Asha', Validators.required),
+    name: new FormControl('Naruto', Validators.required),
     email: new FormControl('', [Validators.required, Validators.email]),
     address: new FormGroup({
       city: new FormControl('Pune'),

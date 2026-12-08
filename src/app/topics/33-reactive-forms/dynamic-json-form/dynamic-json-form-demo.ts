@@ -36,7 +36,7 @@ export default class DynamicJsonFormDemo {
       code: 'Fill name, email and age 16',
       run: () => {
         const form = buildForm(FEEDBACK_FORM);
-        form.patchValue({ name: 'Asha', email: 'asha@pune.in', age: 16 });
+        form.patchValue({ name: 'Naruto', email: 'naruto@example.dev', age: 16 });
         return `age errors ${JSON.stringify(form.controls['age'].errors)} · valid ${form.valid}`;
       },
     },

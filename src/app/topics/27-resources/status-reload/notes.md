@@ -33,10 +33,10 @@ refresh(): void {
 
 - **`reload()` vs new params**, 50 ms into the next load:
 
-  | What started the load             | `status()`  | `value()`   |
-  | --------------------------------- | ----------- | ----------- |
-  | `reload()` after person 1 loaded  | `reloading` | Asha (kept) |
-  | `id.set(2)` after person 1 loaded | `loading`   | `undefined` |
+  | What started the load             | `status()`  | `value()`     |
+  | --------------------------------- | ----------- | ------------- |
+  | `reload()` after person 1 loaded  | `reloading` | Naruto (kept) |
+  | `id.set(2)` after person 1 loaded | `loading`   | `undefined`   |
 
   New params mean a different thing, so the old value goes. Reload means the same thing again, so it stays.
 

@@ -49,7 +49,7 @@ test('why-flatten: map gives Observables, the race, the escape', async ({ page }
   expect(await lanes(section(page, 0), 3)).toEqual([
     '1 2 3 |',
     'Obs Obs Obs |',
-    'Asha Ravi Meera |',
+    'Naruto Goku Mikasa |',
   ]);
 
   await button(demo(page), 'Type "an", then "ang"').click();
@@ -200,13 +200,13 @@ test('dependent-calls: chained vs parallel children', async ({ page }) => {
 
   await button(demo(page), 'Then two calls in parallel').click();
   await expect(total).toHaveText(/ms$/, { timeout: 3000 });
-  await expect(result).toHaveText('{"user":"Asha","orders":["#101","#102"],"address":"Pune"}');
+  await expect(result).toHaveText('{"user":"Naruto","orders":["#101","#102"],"address":"Pune"}');
   const parallel = Number((await total.innerText()).replace(' ms', ''));
 
   await button(demo(page), 'All three one after another (slower)').click();
   await expect(total).toHaveText('…'); // the new run has started
   await expect(total).toHaveText(/ms$/, { timeout: 3000 });
-  await expect(result).toHaveText('{"user":"Asha","orders":["#101","#102"],"address":"Pune"}');
+  await expect(result).toHaveText('{"user":"Naruto","orders":["#101","#102"],"address":"Pune"}');
   const sequential = Number((await total.innerText()).replace(' ms', ''));
 
   expect(parallel).toBeGreaterThanOrEqual(800);

@@ -6,7 +6,7 @@ A **`FormArray`** is a list of controls whose **length changes at runtime**: pho
 
 ```ts
 readonly form = this.fb.group({
-  name: ['Asha', Validators.required],
+  name: ['Naruto', Validators.required],
   phones: this.fb.array([this.phone('98220 11111')], oneToThree), // a validator on the array
 });
 

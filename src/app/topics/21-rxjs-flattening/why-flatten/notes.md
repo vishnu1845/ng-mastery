@@ -26,7 +26,7 @@ this.route.paramMap
   | Pipe                             | Output                                  |
   | -------------------------------- | --------------------------------------- |
   | `map((id) => getUser(id))`       | Obs Obs Obs: three Observables, no data |
-  | `switchMap((id) => getUser(id))` | Asha Ravi Meera                         |
+  | `switchMap((id) => getUser(id))` | Naruto Goku Mikasa                      |
 
   With `map`, `user.name` on the result fails the build with [TS2339](/errors/ts2339): "Property 'name' does not exist on type 'Observable<User>'."
 

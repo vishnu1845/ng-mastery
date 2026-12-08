@@ -26,20 +26,20 @@ export default class NgModelDemo {
         }),
     },
     {
-      code: "Type 'Ravi' in Name: what the signal holds",
+      code: "Type 'Goku' in Name: what the signal holds",
       run: () =>
         measure(ProfileForm, this.env, async (box) => {
           await box.settle();
-          await box.type('#pf-name', 'Ravi');
+          await box.type('#pf-name', 'Goku');
           return `name() is "${box.instance.name()}" · f.value ${JSON.stringify(box.instance.ngForm().value)}`;
         }),
     },
     {
-      code: "name.set('Meera') from code: what the input shows",
+      code: "name.set('Mikasa') from code: what the input shows",
       run: () =>
         measure(ProfileForm, this.env, async (box) => {
           await box.settle();
-          box.instance.name.set('Meera');
+          box.instance.name.set('Mikasa');
           box.ref.changeDetectorRef.detectChanges();
           const right = box.host.querySelector<HTMLInputElement>('#pf-name')!.value;
           await box.settle();

@@ -46,25 +46,25 @@ form.getRawValue(): {{ form.getRawValue() | json }}</pre>
 })
 export class UserEdit {
   readonly form = new FormGroup({
-    name: new FormControl('Asha', { nonNullable: true }),
-    email: new FormControl('asha@pune.in', { nonNullable: true }),
+    name: new FormControl('Naruto', { nonNullable: true }),
+    email: new FormControl('naruto@example.dev', { nonNullable: true }),
     role: new FormControl('viewer', { nonNullable: true }),
   });
   protected readonly error = signal('');
 
   // A SERVER OBJECT: has an id the form doesn't know
-  private readonly serverUser = { id: 7, name: 'Ravi', email: 'ravi@goa.in', role: 'admin' };
+  private readonly serverUser = { id: 7, name: 'Goku', email: 'goku@example.dev', role: 'admin' };
 
   protected loadAll(): void {
     this.try(() => this.form.setValue(this.serverUser as never));
   }
 
   protected loadName(): void {
-    this.try(() => this.form.setValue({ name: 'Meera' } as never));
+    this.try(() => this.form.setValue({ name: 'Mikasa' } as never));
   }
 
   protected patchName(): void {
-    this.try(() => this.form.patchValue({ name: 'Meera' }));
+    this.try(() => this.form.patchValue({ name: 'Mikasa' }));
   }
 
   protected toggleEmail(): void {

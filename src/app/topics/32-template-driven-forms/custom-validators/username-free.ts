@@ -12,7 +12,7 @@ import { map, Observable, timer } from 'rxjs';
 export class UsernameApi {
   readonly started = signal(0);
   readonly answered = signal(0);
-  private readonly taken = ['admin', 'asha', 'ravi'];
+  private readonly taken = ['admin', 'naruto', 'goku'];
 
   isTaken(name: string): Observable<boolean> {
     this.started.update((n) => n + 1);

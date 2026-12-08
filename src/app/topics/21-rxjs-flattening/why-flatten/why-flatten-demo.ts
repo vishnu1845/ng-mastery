@@ -6,7 +6,7 @@ import { emitEvery, LaneSpec } from '../../19-rxjs-basic-operators/_shared/marbl
 
 /** A pretend user API: answers after 300 ms. */
 function getUser(id: number): Observable<string> {
-  return of(['', 'Asha', 'Ravi', 'Meera'][id]).pipe(delay(300));
+  return of(['', 'Naruto', 'Goku', 'Mikasa'][id]).pipe(delay(300));
 }
 
 /** A pretend search API: short terms are slower (more results to find). */
