@@ -206,6 +206,8 @@ figcaption {
 
 .lesson-title {
   font-weight: 500;
+  // long names like "ExpressionChangedAfterItHasBeenChecked" wrap instead of widening a phone screen
+  overflow-wrap: anywhere;
 }
 
 .related-link {
