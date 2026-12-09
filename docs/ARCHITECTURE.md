@@ -182,6 +182,15 @@ For demos that need a **real** network request (fetch vs XHR, progress, 404s, CO
 
 CI (`.github/workflows/ci.yml`) runs all of them on every push. Locally, `npm run e2e` reuses a server already running on port 4000, so restart it after a new build.
 
+## Authoring scripts
+
+`scripts/authoring/` holds the helpers used to write lessons (not part of the build):
+
+- `probe-cases.mjs <topic> <lesson,...> [base-url]` clicks every "Measured" case and prints the results, to copy into notes tables and e2e specs.
+- `link-terms.py '<NN>-*' [--apply]` links the first mention of glossary terms in a topic's notes.
+
+`CLAUDE.md` at the repo root is the full checklist for building a topic.
+
 ## Packages added later, when their topics arrive
 
 | Topic                               | Package                                                                                 |

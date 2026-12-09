@@ -1,0 +1,120 @@
+# NgMastery: guide for Claude
+
+NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mastery). It is built one topic at a time. Every lesson has a live demo that **measures** real Angular behaviour, notes in simple English, and an interview answer. Read this file first, then `docs/ARCHITECTURE.md` (how the code works, how to add a lesson) and `docs/ROADMAP.md` (status and plan).
+
+## Working with Vishnu
+
+- Replies are casual and brief. He often writes "bro", "dude", Hinglish. Notes and lessons themselves are always in **simple English**.
+- **"next"** means: build the next unfinished topic end to end (the checklist below), commit, push to `main`, wait for CI, then reply with a short summary.
+- Refer to his teammates by role, never by name.
+- Code: the simplest, cleanest approach; section comments as `// SECTION NAME` (no `// ===== =====` banners).
+- **Names in examples:** classic anime names (Naruto, Goku, Mikasa, Sasuke, Itachi, Kakashi, Rock Lee, Shikamaru…) or classic modern names (Alex, Alice, Sarah). Never old-style names like Asha, Ravi, Meera, and not his own name.
+
+## Status
+
+36 of 52 topics are done (289 of 405 lessons). **Next: topic 37, Deferrable Views (`@defer`)**: `src/app/topics/37-deferrable-views/topic.ts` has the outline (7 lessons) and an empty `lessons: []`. After that: 38 State Management (needs the NgRx packages, see `docs/ARCHITECTURE.md`), 39 Performance, 40 SSR & Hydration, and so on.
+
+## "next": the definition of done for a topic
+
+1. **Read the outline** in the topic's `topic.ts`. Keep its slugs and order. Check the Angular source in `node_modules/@angular/*` (types in `types/*.d.ts`, code in `fesm2022/*.mjs`) for every API and default you teach. Never trust memory or blog posts for Angular 22 facts; the outlines were already checked against v22, but behaviour must be measured.
+2. **Build each lesson** in `src/app/topics/NN-topic/<slug>/` (see "How to add a lesson" in `docs/ARCHITECTURE.md`):
+   - `<slug>-demo.ts/.html` (`export default class …Demo`): a small **live** demo the reader can click, plus a **"Measured" case list** (`CaseList` from `18-rxjs-subjects/_shared/case-list.ts`; each `Case` is `{ code, run }` and `run()` returns the measured text).
+   - Real components live next to the demo (for example `timer-counters.ts`) and are listed in `lessons.ts` → `files` so the Code tab shows them.
+   - `notes.md` (format below).
+   - Set `factsTested: true` in `lessons.ts` when an e2e facts spec checks the lesson.
+3. **Probe the real numbers** (dev server, then production; see Commands) and write them into the notes tables and the spec. Dev and production must agree, except for dev-only checks, where the case text names the build (`isDevMode()`).
+4. **Glossary:** add new terms to `src/app/glossary/glossary-terms.ts` (A–Z by slug; `short`, optional `body`, `example`, `related`, `lessons`), add lesson URLs to existing related terms, add the patterns to the top of `TERMS` in `scripts/authoring/link-terms.py`, then run it to link first mentions in the notes.
+5. **Error index:** every NG code the notes mention needs an entry in `src/app/errors/angular-errors.ts` (sorted by code) with exact messages and broken/fixed snippets, and runtime codes need a repro in `src/app/errors/repros/ngXXXX.ts` registered in `repros/index.ts`. Add the new lesson URLs to the `lessons` of codes that already exist. Only add `docs:` when angular.dev really has that error page.
+6. **e2e facts spec:** `e2e/facts/<topic-slug>.spec.ts` runs every case in production and compares the exact text, plus checks of the live demos. Add the spec to the `TIMING` list in `playwright.config.ts` when it uses timers, Zone.js or real waits.
+7. **Docs:** update the counters in `docs/ROADMAP.md` ("Where we are": topics, lessons, glossary terms, error codes) and the "Status" section of this file.
+8. **All checks green**, in this order: `npm run format`, `npm run lint`, `npm run test:ci`, `npm run check:errors`, `npm run build`, then the full `npm run e2e` against the fresh build (every page must fit a 360px phone with no console errors).
+9. **Commit and push to `main`**: message `Topic NN: Name (N lessons)`. Wait for CI (`gh run list -b main -L1`) to pass. If CI fails, fix it and push again.
+10. **Notion** (only if the Notion connector is available): update the topic's page (see "Notion page format").
+11. Reply in 4–6 short lines: what's live, the surprising measured facts, what's next.
+
+## notes.md format
+
+```md
+## Definition
+
+One short paragraph. Bold the key terms. Link the first mention of glossary words: [[signal]], [[zoneless|zoneless apps]].
+
+## Example
+
+One small, realistic code block.
+
+## Key points
+
+- **Measured in the demo:** a table of what the demo measured, with the real numbers.
+- Short bullets: rules, gotchas, interview angles, old vs new APIs.
+
+## Say it like this
+
+"One paragraph of 80–90 words in simple spoken English, ready to say in an interview, that ends with what the demo measured."
+```
+
+- Escape pipes inside table cells (`\|`). Write NG codes as plain text (`NG0100`): they link to `/errors` by themselves. No glossary links in headings, code or "Say it like this".
+- Check the "Say it like this" length: `awk '/^## Say it like this/{getline; getline; print}' notes.md | wc -w`.
+
+## Demo helpers you can reuse
+
+| Helper                                                        | Use                                                                                                                                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `18-rxjs-subjects/_shared/case-list.ts` → `CaseList`, `Case`  | The "Measured" list: a button per case, shows the result or the thrown error                                                                                       |
+| `32-template-driven-forms/_shared/mount.ts` → `measure()`     | Mounts a component off-screen, runs a function, destroys it. `{ attach: true }` joins the app, so the real scheduler, effects, `httpResource` and render hooks run |
+| `36-change-detection/_shared/render-count.ts` → `RenderCount` | Counts template runs (`{{ renders.hit() }}`), counting a dev-mode double check once                                                                                |
+| `36-change-detection/_shared/zone-app.ts` → `startZoneApp()`  | Loads Zone.js and starts a second tiny app with `provideZoneChangeDetection()` (the site itself is zoneless)                                                       |
+| `28-routing-basics/_shared/sandbox.ts` → `sandbox()`          | A throwaway app with its own router for experiments that would break the site's router                                                                             |
+| `shared/forms/field-errors.ts` → `FieldErrors`                | Error messages for template-driven, reactive and Signal Forms                                                                                                      |
+| `core/mock-api/`                                              | A fake REST API for every `api/...` URL (`?delay=`, `?fail=`, `?flaky=`); see `docs/ARCHITECTURE.md`                                                               |
+
+Count app-wide change detection runs with `afterEveryRender(() => this.ticks++)` in the component; never show such a counter through a binding (that is NG0100). Use `ChangeDetectionStrategy.Eager` only where the lesson needs it, with an `eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection -- reason` comment.
+
+## Commands
+
+```bash
+npm start                                   # dev server on :4200
+npm run build && PORT=4000 npm run serve:ssr # production SSR on :4000 (restart it after every build)
+
+# read every case of some lessons (dev or production)
+node scripts/authoring/probe-cases.mjs change-detection how-it-works,ng0100 http://localhost:4000
+
+# glossary links: dry run, then apply
+python3 scripts/authoring/link-terms.py '37-*'
+python3 scripts/authoring/link-terms.py '37-*' --apply
+
+# one spec only: --no-deps skips the whole chromium project that "timing" depends on
+npx playwright test e2e/facts/change-detection.spec.ts --project=timing --no-deps
+npx playwright test e2e/pages.spec.ts --project=chromium -g "/change-detection/"
+
+npm run check:errors -- --print NG0100      # what the compiler really prints
+```
+
+The full `npm run e2e` takes about 20 minutes; run it in the background. `npm run e2e` reuses a server already on port 4000, so restart it after a build.
+
+## Lessons learned (save yourself the time)
+
+- **Read the screen after Angular has rendered.** Zoneless ticks run after the current task (a `setTimeout`/`requestAnimationFrame` race): await `appRef.whenStable()` or a short wait in cases, and use `expect.poll()` or `toHaveText()` in specs, never a read right after a click.
+- **Detached `measure()`** (no `attach`) never runs the scheduler: signals and events change nothing until you call `detectChanges()`. That is useful for "refresh the parent" cases; use `{ attach: true }` for anything that needs a real tick.
+- **`ComponentRef.changeDetectorRef` is the host view's**, not the component's: `markForCheck()` on it does not mark an OnPush component. Inject `ChangeDetectorRef` in the component.
+- **Development builds re-check every view after `appRef.tick()`** (NG0100 check); `detectChanges()` alone does not.
+- **Zone.js stays on the page once loaded** (it patches globals). Cases that must run without it check `zoneLoaded()` first; e2e opens a fresh page per test. `afterNextRender()` callbacks run outside the Angular zone.
+- **Values that differ per run** (random numbers, generated ids) go into the spec as `expect.stringMatching(/…/)`.
+- **Phone width:** long unbreakable words (like `ExpressionChangedAfterItHasBeenChecked`) can overflow 360px on CI fonts even when they fit locally. Use `overflow-wrap: anywhere` on titles that can hold them.
+- **Known flaky timing tests** (not related to new work; they pass on rerun): `routing-basics` "router-events", `resources` "details-page", the RxJS merge-vs-concat timing test. CI retries once.
+- An edit that `prettier` reformats can silently fail to apply in a later scripted replace: assert the old text exists before replacing.
+
+## Notion page format
+
+Each topic has a Notion page in Vishnu's "Angular" page named like `36 · Change Detection (Zone.js, Zoneless, OnPush)`. Replace its content with:
+
+1. The checklist with every item ticked (`- [x]`), plus any lessons added beyond it.
+2. `---`, then one section per lesson: `## 1️⃣ Title`, a blue callout `<callout icon="📌" color="blue_bg">` with the definition, a short code block, a "Measured | Result" table, and a green callout `<callout icon="🗣️" color="green_bg">` with **Say it like this:** and the same text as the notes.
+3. `## ⚡ Rapid-fire`: 12–16 bullets, `- <b>question?</b> → short answer`.
+
+Topic 35 (`35 · Signal Forms (stable in v22)`) and 36 are good examples to copy from.
+
+## Git rules
+
+- In this repo, commit and push to `main` directly (no PRs) once every check passes. Never commit secrets, `.env` files or local settings.
+- One commit per topic, plus small follow-up fix commits if CI finds something.

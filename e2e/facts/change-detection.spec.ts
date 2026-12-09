@@ -77,8 +77,9 @@ test('zone-vs-zoneless live: Zone.js updates the screen, zoneless waits for a cl
   await expect(withZone.getByTestId('count')).not.toHaveText('0', { timeout: 4000 });
   await page.waitForTimeout(1200);
   await expect(zoneless.getByTestId('count')).toHaveText('0');
+  // the click schedules a tick: wait for it instead of reading at once
   await zoneless.getByRole('button', { name: 'Click to check' }).click();
-  expect(await numberIn(zoneless.getByTestId('count'))).toBeGreaterThan(0);
+  await expect.poll(() => numberIn(zoneless.getByTestId('count'))).toBeGreaterThan(0);
   await zoneless.getByRole('button', { name: 'Stop the timer' }).click();
   await withZone.getByRole('button', { name: 'Stop the timer' }).click();
 });
@@ -117,6 +118,7 @@ test('run-outside-angular live: mouse moves outside the zone cost no change dete
   await expect.poll(() => numberIn(ticks)).toBeGreaterThanOrEqual(before + 5);
   // outside: the position still updates, the count does not
   await host.getByLabel('Listen outside Angular (runOutsideAngular)').check();
+  await page.waitForTimeout(300); // let the checkbox click's own tick finish
   const outside = await numberIn(ticks);
   const position = await host.getByTestId('position').innerText();
   await moveOver(40);
