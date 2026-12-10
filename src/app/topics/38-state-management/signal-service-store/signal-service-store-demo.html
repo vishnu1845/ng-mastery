@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Three components, one CartStore</h3>
+  <div class="sides">
+    <div class="side box" data-testid="products">
+      <h4 class="side-title">&lt;app-product-list&gt;</h4>
+      <app-product-list />
+    </div>
+    <div class="side box" data-testid="cart">
+      <h4 class="side-title">&lt;app-cart-badge&gt; and &lt;app-cart-panel&gt;</h4>
+      <app-cart-badge />
+      <app-cart-panel />
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-37 of 52 topics are done (296 of 405 lessons). **Next: topic 38, State Management**: `src/app/topics/38-state-management/topic.ts` has the outline and an empty `lessons: []`; it needs the NgRx packages (see `docs/ARCHITECTURE.md`). After that: 39 Performance, 40 SSR & Hydration, and so on.
+38 of 52 topics are done (306 of 405 lessons). **Next: topic 39, Performance Optimization**: `src/app/topics/39-performance/topic.ts` has the outline and an empty `lessons: []`. After that: 40 SSR & Hydration, and so on.
 
 ## "next": the definition of done for a topic
 
@@ -105,6 +105,9 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **`@defer` on `ng serve`:** HMR (on by default) makes every `@defer` dependency eager, so no chunk downloads. Measure `@defer` in production; slow or broken chunks for demos use `37-deferrable-views/_shared/network.ts` (skipped under HMR).
 - **On Windows:** `python3` is not on PATH (use `py` or the full path), and stopping the background `serve:ssr` task can leave `node dist/ng-mastery/server/server.mjs` holding port 4000: stop that process before restarting.
 - An edit that `prettier` reformats can silently fail to apply in a later scripted replace: assert the old text exists before replacing.
+- **Scripted edits:** in a JS `replace()` the replacement string treats `$'` and `` $` `` as special (pass a function instead), and `` typed into a heredoc can arrive as a backspace byte. Use the Edit tool, or splice in text from a file you wrote.
+- **NgRx in one lesson route:** `Actions`, `EffectSources` and `EffectsRunner` are `providedIn: 'root'`, so route-level `provideEffects()` also lists those three (see `38-state-management/lessons.ts`); otherwise NG0201 for `Store`.
+- **Mock API paging:** `?limit=` works only together with `?page=`.
 
 ## Notion page format
 

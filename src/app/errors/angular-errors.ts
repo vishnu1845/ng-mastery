@@ -206,6 +206,7 @@ export class Cart {
       '/services-di/service-decorator',
       '/advanced-di/injector-tree',
       '/advanced-di/injection-token',
+      '/state-management/ngrx-effects',
     ],
     related: ['NG0204', 'NG2028'],
     docs: `${OFFICIAL}NG0201`,

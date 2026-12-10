@@ -1,0 +1,42 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">
+    Dispatch an action, watch the reducer make a new state
+  </h3>
+  <div class="sides">
+    <div class="side box" data-testid="dispatch">
+      <h4 class="side-title">store.dispatch(…)</h4>
+      <div class="row">
+        @for (product of products; track product.id) {
+          <button type="button" class="btn-ghost" (click)="add($index)">
+            addItem({{ product.name }})
+          </button>
+        }
+        <button type="button" class="btn-ghost" (click)="coupon()">applyCoupon(SAVE10)</button>
+        <button type="button" class="btn-ghost" (click)="clear()">clear()</button>
+      </div>
+      <h4 class="side-title">The actions, in order</h4>
+      <app-action-log />
+    </div>
+    <div class="side box" data-testid="state">
+      <h4 class="side-title">state.cart</h4>
+      <ol class="log">
+        @for (line of cart().lines; track line.id) {
+          <li>{{ line.quantity }} × {{ line.name }}</li>
+        } @empty {
+          <li class="muted">lines: []</li>
+        }
+      </ol>
+      <p class="line">
+        coupon:
+        <strong>{{ cart().coupon ?? 'null' }}</strong>
+        · total:
+        <strong data-testid="total">{{ money(totalOf(cart().lines)) }}</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

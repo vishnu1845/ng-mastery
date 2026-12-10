@@ -1,0 +1,47 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">One SignalStore: state, computed, methods, rxMethod</h3>
+  <div class="sides">
+    <div class="side box" data-testid="cart">
+      <h4 class="side-title">Cart</h4>
+      <div class="row">
+        @for (product of products; track product.id) {
+          <button type="button" class="btn-ghost" (click)="store.add(product)">
+            Add {{ product.name }}
+          </button>
+        }
+        <button
+          type="button"
+          class="btn-ghost"
+          (click)="store.applyCoupon(store.coupon() ? null : 'SAVE10')"
+        >
+          {{ store.coupon() ? 'Remove coupon' : 'Apply SAVE10' }}
+        </button>
+      </div>
+      <dl class="readout">
+        <dt>store.count()</dt>
+        <dd data-testid="count">{{ store.count() }}</dd>
+        <dt>store.total()</dt>
+        <dd data-testid="total">{{ money(store.total()) }}</dd>
+      </dl>
+    </div>
+    <div class="side box" data-testid="search">
+      <h4 class="side-title">rxMethod: search as you type</h4>
+      <label class="field">
+        <span>Search the server (debounced 300ms)</span>
+        <input type="search" [value]="store.query()" (input)="search($event)" />
+      </label>
+      <ol class="log">
+        @for (product of store.results(); track product.id) {
+          <li>{{ product.name }}</li>
+        } @empty {
+          <li class="muted">No results</li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

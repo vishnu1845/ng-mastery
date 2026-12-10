@@ -31,6 +31,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/resources/cancellation'],
   },
   {
+    slug: 'action',
+    term: 'Action (NgRx)',
+    short:
+      "A plain object that describes something that happened, like `{ type: '[Cart] Add Item', product }`. Components dispatch actions; reducers and effects react to them.",
+    body: "Build them with `createActionGroup()`: the event `'Add Item'` with the source `'Cart'` becomes `CartActions.addItem` with the type `'[Cart] Add Item'`.",
+    example: {
+      lang: 'angular-ts',
+      code: "export const CartActions = createActionGroup({\n  source: 'Cart',\n  events: { 'Add Item': props<{ product: Product }>() },\n});\n\nthis.store.dispatch(CartActions.addItem({ product }));",
+    },
+    related: ['ngrx', 'reducer', 'ngrx-effect'],
+    lessons: ['/state-management/ngrx-actions-reducers', '/state-management/facade'],
+  },
+  {
     slug: 'activated-route',
     term: 'ActivatedRoute',
     short:
@@ -159,6 +172,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-subjects/behavior-subject',
       '/rxjs-subjects/subject-store',
       '/component-communication/shared-service',
+      '/state-management/behavior-subject-store',
     ],
   },
   {
@@ -203,7 +217,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'this.api.getUsers().pipe(catchError(() => of([])));',
     },
     related: ['retry', 'observable', 'operator'],
-    lessons: ['/rxjs-errors-sharing/catch-error'],
+    lessons: ['/rxjs-errors-sharing/catch-error', '/state-management/ngrx-effects'],
   },
   {
     slug: 'change-detection',
@@ -581,6 +595,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/renderer2', '/directives/custom-attribute'],
   },
   {
+    slug: 'entity-adapter',
+    term: 'Entity adapter',
+    short:
+      'From @ngrx/entity: keeps a collection as `{ ids, entities }` and gives reducers ready-made immutable updates (`addOne`, `upsertOne`, `updateOne`, `removeOne`) and selectors (`selectAll`, `selectTotal`).',
+    example: {
+      lang: 'angular-ts',
+      code: 'const adapter = createEntityAdapter<Product>();\n\non(added, (state, { product }) => adapter.addOne(product, state));',
+    },
+    related: ['reducer', 'ngrx-selector', 'ngrx'],
+    lessons: ['/state-management/ngrx-entity'],
+  },
+  {
     slug: 'environment-injector',
     term: 'Environment injector',
     short:
@@ -619,6 +645,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['template-reference-variable', 'directive'],
     lessons: ['/directives/export-as'],
+  },
+  {
+    slug: 'facade',
+    term: 'Facade',
+    short:
+      'A service that hides the state layer from components: they call `cart.add()` and read `cart.count()`, and only the facade knows whether NgRx Store, a SignalStore or a plain service is behind it.',
+    related: ['service', 'ngrx', 'signal-store', 'dependency-injection'],
+    lessons: ['/state-management/facade'],
   },
   {
     slug: 'field-tree',
@@ -823,7 +857,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'user = httpResource<User>(() => `api/users/${this.id()}`);',
     },
     related: ['resource', 'rx-resource', 'http-client'],
-    lessons: ['/resources/http-resource', '/resources/details-page'],
+    lessons: [
+      '/resources/http-resource',
+      '/resources/details-page',
+      '/state-management/state-types',
+    ],
   },
   {
     slug: 'hydration',
@@ -841,7 +879,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Never changing an existing object or array, and creating a new one with the change instead, so reference checks like `Object.is` can see it.',
     example: { lang: 'angular-ts', code: "items.update((list) => [...list, 'Eggs']);" },
     related: ['signal'],
-    lessons: ['/signals-basics/immutable-updates', '/change-detection/immutability'],
+    lessons: [
+      '/signals-basics/immutable-updates',
+      '/change-detection/immutability',
+      '/state-management/signal-service-store',
+      '/state-management/ngrx-actions-reducers',
+    ],
   },
   {
     slug: 'injection-context',
@@ -1043,7 +1086,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Remembering the result of a function for a given input, so the same input does not run the function again.',
     body: 'A [[pure-pipe|pure pipe]] and a [[computed|computed()]] are both memoized. A method call in a template is not.',
     related: ['pure-pipe', 'computed'],
-    lessons: ['/pipes/pipe-vs-method'],
+    lessons: ['/pipes/pipe-vs-method', '/state-management/ngrx-selectors'],
   },
   {
     slug: 'memory-leak',
@@ -1056,6 +1099,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/lifecycle-hooks/on-destroy',
       '/rxjs-basics/subscribe-unsubscribe',
       '/rxjs-errors-sharing/unsubscribe-patterns',
+      '/state-management/behavior-subject-store',
     ],
   },
   {
@@ -1191,6 +1235,50 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/bootstrapping/standalone-vs-ngmodule', '/deferrable-views/what-gets-deferred'],
   },
   {
+    slug: 'ngrx',
+    term: 'NgRx',
+    short:
+      'The most used state management library for Angular. @ngrx/store is the Redux pattern (actions, reducers, selectors, effects); @ngrx/signals adds SignalStore.',
+    related: [
+      'action',
+      'reducer',
+      'ngrx-selector',
+      'ngrx-effect',
+      'signal-store',
+      'state-management',
+    ],
+    lessons: [
+      '/state-management/ngrx-actions-reducers',
+      '/state-management/ngrx-signal-store',
+      '/state-management/choosing',
+    ],
+  },
+  {
+    slug: 'ngrx-effect',
+    term: 'Effect (NgRx)',
+    short:
+      "An NgRx stream that listens to actions with `ofType()`, does a side effect such as an HTTP call, and usually dispatches a new action (Success or Failure). Not the same as Angular's `effect()`.",
+    example: {
+      lang: 'angular-ts',
+      code: "export const load = createEffect(\n  (actions$ = inject(Actions), http = inject(HttpClient)) =>\n    actions$.pipe(\n      ofType(ProductsActions.load),\n      switchMap(() => http.get<Product[]>('api/products').pipe(\n        map((products) => ProductsActions.loadSuccess({ products })),\n        catchError(() => of(ProductsActions.loadFailure())),\n      )),\n    ),\n  { functional: true },\n);",
+    },
+    related: ['action', 'ngrx', 'switch-map', 'catch-error', 'effect'],
+    lessons: ['/state-management/ngrx-effects'],
+  },
+  {
+    slug: 'ngrx-selector',
+    term: 'Selector (NgRx)',
+    short:
+      'A memoized function that reads one piece of the NgRx store, built with `createSelector()`. Components read it with `store.selectSignal()` or `store.select()`.',
+    body: 'It reruns its projector only when an input selector returns a different object.',
+    example: {
+      lang: 'angular-ts',
+      code: 'const selectCount = createSelector(selectLines, (lines) => lines.length);\n\nreadonly count = inject(Store).selectSignal(selectCount);',
+    },
+    related: ['memoization', 'reducer', 'ngrx', 'computed'],
+    lessons: ['/state-management/ngrx-selectors', '/state-management/ngrx-entity'],
+  },
+  {
     slug: 'node-js',
     term: 'Node.js',
     short:
@@ -1280,6 +1368,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['input', 'event-emitter', 'event-binding'],
     lessons: ['/component-communication/input-output'],
+  },
+  {
+    slug: 'patch-state',
+    term: 'patchState',
+    short:
+      "The function that changes a SignalStore's state: it merges a partial object (or the result of an updater) into the current state and leaves the other keys untouched.",
+    example: {
+      lang: 'angular-ts',
+      code: "patchState(store, { coupon: 'SAVE10' });\npatchState(store, (state) => ({ lines: [...state.lines, line] }));",
+    },
+    related: ['signal-store', 'immutability'],
+    lessons: ['/state-management/ngrx-signal-store'],
   },
   {
     slug: 'pipe',
@@ -1407,7 +1507,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '<a routerLink="." [queryParams]="{ page: 2 }" queryParamsHandling="merge">Next</a>',
     },
     related: ['route-param', 'router-link'],
-    lessons: ['/route-params-data/query-params', '/route-params-data/url-state'],
+    lessons: [
+      '/route-params-data/query-params',
+      '/route-params-data/url-state',
+      '/state-management/state-types',
+    ],
   },
   {
     slug: 'reactive-form',
@@ -1430,6 +1534,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['route-guard', 'resolver'],
     lessons: ['/guards-resolvers/return-types', '/guards-resolvers/resolvers'],
+  },
+  {
+    slug: 'reducer',
+    term: 'Reducer',
+    short:
+      'A pure function `(state, action) => newState`. In NgRx it returns a new state object for the actions it handles and the same state for every other action.',
+    example: {
+      lang: 'angular-ts',
+      code: 'export const cartReducer = createReducer(\n  initialState,\n  on(CartActions.clear, () => initialState),\n);',
+    },
+    related: ['action', 'ngrx', 'immutability'],
+    lessons: ['/state-management/ngrx-actions-reducers'],
   },
   {
     slug: 'refresh-token',
@@ -1578,6 +1694,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/routing-basics/outlet-and-links', '/routing-basics/named-outlets'],
   },
   {
+    slug: 'rx-method',
+    term: 'rxMethod',
+    short:
+      'From @ngrx/signals/rxjs-interop: wraps an RxJS pipeline in a method you can call with a value, a signal or an observable. With a signal, it runs again whenever the signal changes.',
+    related: ['signal-store', 'switch-map', 'debouncing'],
+    lessons: ['/state-management/ngrx-signal-store'],
+  },
+  {
     slug: 'rx-resource',
     term: 'rxResource',
     short:
@@ -1623,6 +1747,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'In `package.json`, `^22.0.0` allows minor and patch updates, and `~7.8.0` allows only patches.',
     related: ['npm', 'lts'],
     lessons: ['/introduction/release-cycle', '/setup-cli/package-files'],
+  },
+  {
+    slug: 'server-state',
+    term: 'Server state',
+    short:
+      'Data that belongs to the backend (lists, details): the app only keeps a copy that can be loading, failed or stale. Keep it in one place, for example an `httpResource()` in a service.',
+    related: ['state-management', 'http-resource', 'resource'],
+    lessons: ['/state-management/state-types', '/state-management/choosing'],
   },
   {
     slug: 'service',
@@ -1680,6 +1812,22 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/signal-forms/basic-form', '/signal-forms/forms-compared'],
   },
   {
+    slug: 'signal-store',
+    term: 'SignalStore',
+    short:
+      "NgRx's signal-based store (@ngrx/signals), built from features: `withState`, `withComputed`, `withMethods`, `withHooks`. No actions or reducers; state changes go through `patchState`.",
+    example: {
+      lang: 'angular-ts',
+      code: "export const CounterStore = signalStore(\n  { providedIn: 'root' },\n  withState({ count: 0 }),\n  withMethods((store) => ({\n    increment: () => patchState(store, { count: store.count() + 1 }),\n  })),\n);",
+    },
+    related: ['patch-state', 'rx-method', 'ngrx', 'signal', 'state-management'],
+    lessons: [
+      '/state-management/ngrx-signal-store',
+      '/state-management/facade',
+      '/state-management/choosing',
+    ],
+  },
+  {
     slug: 'singleton',
     term: 'Singleton',
     short:
@@ -1690,7 +1838,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@Service()\nexport class LikeStore {\n  readonly likes = signal(0);\n}',
     },
     related: ['service', 'injector', 'dependency-injection'],
-    lessons: ['/services-di/singleton'],
+    lessons: ['/services-di/singleton', '/state-management/signal-service-store'],
   },
   {
     slug: 'spa',
@@ -1720,6 +1868,18 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A component that lists its own dependencies in its `imports` array and needs no NgModule. The default since Angular 19.',
     related: ['ngmodule', 'component'],
     lessons: ['/bootstrapping/standalone-vs-ngmodule'],
+  },
+  {
+    slug: 'state-management',
+    term: 'State management',
+    short:
+      'Deciding where each piece of changing data lives (a component, a service, the URL, the server) and how it may change, so every part of the screen shows the same truth.',
+    related: ['signal', 'service', 'ngrx', 'signal-store', 'server-state', 'facade'],
+    lessons: [
+      '/state-management/state-types',
+      '/state-management/signal-service-store',
+      '/state-management/choosing',
+    ],
   },
   {
     slug: 'strict-mode',
@@ -1781,7 +1941,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "this.route.paramMap.pipe(\n  switchMap((params) => this.api.getUser(params.get('id')!)),\n);",
     },
     related: ['higher-order-observable', 'debouncing', 'operator'],
-    lessons: ['/rxjs-flattening/switch-map', '/rxjs-flattening/compared'],
+    lessons: [
+      '/rxjs-flattening/switch-map',
+      '/rxjs-flattening/compared',
+      '/state-management/ngrx-effects',
+    ],
   },
   {
     slug: 'template',
@@ -1861,7 +2025,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'users = toSignal(this.api.list(), { initialValue: [] });',
     },
     related: ['to-observable', 'signal', 'observable'],
-    lessons: ['/signals-rxjs-interop/to-signal', '/signals-rxjs-interop/when-to-use'],
+    lessons: [
+      '/signals-rxjs-interop/to-signal',
+      '/signals-rxjs-interop/when-to-use',
+      '/state-management/behavior-subject-store',
+    ],
   },
   {
     slug: 'touched',

@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">
+    The component dispatches Load; the effect does the HTTP call
+  </h3>
+  <div class="sides">
+    <div class="side box" data-testid="actions">
+      <div class="row">
+        <button type="button" class="btn-ghost" (click)="load(urls.ok)">Load products</button>
+        <button type="button" class="btn-ghost" (click)="load(urls.broken)">
+          Load (server error)
+        </button>
+      </div>
+      <h4 class="side-title">The actions, in order</h4>
+      <app-action-log />
+      @for (toast of toasts(); track $index) {
+        <p class="line muted">{{ toast }}</p>
+      }
+    </div>
+    <div class="side box" data-testid="products">
+      <h4 class="side-title">state.products</h4>
+      @if (state().loading) {
+        <p class="line muted">loading: true…</p>
+      } @else if (state().error; as error) {
+        <p class="line">error: {{ error }}</p>
+      } @else {
+        <ol class="log">
+          @for (product of state().products; track product.id) {
+            <li>{{ product.name }} · {{ money(product.price) }}</li>
+          } @empty {
+            <li class="muted">products: []</li>
+          }
+        </ol>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

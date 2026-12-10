@@ -13,6 +13,18 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('state-management', '38-state-management/state-types', [r'\bstate management\b']),
+    ('server-state', '38-state-management/state-types', [r'\b[Ss]erver state\b']),
+    ('entity-adapter', '38-state-management/ngrx-entity', [r'\bentity adapters?\b']),
+    ('ngrx-selector', '38-state-management/ngrx-selectors', [r'`createSelector`', r'\bselectors?\b']),
+    ('ngrx-effect', '38-state-management/ngrx-effects', [r'`createEffect`', r'\bNgRx effects?\b', r'\b[Ee]ffects\b']),
+    ('patch-state', '38-state-management/ngrx-signal-store', [r'`patchState`', r'\bpatchState\b']),
+    ('rx-method', '38-state-management/ngrx-signal-store', [r'`rxMethod`', r'\brxMethod\b']),
+    ('signal-store', '38-state-management/ngrx-signal-store', [r'\bSignalStore\b']),
+    ('reducer', '38-state-management/ngrx-actions-reducers', [r'\breducers?\b']),
+    ('action', '38-state-management/ngrx-actions-reducers', [r'\bactions?\b']),
+    ('facade', '38-state-management/facade', [r'\bfacades?\b']),
+    ('ngrx', '38-state-management/ngrx-actions-reducers', [r'\bNgRx\b']),
     ('request-idle-callback', '37-deferrable-views/triggers', [r'`requestIdleCallback\(\)`', r'\brequestIdleCallback\b']),
     ('intersection-observer', '37-deferrable-views/triggers', [r'`IntersectionObserver`', r'\bIntersectionObserver\b']),
     ('defer-trigger', '37-deferrable-views/triggers', [r'\btriggers?\b']),

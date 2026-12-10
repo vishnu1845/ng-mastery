@@ -1,4 +1,4 @@
-import { Provider, Type } from '@angular/core';
+import { EnvironmentProviders, Provider, Type } from '@angular/core';
 import { Routes } from '@angular/router';
 
 export type PartId =
@@ -52,7 +52,7 @@ export interface LessonContent {
   /** Child routes, for routing demos. */
   children?: Routes;
   /** Route-level providers, e.g. a store used only by this lesson. */
-  providers?: Provider[];
+  providers?: (Provider | EnvironmentProviders)[];
   /** The demo's measured numbers are checked again on every push, by a test in e2e/facts. */
   factsTested?: boolean;
 }

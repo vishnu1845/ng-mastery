@@ -1,0 +1,36 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">The component reads selectors, never the raw state</h3>
+  <div class="sides">
+    <div class="side box" data-testid="dispatch">
+      <h4 class="side-title">Change the state</h4>
+      <div class="row">
+        @for (product of products; track product.id) {
+          <button type="button" class="btn-ghost" (click)="add($index)">
+            Add {{ product.name }}
+          </button>
+        }
+        <button type="button" class="btn-ghost" (click)="toggleCoupon()">
+          {{ coupon() ? 'Remove coupon' : 'Apply SAVE10' }}
+        </button>
+      </div>
+    </div>
+    <div class="side box" data-testid="selected">
+      <h4 class="side-title">store.selectSignal(…)</h4>
+      <dl class="readout">
+        <dt>selectLines</dt>
+        <dd>{{ lines().length }} lines</dd>
+        <dt>selectCount</dt>
+        <dd data-testid="count">{{ count() }}</dd>
+        <dt>selectCoupon</dt>
+        <dd>{{ coupon() || 'none' }}</dd>
+        <dt>selectTotal</dt>
+        <dd data-testid="total">{{ money(total()) }}</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

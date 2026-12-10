@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">The same shop, with a BehaviorSubject store</h3>
+  <div class="sides">
+    <div class="side box" data-testid="products">
+      <h4 class="side-title">&lt;app-rx-product-list&gt;</h4>
+      <app-rx-product-list />
+    </div>
+    <div class="side box" data-testid="cart">
+      <h4 class="side-title">count$, total$ and items$ through the async pipe</h4>
+      <app-rx-cart-badge />
+      <app-rx-cart-panel />
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

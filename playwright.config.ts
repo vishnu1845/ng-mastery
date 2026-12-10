@@ -17,6 +17,7 @@ const TIMING = [
   '**/facts/signal-forms.spec.ts',
   '**/facts/deferrable-views.spec.ts',
   '**/facts/change-detection.spec.ts',
+  '**/facts/state-management.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

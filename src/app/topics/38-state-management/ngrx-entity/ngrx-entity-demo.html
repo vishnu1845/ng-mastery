@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">A table of products: ids + entities</h3>
+  <div class="sides">
+    <div class="side box" data-testid="list">
+      <h4 class="side-title">selectAll (sorted by name)</h4>
+      <div class="row">
+        @for (product of products; track product.id) {
+          <button type="button" class="btn-ghost" (click)="add($index)">
+            addOne({{ product.name }})
+          </button>
+        }
+      </div>
+      @for (product of all(); track product.id) {
+        <p class="row line">
+          {{ product.name }} · {{ money(product.price) }}
+          <button type="button" class="btn-ghost" (click)="cheaper(product.id, product.price)">
+            −10%
+          </button>
+          <button type="button" class="btn-ghost" (click)="remove(product.id)">Remove</button>
+        </p>
+      } @empty {
+        <p class="line muted">No products yet.</p>
+      }
+    </div>
+    <div class="side box" data-testid="state">
+      <h4 class="side-title">state.catalog</h4>
+      <pre class="log json" data-testid="json">{{ state() | json }}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

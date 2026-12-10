@@ -1,0 +1,20 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">
+    The same &lt;app-cart-widget&gt;, two stores behind it
+  </h3>
+  <div class="sides">
+    <div class="side box" data-testid="ngrx">
+      <h4 class="side-title">CartFacade → NgRx Store</h4>
+      <app-ngrx-cart />
+    </div>
+    <div class="side box" data-testid="signal">
+      <h4 class="side-title">CartFacade → SignalStore</h4>
+      <app-signal-cart />
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
