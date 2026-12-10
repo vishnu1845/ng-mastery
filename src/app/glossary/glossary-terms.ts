@@ -238,7 +238,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A separate JavaScript file the build makes for code reached through a dynamic `import()`, downloaded only when that code is needed.',
     body: 'Code shared by several lazy files goes into a shared chunk. A normal (static) import from eager code pulls the file back into the eager bundle.',
     related: ['lazy-loading', 'bundle'],
-    lessons: ['/lazy-loading/chunks', '/lazy-loading/why-lazy'],
+    lessons: [
+      '/lazy-loading/chunks',
+      '/lazy-loading/why-lazy',
+      '/deferrable-views/what-gets-deferred',
+    ],
   },
   {
     slug: 'cold-observable',
@@ -433,6 +437,35 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'The browser asks the server for that exact path, so the server (or SSR, or a rewrite rule) must answer it with the app.',
     related: ['location-strategy', 'spa', 'ssr'],
     lessons: ['/routing-basics/location-strategies'],
+  },
+  {
+    slug: 'defer-block',
+    term: '@defer block (deferrable view)',
+    short:
+      'A template block whose content is lazy-loaded: its standalone components, directives and pipes go into a separate chunk, downloaded when a trigger fires.',
+    body: 'Until then it shows the optional `@placeholder`; during the download `@loading`; if the download fails `@error`. With no trigger it loads `on idle`. On the server no trigger fires, so SSR sends the placeholder.',
+    example: {
+      lang: 'angular-html',
+      code: '@defer (on viewport) {\n  <app-comments />\n} @placeholder {\n  <p>Comments</p>\n}',
+    },
+    related: ['defer-trigger', 'prefetch', 'lazy-loading', 'chunk'],
+    lessons: [
+      '/deferrable-views/defer-blocks',
+      '/deferrable-views/loading-states',
+      '/deferrable-views/what-gets-deferred',
+      '/deferrable-views/defer-vs-lazy-route',
+      '/deferrable-views/testing-defer',
+    ],
+  },
+  {
+    slug: 'defer-trigger',
+    term: '@defer trigger',
+    short:
+      'What tells a `@defer` block to load: `on idle` (default), `viewport`, `interaction`, `hover`, `immediate`, `timer(…)`, or `when` a condition is true.',
+    body: 'Several triggers separated by `;` mean "whichever fires first". Each fires once: after that the content stays. Without a target, `viewport`, `interaction` and `hover` watch the `@placeholder`.',
+    example: { lang: 'angular-html', code: '@defer (on interaction; on timer(15s)) { … }' },
+    related: ['defer-block', 'prefetch', 'intersection-observer', 'request-idle-callback'],
+    lessons: ['/deferrable-views/triggers'],
   },
   {
     slug: 'dependency-injection',
@@ -725,6 +758,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-flattening/why-flatten'],
   },
   {
+    slug: 'hmr',
+    term: 'HMR (hot module replacement)',
+    short:
+      'A dev-server feature that swaps changed code into the running page without a full reload, so the app keeps its state.',
+    body: '`ng serve` turns it on by default. While it is on, Angular loads every `@defer` dependency eagerly (the console says so), so measure `@defer` in a production build or with `ng serve --no-hmr`.',
+    related: ['angular-cli', 'defer-block'],
+    lessons: ['/deferrable-views/what-gets-deferred', '/deferrable-views/defer-vs-lazy-route'],
+  },
+  {
     slug: 'host-directives',
     term: 'Host directives',
     short:
@@ -808,7 +850,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The places where `inject()`, `effect()` and similar functions are allowed: constructors, field initializers, factory functions and `runInInjectionContext()`.',
     body: 'Calling them anywhere else, like in a click handler or `ngOnInit`, throws NG0203.',
     related: ['dependency-injection', 'effect'],
-    lessons: ['/signals-basics/injection-context', '/advanced-di/injection-context'],
+    lessons: [
+      '/signals-basics/injection-context',
+      '/advanced-di/injection-context',
+      '/deferrable-views/prefetch',
+    ],
   },
   {
     slug: 'injection-token',
@@ -882,6 +928,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/data-binding/interpolation'],
   },
   {
+    slug: 'intersection-observer',
+    term: 'IntersectionObserver',
+    short:
+      'A browser API that reports when an element enters or leaves the viewport (or another element), without listening to scroll events.',
+    body: 'Angular uses it for `@defer (on viewport)`. Its `rootMargin` option grows the watched area, so content starts loading before it scrolls into view.',
+    example: { lang: 'angular-html', code: "@defer (on viewport({ rootMargin: '400px' })) { … }" },
+    related: ['defer-trigger', 'mutation-observer'],
+    lessons: ['/deferrable-views/triggers', '/deferrable-views/testing-defer'],
+  },
+  {
     slug: 'jwt',
     term: 'JWT',
     short:
@@ -905,6 +961,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/lazy-loading/why-lazy',
       '/lazy-loading/load-component',
       '/bootstrapping/standalone-vs-ngmodule',
+      '/deferrable-views/defer-blocks',
     ],
   },
   {
@@ -1131,7 +1188,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A class marked with `@NgModule` that groups components, directives, pipes and providers. Required before standalone components, legacy today.',
     related: ['standalone-component', 'bootstrapping'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule'],
+    lessons: ['/bootstrapping/standalone-vs-ngmodule', '/deferrable-views/what-gets-deferred'],
   },
   {
     slug: 'node-js',
@@ -1246,6 +1303,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/rxjs-errors-sharing/polling'],
   },
   {
+    slug: 'prefetch',
+    term: 'Prefetch (@defer)',
+    short:
+      "Downloading a `@defer` block's chunk early with `prefetch on …` or `prefetch when …`, while the main trigger still decides when it renders.",
+    body: "When the main trigger fires and the code is already there, the content shows at once with no `@loading`. Angular 22's `injectAsync()` does the same for services with `{ prefetch: onIdle }`.",
+    example: { lang: 'angular-html', code: '@defer (on interaction; prefetch on idle) { … }' },
+    related: ['defer-block', 'defer-trigger', 'preloading'],
+    lessons: ['/deferrable-views/prefetch'],
+  },
+  {
     slug: 'preloading',
     term: 'Preloading',
     short:
@@ -1256,7 +1323,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'provideRouter(routes, withPreloading(PreloadAllModules))',
     },
     related: ['lazy-loading', 'chunk', 'can-match'],
-    lessons: ['/lazy-loading/preloading'],
+    lessons: ['/lazy-loading/preloading', '/deferrable-views/defer-vs-lazy-route'],
   },
   {
     slug: 'prerendering',
@@ -1394,6 +1461,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['subject', 'behavior-subject', 'async-subject'],
     lessons: ['/rxjs-subjects/replay-subject', '/rxjs-subjects/late-subscriber-lab'],
+  },
+  {
+    slug: 'request-idle-callback',
+    term: 'requestIdleCallback()',
+    short:
+      'A browser API that runs a function when the main thread has nothing else to do, with an optional timeout so it runs eventually anyway.',
+    body: 'Angular uses it for `@defer (on idle)`, the default trigger, and for `onIdle`, falling back to `setTimeout` where it is missing.',
+    related: ['defer-trigger'],
+    lessons: ['/deferrable-views/triggers'],
   },
   {
     slug: 'resolver',
@@ -1631,7 +1707,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       "Rendering a page's HTML on the server for each request, so users and search engines get real content before the JavaScript loads.",
     body: 'We add it with `ng new --ssr` or `ng add @angular/ssr`. Topic 40 covers SSR, prerendering and hydration together.',
     related: ['hydration', 'prerendering', 'spa'],
-    lessons: ['/introduction/spa-vs-mpa', '/setup-cli/cli-commands'],
+    lessons: [
+      '/introduction/spa-vs-mpa',
+      '/setup-cli/cli-commands',
+      '/deferrable-views/defer-blocks',
+    ],
   },
   {
     slug: 'standalone-component',
@@ -1737,7 +1817,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '<input #email />\n<button (click)="subscribe(email.value)">Subscribe</button>',
     },
     related: ['directive', 'dom'],
-    lessons: ['/data-binding/template-refs'],
+    lessons: ['/data-binding/template-refs', '/deferrable-views/triggers'],
   },
   {
     slug: 'throttling',

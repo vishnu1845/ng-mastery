@@ -45,5 +45,5 @@ describe('Topic registry', () => {
         expect(notes, `${slug} notes`).toContain('## Say it like this');
       }
     }
-  });
+  }, 20_000); // reads the notes of every lesson
 });

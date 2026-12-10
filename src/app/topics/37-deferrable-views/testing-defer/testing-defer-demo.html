@@ -1,0 +1,20 @@
+<section class="panel block" aria-labelledby="summary-title">
+  <h3 id="summary-title" class="block-title">
+    The component under test (on viewport, all four states)
+  </h3>
+  <app-order-summary />
+  <p class="note">
+    Its spec,
+    <code>order-summary.spec.ts</code>
+    , is in the Code tab and runs with
+    <code>npm test</code>
+    .
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">
+    Measured in this app: what does whenStable() wait for?
+  </h3>
+  <app-case-list [cases]="cases" />
+</section>

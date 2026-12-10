@@ -40,7 +40,7 @@ describe('Angular error index', () => {
         }
       }
     }
-  });
+  }, 20_000); // reads the notes of every lesson
 
   it('has a runnable scenario for every case of every runtime error', async () => {
     expect(Object.keys(REPROS).sort()).toEqual(runtime.map((entry) => entry.code).sort());

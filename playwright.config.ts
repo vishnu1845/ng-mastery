@@ -15,6 +15,7 @@ const TIMING = [
   '**/facts/reactive-forms.spec.ts',
   '**/facts/custom-form-controls.spec.ts',
   '**/facts/signal-forms.spec.ts',
+  '**/facts/deferrable-views.spec.ts',
   '**/facts/change-detection.spec.ts',
 ];
 

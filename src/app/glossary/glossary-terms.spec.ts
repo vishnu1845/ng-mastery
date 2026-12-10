@@ -42,7 +42,7 @@ describe('Glossary', () => {
         }
       }
     }
-  });
+  }, 20_000); // reads the notes of every lesson
 
   it('has a term page for every [[link]] inside the glossary itself', () => {
     for (const entry of GLOSSARY) {

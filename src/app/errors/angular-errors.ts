@@ -567,6 +567,49 @@ export class Clock {
     lessons: ['/signals-rxjs-interop/to-signal'],
   },
   {
+    code: 'NG0750',
+    title: '@defer dependencies failed to load',
+    kind: 'runtime',
+    summary:
+      "A `@defer` block's chunk could not be downloaded, and the block has no `@error` block to show instead.",
+    cause:
+      "When a trigger fires, Angular downloads the block's chunk with a dynamic `import()`. If that fails (the user is offline, or a new deploy removed the old file), Angular reports NG0750 to the `ErrorHandler`, which prints it. Nothing is thrown, so the page keeps running, but the block stays on its `@loading` (or `@placeholder`) for good: the download is never tried again, and later copies of the same block don't try either.",
+    fix: 'Add an `@error` block to every `@defer` whose content matters, with a short message the user understands. To make a deploy safe, keep the old chunk files online for a while.',
+    cases: [
+      {
+        message:
+          "Loading dependencies for `@defer` block failed, but no `@error` block was configured (used in the '_SalesDashboard' component template). Consider using the `@error` block to render an error state.",
+        broken: `// sales-chart.ts can't be downloaded: offline, or deleted by a new deploy
+@Component({
+  selector: 'app-sales-dashboard',
+  imports: [SalesChart],
+  template: \`
+    @defer (on immediate) {
+      <app-sales-chart />
+    }
+  \`,
+})
+export class SalesDashboard {}`,
+        fixed: `@Component({
+  selector: 'app-sales-dashboard',
+  imports: [SalesChart],
+  template: \`
+    @defer (on immediate) {
+      <app-sales-chart />
+    } @error {
+      <p>Couldn't load the chart.</p>
+    }
+  \`,
+})
+export class SalesDashboard {}`,
+        setup: `@Component({ selector: 'app-sales-chart', template: '<p>Sales chart</p>' })
+class SalesChart {}`,
+      },
+    ],
+    lessons: ['/deferrable-views/loading-states'],
+    docs: `${OFFICIAL}NG0750`,
+  },
+  {
     code: 'NG0908',
     title: 'Zone.js is required but not loaded',
     kind: 'runtime',
@@ -1911,6 +1954,138 @@ export class Search {
     ],
     lessons: ['/control-flow/let'],
     related: ['NG8015', 'NG8016'],
+  },
+  {
+    code: 'NG8019',
+    title: '@defer trigger with no target needs a @placeholder',
+    kind: 'build',
+    summary:
+      '`on viewport`, `on interaction` or `on hover` has no target, and the `@defer` block has no `@placeholder` for it to watch.',
+    cause:
+      'Without a target in brackets, these triggers watch the `@placeholder` element: it is what scrolls into view, gets clicked or hovered. A block without a `@placeholder` renders nothing before the trigger, so there is nothing to watch.',
+    fix: 'Add a `@placeholder` with one root element, or give the trigger a target: a template reference variable on an element outside the block, like `on viewport(footer)`.',
+    cases: [
+      {
+        message:
+          'Trigger with no target can only be placed on an @defer that has a @placeholder block',
+        broken: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on viewport) {
+      <app-comments />
+    }
+  \`,
+})
+export class Post {}`,
+        fixed: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on viewport) {
+      <app-comments />
+    } @placeholder {
+      <p>Comments</p>
+    }
+  \`,
+})
+export class Post {}`,
+        setup: `@Component({ selector: 'app-comments', template: '<p>24 comments</p>' })
+class Comments {}`,
+      },
+    ],
+    lessons: ['/deferrable-views/triggers'],
+    related: ['NG8020'],
+  },
+  {
+    code: 'NG8020',
+    title: '@defer trigger watches a @placeholder with more than one root element',
+    kind: 'build',
+    summary:
+      'A trigger with no target watches the `@placeholder`, but the placeholder has several root elements, so Angular cannot pick one.',
+    cause:
+      '`on viewport`, `on interaction` and `on hover` with no target attach to the single root element of the `@placeholder`. Two or more elements side by side (or text next to an element) leave it ambiguous.',
+    fix: 'Wrap the placeholder content in one element, or give the trigger a target outside the block.',
+    cases: [
+      {
+        message:
+          'Trigger with no target can only be placed on an @defer that has a @placeholder block with exactly one root element node',
+        broken: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on viewport) {
+      <app-comments />
+    } @placeholder {
+      <h3>Comments</h3>
+      <p>Scroll down to load them.</p>
+    }
+  \`,
+})
+export class Post {}`,
+        fixed: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on viewport) {
+      <app-comments />
+    } @placeholder {
+      <div>
+        <h3>Comments</h3>
+        <p>Scroll down to load them.</p>
+      </div>
+    }
+  \`,
+})
+export class Post {}`,
+        setup: `@Component({ selector: 'app-comments', template: '<p>24 comments</p>' })
+class Comments {}`,
+      },
+    ],
+    lessons: ['/deferrable-views/triggers'],
+    related: ['NG8019'],
+  },
+  {
+    code: 'NG8021',
+    title: '@defer trigger misconfiguration',
+    kind: 'warning',
+    summary:
+      'A `@defer` block has triggers that do nothing: a prefetch identical to the main trigger, a prefetch next to `on immediate`, or extra triggers next to `on immediate`.',
+    cause:
+      'Prefetching is only useful when it starts the download earlier than the main trigger. `prefetch on idle` next to `on idle` downloads at the same moment, and `on immediate` already loads right after the first render, so anything else in the block adds nothing.',
+    fix: 'Remove the pointless trigger, or pick a later main trigger: `on interaction; prefetch on idle` downloads while the browser is idle and renders on the click.',
+    cases: [
+      {
+        message:
+          "The Prefetch 'idle' is not scheduled before the main 'idle', so it won't run prior to rendering. Lower the prefetch timing or remove it.",
+        broken: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on idle; prefetch on idle) {
+      <app-comments />
+    }
+  \`,
+})
+export class Post {}`,
+        fixed: `@Component({
+  selector: 'app-post',
+  imports: [Comments],
+  template: \`
+    @defer (on interaction; prefetch on idle) {
+      <app-comments />
+    } @placeholder {
+      <button type="button">Show comments</button>
+    }
+  \`,
+})
+export class Post {}`,
+        setup: `@Component({ selector: 'app-comments', template: '<p>24 comments</p>' })
+class Comments {}`,
+      },
+    ],
+    lessons: ['/deferrable-views/prefetch'],
+    docs: `${EXTENDED}NG8021`,
   },
   {
     code: 'NG8103',

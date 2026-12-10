@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-36 of 52 topics are done (289 of 405 lessons). **Next: topic 37, Deferrable Views (`@defer`)**: `src/app/topics/37-deferrable-views/topic.ts` has the outline (7 lessons) and an empty `lessons: []`. After that: 38 State Management (needs the NgRx packages, see `docs/ARCHITECTURE.md`), 39 Performance, 40 SSR & Hydration, and so on.
+37 of 52 topics are done (296 of 405 lessons). **Next: topic 38, State Management**: `src/app/topics/38-state-management/topic.ts` has the outline and an empty `lessons: []`; it needs the NgRx packages (see `docs/ARCHITECTURE.md`). After that: 39 Performance, 40 SSR & Hydration, and so on.
 
 ## "next": the definition of done for a topic
 
@@ -102,6 +102,8 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Values that differ per run** (random numbers, generated ids) go into the spec as `expect.stringMatching(/…/)`.
 - **Phone width:** long unbreakable words (like `ExpressionChangedAfterItHasBeenChecked`) can overflow 360px on CI fonts even when they fit locally. Use `overflow-wrap: anywhere` on titles that can hold them.
 - **Known flaky timing tests** (not related to new work; they pass on rerun): `routing-basics` "router-events", `resources` "details-page", the RxJS merge-vs-concat timing test. CI retries once.
+- **`@defer` on `ng serve`:** HMR (on by default) makes every `@defer` dependency eager, so no chunk downloads. Measure `@defer` in production; slow or broken chunks for demos use `37-deferrable-views/_shared/network.ts` (skipped under HMR).
+- **On Windows:** `python3` is not on PATH (use `py` or the full path), and stopping the background `serve:ssr` task can leave `node dist/ng-mastery/server/server.mjs` holding port 4000: stop that process before restarting.
 - An edit that `prettier` reformats can silently fail to apply in a later scripted replace: assert the old text exists before replacing.
 
 ## Notion page format

@@ -1,0 +1,18 @@
+<section class="panel block" aria-labelledby="board-title">
+  <h3 id="board-title" class="block-title">One block per trigger</h3>
+  <app-trigger-board />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
+
+<section class="panel block" aria-labelledby="viewport-title" data-testid="viewport">
+  <h3 id="viewport-title" class="block-title">on viewport: scroll down to here</h3>
+  @defer (on viewport) {
+    <app-loaded-note by="on viewport" />
+  } @placeholder {
+    <p class="state" data-state="placeholder">Loads when this box enters the screen</p>
+  }
+</section>

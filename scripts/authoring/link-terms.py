@@ -13,6 +13,12 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('request-idle-callback', '37-deferrable-views/triggers', [r'`requestIdleCallback\(\)`', r'\brequestIdleCallback\b']),
+    ('intersection-observer', '37-deferrable-views/triggers', [r'`IntersectionObserver`', r'\bIntersectionObserver\b']),
+    ('defer-trigger', '37-deferrable-views/triggers', [r'\btriggers?\b']),
+    ('prefetch', '37-deferrable-views/prefetch', [r'\b[Pp]refetch(?:ing|ed|es)?\b']),
+    ('hmr', '37-deferrable-views/what-gets-deferred', [r'\bHMR\b', r'\bhot module replacement\b']),
+    ('defer-block', '37-deferrable-views/defer-blocks', [r'`@defer`', r'\bdefer blocks?\b']),
     ('change-detector-ref', '36-change-detection/change-detector-ref', [r'`ChangeDetectorRef`', r'\bChangeDetectorRef\b']),
     ('ng-zone', '36-change-detection/run-outside-angular', [r'`NgZone`']),
     ('eager-change-detection', '36-change-detection/onpush-vs-eager', [r'`ChangeDetectionStrategy\.Eager`']),

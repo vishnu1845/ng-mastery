@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Run a case below and watch the downloads</h3>
+  <app-download-list />
+  <p class="line">
+    An eager banner on this page, built from
+    <code>&lt;app-stock-badge&gt;</code>
+    :
+  </p>
+  <app-stock-banner />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

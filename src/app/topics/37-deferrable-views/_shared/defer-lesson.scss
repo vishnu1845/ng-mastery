@@ -1,0 +1,54 @@
+// SHARED LAYOUT for the @defer lessons
+@use '../../32-template-driven-forms/_shared/forms-lesson';
+
+// THE FOUR STATES of a block: each one is a box with a dashed or solid border
+.state {
+  display: block;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.state-loading {
+  border-style: solid;
+  color: var(--text-muted);
+}
+
+.state-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+button.state {
+  width: 100%;
+  text-align: left;
+}
+
+// A LABEL : VALUE LIST of live readouts
+.readout {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--fs-sm);
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
+
+.line {
+  margin: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}

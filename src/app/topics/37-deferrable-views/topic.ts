@@ -14,5 +14,17 @@ export const deferrableViewsTopic: Topic = {
     'defer-vs-lazy-route',
     'testing-defer',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'defer-blocks', title: 'What @defer is & why' },
+    { slug: 'loading-states', title: '@placeholder, @loading, @error (minimum & after)' },
+    {
+      slug: 'triggers',
+      title: 'Triggers: idle, viewport, interaction, hover, immediate, timer, when',
+    },
+    { slug: 'prefetch', title: 'prefetch: download early, render later' },
+    { slug: 'what-gets-deferred', title: 'What really gets deferred (and what does not)' },
+    { slug: 'defer-vs-lazy-route', title: '@defer vs a lazy route' },
+    { slug: 'testing-defer', title: 'Testing @defer: Manual and Playthrough' },
+  ],
+  content: () => import('./lessons'),
 };
