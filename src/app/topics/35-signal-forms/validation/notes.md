@@ -16,10 +16,11 @@ readonly signup = form(this.model, (path) => {
 });
 ```
 
+<!-- prettier-ignore -->
 ```html
 <input [formField]="signup.username" />
 @if (signup.username().touched()) { @for (error of signup.username().errors(); track $index) {
-<p>{{ error.message ?? error.kind }}</p>
+  <p>{{ error.message ?? error.kind }}</p>
 } }
 ```
 

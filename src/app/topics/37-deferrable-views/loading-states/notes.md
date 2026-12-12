@@ -4,15 +4,16 @@ A [[defer-block|`@defer`]] block can show three extra blocks. **`@placeholder`**
 
 ## Example
 
+<!-- prettier-ignore -->
 ```html
 @defer (on interaction) {
-<app-team-roster />
+  <app-team-roster />
 } @placeholder (minimum 500ms) {
-<button type="button">Show the team</button>
+  <button type="button">Show the team</button>
 } @loading (after 200ms; minimum 1s) {
-<p>Loading the team…</p>
+  <p>Loading the team…</p>
 } @error {
-<p>Couldn't load the team. Check your connection.</p>
+  <p>Couldn't load the team. Check your connection.</p>
 }
 ```
 

@@ -18,10 +18,11 @@ export class PackageSearch {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 <input [value]="query()" (input)="query.set($any($event.target).value)" />
 @if (search.isLoading()) {
-<small>Waiting for you to stop typing…</small>
+  <small>Waiting for you to stop typing…</small>
 }
 ```
 

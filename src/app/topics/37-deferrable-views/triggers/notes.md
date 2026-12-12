@@ -4,23 +4,24 @@ A **trigger** decides when a [[defer-block|`@defer`]] block downloads and render
 
 ## Example
 
+<!-- prettier-ignore -->
 ```html
 <!-- the first to fire wins: a click, or 15 seconds -->
 @defer (on interaction; on timer(15s)) {
-<app-related-posts />
+  <app-related-posts />
 } @placeholder {
-<button type="button">Show related posts</button>
+  <button type="button">Show related posts</button>
 }
 
 <!-- watch an element outside the block -->
 <button #opener type="button">Open the chat</button>
 @defer (on interaction(opener)) {
-<app-chat-window />
+  <app-chat-window />
 }
 
 <!-- a condition: fires the first time agreed() is true -->
 @defer (when agreed()) {
-<app-terms-summary />
+  <app-terms-summary />
 }
 ```
 

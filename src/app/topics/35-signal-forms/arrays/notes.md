@@ -22,10 +22,11 @@ remove(i: number) {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 @for (member of team.members; track member; let i = $index) {
-<input [formField]="member.name" />
-<button type="button" (click)="remove(i)">Remove</button>
+  <input [formField]="member.name" />
+  <button type="button" (click)="remove(i)">Remove</button>
 }
 ```
 

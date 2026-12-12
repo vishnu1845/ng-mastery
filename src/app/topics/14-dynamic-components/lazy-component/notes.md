@@ -15,9 +15,10 @@ export class Report {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 @if (chart(); as chart) {
-<ng-container *ngComponentOutlet="chart; inputs: { values: views }" />
+  <ng-container *ngComponentOutlet="chart; inputs: { values: views }" />
 }
 ```
 

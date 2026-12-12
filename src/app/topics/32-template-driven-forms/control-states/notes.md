@@ -11,11 +11,12 @@ They answer different questions: validity says if the value is right, the others
 
 ## Example
 
+<!-- prettier-ignore -->
 ```html
 <input name="name" [(ngModel)]="name" required minlength="3" #field="ngModel" />
 
-{{ field.status }} {{ field.valid }} {{ field.touched }} {{ field.dirty }} {{ f.submitted }} {{
-f.value | json }}
+{{ field.status }} {{ field.valid }} {{ field.touched }} {{ field.dirty }}
+{{ f.submitted }} {{ f.value | json }}
 
 <button (click)="field.control.markAsTouched()">markAsTouched()</button>
 <button (click)="field.control.markAsPristine()">markAsPristine()</button>

@@ -25,11 +25,12 @@ export class TaskStore {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 @let tasks = store.tasks$ | async;
 <p>{{ store.remaining$ | async }} left</p>
 @for (task of tasks; track task.id) {
-<li>{{ task.title }}</li>
+  <li>{{ task.title }}</li>
 }
 ```
 

@@ -4,10 +4,11 @@ Every field, and the form itself, exposes its **state as [[signal|signals]]**: *
 
 ## Example
 
+<!-- prettier-ignore -->
 ```html
 <input [formField]="contact.email" />
 @if (contact.email().touched() && contact.email().invalid()) {
-<p>{{ contact.email().errors()[0].message }}</p>
+  <p>{{ contact.email().errors()[0].message }}</p>
 }
 <button [disabled]="contact().invalid()">Send</button>
 ```

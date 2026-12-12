@@ -20,9 +20,10 @@ export class Quiz {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 @for (text of texts; track text) {
-<app-question [text]="text" />
+  <app-question [text]="text" />
 }
 <p>Answered {{ answered() }} of 3</p>
 ```

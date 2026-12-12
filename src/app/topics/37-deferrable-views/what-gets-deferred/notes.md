@@ -34,16 +34,16 @@ export class StoreDashboard {
 
 - **Measured in the demo** (production build; "is in it" fetches the downloaded file and looks for the component's own template text):
 
-  | What                                                                  | Result                                                       |
-  | --------------------------------------------------------------------- | ------------------------------------------------------------ |
-  | `<app-sales-chart>`: used only inside the block                       | the click downloaded 1 JS file · its code is in it: **true** |
-  | `<app-mini-map>`: also used outside the block, in the same template   | the click downloaded **0 JS files**                          |
-  | `<app-price-tag>`: also read in the class: `viewChild(PriceTag)`      | **0 JS files**                                               |
-  | `<app-stock-badge>`: only in this block, but an eager file imports it | 1 JS file · its code is in it: **false** (a tiny re-export)  |
-  | A component, a directive and a pipe from three files, one block       | **3 JS files**: one per file                                 |
-  | Nested: a deferred component with its own `@defer` inside             | outer click: 1 JS file · inner click: 2 JS files in all      |
-  | `<app-legacy-rating>`: declared in an [[ngmodule                      | NgModule]] (`standalone: false`)                             | **0 JS files** |
-  | `ng serve` (HMR on)                                                   | nothing is split: every `@defer` dependency is eager         |
+  | What                                                                               | Result                                                       |
+  | ---------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+  | `<app-sales-chart>`: used only inside the block                                    | the click downloaded 1 JS file · its code is in it: **true** |
+  | `<app-mini-map>`: also used outside the block, in the same template                | the click downloaded **0 JS files**                          |
+  | `<app-price-tag>`: also read in the class: `viewChild(PriceTag)`                   | **0 JS files**                                               |
+  | `<app-stock-badge>`: only in this block, but an eager file imports it              | 1 JS file · its code is in it: **false** (a tiny re-export)  |
+  | A component, a directive and a pipe from three files, one block                    | **3 JS files**: one per file                                 |
+  | Nested: a deferred component with its own `@defer` inside                          | outer click: 1 JS file · inner click: 2 JS files in all      |
+  | `<app-legacy-rating>`: declared in an [[ngmodule\|NgModule]] (`standalone: false`) | **0 JS files**                                               |
+  | `ng serve` (HMR on)                                                                | nothing is split: every `@defer` dependency is eager         |
 
 - **The checklist for a real lazy chunk:** standalone; listed in `imports`; used only inside `@defer` blocks of this template; no reference in the class; not imported by any eager file anywhere in the app.
 - **No warning tells you** when a dependency stays eager. Check the build output (a lazy chunk per block), the Network tab, or a bundle analyzer.

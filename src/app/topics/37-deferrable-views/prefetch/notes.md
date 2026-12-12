@@ -4,14 +4,15 @@
 
 ## Example
 
+<!-- prettier-ignore -->
 ```html
 <!-- download while the browser is idle, render on click -->
 @defer (on interaction; prefetch on idle) {
-<app-comment-thread />
+  <app-comment-thread />
 } @placeholder {
-<button type="button">Show 24 comments</button>
+  <button type="button">Show 24 comments</button>
 } @loading {
-<p>Loading comments…</p>
+  <p>Loading comments…</p>
 }
 ```
 

@@ -9,14 +9,15 @@ A **lazy [[route|route]]** (`loadComponent` / `loadChildren`) and a **[[defer-bl
 export const routes: Routes = [{ path: 'report', loadComponent: () => import('./report-page') }];
 ```
 
+<!-- prettier-ignore -->
 ```html
 <!-- A PART OF A PAGE: one chunk per block, downloaded on its trigger -->
 @defer (on interaction) {
-<app-report-preview />
+  <app-report-preview />
 } @placeholder {
-<button type="button">Show the report</button>
+  <button type="button">Show the report</button>
 } @loading {
-<p>Loading the report…</p>
+  <p>Loading the report…</p>
 }
 ```
 

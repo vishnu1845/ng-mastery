@@ -16,9 +16,10 @@ export class SignupForm {
 }
 ```
 
+<!-- prettier-ignore -->
 ```html
 @for (field of list(); track field.id) {
-<input #field [placeholder]="field.label" />
+  <input #field [placeholder]="field.label" />
 }
 <app-address-block />
 ```

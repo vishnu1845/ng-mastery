@@ -27,10 +27,11 @@ form(this.model, (path) => {
 });
 ```
 
+<!-- prettier-ignore -->
 ```html
 @if (!order.address().hidden()) { …address inputs… } @for (reason of
 order.giftMessage().disabledReasons(); track $index) {
-<p>{{ reason.message }}</p>
+  <p>{{ reason.message }}</p>
 }
 ```
 
