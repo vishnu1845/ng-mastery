@@ -191,7 +191,20 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The optimized JavaScript and CSS files the build produces, which the browser downloads to run the app.',
     body: 'The Angular CLI builds bundles with esbuild. The initial bundle loads first; lazy-loaded code goes into separate chunks that load only when needed.',
     related: ['tree-shaking', 'lazy-loading', 'aot-compilation'],
-    lessons: ['/setup-cli/angular-json'],
+    lessons: ['/setup-cli/angular-json', '/performance/bundle-analysis'],
+  },
+  {
+    slug: 'bundle-budget',
+    term: 'Bundle budget',
+    short:
+      "A size limit in `angular.json`: `ng build` warns or fails when a bundle grows past it, so a big library can't sneak into the app unnoticed.",
+    body: "Budgets measure the raw (not compressed) size. `initial` covers what must load before the app starts; `anyComponentStyle` covers each component's CSS. New projects get both.",
+    example: {
+      lang: 'json',
+      code: '"budgets": [\n  { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" }\n]',
+    },
+    related: ['bundle', 'angular-json', 'lazy-loading'],
+    lessons: ['/performance/bundle-analysis'],
   },
   {
     slug: 'can-match',
@@ -231,6 +244,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-basics/signal-vs-property',
       '/change-detection/how-it-works',
       '/change-detection/signals-precision',
+      '/performance/profiling',
     ],
   },
   {
@@ -256,7 +270,17 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/lazy-loading/chunks',
       '/lazy-loading/why-lazy',
       '/deferrable-views/what-gets-deferred',
+      '/performance/bundle-analysis',
     ],
+  },
+  {
+    slug: 'cls',
+    term: 'CLS (Cumulative Layout Shift)',
+    short:
+      'A Core Web Vital: how much the content jumps around while the page loads and while you read. Good is 0.1 or less.',
+    body: "Each unexpected shift adds a score: how much of the screen moved, times how far. Shifts within 500 ms of a click or key press are expected and don't count. Reserve space for late content: `width` and `height` on images, `min-height` for banners and lists.",
+    related: ['core-web-vitals', 'lcp', 'inp', 'ng-optimized-image'],
+    lessons: ['/performance/web-vitals', '/performance/optimized-image'],
   },
   {
     slug: 'cold-observable',
@@ -318,7 +342,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A read-only signal derived from other signals. It is lazy and cached, and recalculates only when a signal it read changes.',
     example: { lang: 'angular-ts', code: 'total = computed(() => this.price() * this.qty());' },
     related: ['signal', 'effect'],
-    lessons: ['/signals-basics/computed'],
+    lessons: ['/signals-basics/computed', '/performance/template-calls'],
   },
   {
     slug: 'content-projection',
@@ -370,6 +394,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['custom-form-control', 'ng-control'],
     lessons: ['/custom-form-controls/cva-methods', '/custom-form-controls/star-rating'],
+  },
+  {
+    slug: 'core-web-vitals',
+    term: 'Core Web Vitals',
+    short:
+      'Three numbers Google uses to judge how a page feels to real users: LCP (loading), CLS (visual stability) and INP (response to input).',
+    body: 'Good is LCP ≤ 2.5 s, CLS ≤ 0.1 and INP ≤ 200 ms, measured on real Chrome users at the 75th percentile. Lighthouse measures them on your machine (except INP, which needs real clicks). The `web-vitals` npm package reports them from your app.',
+    related: ['lcp', 'cls', 'inp'],
+    lessons: ['/performance/web-vitals', '/performance/profiling'],
   },
   {
     slug: 'cors',
@@ -428,7 +461,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Waiting until events stop for a while, then reacting once to the last one. In RxJS: `debounceTime(ms)`.',
     body: 'The classic use is a search box: one request after the user stops typing, instead of one per key. Compare [[throttling|throttling]], which reacts at once and then ignores events for a while.',
     related: ['throttling', 'operator'],
-    lessons: ['/rxjs-basic-operators/debounce-throttle'],
+    lessons: ['/rxjs-basic-operators/debounce-throttle', '/performance/network-caching'],
   },
   {
     slug: 'decorator',
@@ -505,7 +538,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'const destroyRef = inject(DestroyRef);\nconst id = setInterval(tick, 1000);\ndestroyRef.onDestroy(() => clearInterval(id));',
     },
     related: ['injection-context', 'lifecycle-hook', 'memory-leak', 'observable'],
-    lessons: ['/lifecycle-hooks/destroy-ref'],
+    lessons: ['/lifecycle-hooks/destroy-ref', '/performance/memory-leaks'],
   },
   {
     slug: 'directive',
@@ -834,6 +867,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/data-binding/property-vs-attribute'],
   },
   {
+    slug: 'http-cache',
+    term: 'HTTP cache',
+    short:
+      'Keeping responses to answer the same request again without the network: in the browser (`Cache-Control` headers), in an interceptor, or with `shareReplay` in a service.',
+    body: 'An interceptor cache keeps GET responses in a `Map` keyed by URL and must decide what clears it, for example any POST, PUT or DELETE. An `HttpContextToken` lets one request skip it.',
+    related: ['interceptor', 'share-replay', 'http-client'],
+    lessons: ['/performance/network-caching'],
+  },
+  {
     slug: 'http-client',
     term: 'HttpClient',
     short:
@@ -887,6 +929,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'impure-pipe',
+    term: 'Impure pipe',
+    short:
+      'A pipe with `pure: false`: Angular runs its `transform()` on every change detection pass, like a method call in the template.',
+    body: 'Use it only when the output depends on something besides the input value, as in `async` and `keyvalue`. For anything else a pure pipe or `computed()` is cheaper.',
+    related: ['pure-pipe', 'pipe', 'change-detection'],
+    lessons: ['/performance/template-calls'],
+  },
+  {
     slug: 'injection-context',
     term: 'Injection context',
     short:
@@ -933,6 +984,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/advanced-di/injector-tree', '/services-di/component-providers'],
   },
   {
+    slug: 'inp',
+    term: 'INP (Interaction to Next Paint)',
+    short:
+      'A Core Web Vital: how long the page takes to show a response after a click, tap or key press. Good is 200 ms or less.',
+    body: 'It is the slowest interaction of a visit (almost), measured from the input to the next paint. Long event handlers and a busy main thread make it bad. Show feedback first, then do heavy work later or in a web worker.',
+    related: ['core-web-vitals', 'main-thread', 'web-worker'],
+    lessons: ['/performance/web-vitals'],
+  },
+  {
     slug: 'input',
     term: 'input()',
     short:
@@ -959,6 +1019,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/http-interceptors/auth-token',
       '/http-interceptors/execution-order',
       '/http-client/http-context',
+      '/performance/network-caching',
     ],
   },
   {
@@ -1005,7 +1066,17 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/lazy-loading/load-component',
       '/bootstrapping/standalone-vs-ngmodule',
       '/deferrable-views/defer-blocks',
+      '/performance/bundle-analysis',
     ],
+  },
+  {
+    slug: 'lcp',
+    term: 'LCP (Largest Contentful Paint)',
+    short:
+      'A Core Web Vital: when the largest image or text block on the screen appears. Good is 2.5 seconds or less.',
+    body: 'Server rendering, a small initial bundle and `priority` on the hero image with `NgOptimizedImage` all make it earlier.',
+    related: ['core-web-vitals', 'ng-optimized-image', 'ssr'],
+    lessons: ['/performance/web-vitals', '/performance/optimized-image'],
   },
   {
     slug: 'let-declaration',
@@ -1071,6 +1142,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/introduction/release-cycle'],
   },
   {
+    slug: 'main-thread',
+    term: 'Main thread',
+    short:
+      'The one thread where a page runs its JavaScript, handles clicks and paints. While it is busy, the page is frozen.',
+    body: 'A task over 50 ms is a "long task". Split long work, yield to the browser between pieces, or move pure computation to a web worker.',
+    related: ['web-worker', 'inp'],
+    lessons: ['/performance/web-worker', '/performance/web-vitals'],
+  },
+  {
     slug: 'marble-diagram',
     term: 'Marble diagram',
     short:
@@ -1100,6 +1180,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-basics/subscribe-unsubscribe',
       '/rxjs-errors-sharing/unsubscribe-patterns',
       '/state-management/behavior-subject-store',
+      '/performance/memory-leaks',
     ],
   },
   {
@@ -1187,6 +1268,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['ng-form', 'ng-model', 'cross-field-validation'],
     lessons: ['/template-driven-forms/model-group'],
+  },
+  {
+    slug: 'ng-optimized-image',
+    term: 'NgOptimizedImage',
+    short:
+      'A directive from `@angular/common` for `<img ngSrc>`: lazy loading by default, `priority` for the LCP image, required sizes, and a generated `srcset` with an image loader.',
+    example: {
+      lang: 'angular-html',
+      code: '<img ngSrc="hero.jpg" width="1200" height="600" priority alt="Our shop" />',
+    },
+    related: ['lcp', 'cls'],
+    lessons: ['/performance/optimized-image'],
   },
   {
     slug: 'ng-template',
@@ -1330,6 +1423,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-basics/signal-vs-property',
       '/change-detection/onpush-vs-eager',
       '/change-detection/immutability',
+      '/performance/template-calls',
     ],
   },
   {
@@ -1481,7 +1575,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A pipe that runs again only when its input value or reference changes. Every pipe is pure unless it says `pure: false`.',
     body: 'An impure pipe runs on every change detection cycle. It notices changes inside an array or object, but it costs performance.',
     related: ['pipe', 'memoization', 'immutability'],
-    lessons: ['/pipes/pure-vs-impure'],
+    lessons: ['/pipes/pure-vs-impure', '/performance/template-calls'],
   },
   {
     slug: 'query-list',
@@ -1788,7 +1882,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "readonly user$ = this.http.get<User>('/api/user').pipe(shareReplay(1));",
     },
     related: ['hot-observable', 'cold-observable', 'replay-subject'],
-    lessons: ['/rxjs-errors-sharing/share-replay'],
+    lessons: ['/rxjs-errors-sharing/share-replay', '/performance/network-caching'],
   },
   {
     slug: 'signal',
@@ -1899,6 +1993,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/custom-structural', '/control-flow/legacy-structural'],
   },
   {
+    slug: 'structured-clone',
+    term: 'Structured clone',
+    short:
+      "How the browser copies data between a page and a web worker (and in `structuredClone()`): a deep copy of plain data. Functions and DOM nodes can't be copied.",
+    body: "A copy costs time for big data. An `ArrayBuffer` can be transferred instead of copied: it moves at once and the sender can't use it anymore.",
+    related: ['web-worker'],
+    lessons: ['/performance/web-worker'],
+  },
+  {
     slug: 'subject',
     term: 'Subject',
     short:
@@ -1928,7 +2031,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'const subscription = price$.subscribe((price) => this.price.set(price));\ninject(DestroyRef).onDestroy(() => subscription.unsubscribe());',
     },
     related: ['observable', 'observer', 'memory-leak'],
-    lessons: ['/rxjs-basics/subscribe-unsubscribe'],
+    lessons: ['/rxjs-basics/subscribe-unsubscribe', '/performance/memory-leaks'],
   },
   {
     slug: 'switch-map',
@@ -1945,6 +2048,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-flattening/switch-map',
       '/rxjs-flattening/compared',
       '/state-management/ngrx-effects',
+      '/performance/network-caching',
     ],
   },
   {
@@ -2051,7 +2155,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@for (user of users(); track user.id) {\n  <li>{{ user.name }}</li>\n}',
     },
     related: ['control-flow', 'dom'],
-    lessons: ['/control-flow/for-track'],
+    lessons: ['/control-flow/for-track', '/performance/track'],
   },
   {
     slug: 'transpile',
@@ -2068,7 +2172,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Removing code that is never used from the bundle at build time, so users download less.',
     body: 'Standalone components and `provideXxx()` functions tree-shake better than NgModules, because pieces nobody references never reach the bundle.',
     related: ['bundle', 'lazy-loading'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule'],
+    lessons: ['/bootstrapping/standalone-vs-ngmodule', '/performance/bundle-analysis'],
   },
   {
     slug: 'two-way-binding',
@@ -2180,6 +2284,27 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/view-encapsulation'],
   },
   {
+    slug: 'virtual-scroll',
+    term: 'Virtual scrolling',
+    short:
+      'Rendering only the rows you can see, plus a small buffer, instead of the whole list. The Angular CDK has it: `<cdk-virtual-scroll-viewport>` with `*cdkVirtualFor`.',
+    body: 'Rows must have a fixed height that matches `itemSize`, because the CDK computes positions instead of measuring. 10,000 items cost about as much as 20.',
+    related: ['track', 'dom'],
+    lessons: ['/performance/virtual-scroll', '/performance/track'],
+  },
+  {
+    slug: 'web-worker',
+    term: 'Web worker',
+    short:
+      "JavaScript that runs on a separate thread, with no DOM. The page and the worker talk only with `postMessage()`, so heavy work doesn't freeze the page.",
+    example: {
+      lang: 'angular-ts',
+      code: "const worker = new Worker(new URL('./report.worker', import.meta.url), { type: 'module' });\nworker.onmessage = ({ data }) => this.report.set(data);\nworker.postMessage(rows);",
+    },
+    related: ['main-thread', 'structured-clone'],
+    lessons: ['/performance/web-worker'],
+  },
+  {
     slug: 'wildcard-route',
     term: "Wildcard route ('**')",
     short:
@@ -2212,6 +2337,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-basics/what-is-a-signal',
       '/change-detection/zone-vs-zoneless',
       '/change-detection/how-it-works',
+      '/performance/profiling',
     ],
   },
 ];

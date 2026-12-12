@@ -13,6 +13,18 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('core-web-vitals', '39-performance/web-vitals', [r'\bCore Web Vitals\b']),
+    ('ng-optimized-image', '39-performance/optimized-image', [r'`NgOptimizedImage`', r'\bNgOptimizedImage\b']),
+    ('virtual-scroll', '39-performance/virtual-scroll', [r'\b[Vv]irtual scrolling\b']),
+    ('structured-clone', '39-performance/web-worker', [r'\bstructured clone\b']),
+    ('web-worker', '39-performance/web-worker', [r'\b[Ww]eb workers?\b']),
+    ('main-thread', '39-performance/web-worker', [r'\bmain thread\b']),
+    ('impure-pipe', '39-performance/template-calls', [r'\b[Ii]mpure pipes?\b']),
+    ('http-cache', '39-performance/network-caching', [r'\bHTTP cache\b']),
+    ('bundle-budget', '39-performance/bundle-analysis', [r'\b[Bb]udgets\b']),
+    ('lcp', '39-performance/web-vitals', [r'\bLCP\b']),
+    ('cls', '39-performance/web-vitals', [r'\bCLS\b']),
+    ('inp', '39-performance/web-vitals', [r'\bINP\b']),
     ('state-management', '38-state-management/state-types', [r'\bstate management\b']),
     ('server-state', '38-state-management/state-types', [r'\b[Ss]erver state\b']),
     ('entity-adapter', '38-state-management/ngrx-entity', [r'\bentity adapters?\b']),

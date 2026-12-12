@@ -1,0 +1,56 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">A slow list: time one change detection pass</h3>
+  <div class="row">
+    <button type="button" (click)="measureOnePass()">Measure one pass</button>
+    <button type="button" (click)="toggleFix()">
+      {{ fixed() ? 'Back to the method call' : 'Fix it with computed()' }}
+    </button>
+  </div>
+  <div class="stats" data-testid="pass">
+    <div class="stat">
+      <strong>{{ last() ? last()!.ms.toFixed(1) + ' ms' : '–' }}</strong>
+      <span>one pass of the whole page</span>
+    </div>
+    <div class="stat">
+      <strong>{{ last() ? last()!.calls : '–' }}</strong>
+      <span>{{ fixed() ? 'scores computed' : 'score() calls' }}</span>
+    </div>
+  </div>
+  <p class="line muted">
+    {{
+      fixed()
+        ? 'computed() scored the 20 rows once. Every pass now reads the cached array.'
+        : 'Each of the 20 rows calls score(), a 1 ms method, every time the list is checked.'
+    }}
+  </p>
+  <div class="scroll-box">
+    @if (fixed()) {
+      <app-task-list-fixed />
+    } @else {
+      <app-task-list />
+    }
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="devtools-title">
+  <h3 id="devtools-title" class="block-title">Angular in the Chrome DevTools Performance panel</h3>
+  <div class="row">
+    <button type="button" (click)="toggleProfiling()">
+      {{ profiling() ? 'Stop: call the returned function' : 'enableProfiling()' }}
+    </button>
+  </div>
+  <p class="line" data-testid="profiling">
+    @if (!devMode) {
+      This is a production build: enableProfiling() does nothing here. Try it on ng serve.
+    } @else if (profiling()) {
+      On. Record in DevTools → Performance: the "🅰️ Angular" track shows each component.
+    } @else {
+      Off.
+    }
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

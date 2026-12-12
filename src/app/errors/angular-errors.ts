@@ -839,7 +839,7 @@ class UserRow {
 }`,
       },
     ],
-    lessons: ['/control-flow/for-track'],
+    lessons: ['/control-flow/for-track', '/performance/track'],
     related: ['NG0955'],
     docs: `${OFFICIAL}NG0956`,
   },
@@ -1249,6 +1249,37 @@ export class Upload {
       },
     ],
     lessons: ['/http-client/upload-progress', '/http-client/provide-http-client'],
+  },
+  {
+    code: 'NG02954',
+    title: 'NgOptimizedImage needs width and height (or fill)',
+    kind: 'runtime',
+    devOnly: true,
+    crashesInProduction: true,
+    summary: 'An `<img ngSrc>` has no `width` and `height`, and no `fill` attribute.',
+    cause:
+      "`NgOptimizedImage` requires the size of every image, so the browser can reserve the space before the file arrives and the page does not jump (CLS). Development builds check it when the image starts and throw this error. Production builds skip the check and fail a moment later with `TypeError: Cannot read properties of undefined (reading 'toString')`.",
+    fix: 'Add the intrinsic `width` and `height` of the image (they set the aspect ratio; CSS can still change the shown size), or use `fill` inside a parent with `position: relative` and a size.',
+    cases: [
+      {
+        message:
+          'The NgOptimizedImage directive (activated on an <img> element with the `ngSrc="/demo-data/images/desk.svg"`) has detected that these required attributes are missing: "width", "height". Including "width" and "height" attributes will prevent image-related layout shifts. To fix this, include "width" and "height" attributes on the image tag or turn on "fill" mode with the `fill` attribute.',
+        broken: `@Component({
+  selector: 'app-product',
+  imports: [NgOptimizedImage],
+  template: '<img ngSrc="/demo-data/images/desk.svg" alt="A desk" />',
+})
+export class Product {}`,
+        fixed: `@Component({
+  selector: 'app-product',
+  imports: [NgOptimizedImage],
+  template: '<img ngSrc="/demo-data/images/desk.svg" width="800" height="400" alt="A desk" />',
+})
+export class Product {}`,
+        setup: `import { NgOptimizedImage } from '@angular/common';`,
+      },
+    ],
+    lessons: ['/performance/optimized-image'],
   },
   {
     code: 'NG04002',

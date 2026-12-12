@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">10,000 tasks: scroll, and watch how few rows exist</h3>
+  <div class="stats" data-testid="readout">
+    <div class="stat">
+      <strong>#{{ firstVisible() + 1 }}</strong>
+      <span>first task in view</span>
+    </div>
+    <div class="stat">
+      <strong>{{ range() ? range()!.end - range()!.start : '–' }}</strong>
+      <span>rows in the DOM (of 10,000)</span>
+    </div>
+  </div>
+  <app-task-viewport (scrolled)="onScroll($event)" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

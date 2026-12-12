@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="cls-title">
+  <h3 id="cls-title" class="block-title">CLS: a banner arrives 800 ms after your click</h3>
+  <div class="row">
+    <button type="button" (click)="loadBanner(false)" [disabled]="loading()">
+      Load the banner
+    </button>
+    <button type="button" (click)="loadBanner(true)" [disabled]="loading()">
+      Load it into a reserved slot
+    </button>
+  </div>
+  <div #card class="box">
+    <div [style.min-height.px]="reserve() ? 80 : 0">
+      @if (banner()) {
+        <div class="banner">Sale: 20% off today</div>
+      }
+    </div>
+    <p class="line">Order #1042 for Naruto is on its way. Track it below.</p>
+  </div>
+  <p class="line" data-testid="shift">
+    {{ loading() ? 'waiting for the banner…' : shiftResult() }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="inp-title">
+  <h3 id="inp-title" class="block-title">INP: from the click to the next paint</h3>
+  <div class="row">
+    <button type="button" (click)="slowClick($event, false)">Slow click (300 ms of work)</button>
+    <button type="button" (click)="slowClick($event, true)">Paint first, then work</button>
+  </div>
+  <p class="line" data-testid="click">{{ clickResult() || 'Click a button.' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="lcp-title">
+  <h3 id="lcp-title" class="block-title">LCP of this page</h3>
+  <p class="line mono" data-testid="lcp">{{ lcp() }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

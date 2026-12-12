@@ -1,0 +1,79 @@
+// SHARED LAYOUT for the performance lessons: the state lessons' boxes, logs and readouts
+@use '../../38-state-management/_shared/state-lesson';
+
+// A BIG NUMBER with its label under it
+.stat {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-3);
+}
+
+.good {
+  color: var(--success);
+}
+
+.bad {
+  color: var(--danger);
+}
+
+// A SCROLL BOX for long lists, so the page stays short
+.scroll-box {
+  max-height: 12rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+// A BANNER that arrives late and pushes content down
+.banner {
+  display: grid;
+  place-items: center;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--accent) 25%, transparent);
+  font-weight: 600;
+}
+
+// A TABLE of numbers that wraps on a phone
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  td:not(:first-child),
+  th:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+// A SPINNER moved by JavaScript: it freezes when the main thread is busy
+.spinner {
+  display: inline-block;
+  font-size: var(--fs-lg);
+  color: var(--accent);
+}

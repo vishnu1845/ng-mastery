@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">1,000 task rows: pick a key, then change the list</h3>
+  <div class="segmented" role="radiogroup" aria-label="Track expression">
+    @for (item of modes; track item.mode) {
+      <button
+        type="button"
+        role="radio"
+        class="mono"
+        [attr.aria-checked]="mode() === item.mode"
+        (click)="pick(item.mode)"
+      >
+        {{ item.code }}
+      </button>
+    }
+  </div>
+  @if (!shown()) {
+    <button type="button" (click)="shown.set(true)">Show 1,000 rows</button>
+  } @else {
+    <div class="row">
+      <button type="button" (click)="act(refetch)">Refetch</button>
+      <button type="button" (click)="act(loadMore)">Load 50 more</button>
+      <button type="button" (click)="act(removeFirst)">Remove the first</button>
+    </div>
+    <p class="line mono" data-testid="result">{{ result() || 'Click a button.' }}</p>
+    <div class="scroll-box"><app-task-table [mode]="mode()" /></div>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

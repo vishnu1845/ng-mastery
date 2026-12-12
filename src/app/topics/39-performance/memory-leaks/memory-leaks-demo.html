@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">
+    A "live prices" panel: open and close it, then look behind it
+  </h3>
+  <div class="segmented" role="radiogroup" aria-label="Panel">
+    <button type="button" role="radio" [attr.aria-checked]="leaky()" (click)="leaky.set(true)">
+      subscribe()
+    </button>
+    <button type="button" role="radio" [attr.aria-checked]="!leaky()" (click)="leaky.set(false)">
+      takeUntilDestroyed()
+    </button>
+  </div>
+  <div class="row">
+    <button type="button" (click)="openClose()">Open and close it 5 times</button>
+    <button type="button" (click)="cleanUp()">Clean up (reload does this too)</button>
+  </div>
+  <div class="stats" data-testid="leaks">
+    <div class="stat">
+      <strong>{{ closed() }}</strong>
+      <span>panels closed</span>
+    </div>
+    <div class="stat">
+      <strong [class.bad]="running() > 0">{{ running() }}</strong>
+      <span>closed panels still working</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

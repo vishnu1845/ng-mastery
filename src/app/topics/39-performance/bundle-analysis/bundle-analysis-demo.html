@@ -1,0 +1,60 @@
+<section class="panel block" aria-labelledby="files-title">
+  <h3 id="files-title" class="block-title">What this page downloaded</h3>
+  <div class="stats" data-testid="totals">
+    <div class="stat">
+      <strong>{{ count(true) }} · {{ total(true, 'rawKb') }} kB</strong>
+      <span>initial files, raw (what budgets measure)</span>
+    </div>
+    <div class="stat">
+      <strong>{{ count(false) }} · {{ total(false, 'rawKb') }} kB</strong>
+      <span>lazy chunks loaded later</span>
+    </div>
+  </div>
+  @if (devMode) {
+    <p class="line muted">Development build: files are not minified, so they are much bigger.</p>
+  }
+  <p class="line muted">
+    Export formats: {{ formats.join(', ') }} (imported from export-formats.ts)
+  </p>
+  <div class="row">
+    <button type="button" (click)="openReport()">Open the sales report: import()</button>
+    <button type="button" (click)="refresh()">Refresh the list</button>
+  </div>
+  @if (reportFiles(); as newFiles) {
+    <p class="line" data-testid="report-files">
+      {{
+        newFiles.length
+          ? 'Downloaded now: ' + newFiles.join(', ')
+          : 'No new file: the chunk was already loaded.'
+      }}
+    </p>
+  }
+  @if (report(); as component) {
+    <div class="box"><ng-container *ngComponentOutlet="component" /></div>
+  }
+  <div class="scroll-box">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Sent kB</th>
+          <th>Raw kB</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (file of files(); track file.url) {
+          <tr>
+            <td>{{ file.name }}{{ file.initial ? ' (initial)' : '' }}</td>
+            <td>{{ file.sentKb.toFixed(1) }}</td>
+            <td>{{ file.rawKb.toFixed(1) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

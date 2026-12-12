@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Count the primes below {{ limit }}: watch the spinner</h3>
+  <div class="row">
+    <span #spinner class="spinner" aria-hidden="true">✳</span>
+    <button type="button" (click)="count('main')" [disabled]="busy()">On the main thread</button>
+    <button type="button" (click)="count('worker')" [disabled]="busy()">In a web worker</button>
+  </div>
+  <p class="line mono" data-testid="result">
+    {{ result() || 'The spinner is moved by JavaScript, frame by frame.' }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
