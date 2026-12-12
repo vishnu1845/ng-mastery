@@ -218,13 +218,12 @@ test('router-events: end, cancel, redirect, lazy, skipped, error', async ({ page
     'Scroll',
   ]);
 
+  // the log still ends with the last navigation's "Scroll" right after the click: wait for the new one
   await link(demo(page), 'lazy').click();
+  await expect
+    .poll(async () => (await names()).slice(0, 3))
+    .toEqual(['NavigationStart', 'RouteConfigLoadStart', 'RouteConfigLoadEnd']);
   await expect(log.last()).toContainText('Scroll');
-  expect((await names()).slice(0, 3)).toEqual([
-    'NavigationStart',
-    'RouteConfigLoadStart',
-    'RouteConfigLoadEnd',
-  ]);
   await link(demo(page), 'lazy').click();
   await expect(log.first()).toContainText('NavigationSkipped');
 
