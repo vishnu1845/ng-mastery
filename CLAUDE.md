@@ -53,7 +53,9 @@ One small, realistic code block.
 "One paragraph of 80–90 words in simple spoken English, ready to say in an interview, that ends with what the demo measured."
 ```
 
-- Escape pipes inside table cells (`\|`). Write NG codes as plain text (`NG0100`): they link to `/errors` by themselves. No glossary links in headings, code or "Say it like this".
+- Escape pipes inside table cells (`\|`), **glossary links too**: `[[ngmodule\|NgModule]]` (an unescaped one splits the row).
+- **HTML examples with `@if`/`@for`/`@defer` blocks:** put `<!-- prettier-ignore -->` on the line before the fence, or Prettier strips the indentation inside the blocks.
+- Write NG codes as plain text (`NG0100`): they link to `/errors` by themselves. No glossary links in headings, code or "Say it like this".
 - Check the "Say it like this" length: `awk '/^## Say it like this/{getline; getline; print}' notes.md | wc -w`.
 
 ## Demo helpers you can reuse
