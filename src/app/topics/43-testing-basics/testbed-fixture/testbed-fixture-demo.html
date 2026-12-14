@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="real-title">
+  <h3 id="real-title" class="block-title">The component, used for real</h3>
+  <div class="box"><app-ramen-counter customer="Mikasa" /></div>
+</section>
+
+<section class="panel block" aria-labelledby="spec-title">
+  <h3 id="spec-title" class="block-title">The same component in TestBed</h3>
+  <p class="line muted">
+    Runs the steps of
+    <code>ramen-counter.spec.ts</code>
+    in your browser: a test module, a fixture, a fake price service.
+  </p>
+  <div class="row">
+    <button type="button" (click)="runSpec()">Run the spec's steps</button>
+  </div>
+  <ol class="steps line" data-testid="log">
+    @for (line of log(); track $index) {
+      <li>{{ line }}</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -14,5 +14,14 @@ export const testingBasicsTopic: Topic = {
     'coverage',
     'jasmine-karma',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'why-test', title: 'Why test, and what a unit test is' },
+    { slug: 'vitest-basics', title: 'Vitest: describe, it, expect and vi' },
+    { slug: 'aaa-pattern', title: 'Arrange, Act, Assert' },
+    { slug: 'testbed-fixture', title: 'TestBed and the ComponentFixture' },
+    { slug: 'zoneless-tests', title: 'Zoneless tests: whenStable()' },
+    { slug: 'coverage', title: 'Code coverage: what it shows and what it hides' },
+    { slug: 'jasmine-karma', title: 'Jasmine and Karma: the old stack' },
+  ],
+  content: () => import('./lessons'),
 };

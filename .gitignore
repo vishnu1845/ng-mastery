@@ -46,3 +46,6 @@ Thumbs.db
 # Playwright
 /test-results/
 /playwright-report/
+
+# Testing lab bundle (built by scripts/build-testing-lab.mjs before start and build)
+/public/testing-lab

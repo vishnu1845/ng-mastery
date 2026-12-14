@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="map-title">
+  <h3 id="map-title" class="block-title">Jasmine line → Vitest line</h3>
+  <div class="row">
+    <button type="button" (click)="runAll()">Run the Vitest side</button>
+  </div>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="pairs">
+      <thead>
+        <tr>
+          <th>Jasmine</th>
+          <th>Vitest</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pair of pairs; track pair.jasmine; let i = $index) {
+          <tr>
+            <td>
+              <code>{{ pair.jasmine }}</code>
+            </td>
+            <td>
+              <code>{{ pair.vitest }}</code>
+            </td>
+            <td>{{ results()[i] ?? '…' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

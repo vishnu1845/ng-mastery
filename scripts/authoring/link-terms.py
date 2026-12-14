@@ -13,6 +13,16 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('unit-test', '43-testing-basics/why-test', [r'\b[Uu]nit tests?\b']),
+    ('vitest', '43-testing-basics/vitest-basics', [r'\*\*Vitest\*\*', r'\bVitest\b']),
+    ('matcher', '43-testing-basics/vitest-basics', [r'\*\*matcher\*\*', r'\bmatchers?\b']),
+    ('test-double', '43-testing-basics/vitest-basics', [r'\btest doubles?\b']),
+    ('testbed', '43-testing-basics/testbed-fixture', [r'\*\*TestBed\*\*', r'\bTestBed\b']),
+    ('component-fixture', '43-testing-basics/testbed-fixture', [r'\*\*ComponentFixture\*\*', r'\bComponentFixture\b']),
+    ('aaa-pattern', '43-testing-basics/aaa-pattern', [r'\*\*Arrange, Act, Assert\*\*', r'\bArrange, Act, Assert\b']),
+    ('code-coverage', '43-testing-basics/coverage', [r'\*\*Code coverage\*\*', r'\b[Cc]ode coverage\b']),
+    ('jasmine', '43-testing-basics/jasmine-karma', [r'\*\*Jasmine\*\*', r'\bJasmine\b']),
+    ('karma', '43-testing-basics/jasmine-karma', [r'\*\*Karma\*\*', r'\bKarma\b']),
     ('build-configuration', '42-deployment/build-configs', [r'\b[Bb]uild configurations?\b']),
     ('file-replacements', '42-deployment/build-configs', [r'\*\*`fileReplacements`\*\*', r'`fileReplacements`']),
     ('runtime-config', '42-deployment/runtime-config', [r'\b[Rr]untime config\b']),

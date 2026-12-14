@@ -1,0 +1,36 @@
+<section class="panel block" aria-labelledby="run-title">
+  <h3 id="run-title" class="block-title">Run cart-total.spec.ts</h3>
+  <div class="row" role="group" aria-label="Version of cartTotal">
+    <button
+      type="button"
+      [attr.aria-pressed]="version() === 'original'"
+      (click)="version.set('original')"
+    >
+      Original code
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="version() === 'refactored'"
+      (click)="version.set('refactored')"
+    >
+      After a refactor
+    </button>
+    <button type="button" (click)="run()">Run the tests</button>
+  </div>
+  <p class="line" data-testid="verdict">{{ verdict() }}</p>
+  <ul class="steps line" data-testid="results">
+    @for (result of results(); track result.name) {
+      <li [class.bad]="!result.passed">
+        {{ result.passed ? '✓' : '✗' }} {{ result.name }}
+        @if (!result.passed) {
+          <pre class="source">{{ result.details }}</pre>
+        }
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

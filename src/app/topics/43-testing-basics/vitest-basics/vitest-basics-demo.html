@@ -1,0 +1,40 @@
+<section class="panel block" aria-labelledby="play-title">
+  <h3 id="play-title" class="block-title">Try a matcher (Vitest's real expect)</h3>
+  <div class="fields">
+    <label class="field">
+      expect( … )
+      <input
+        data-testid="actual"
+        [value]="actual()"
+        (input)="actual.set($any($event.target).value)"
+      />
+    </label>
+    <label class="field">
+      matcher
+      <select data-testid="matcher" (change)="matcher.set($any($event.target).value)">
+        @for (name of matchers; track name) {
+          <option [value]="name" [selected]="name === matcher()">.{{ name }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      ( … )
+      <input
+        data-testid="expected"
+        [value]="expected()"
+        (input)="expected.set($any($event.target).value)"
+      />
+    </label>
+  </div>
+  <div class="row">
+    <button type="button" (click)="check()">Run expect</button>
+  </div>
+  @if (result(); as message) {
+    <pre class="source" data-testid="result">{{ message }}</pre>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

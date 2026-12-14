@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="pick-title">
+  <h3 id="pick-title" class="block-title">Pick the tests, read the coverage</h3>
+  <div class="row">
+    @for (test of tests; track test.name; let i = $index) {
+      <label>
+        <input type="checkbox" [checked]="picked().includes(i)" (change)="toggle(i)" />
+        {{ test.name }}
+      </label>
+    }
+  </div>
+  <p class="line" data-testid="summary">{{ summary() }}</p>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="statements">
+      <thead>
+        <tr>
+          <th>Statement</th>
+          <th>Runs</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (statement of statements; track $index; let i = $index) {
+          <tr [class.bad]="hits().statements[i] === 0">
+            <td><code>{{ statement }}</code></td>
+            <td>{{ hits().statements[i] }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

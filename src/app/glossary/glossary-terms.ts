@@ -18,6 +18,15 @@ export interface GlossaryTerm {
 // THE GLOSSARY: kept in A–Z order by slug
 export const GLOSSARY: GlossaryTerm[] = [
   {
+    slug: 'aaa-pattern',
+    term: 'Arrange, Act, Assert',
+    short:
+      'The shape of a clear test: arrange the setup, act once, assert the result with `expect`. One behaviour per test.',
+    body: 'Give every test a fresh setup in `beforeEach` so tests never depend on each other or on their order.',
+    related: ['unit-test', 'matcher'],
+    lessons: ['/testing-basics/aaa-pattern'],
+  },
+  {
     slug: 'abort-signal',
     term: 'AbortSignal',
     short:
@@ -350,7 +359,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Continuous integration runs the same checks (lint, tests, build) on a clean machine for every push; continuous delivery ships a commit that passed.',
     body: 'With GitHub Actions the pipeline is a YAML file in `.github/workflows/`. A failed step skips the rest, so nothing broken ships.',
     related: ['build-configuration'],
-    lessons: ['/deployment/ci-cd'],
+    lessons: ['/deployment/ci-cd', '/testing-basics/why-test'],
   },
   {
     slug: 'cls',
@@ -360,6 +369,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "Each unexpected shift adds a score: how much of the screen moved, times how far. Shifts within 500 ms of a click or key press are expected and don't count. Reserve space for late content: `width` and `height` on images, `min-height` for banners and lists.",
     related: ['core-web-vitals', 'lcp', 'inp', 'ng-optimized-image'],
     lessons: ['/performance/web-vitals', '/performance/optimized-image'],
+  },
+  {
+    slug: 'code-coverage',
+    term: 'Code coverage',
+    short:
+      'Which statements, branches, functions and lines the tests ran. `ng test --coverage` prints it and writes an HTML report.',
+    body: 'It shows untested code, not how well code is checked: a test without `expect` still counts. `coverageThresholds` fails the run below a limit.',
+    example: { lang: 'bash', code: 'ng test --watch=false --coverage' },
+    related: ['unit-test', 'vitest'],
+    lessons: ['/testing-basics/coverage'],
   },
   {
     slug: 'cold-observable',
@@ -390,6 +409,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['decorator', 'metadata', 'template', 'selector', 'standalone-component'],
     lessons: ['/components/anatomy'],
+  },
+  {
+    slug: 'component-fixture',
+    term: 'ComponentFixture',
+    short:
+      'What `TestBed.createComponent()` returns: the rendered component with `nativeElement`, `componentInstance`, `componentRef.setInput()`, `debugElement` and `whenStable()`.',
+    body: 'In zoneless tests (the default) it has `autoDetect` on; await `fixture.whenStable()` before reading the DOM.',
+    example: {
+      lang: 'angular-ts',
+      code: 'const fixture = TestBed.createComponent(RamenCounter);\nawait fixture.whenStable();',
+    },
+    related: ['testbed', 'zoneless', 'pending-tasks'],
+    lessons: ['/testing-basics/testbed-fixture', '/testing-basics/zoneless-tests'],
   },
   {
     slug: 'component-input-binding',
@@ -1226,6 +1258,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/build-compilation/aot-vs-jit', '/build-compilation/build-pipeline'],
   },
   {
+    slug: 'jasmine',
+    term: 'Jasmine',
+    short:
+      'The test framework of Angular projects made before v21: `describe`, `it`, `expect`, and spies with `jasmine.createSpy()` and `spyOn()`.',
+    body: "Its `spyOn()` replaces the method unless you add `.and.callThrough()`; Vitest's `vi.spyOn()` calls the real one. `ng generate @schematics/angular:refactor-jasmine-vitest` migrates tests.",
+    related: ['karma', 'vitest', 'test-double'],
+    lessons: ['/testing-basics/jasmine-karma'],
+  },
+  {
     slug: 'jit-compilation',
     term: 'JIT compilation',
     short:
@@ -1242,6 +1283,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'It has three base64 parts: header, payload (like the user and an `exp` expiry time) and signature. The payload is readable by anyone, so it never holds secrets. A short-lived access token is renewed with a refresh token.',
     related: ['interceptor', 'refresh-token'],
     lessons: ['/http-interceptors/auth-token', '/http-interceptors/refresh-token'],
+  },
+  {
+    slug: 'karma',
+    term: 'Karma',
+    short:
+      'The test runner of Angular projects made before v21: it opens a real browser and runs the Jasmine tests there. Deprecated since 2023.',
+    body: "The `@angular/build:unit-test` builder can still run it with `runner: 'karma'` while a project moves to Vitest.",
+    related: ['jasmine', 'vitest'],
+    lessons: ['/testing-basics/jasmine-karma'],
   },
   {
     slug: 'lazy-loading',
@@ -1351,6 +1401,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'An operator is drawn as an input line above and its output line below, so you can see which values got through and when. The RxJS lessons on this site draw live ones.',
     related: ['observable', 'operator'],
     lessons: ['/rxjs-basic-operators/take-skip', '/rxjs-basic-operators/debounce-throttle'],
+  },
+  {
+    slug: 'matcher',
+    term: 'Matcher',
+    short:
+      'The check after `expect(value)`: `toBe` (same value, `Object.is`), `toEqual` (same content), `toContain`, `toThrow`, `toHaveBeenCalledWith`…',
+    body: '`.not` flips any matcher. Two objects with the same content fail `toBe` and pass `toEqual`.',
+    example: { lang: 'angular-ts', code: "expect(user).toEqual({ name: 'Naruto' })" },
+    related: ['vitest', 'aaa-pattern'],
+    lessons: ['/testing-basics/vitest-basics'],
   },
   {
     slug: 'memoization',
@@ -1626,6 +1686,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/change-detection/onpush-vs-eager',
       '/change-detection/immutability',
       '/performance/template-calls',
+      '/testing-basics/zoneless-tests',
     ],
   },
   {
@@ -1696,7 +1757,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'inject(PendingTasks).run(async () => this.data.set(await loadData()));',
     },
     related: ['app-stability', 'ssr'],
-    lessons: ['/ssr-hydration/pending-tasks'],
+    lessons: ['/ssr-hydration/pending-tasks', '/testing-basics/zoneless-tests'],
   },
   {
     slug: 'pipe',
@@ -1795,6 +1856,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/advanced-di/provide-functions',
       '/bootstrapping/app-config',
       '/components/metadata',
+      '/testing-basics/testbed-fixture',
     ],
   },
   {
@@ -2384,6 +2446,29 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/data-binding/template-refs', '/deferrable-views/triggers'],
   },
   {
+    slug: 'test-double',
+    term: 'Test double (mock, spy, stub)',
+    short:
+      'A fake that stands in for a real dependency in a test. A stub returns fixed values, a spy records calls, a mock is set up with expectations.',
+    body: 'Vitest makes them with `vi.fn()` and `vi.spyOn()`; Jasmine with `jasmine.createSpy()` and `spyOn()`. In TestBed, fakes go in `providers`.',
+    example: { lang: 'angular-ts', code: 'const notify = vi.fn().mockReturnValue(true)' },
+    related: ['vitest', 'testbed', 'jasmine'],
+    lessons: ['/testing-basics/vitest-basics', '/testing-basics/jasmine-karma'],
+  },
+  {
+    slug: 'testbed',
+    term: 'TestBed',
+    short:
+      "Angular's test environment: `configureTestingModule()` sets imports and providers (often fakes), `createComponent()` renders a component into a fixture.",
+    body: "It resets between tests. `TestBed.inject()` reads a service from the test's injector.",
+    example: {
+      lang: 'angular-ts',
+      code: 'TestBed.configureTestingModule({ imports: [RamenCounter], providers: [{ provide: RamenPrices, useValue: fake }] })',
+    },
+    related: ['component-fixture', 'test-double', 'provider'],
+    lessons: ['/testing-basics/testbed-fixture'],
+  },
+  {
     slug: 'throttling',
     term: 'Throttling',
     short:
@@ -2538,6 +2623,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/typescript/union-intersection'],
   },
   {
+    slug: 'unit-test',
+    term: 'Unit test',
+    short:
+      'A small piece of code that calls one unit of your app (a function, class or component) with known input and checks the result. Fast enough to run on every save.',
+    body: 'Its main job is catching regressions: a change that breaks something that used to work. Angular runs unit tests with `ng test`.',
+    related: ['vitest', 'testbed', 'aaa-pattern'],
+    lessons: ['/testing-basics/why-test'],
+  },
+  {
     slug: 'untracked',
     term: 'untracked',
     short:
@@ -2615,6 +2709,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/build-compilation/esbuild-vite'],
   },
   {
+    slug: 'vitest',
+    term: 'Vitest',
+    short:
+      'The test runner of new Angular projects since v21 (`ng test` with the `@angular/build:unit-test` builder). Tests use `describe`, `it`, `expect` and `vi`.',
+    body: 'It runs in jsdom by default, or in a real browser with the `browsers` option. Angular turns on `globals`, so test files need no imports.',
+    example: { lang: 'bash', code: 'ng test --watch=false' },
+    related: ['unit-test', 'matcher', 'test-double', 'jasmine'],
+    lessons: ['/testing-basics/vitest-basics'],
+  },
+  {
     slug: 'web-worker',
     term: 'Web worker',
     short:
@@ -2660,6 +2764,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/change-detection/zone-vs-zoneless',
       '/change-detection/how-it-works',
       '/performance/profiling',
+      '/testing-basics/zoneless-tests',
     ],
   },
 ];

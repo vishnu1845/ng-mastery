@@ -1,0 +1,12 @@
+/* The testing lab: TestBed and Vitest bundled on their own for the testing lessons (scripts/build-testing-lab.mjs). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/lab",
+    "types": []
+  },
+  "files": [
+    "src/app/topics/43-testing-basics/_lab/testbed-lab.ts",
+    "src/app/topics/43-testing-basics/_lab/vitest-lab.ts"
+  ]
+}

@@ -1,0 +1,33 @@
+<section class="panel block" aria-labelledby="walk-title">
+  <h3 id="walk-title" class="block-title">One test, step by step</h3>
+  <div class="row">
+    <button type="button" (click)="walk()">Run "counts a completed todo as done"</button>
+  </div>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="steps">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Code</th>
+          <th>After it</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (step of steps(); track step.phase) {
+          <tr>
+            <td>{{ step.phase }}</td>
+            <td>
+              <code>{{ step.code }}</code>
+            </td>
+            <td>{{ step.state }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

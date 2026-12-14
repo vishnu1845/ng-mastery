@@ -35,7 +35,7 @@
                 "output": "code/src"
               },
               {
-                "glob": "{angular.json,package.json,tsconfig.json,tsconfig.app.json,tsconfig.spec.json,eslint.config.js,.nvmrc}",
+                "glob": "{angular.json,package.json,tsconfig.json,tsconfig.app.json,tsconfig.spec.json,tsconfig.lab.json,eslint.config.js,.nvmrc}",
                 "input": ".",
                 "output": "code"
               },
@@ -43,6 +43,11 @@
                 "glob": "ci.yml",
                 "input": ".github/workflows",
                 "output": "code/.github/workflows"
+              },
+              {
+                "glob": "build-testing-lab.mjs",
+                "input": "scripts",
+                "output": "code/scripts"
               }
             ],
             "styles": [

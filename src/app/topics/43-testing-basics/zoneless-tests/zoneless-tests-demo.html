@@ -1,0 +1,24 @@
+<section class="panel block" aria-labelledby="save-title">
+  <h3 id="save-title" class="block-title">A test that waits for a save</h3>
+  <p class="line muted">
+    <code>save()</code>
+    waits 200 ms inside
+    <code>PendingTasks.run()</code>
+    , so
+    <code>whenStable()</code>
+    knows to wait for it.
+  </p>
+  <div class="row">
+    <button type="button" (click)="watchSave()">Run the test</button>
+  </div>
+  <ol class="steps line" data-testid="timeline">
+    @for (line of timeline(); track $index) {
+      <li>{{ line }}</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
