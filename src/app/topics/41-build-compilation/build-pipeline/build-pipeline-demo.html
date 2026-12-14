@@ -1,0 +1,85 @@
+<section class="panel block" aria-labelledby="pipeline-title">
+  <h3 id="pipeline-title" class="block-title">What ng build does with your code</h3>
+  <ol class="steps line">
+    <li>
+      <strong>Angular compiler:</strong>
+      templates become JavaScript functions, decorators become static fields like
+      <code>ɵcmp</code>
+      and every template is type-checked.
+    </li>
+    <li>
+      <strong>TypeScript:</strong>
+      types are removed, the code becomes plain JavaScript.
+    </li>
+    <li>
+      <strong>esbuild:</strong>
+      follows the imports from
+      <code>main.ts</code>
+      to bundle them and drops code nothing uses (tree shaking).
+    </li>
+    <li>
+      <strong>Chunk optimizer (production):</strong>
+      Rolldown merges small lazy chunks.
+    </li>
+    <li>
+      <strong>Minify:</strong>
+      short names, no comments, no spaces, and no dev-only checks.
+    </li>
+    <li>
+      <strong>Output:</strong>
+      hashed file names, critical CSS inlined, budgets checked, every route prerendered.
+    </li>
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="follow-title">
+  <h3 id="follow-title" class="block-title">Follow one component through the build</h3>
+  <div class="fields">
+    <label class="field">
+      Customer
+      <select
+        data-testid="customer"
+        [value]="customer()"
+        (change)="customer.set($any($event.target).value)"
+      >
+        @for (name of customers; track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      Price (yen)
+      <input
+        type="number"
+        data-testid="price"
+        [value]="price()"
+        (input)="setPrice($any($event.target).value)"
+      />
+    </label>
+  </div>
+  <div class="box" data-testid="tag">
+    <app-price-tag [customer]="customer()" [price]="price()" />
+  </div>
+  <div class="row">
+    <button type="button" (click)="follow()">Show the source and what the browser got</button>
+  </div>
+  @if (source(); as code) {
+    <p class="line">
+      <strong>1. price-tag.ts:</strong>
+      the file you write
+    </p>
+    <pre class="source" data-testid="source">{{ code }}</pre>
+  }
+  @if (source()) {
+    <p class="line">
+      <strong>2. {{ compiledFile() }}:</strong>
+      the same component in the JavaScript this page downloaded ({{ build }} build)
+    </p>
+    <pre class="source" data-testid="compiled">{{ compiled() ?? 'not found' }}</pre>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

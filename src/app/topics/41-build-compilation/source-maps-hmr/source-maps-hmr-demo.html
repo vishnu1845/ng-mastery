@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="hmr-title">
+  <h3 id="hmr-title" class="block-title">A component with state</h3>
+  <p class="line muted">
+    Run
+    <code>ng serve</code>
+    and click a few times, then change the template in
+    <code>hmr-counter.ts</code>
+    and save: the new text appears and the count stays.
+  </p>
+  <div class="box" data-testid="counter"><app-hmr-counter /></div>
+</section>
+
+<section class="panel block" aria-labelledby="map-title">
+  <h3 id="map-title" class="block-title">From the bundle back to your file</h3>
+  <div class="row">
+    <button type="button" (click)="showOriginal()">Read hmr-counter.ts from the source map</button>
+  </div>
+  @if (original(); as text) {
+    <pre class="source" data-testid="original">{{ text }}</pre>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

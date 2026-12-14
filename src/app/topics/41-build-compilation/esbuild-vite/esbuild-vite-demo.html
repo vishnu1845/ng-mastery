@@ -1,0 +1,52 @@
+<section class="panel block" aria-labelledby="tools-title">
+  <h3 id="tools-title" class="block-title">Two tools inside one builder</h3>
+  <dl class="readout">
+    <dt>ng build</dt>
+    <dd>
+      <strong>esbuild</strong>
+      compiles and bundles everything into files in the
+      <code>dist/</code>
+      folder. Production adds a Rolldown pass that merges small chunks, then minifies.
+    </dd>
+    <dt>ng serve</dt>
+    <dd>
+      The same esbuild build, kept in memory, served by a
+      <strong>Vite</strong>
+      dev server. Vite pre-bundles each npm package once into
+      <code>.angular/cache</code>
+      and pushes updates over a WebSocket (HMR).
+    </dd>
+  </dl>
+</section>
+
+<section class="panel block" aria-labelledby="page-title">
+  <h3 id="page-title" class="block-title">Who delivered this page? ({{ build }} build)</h3>
+  <div class="scroll-box">
+    <table class="table" data-testid="sources">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Files</th>
+          <th>Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.source) {
+          <tr>
+            <td>{{ row.source }}</td>
+            <td>{{ row.files }}</td>
+            <td>{{ row.size }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="row">
+    <button type="button" (click)="refresh()">Count again</button>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

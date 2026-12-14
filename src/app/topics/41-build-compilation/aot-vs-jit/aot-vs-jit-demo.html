@@ -1,0 +1,39 @@
+<section class="panel block" aria-labelledby="aot-title">
+  <h3 id="aot-title" class="block-title">AOT: compiled during ng build</h3>
+  <p class="line muted">
+    This card's template became JavaScript on the build machine. The browser only runs it. Its
+    definition has
+    <code>decls: {{ aot.decls }}</code>
+    and
+    <code>vars: {{ aot.vars }}</code>
+  </p>
+  <div class="box"><app-greeting-card name="Kakashi" /></div>
+</section>
+
+<section class="panel block" aria-labelledby="jit-title">
+  <h3 id="jit-title" class="block-title">JIT: compile a template in your browser</h3>
+  <label class="field">
+    Template
+    <textarea
+      data-testid="template"
+      rows="5"
+      [value]="template()"
+      (input)="template.set($any($event.target).value)"
+    ></textarea>
+  </label>
+  <div class="row">
+    <button type="button" (click)="compile()">Compile (JIT)</button>
+  </div>
+  <p class="line muted" data-testid="status">{{ status() }}</p>
+  @if (error(); as message) {
+    <pre class="source bad" data-testid="error">{{ message }}</pre>
+  }
+  @if (code(); as generated) {
+    <pre class="source" data-testid="generated">{{ generated }}</pre>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

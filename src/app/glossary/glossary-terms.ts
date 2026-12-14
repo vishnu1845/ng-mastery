@@ -75,7 +75,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The workspace config file the Angular CLI reads to know how to build, serve and test each project.',
     body: 'It holds the entry file (`main.ts`), assets, global styles, budgets, and the production and development configurations.',
     related: ['angular-cli', 'bundle'],
-    lessons: ['/setup-cli/angular-json'],
+    lessons: ['/setup-cli/angular-json', '/build-compilation/esbuild-vite'],
   },
   {
     slug: 'aot-compilation',
@@ -84,7 +84,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Ahead-of-Time compilation: Angular turns templates into JavaScript at build time, so the browser never has to compile them.',
     body: 'AOT has been the default since Angular 9. Because templates are compiled during `ng build`, template mistakes show up as build errors, the browser downloads less code and the app starts faster. The old alternative, JIT (Just-in-Time), compiled templates in the browser.',
     related: ['angular-cli', 'bundle', 'template'],
-    lessons: ['/bootstrapping/execution-flow'],
+    lessons: [
+      '/bootstrapping/execution-flow',
+      '/build-compilation/aot-vs-jit',
+      '/build-compilation/build-pipeline',
+    ],
   },
   {
     slug: 'app-stability',
@@ -99,6 +103,16 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/ssr-hydration/transfer-cache',
       '/ssr-hydration/hydration-event-replay',
     ],
+  },
+  {
+    slug: 'application-builder',
+    term: 'Application builder',
+    short:
+      'The tool behind `ng build` and `ng serve` in new projects: `@angular/build:application`. It compiles with the Angular compiler, bundles with esbuild and serves with Vite.',
+    body: 'It replaced the webpack builder (`@angular-devkit/build-angular:browser`) as the default in Angular 17. One builder makes the browser files, the server files and the prerendered pages.',
+    example: { lang: 'json', code: '"build": { "builder": "@angular/build:application" }' },
+    related: ['esbuild', 'vite', 'angular-json'],
+    lessons: ['/build-compilation/esbuild-vite', '/build-compilation/build-pipeline'],
   },
   {
     slug: 'aria',
@@ -205,7 +219,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The optimized JavaScript and CSS files the build produces, which the browser downloads to run the app.',
     body: 'The Angular CLI builds bundles with esbuild. The initial bundle loads first; lazy-loaded code goes into separate chunks that load only when needed.',
     related: ['tree-shaking', 'lazy-loading', 'aot-compilation'],
-    lessons: ['/setup-cli/angular-json', '/performance/bundle-analysis'],
+    lessons: [
+      '/setup-cli/angular-json',
+      '/performance/bundle-analysis',
+      '/build-compilation/build-pipeline',
+    ],
   },
   {
     slug: 'bundle-budget',
@@ -218,7 +236,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '"budgets": [\n  { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" }\n]',
     },
     related: ['bundle', 'angular-json', 'lazy-loading'],
-    lessons: ['/performance/bundle-analysis'],
+    lessons: ['/performance/bundle-analysis', '/build-compilation/budgets'],
   },
   {
     slug: 'can-match',
@@ -285,6 +303,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/lazy-loading/why-lazy',
       '/deferrable-views/what-gets-deferred',
       '/performance/bundle-analysis',
+      '/build-compilation/output-hashing',
     ],
   },
   {
@@ -681,6 +700,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/advanced-di/injector-tree', '/advanced-di/provide-functions'],
   },
   {
+    slug: 'esbuild',
+    term: 'esbuild',
+    short:
+      'A very fast JavaScript and TypeScript bundler written in Go. The Angular application builder uses it to bundle your code into files.',
+    body: 'esbuild does the bundling, tree shaking and minifying; the Angular compiler plugin inside it compiles the templates. It is why builds got several times faster than with webpack.',
+    related: ['application-builder', 'vite', 'bundle'],
+    lessons: ['/build-compilation/esbuild-vite'],
+  },
+  {
     slug: 'event-binding',
     term: 'Event binding',
     short:
@@ -872,7 +900,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A dev-server feature that swaps changed code into the running page without a full reload, so the app keeps its state.',
     body: '`ng serve` turns it on by default. While it is on, Angular loads every `@defer` dependency eagerly (the console says so), so measure `@defer` in a production build or with `ng serve --no-hmr`.',
     related: ['angular-cli', 'defer-block'],
-    lessons: ['/deferrable-views/what-gets-deferred', '/deferrable-views/defer-vs-lazy-route'],
+    lessons: [
+      '/deferrable-views/what-gets-deferred',
+      '/deferrable-views/defer-vs-lazy-route',
+      '/build-compilation/source-maps-hmr',
+    ],
   },
   {
     slug: 'host-directives',
@@ -1122,6 +1154,28 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/deferrable-views/triggers', '/deferrable-views/testing-defer'],
   },
   {
+    slug: 'ivy',
+    term: 'Ivy',
+    short:
+      "Angular's compiler and rendering engine since Angular 9. It compiles each component into a static definition (`ɵcmp`) with a template function made of small instructions.",
+    body: 'Ivy compiles one component at a time and only looks at its own file and imports, so unused instructions tree-shake away. The older engine was called View Engine.',
+    example: {
+      lang: 'angular-ts',
+      code: "static ɵcmp = ɵɵdefineComponent({ selectors: [['app-greeting-card']], decls: 3, vars: 2, template: … });",
+    },
+    related: ['aot-compilation', 'jit-compilation'],
+    lessons: ['/build-compilation/aot-vs-jit', '/build-compilation/build-pipeline'],
+  },
+  {
+    slug: 'jit-compilation',
+    term: 'JIT compilation',
+    short:
+      'Just-in-Time compilation: the browser downloads `@angular/compiler` and compiles templates at runtime. Angular apps use AOT instead.',
+    body: 'JIT makes the app download the whole compiler, compiles on every page load and finds template mistakes only at runtime. Without the compiler loaded, a component that needs JIT throws an error.',
+    related: ['aot-compilation', 'ivy'],
+    lessons: ['/build-compilation/aot-vs-jit'],
+  },
+  {
     slug: 'jwt',
     term: 'JWT',
     short:
@@ -1270,6 +1324,15 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The configuration object passed into a decorator, like `selector` and `templateUrl` in `@Component`, which tells Angular how to create and render the class.',
     related: ['decorator', 'component'],
     lessons: ['/components/metadata'],
+  },
+  {
+    slug: 'minification',
+    term: 'Minification',
+    short:
+      'Making code smaller without changing what it does: removing spaces and comments and renaming local variables to one or two letters.',
+    body: 'Production builds minify JavaScript and CSS. That is why a production `main.js` is one long line, and why class names can change at runtime.',
+    related: ['bundle', 'tree-shaking', 'source-map'],
+    lessons: ['/build-compilation/build-pipeline'],
   },
   {
     slug: 'model',
@@ -1542,6 +1605,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['input', 'event-emitter', 'event-binding'],
     lessons: ['/component-communication/input-output'],
+  },
+  {
+    slug: 'output-hashing',
+    term: 'Output hashing',
+    short:
+      "Adding a hash of a file's content to its name (`main-2DKIA2PE.js`), so a changed file gets a new name and browsers can cache files for a long time.",
+    body: 'Set by `outputHashing` in `angular.json`: `all` in production, `none` in development. Files in `public/` are copied as they are and never hashed. The HTML page is not hashed either, so it must not be cached for long.',
+    related: ['http-cache', 'bundle', 'chunk'],
+    lessons: ['/build-compilation/output-hashing'],
   },
   {
     slug: 'patch-state',
@@ -2055,6 +2127,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/ssr-hydration/skip-hydration'],
   },
   {
+    slug: 'source-map',
+    term: 'Source map',
+    short:
+      'A file that maps bundled code back to your original source files, so the browser dev tools can show your TypeScript and stop at your breakpoints.',
+    body: 'A bundle ends with a `//# sourceMappingURL=` comment that points to its map. `ng serve` puts the map inline in each file; production builds make no maps unless `sourceMap` is turned on.',
+    related: ['minification', 'hmr'],
+    lessons: ['/build-compilation/source-maps-hmr'],
+  },
+  {
     slug: 'spa',
     term: 'SPA (Single Page Application)',
     short:
@@ -2309,7 +2390,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Removing code that is never used from the bundle at build time, so users download less.',
     body: 'Standalone components and `provideXxx()` functions tree-shake better than NgModules, because pieces nobody references never reach the bundle.',
     related: ['bundle', 'lazy-loading'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule', '/performance/bundle-analysis'],
+    lessons: [
+      '/bootstrapping/standalone-vs-ngmodule',
+      '/performance/bundle-analysis',
+      '/build-compilation/build-pipeline',
+    ],
   },
   {
     slug: 'two-way-binding',
@@ -2428,6 +2513,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Rows must have a fixed height that matches `itemSize`, because the CDK computes positions instead of measuring. 10,000 items cost about as much as 20.',
     related: ['track', 'dom'],
     lessons: ['/performance/virtual-scroll', '/performance/track'],
+  },
+  {
+    slug: 'vite',
+    term: 'Vite',
+    short:
+      'A fast development server. `ng serve` uses it to serve the files esbuild built, pre-bundle npm packages and push updates to the browser.',
+    body: 'Angular uses Vite only during development; `ng build` does not use it. You can see it in the browser: a `/@vite/client` script and packages loaded from `.angular/cache/…/vite/deps/`.',
+    related: ['application-builder', 'esbuild', 'hmr'],
+    lessons: ['/build-compilation/esbuild-vite'],
   },
   {
     slug: 'web-worker',

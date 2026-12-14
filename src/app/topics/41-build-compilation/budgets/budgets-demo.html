@@ -1,0 +1,73 @@
+<section class="panel block" aria-labelledby="initial-title">
+  <h3 id="initial-title" class="block-title">This page's initial bundle ({{ build }} build)</h3>
+  <div class="stats" data-testid="initial">
+    <div class="stat">
+      <strong>{{ files().length }}</strong>
+      <span>files</span>
+    </div>
+    <div class="stat">
+      <strong>{{ format(size()) }}</strong>
+      <span>raw size (what budgets measure)</span>
+    </div>
+  </div>
+  @if (build === 'development') {
+    <p class="line muted">
+      A development build is not minified and its packages come from Vite, so it is much bigger. ng
+      build checks budgets on production builds only.
+    </p>
+  }
+  <div class="scroll-box">
+    <table class="table text files">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (file of files(); track file.name) {
+          <tr>
+            <td>{{ file.name }}</td>
+            <td>{{ format(file.bytes) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="try-title">
+  <h3 id="try-title" class="block-title">Try your own initial budget</h3>
+  <div class="fields">
+    <label class="field">
+      maximumWarning
+      <input
+        data-testid="max-warning"
+        [value]="maximumWarning()"
+        (input)="maximumWarning.set($any($event.target).value)"
+      />
+    </label>
+    <label class="field">
+      maximumError
+      <input
+        data-testid="max-error"
+        [value]="maximumError()"
+        (input)="maximumError.set($any($event.target).value)"
+      />
+    </label>
+    <label class="field">
+      baseline (optional)
+      <input
+        data-testid="baseline"
+        [value]="baseline()"
+        (input)="baseline.set($any($event.target).value)"
+      />
+    </label>
+  </div>
+  <p class="line" data-testid="verdict">{{ verdict() }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

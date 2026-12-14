@@ -13,6 +13,14 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('application-builder', '41-build-compilation/esbuild-vite', [r'\b[Aa]pplication builder\b']),
+    ('output-hashing', '41-build-compilation/output-hashing', [r'\b[Oo]utput hashing\b']),
+    ('jit-compilation', '41-build-compilation/aot-vs-jit', [r'\bJIT\b']),
+    ('source-map', '41-build-compilation/source-maps-hmr', [r'\b[Ss]ource maps?\b']),
+    ('minification', '41-build-compilation/build-pipeline', [r'\b[Mm]inifi(?:cation|ed)\b']),
+    ('esbuild', '41-build-compilation/esbuild-vite', [r'\besbuild\b']),
+    ('vite', '41-build-compilation/esbuild-vite', [r'\bVite\b']),
+    ('ivy', '41-build-compilation/aot-vs-jit', [r'\bIvy\b']),
     ('incremental-hydration', '40-ssr-hydration/incremental-hydration', [r'\b[Ii]ncremental hydration\b']),
     ('hybrid-rendering', '40-ssr-hydration/hybrid-routes', [r'\b[Hh]ybrid rendering\b']),
     ('event-replay', '40-ssr-hydration/hydration-event-replay', [r'\b[Ee]vent replay\b']),

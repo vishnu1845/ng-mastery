@@ -1,0 +1,35 @@
+<section class="panel block" aria-labelledby="files-title">
+  <h3 id="files-title" class="block-title">The files of this page ({{ build }} build)</h3>
+  <p class="line muted">
+    A hash is 8 characters computed from the file's content. Same content, same name; one changed
+    byte, a new name. So the browser may keep a hashed file for a year.
+  </p>
+  <div class="row">
+    <button type="button" (click)="readHeaders()">Read each file's Cache-Control header</button>
+  </div>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="files">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Hashed</th>
+          <th>Cache-Control</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.url) {
+          <tr>
+            <td>{{ row.pattern }}</td>
+            <td>{{ row.hashed ? 'yes' : 'no' }}</td>
+            <td>{{ row.cache ?? '…' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
