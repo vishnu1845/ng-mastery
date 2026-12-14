@@ -1,0 +1,37 @@
+<section class="panel block" aria-labelledby="pipeline-title">
+  <h3 id="pipeline-title" class="block-title">This site's pipeline: break one step</h3>
+  <p class="line muted">
+    The commands come from the real workflow file. Pick a step to fail: every step after it is
+    skipped and nothing ships.
+  </p>
+  <label class="field">
+    Failing step
+    <select
+      data-testid="failing"
+      (change)="failing.set($any($event.target).value === '' ? null : +$any($event.target).value)"
+    >
+      <option value="">none</option>
+      @for (command of pipeline(); track $index) {
+        <option [value]="$index">{{ command }}</option>
+      }
+    </select>
+  </label>
+  <ol class="steps line" data-testid="pipeline">
+    @for (step of results(); track $index) {
+      <li [class.bad]="step.status === 'failed'" [class.muted]="step.status === 'skipped'">
+        {{ step.status }}:
+        <code>{{ step.command }}</code>
+      </li>
+    }
+  </ol>
+  <p class="line" data-testid="verdict">
+    {{
+      shipped() ? 'All green: this commit can be deployed.' : 'Red: this commit is not deployed.'
+    }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

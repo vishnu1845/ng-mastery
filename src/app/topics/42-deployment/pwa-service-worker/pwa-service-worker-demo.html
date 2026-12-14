@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="manifest-title">
+  <h3 id="manifest-title" class="block-title">
+    ngsw.json for this page's files ({{ build }} build)
+  </h3>
+  <p class="line muted">
+    Angular's real generator, the code
+    <code>ng build</code>
+    runs when the service worker is on, run here on the files this page downloaded.
+  </p>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="groups">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>Install</th>
+          <th>Files</th>
+          <th>First file</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (group of groups(); track group.name) {
+          <tr>
+            <td>{{ group.name }}</td>
+            <td>{{ group.installMode }}</td>
+            <td>{{ group.files }}</td>
+            <td>{{ group.example }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="line muted" data-testid="hashes">{{ hashes() }} files in the hash table</p>
+  <div class="row">
+    <button type="button" (click)="generate()">Generate again</button>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -35,9 +35,14 @@
                 "output": "code/src"
               },
               {
-                "glob": "{angular.json,package.json,tsconfig.json,tsconfig.app.json,tsconfig.spec.json,eslint.config.js}",
+                "glob": "{angular.json,package.json,tsconfig.json,tsconfig.app.json,tsconfig.spec.json,eslint.config.js,.nvmrc}",
                 "input": ".",
                 "output": "code"
+              },
+              {
+                "glob": "ci.yml",
+                "input": ".github/workflows",
+                "output": "code/.github/workflows"
               }
             ],
             "styles": [
@@ -76,7 +81,13 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/topics/42-deployment/build-configs/environment.ts",
+                  "with": "src/app/topics/42-deployment/build-configs/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

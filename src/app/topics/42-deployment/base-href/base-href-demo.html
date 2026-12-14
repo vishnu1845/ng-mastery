@@ -1,0 +1,50 @@
+<section class="panel block" aria-labelledby="resolve-title">
+  <h3 id="resolve-title" class="block-title">Where relative URLs go</h3>
+  <p class="line muted">
+    The build writes
+    <code>&lt;script src="main.js"&gt;</code>
+    and
+    <code>url(media/…)</code>
+    without a leading slash. The browser joins them to the base href, or, without one, to the
+    current page's folder.
+  </p>
+  <div class="fields">
+    <label class="field">
+      base href
+      <input
+        data-testid="base"
+        [value]="baseHref()"
+        (input)="baseHref.set($any($event.target).value)"
+      />
+    </label>
+    <label class="field">
+      page the user opened
+      <input data-testid="page" [value]="page()" (input)="page.set($any($event.target).value)" />
+    </label>
+  </div>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="resolved">
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>With the base href</th>
+          <th>Without a base href</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.file) {
+          <tr>
+            <td>{{ row.file }}</td>
+            <td>{{ row.withBase }}</td>
+            <td>{{ row.withoutBase }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

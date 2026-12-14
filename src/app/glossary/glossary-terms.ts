@@ -75,7 +75,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'The workspace config file the Angular CLI reads to know how to build, serve and test each project.',
     body: 'It holds the entry file (`main.ts`), assets, global styles, budgets, and the production and development configurations.',
     related: ['angular-cli', 'bundle'],
-    lessons: ['/setup-cli/angular-json', '/build-compilation/esbuild-vite'],
+    lessons: [
+      '/setup-cli/angular-json',
+      '/build-compilation/esbuild-vite',
+      '/deployment/build-configs',
+    ],
   },
   {
     slug: 'aot-compilation',
@@ -89,6 +93,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/build-compilation/aot-vs-jit',
       '/build-compilation/build-pipeline',
     ],
+  },
+  {
+    slug: 'app-initializer',
+    term: 'provideAppInitializer()',
+    short:
+      'Registers a function Angular runs while the app starts. If it returns a promise, the first render waits for it; if the promise rejects, the app does not start.',
+    body: 'It replaced the `APP_INITIALIZER` token (deprecated since Angular 19) and runs in an injection context, so `inject()` works inside.',
+    example: {
+      lang: 'angular-ts',
+      code: 'provideAppInitializer(() => inject(AppConfigStore).load())',
+    },
+    related: ['runtime-config'],
+    lessons: ['/deployment/runtime-config'],
   },
   {
     slug: 'app-stability',
@@ -186,6 +203,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/directive-types', '/directives/custom-attribute'],
   },
   {
+    slug: 'base-href',
+    term: 'Base href',
+    short:
+      'The folder an app is served from: `<base href="/shop/">` in `index.html`. The browser resolves relative file URLs against it and the router adds it to every link.',
+    body: 'Set it with `ng build --base-href /shop/` (with the trailing slash) or provide `APP_BASE_HREF` in code.',
+    example: { lang: 'bash', code: 'ng build --base-href /shop/' },
+    related: ['spa-fallback'],
+    lessons: ['/deployment/base-href'],
+  },
+  {
     slug: 'behavior-subject',
     term: 'BehaviorSubject',
     short:
@@ -211,6 +238,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-ts', code: 'bootstrapApplication(App, appConfig);' },
     related: ['standalone-component', 'provider', 'ngmodule'],
     lessons: ['/bootstrapping/execution-flow', '/bootstrapping/main-ts'],
+  },
+  {
+    slug: 'build-configuration',
+    term: 'Build configuration',
+    short:
+      'A named set of option overrides in `angular.json` (`production`, `development`, `staging`…). `ng build` uses `production` by default, `ng serve` uses `development`.',
+    body: "Options a configuration does not set come from the target's `options`, then from the builder's defaults. Choose one with `--configuration`; several can be combined with commas, later ones win.",
+    example: { lang: 'bash', code: 'ng build --configuration staging' },
+    related: ['file-replacements', 'angular-json'],
+    lessons: ['/deployment/build-configs'],
   },
   {
     slug: 'bundle',
@@ -305,6 +342,15 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/performance/bundle-analysis',
       '/build-compilation/output-hashing',
     ],
+  },
+  {
+    slug: 'ci-cd',
+    term: 'CI/CD',
+    short:
+      'Continuous integration runs the same checks (lint, tests, build) on a clean machine for every push; continuous delivery ships a commit that passed.',
+    body: 'With GitHub Actions the pipeline is a YAML file in `.github/workflows/`. A failed step skips the rest, so nothing broken ships.',
+    related: ['build-configuration'],
+    lessons: ['/deployment/ci-cd'],
   },
   {
     slug: 'cls',
@@ -765,6 +811,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/signal-forms/basic-form', '/signal-forms/field-state'],
   },
   {
+    slug: 'file-replacements',
+    term: 'fileReplacements',
+    short:
+      'A build option that swaps one source file for another at build time. Used for environment files: the app imports `environment.ts`, the build decides which content it gets.',
+    body: 'Only the chosen file ends up in the bundle. Everything in environment files is public, so they must never hold secrets.',
+    example: {
+      lang: 'json',
+      code: '"fileReplacements": [{ "replace": "src/environments/environment.ts", "with": "src/environments/environment.development.ts" }]',
+    },
+    related: ['build-configuration', 'runtime-config'],
+    lessons: ['/deployment/build-configs'],
+  },
+  {
     slug: 'first-class-function',
     term: 'First-class function',
     short:
@@ -946,7 +1005,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Keeping responses to answer the same request again without the network: in the browser (`Cache-Control` headers), in an interceptor, or with `shareReplay` in a service.',
     body: 'An interceptor cache keeps GET responses in a `Map` keyed by URL and must decide what clears it, for example any POST, PUT or DELETE. An `HttpContextToken` lets one request skip it.',
     related: ['interceptor', 'share-replay', 'http-client'],
-    lessons: ['/performance/network-caching'],
+    lessons: ['/performance/network-caching', '/deployment/pwa-service-worker'],
   },
   {
     slug: 'http-client',
@@ -1613,7 +1672,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       "Adding a hash of a file's content to its name (`main-2DKIA2PE.js`), so a changed file gets a new name and browsers can cache files for a long time.",
     body: 'Set by `outputHashing` in `angular.json`: `all` in production, `none` in development. Files in `public/` are copied as they are and never hashed. The HTML page is not hashed either, so it must not be cached for long.',
     related: ['http-cache', 'bundle', 'chunk'],
-    lessons: ['/build-compilation/output-hashing'],
+    lessons: ['/build-compilation/output-hashing', '/deployment/hosting-spa-fallback'],
   },
   {
     slug: 'patch-state',
@@ -1694,6 +1753,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/ssr-hydration/rendering-modes',
       '/ssr-hydration/how-this-app-renders',
       '/ssr-hydration/hybrid-routes',
+      '/deployment/hosting-spa-fallback',
     ],
   },
   {
@@ -1957,6 +2017,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/routing-basics/outlet-and-links', '/routing-basics/named-outlets'],
   },
   {
+    slug: 'runtime-config',
+    term: 'Runtime config',
+    short:
+      'Settings the app downloads from the server when it starts (like `/config.json`), so one build can run in every environment.',
+    body: 'Load it in `provideAppInitializer()`: Angular waits for the promise before the first render, and does not start the app if it rejects.',
+    related: ['app-initializer', 'file-replacements'],
+    lessons: ['/deployment/runtime-config'],
+  },
+  {
     slug: 'rx-method',
     term: 'rxMethod',
     short:
@@ -2044,6 +2113,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['dependency-injection', 'provider'],
     lessons: ['/components/metadata'],
+  },
+  {
+    slug: 'service-worker',
+    term: 'Service worker',
+    short:
+      "A script the browser runs beside a site that can answer requests from a cache. Angular's (`@angular/service-worker`) makes the app load offline and checks for new versions.",
+    body: '`ngsw-config.json` lists asset and data groups; the build writes `ngsw.json` with a SHA-1 hash per file. `SwUpdate` reports new versions.',
+    example: {
+      lang: 'angular-ts',
+      code: "provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() })",
+    },
+    related: ['http-cache', 'output-hashing'],
+    lessons: ['/deployment/pwa-service-worker'],
   },
   {
     slug: 'shadow-dom',
@@ -2141,7 +2223,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A web app that loads once, then updates the page with JavaScript as the user navigates, without full page reloads.',
     related: ['mpa', 'ssr', 'framework'],
-    lessons: ['/introduction/spa-vs-mpa'],
+    lessons: ['/introduction/spa-vs-mpa', '/deployment/hosting-spa-fallback'],
+  },
+  {
+    slug: 'spa-fallback',
+    term: 'SPA fallback',
+    short:
+      'A server rule that sends `index.html` for any URL that is not a real file, so a refreshed deep link like `/products/42` reaches the Angular router instead of a 404.',
+    body: 'It must not catch missing JavaScript files, or the browser gets HTML and fails with "Unexpected token \'<\'". nginx: `try_files $uri $uri/ /index.html;`.',
+    related: ['spa', 'base-href', 'prerendering'],
+    lessons: ['/deployment/hosting-spa-fallback'],
   },
   {
     slug: 'ssr',

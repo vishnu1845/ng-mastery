@@ -13,6 +13,14 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('build-configuration', '42-deployment/build-configs', [r'\b[Bb]uild configurations?\b']),
+    ('file-replacements', '42-deployment/build-configs', [r'\*\*`fileReplacements`\*\*', r'`fileReplacements`']),
+    ('runtime-config', '42-deployment/runtime-config', [r'\b[Rr]untime config\b']),
+    ('app-initializer', '42-deployment/runtime-config', [r'`provideAppInitializer\(\)`']),
+    ('spa-fallback', '42-deployment/hosting-spa-fallback', [r'\bSPA fallback\b']),
+    ('service-worker', '42-deployment/pwa-service-worker', [r'\b[Ss]ervice workers?\b']),
+    ('base-href', '42-deployment/base-href', [r'\b[Bb]ase href\b']),
+    ('ci-cd', '42-deployment/ci-cd', [r'\bCI/CD\b']),
     ('application-builder', '41-build-compilation/esbuild-vite', [r'\b[Aa]pplication builder\b']),
     ('output-hashing', '41-build-compilation/output-hashing', [r'\b[Oo]utput hashing\b']),
     ('jit-compilation', '41-build-compilation/aot-vs-jit', [r'\bJIT\b']),

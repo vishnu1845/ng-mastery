@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="config-title">
+  <h3 id="config-title" class="block-title">The config this page read from the server</h3>
+  <div class="row">
+    <button type="button" (click)="load()">Load /deployment/app-config.json</button>
+  </div>
+  <p class="line muted" data-testid="status">{{ status() }}</p>
+  @if (store.config(); as config) {
+    <dl class="readout" data-testid="config">
+      <dt>apiUrl</dt>
+      <dd>{{ config.apiUrl }}</dd>
+      <dt>supportEmail</dt>
+      <dd>{{ config.supportEmail }}</dd>
+      <dt>features.newCheckout</dt>
+      <dd>{{ config.features.newCheckout }}</dd>
+    </dl>
+  }
+  <p class="line muted">
+    The file is not part of the build. A team can deploy the same files to staging and production
+    and give each server its own config file.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -34,6 +34,7 @@ export function langFromPath(path: string): CodeLang {
   if (path.endsWith('.scss') || path.endsWith('.css')) return 'scss';
   if (path.endsWith('.json')) return 'json';
   if (path.endsWith('.sh')) return 'bash';
+  if (path.endsWith('.yml') || path.endsWith('.yaml')) return 'text';
   return 'angular-ts';
 }
 

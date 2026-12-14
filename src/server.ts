@@ -25,6 +25,19 @@ const angularApp = new AngularNodeAppEngine();
  */
 
 /**
+ * The source files the Code tab shows. Dotfiles allowed (.nvmrc, .github/workflows), and no
+ * long cache: these keep their names when they change
+ */
+app.use(
+  '/code',
+  express.static(join(browserDistFolder, 'code'), {
+    dotfiles: 'allow',
+    index: false,
+    redirect: false,
+  }),
+);
+
+/**
  * Serve static files from /browser
  */
 app.use(

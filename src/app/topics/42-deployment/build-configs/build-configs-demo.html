@@ -1,0 +1,61 @@
+<section class="panel block" aria-labelledby="env-title">
+  <h3 id="env-title" class="block-title">The environment this page was built with</h3>
+  <dl class="readout" data-testid="environment">
+    <dt>name</dt>
+    <dd>{{ environment.name }}</dd>
+    <dt>apiUrl</dt>
+    <dd>{{ environment.apiUrl }}</dd>
+    <dt>showDebugPanel</dt>
+    <dd>{{ environment.showDebugPanel }}</dd>
+  </dl>
+  @if (environment.showDebugPanel) {
+    <p class="line muted" data-testid="debug-panel">
+      Debug panel: only the development file turns this on.
+    </p>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="options-title">
+  <h3 id="options-title" class="block-title">The options each configuration builds with</h3>
+  <div class="row" role="group" aria-label="Configuration">
+    <button
+      type="button"
+      [attr.aria-pressed]="configuration() === 'production'"
+      (click)="configuration.set('production')"
+    >
+      production
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="configuration() === 'development'"
+      (click)="configuration.set('development')"
+    >
+      development
+    </button>
+  </div>
+  <div class="scroll-box">
+    <table class="table text" data-testid="options">
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>Value</th>
+          <th>Set in</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.name) {
+          <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.value }}</td>
+            <td>{{ row.from === 'default' ? 'builder default' : row.from }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

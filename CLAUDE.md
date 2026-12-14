@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-41 of 52 topics are done (332 of 405 lessons). **Next: topic 42, Deployment**: `src/app/topics/42-deployment/topic.ts` has the outline and an empty `lessons: []`. After that: 43 Unit Testing Basics, and so on.
+42 of 52 topics are done (338 of 405 lessons). **Next: topic 43, Unit Testing Basics**: `src/app/topics/43-testing-basics/topic.ts` has the outline and an empty `lessons: []`. After that: 44 Testing Components, Services & HTTP, and so on.
 
 ## "next": the definition of done for a topic
 

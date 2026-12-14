@@ -1,0 +1,6 @@
+{
+  "apiUrl": "https://api.ramen-shop.example",
+  "supportEmail": "help@ramen-shop.example",
+  "features": { "newCheckout": true },
+  "release": "CFG-RUNTIME-4202"
+}

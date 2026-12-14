@@ -1,0 +1,53 @@
+<section class="panel block" aria-labelledby="host-title">
+  <h3 id="host-title" class="block-title">A static host, with and without a fallback rule</h3>
+  <div class="row" role="group" aria-label="Host rule">
+    <button type="button" [attr.aria-pressed]="rule() === 'none'" (click)="rule.set('none')">
+      No rule
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="rule() === 'everything'"
+      (click)="rule.set('everything')"
+    >
+      Everything → index.html
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="rule() === 'pages-only'"
+      (click)="rule.set('pages-only')"
+    >
+      Missing pages → index.html
+    </button>
+  </div>
+  <div class="scroll-box">
+    <table class="table text files" data-testid="answers">
+      <thead>
+        <tr>
+          <th>Request</th>
+          <th>Status</th>
+          <th>Gets</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of answers(); track row.url) {
+          <tr>
+            <td>{{ row.url }}</td>
+            <td [class.bad]="row.status === 404 && !row.url.endsWith('.js')">{{ row.status }}</td>
+            <td>{{ row.file }}</td>
+            <td>{{ row.note }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="line muted">
+    A simulation of a plain file server for a client-side app. The cases below measure this site's
+    real server.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

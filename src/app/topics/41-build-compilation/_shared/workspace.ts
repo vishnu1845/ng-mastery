@@ -2,10 +2,15 @@
 export interface Workspace {
   build: {
     builder: string;
+    defaultConfiguration?: string;
     options: Record<string, unknown>;
     configurations: Record<string, Record<string, unknown>>;
   };
-  serve: { builder: string };
+  serve: {
+    builder: string;
+    defaultConfiguration?: string;
+    configurations?: Record<string, Record<string, unknown>>;
+  };
 }
 
 /** This site's real angular.json (copied into the build as /code/angular.json). */

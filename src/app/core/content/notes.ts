@@ -26,6 +26,8 @@ const FENCES: Record<string, { lang: CodeLang; label: string }> = {
   json: { lang: 'json', label: 'JSON' },
   bash: { lang: 'bash', label: 'Terminal' },
   text: { lang: 'text', label: 'Text' },
+  yaml: { lang: 'text', label: 'YAML' },
+  nginx: { lang: 'text', label: 'nginx' },
 };
 
 const CODE_FENCE = /^```(\w*)\n([\s\S]*?)^```[ \t]*$/gm;

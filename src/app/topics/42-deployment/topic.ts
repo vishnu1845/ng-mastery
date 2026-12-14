@@ -13,5 +13,13 @@ export const deploymentTopic: Topic = {
     'ci-cd',
     'pwa-service-worker',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'build-configs', title: 'Build configurations and environment files' },
+    { slug: 'runtime-config', title: 'Runtime config: one build, many servers' },
+    { slug: 'base-href', title: 'Base href: deploying to a sub-folder' },
+    { slug: 'hosting-spa-fallback', title: 'Hosting and the SPA fallback' },
+    { slug: 'ci-cd', title: 'CI/CD: lint, test, build, deploy' },
+    { slug: 'pwa-service-worker', title: 'Service worker: offline and updates' },
+  ],
+  content: () => import('./lessons'),
 };
