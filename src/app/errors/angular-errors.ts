@@ -448,6 +448,98 @@ export class Host {
     related: ['NG0303', 'NG0315'],
   },
   {
+    code: 'NG0500',
+    title: 'Hydration node mismatch',
+    kind: 'runtime',
+    devOnly: true,
+    summary:
+      'While hydrating server-rendered HTML, Angular found a different DOM node than the template expects at that spot.',
+    cause:
+      "Hydration walks the server's DOM and matches it to the component templates. The DOM differs when the template renders something else in the browser than on the server (`isPlatformBrowser()` in a template, a value from `localStorage`), when code or a third-party script edits the DOM by hand, or when the browser's HTML parser fixed invalid HTML (a `<table>` with no `<tbody>`). Development builds stop with this error and draw the expected DOM. Production builds skip the check and trust the DOM, so the page can stay broken without any error.",
+    fix: 'Render the same structure on the server and in the browser: move browser-only DOM work into `afterNextRender()`, write valid HTML (add `<tbody>`), and keep browser-only values out of the first render. As a last resort, put `ngSkipHydration` on the host of the component that edits its own DOM.',
+    cases: [
+      {
+        message: `During hydration Angular expected <div> but found <p>.
+
+Angular expected this DOM:
+
+<div>
+  <div>…</div>  <-- AT THIS LOCATION
+  …
+</div>
+
+Actual DOM is:
+
+<div>
+  <p class="name">…</p>  <-- AT THIS LOCATION
+</div>
+
+Note: attributes are only displayed to better represent the DOM but have no effect on hydration mismatches.
+
+To fix this problem:
+  * check the "_NameCard" component for hydration-related issues
+  * check to see if your template has valid HTML structure
+  * check if there are any third-party scripts that manipulate the DOM. More info: https://v22.angular.dev/guide/hydration#third-party-scripts-with-dom-manipulation
+  * or skip hydration by adding the \`ngSkipHydration\` attribute to its host node in a template
+
+Note: It looks like this mismatch may have been caused by a third-party script or browser extension that modified the DOM outside of Angular's control. Angular hydration does not support nodes injected or removed outside of the Angular-managed DOM. Note: If you know which element in the DOM this will be inserted, consider adding ngSkipHydration to prevent this error.`,
+        broken: `// the server sent: <p class="name">Mikasa</p>
+@Component({
+  selector: 'app-name-card',
+  template: \`<div class="name">Mikasa</div>\`,
+})
+export class NameCard {}`,
+        fixed: `// the server sent: <p class="name">Mikasa</p>
+@Component({
+  selector: 'app-name-card',
+  template: \`<p class="name">Mikasa</p>\`,
+})
+export class NameCard {}`,
+      },
+    ],
+    lessons: ['/ssr-hydration/hydration-event-replay', '/ssr-hydration/skip-hydration'],
+    related: ['NG0504'],
+    docs: `${OFFICIAL}NG0500`,
+  },
+  {
+    code: 'NG0504',
+    title: 'ngSkipHydration on a non-component node',
+    kind: 'runtime',
+    devOnly: true,
+    summary: '`ngSkipHydration` was put on an element that is not a component host.',
+    cause:
+      "Hydration can only be skipped for a whole component: Angular clears the component's server DOM and renders it again. On a plain element there is nothing to re-render, so development builds throw. Production builds ignore the attribute.",
+    fix: "Put `ngSkipHydration` on the component's host element in the parent's template, or in the component's own `host: { ngSkipHydration: 'true' }`.",
+    cases: [
+      {
+        message: `The \`ngSkipHydration\` flag is applied on a node that doesn't act as a component host. Hydration can be skipped only on per-component basis.
+
+<div>
+  <div ngskiphydration="">…</div>  <-- AT THIS LOCATION
+</div>
+
+Please move the \`ngSkipHydration\` attribute to the component host element.`,
+        broken: `@Component({
+  selector: 'app-profile',
+  template: \`<div ngSkipHydration><p>12:00</p></div>\`,
+})
+export class Profile {}`,
+        fixed: `@Component({ selector: 'app-clock', template: \`<p>12:00</p>\` })
+export class Clock {}
+
+@Component({
+  selector: 'app-profile',
+  imports: [Clock],
+  template: \`<app-clock ngSkipHydration />\`,
+})
+export class Profile {}`,
+      },
+    ],
+    lessons: ['/ssr-hydration/skip-hydration'],
+    related: ['NG0500'],
+    docs: `${OFFICIAL}NG0504`,
+  },
+  {
     code: 'NG0600',
     title: 'Writing to signals is not allowed here',
     kind: 'runtime',

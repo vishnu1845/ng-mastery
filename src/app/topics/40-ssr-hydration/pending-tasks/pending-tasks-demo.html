@@ -1,0 +1,31 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Hold this app "unstable"</h3>
+  <p class="line muted">
+    The server only sends the HTML once the app is stable: no pending tasks left. Add one by hand
+    and watch what
+    <code>isStable</code>
+    says.
+  </p>
+  <div class="row">
+    <button type="button" (click)="toggle()">
+      {{ holding() ? 'remove() the task' : 'pendingTasks.add()' }}
+    </button>
+  </div>
+  <ul class="log" data-testid="log">
+    @for (line of log(); track $index) {
+      <li>{{ line }}</li>
+    } @empty {
+      <li class="muted">Nothing yet.</li>
+    }
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="pages-title">
+  <h3 id="pages-title" class="block-title">The report page</h3>
+  <router-outlet />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

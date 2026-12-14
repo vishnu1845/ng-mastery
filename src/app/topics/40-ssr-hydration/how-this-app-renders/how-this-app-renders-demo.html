@@ -1,0 +1,67 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Ask this site's server for a URL</h3>
+  <div class="row">
+    @for (preset of presets; track preset) {
+      <button type="button" (click)="check(preset)">{{ preset }}</button>
+    }
+  </div>
+  <form class="row" (submit)="$event.preventDefault(); check()">
+    <label class="field">
+      <span>Any URL of this site</span>
+      <input name="url" [(ngModel)]="url" />
+    </label>
+    <button type="submit">Fetch it</button>
+  </form>
+  @if (answer(); as answer) {
+    <div class="readout" data-testid="answer">
+      <span>URL</span>
+      <strong class="mono">{{ answer.url }}</strong>
+      <span>Status</span>
+      <strong>{{ answer.status }}</strong>
+      <span>Rendered as</span>
+      <strong>{{ answer.mode }}</strong>
+      <span>&lt;h1&gt; in the HTML</span>
+      <strong>{{ answer.heading }}</strong>
+      <span>HTML size</span>
+      <strong>{{ answer.size }} kB</strong>
+    </div>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="config-title">
+  <h3 id="config-title" class="block-title">The setup, file by file</h3>
+  <ul class="log">
+    <li>
+      <code>angular.json</code>
+      :
+      <code>"outputMode": "server"</code>
+      , and the server entry
+      <code>src/server.ts</code>
+    </li>
+    <li>
+      <code>app.routes.server.ts</code>
+      :
+      <code>'**'</code>
+      is
+      <code>RenderMode.Prerender</code>
+      ; glossary and error pages list their params with
+      <code>getPrerenderParams()</code>
+      ; pages behind a login are
+      <code>RenderMode.Client</code>
+    </li>
+    <li>
+      <code>app.config.ts</code>
+      :
+      <code>provideClientHydration()</code>
+    </li>
+    <li>
+      <code>server.ts</code>
+      : Express serves the files, Angular renders the rest, anything left gets the 404 page
+    </li>
+  </ul>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

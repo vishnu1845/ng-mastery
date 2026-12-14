@@ -1,0 +1,21 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Server HTML that wakes up one block at a time</h3>
+  <p class="line muted">
+    Click the first button, then the second, then scroll down inside the frame. Only the blocks you
+    touch download their code and hydrate.
+  </p>
+  <div class="row">
+    <button type="button" (click)="show()">Load the page</button>
+  </div>
+  <div #frameBox></div>
+</section>
+
+<section class="panel block" aria-labelledby="pages-title">
+  <h3 id="pages-title" class="block-title">The reviews page</h3>
+  <router-outlet />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

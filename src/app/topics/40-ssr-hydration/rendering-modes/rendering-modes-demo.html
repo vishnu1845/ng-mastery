@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">View source: the HTML each mode sends</h3>
+  <div class="row">
+    @for (mode of modes; track mode) {
+      <button type="button" (click)="viewSource(mode)">{{ mode.toUpperCase() }}</button>
+    }
+  </div>
+  @if (view(); as view) {
+    <div class="readout" data-testid="source">
+      <span>Mode</span>
+      <strong>{{ view.mode.toUpperCase() }}</strong>
+      <span>Status</span>
+      <strong>{{ view.status }}</strong>
+      <span>ng-server-context</span>
+      <strong class="mono">{{ view.context }}</strong>
+      <span>Page content in the HTML</span>
+      <strong>{{ view.content }}</strong>
+      <span>HTML size</span>
+      <strong>{{ view.size }} kB</strong>
+    </div>
+  } @else {
+    <p class="line muted">
+      Pick a mode. This fetches the page like a search engine does: no JavaScript.
+    </p>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="pages-title">
+  <h3 id="pages-title" class="block-title">The three pages</h3>
+  <nav class="row" aria-label="Render mode pages">
+    @for (mode of modes; track mode) {
+      <a [href]="'/ssr-hydration/rendering-modes/' + mode">/{{ mode }}</a>
+    }
+  </nav>
+  <router-outlet />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

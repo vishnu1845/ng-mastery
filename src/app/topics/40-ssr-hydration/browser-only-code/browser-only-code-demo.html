@@ -1,0 +1,48 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">
+    One component, two places: the server, then the browser
+  </h3>
+  <div class="row">
+    <button type="button" (click)="compare()">Compare the server HTML with the browser</button>
+  </div>
+  @if (server(); as server) {
+    <table class="table text" data-testid="compare">
+      <thead>
+        <tr>
+          <th>Reading</th>
+          <th>Server HTML</th>
+          <th>Browser</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (field of fields; track field) {
+          <tr>
+            <td>{{ field }}</td>
+            <td>{{ server[field] }}</td>
+            <td>{{ browser()?.[field] ?? '…' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="broken-title">
+  <h3 id="broken-title" class="block-title">
+    window in a constructor: the page the server can't render
+  </h3>
+  <div class="row">
+    <button type="button" (click)="showBrokenPage()">Load it in a frame</button>
+  </div>
+  <div #frameBox></div>
+</section>
+
+<section class="panel block" aria-labelledby="pages-title">
+  <h3 id="pages-title" class="block-title">The probe page</h3>
+  <router-outlet />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -13,6 +13,15 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('incremental-hydration', '40-ssr-hydration/incremental-hydration', [r'\b[Ii]ncremental hydration\b']),
+    ('hybrid-rendering', '40-ssr-hydration/hybrid-routes', [r'\b[Hh]ybrid rendering\b']),
+    ('event-replay', '40-ssr-hydration/hydration-event-replay', [r'\b[Ee]vent replay\b']),
+    ('transfer-state', '40-ssr-hydration/transfer-cache', [r'`TransferState`', r'\bTransferState\b']),
+    ('pending-tasks', '40-ssr-hydration/pending-tasks', [r'\*\*pending tasks\*\*', r'\bpending tasks\b']),
+    ('skip-hydration', '40-ssr-hydration/skip-hydration', [r'`ngSkipHydration`']),
+    ('app-stability', '40-ssr-hydration/pending-tasks', [r'\bthe app is stable\b', r'\bapp is \*\*stable\*\*']),
+    ('seo', '40-ssr-hydration/seo-meta', [r'\bSEO\b']),
+    ('csr', '40-ssr-hydration/rendering-modes', [r'\bCSR\b']),
     ('core-web-vitals', '39-performance/web-vitals', [r'\bCore Web Vitals\b']),
     ('ng-optimized-image', '39-performance/optimized-image', [r'`NgOptimizedImage`', r'\bNgOptimizedImage\b']),
     ('virtual-scroll', '39-performance/virtual-scroll', [r'\b[Vv]irtual scrolling\b']),

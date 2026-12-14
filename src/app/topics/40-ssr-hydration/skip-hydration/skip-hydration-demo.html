@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">A widget that edits its own DOM</h3>
+  <p class="line muted">
+    <code>&lt;app-clock-widget&gt;</code>
+    prepends a
+    <code>&lt;span&gt;</code>
+    by hand, so its server HTML doesn't match its template. Hydrate the card both ways.
+  </p>
+  <div class="row">
+    <button type="button" (click)="run(false)">Hydrate as it is</button>
+    <button type="button" (click)="run(true)">Hydrate with ngSkipHydration</button>
+  </div>
+  <p class="line mono" data-testid="result">{{ result() || 'Pick one.' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

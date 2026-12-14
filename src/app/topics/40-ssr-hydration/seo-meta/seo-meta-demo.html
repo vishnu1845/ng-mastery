@@ -1,0 +1,31 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Open a product, watch this tab's &lt;head&gt;</h3>
+  <nav class="row" aria-label="Products">
+    <a routerLink="products/1">Keyboard</a>
+    <a routerLink="products/2">Mouse</a>
+    <a routerLink="products/3">Monitor</a>
+    <a routerLink=".">Close the product</a>
+  </nav>
+  <router-outlet />
+  @if (head(); as head) {
+    <div class="readout" data-testid="head">
+      <span>&lt;title&gt;</span>
+      <strong>{{ head.title }}</strong>
+      <span>description</span>
+      <strong>{{ head.description }}</strong>
+      <span>og:title</span>
+      <strong>{{ head.ogTitle }}</strong>
+      <span>canonical</span>
+      <strong class="mono">{{ head.canonical }}</strong>
+    </div>
+  } @else {
+    <p class="line muted">
+      Open a product: the readout shows the &lt;head&gt; after each navigation.
+    </p>
+  }
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

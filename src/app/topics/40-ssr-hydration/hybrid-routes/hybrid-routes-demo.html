@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">One app, a different answer per route</h3>
+  <div class="row">
+    <button type="button" (click)="askAll()">Ask the server for each URL</button>
+  </div>
+  <table class="table text" data-testid="answers">
+    <thead>
+      <tr>
+        <th>URL</th>
+        <th>Status · mode · page text</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (url of urls; track url) {
+        <tr>
+          <td class="mono">{{ url }}</td>
+          <td>{{ answers()[url] ?? '–' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
+
+<section class="panel block" aria-labelledby="pages-title">
+  <h3 id="pages-title" class="block-title">The pages</h3>
+  <router-outlet />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

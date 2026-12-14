@@ -87,6 +87,20 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/bootstrapping/execution-flow'],
   },
   {
+    slug: 'app-stability',
+    term: 'App stability (isStable)',
+    short:
+      'The moment Angular has no pending tasks left: no HTTP request, navigation or `@defer` load in flight. `ApplicationRef.isStable` and `whenStable()` report it.',
+    body: 'The server sends SSR HTML once the app is stable, and the browser stops using the HTTP transfer cache after the first stable moment. Work Angular does not track (a plain `setTimeout`) does not delay it.',
+    example: { lang: 'angular-ts', code: 'await inject(ApplicationRef).whenStable();' },
+    related: ['pending-tasks', 'ssr', 'transfer-state'],
+    lessons: [
+      '/ssr-hydration/pending-tasks',
+      '/ssr-hydration/transfer-cache',
+      '/ssr-hydration/hydration-event-replay',
+    ],
+  },
+  {
     slug: 'aria',
     term: 'ARIA',
     short:
@@ -422,6 +436,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/template-driven-forms/custom-validators'],
   },
   {
+    slug: 'csr',
+    term: 'CSR (Client-Side Rendering)',
+    short:
+      'The server sends an almost empty HTML page and JavaScript builds the page in the browser. The default for a single-page app without SSR.',
+    body: 'In an SSR app, a route with `RenderMode.Client` is client-rendered: its HTML has no content and the `<body>` gets an `ngcm` attribute.',
+    related: ['ssr', 'prerendering', 'spa', 'hybrid-rendering'],
+    lessons: [
+      '/ssr-hydration/rendering-modes',
+      '/ssr-hydration/how-this-app-renders',
+      '/ssr-hydration/hybrid-routes',
+    ],
+  },
+  {
     slug: 'custom-element',
     term: 'Custom element',
     short:
@@ -502,6 +529,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/deferrable-views/what-gets-deferred',
       '/deferrable-views/defer-vs-lazy-route',
       '/deferrable-views/testing-defer',
+      '/ssr-hydration/incremental-hydration',
     ],
   },
   {
@@ -565,7 +593,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       "Document Object Model: the browser's tree of objects that represents the page, which JavaScript (and Angular) reads and changes.",
     body: 'Our templates describe the DOM. Angular creates the elements once, then changes only the nodes whose values changed.',
     related: ['dom-property', 'html-attribute', 'change-detection'],
-    lessons: ['/data-binding/property-vs-attribute', '/signals-basics/signals-in-templates'],
+    lessons: [
+      '/data-binding/property-vs-attribute',
+      '/signals-basics/signals-in-templates',
+      '/ssr-hydration/browser-only-code',
+    ],
   },
   {
     slug: 'dom-property',
@@ -666,6 +698,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'The modern [[output|`output()`]] function does the same job without RxJS.',
     related: ['output', 'event-binding'],
     lessons: ['/component-communication/input-output'],
+  },
+  {
+    slug: 'event-replay',
+    term: 'Event replay',
+    short:
+      'Recording clicks and other events that happen on server-rendered HTML before Angular has hydrated it, then replaying them once the app is ready.',
+    body: 'The server marks elements that have listeners with a `jsaction` attribute and inlines a tiny capture script. On by default with `provideClientHydration()` in Angular 22.',
+    related: ['hydration', 'incremental-hydration', 'app-stability'],
+    lessons: ['/ssr-hydration/hydration-event-replay', '/ssr-hydration/incremental-hydration'],
   },
   {
     slug: 'export-as',
@@ -903,6 +944,25 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/resources/http-resource',
       '/resources/details-page',
       '/state-management/state-types',
+      '/ssr-hydration/transfer-cache',
+      '/ssr-hydration/pending-tasks',
+    ],
+  },
+  {
+    slug: 'hybrid-rendering',
+    term: 'Hybrid rendering',
+    short:
+      'One app where each route has its own render mode: prerendered (SSG), rendered per request (SSR) or rendered in the browser (CSR).',
+    body: 'Set per route in the server routes with `RenderMode.Prerender`, `RenderMode.Server` or `RenderMode.Client`, plus an optional `status`, `headers` and prerender `fallback`.',
+    example: {
+      lang: 'angular-ts',
+      code: "{ path: 'account/**', renderMode: RenderMode.Client },\n{ path: '**', renderMode: RenderMode.Prerender },",
+    },
+    related: ['ssr', 'prerendering', 'csr'],
+    lessons: [
+      '/ssr-hydration/hybrid-routes',
+      '/ssr-hydration/rendering-modes',
+      '/ssr-hydration/how-this-app-renders',
     ],
   },
   {
@@ -911,8 +971,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'The browser reusing the HTML the server already rendered, instead of re-creating it, then making it interactive.',
     body: 'Turned on with `provideClientHydration()`. It avoids a flicker and makes server-rendered pages usable sooner. Topic 40 covers it.',
-    related: ['ssr', 'prerendering'],
-    lessons: ['/bootstrapping/app-config'],
+    related: ['ssr', 'prerendering', 'event-replay', 'incremental-hydration', 'skip-hydration'],
+    lessons: [
+      '/bootstrapping/app-config',
+      '/ssr-hydration/hydration-event-replay',
+      '/ssr-hydration/skip-hydration',
+      '/ssr-hydration/incremental-hydration',
+      '/ssr-hydration/how-this-app-renders',
+      '/ssr-hydration/rendering-modes',
+    ],
   },
   {
     slug: 'immutability',
@@ -936,6 +1003,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Use it only when the output depends on something besides the input value, as in `async` and `keyvalue`. For anything else a pure pipe or `computed()` is cheaper.',
     related: ['pure-pipe', 'pipe', 'change-detection'],
     lessons: ['/performance/template-calls'],
+  },
+  {
+    slug: 'incremental-hydration',
+    term: 'Incremental hydration',
+    short:
+      'Keeping parts of a server-rendered page as plain HTML, with no JavaScript downloaded, until a trigger like a click or scrolling into view hydrates them.',
+    body: 'Written as `@defer (hydrate on interaction)`, `hydrate on viewport`, `hydrate never` and so on. On by default with `provideClientHydration()` in Angular 22.',
+    example: {
+      lang: 'angular-html',
+      code: '@defer (hydrate on viewport) {\n  <app-comments />\n}',
+    },
+    related: ['hydration', 'defer-block', 'event-replay'],
+    lessons: ['/ssr-hydration/incremental-hydration'],
   },
   {
     slug: 'injection-context',
@@ -1476,6 +1556,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/state-management/ngrx-signal-store'],
   },
   {
+    slug: 'pending-tasks',
+    term: 'PendingTasks',
+    short:
+      'An Angular service to tell the framework about async work it should wait for. The app is not stable, and SSR does not send the HTML, until every task is done.',
+    example: {
+      lang: 'angular-ts',
+      code: 'inject(PendingTasks).run(async () => this.data.set(await loadData()));',
+    },
+    related: ['app-stability', 'ssr'],
+    lessons: ['/ssr-hydration/pending-tasks'],
+  },
+  {
     slug: 'pipe',
     term: 'Pipe',
     short:
@@ -1526,6 +1618,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Rendering pages to static HTML files at build time, so they can be served instantly without rendering on the server per request.',
     body: 'This site is prerendered: every lesson and glossary page is plain HTML before Angular even starts in the browser.',
     related: ['ssr', 'hydration'],
+    lessons: [
+      '/ssr-hydration/rendering-modes',
+      '/ssr-hydration/how-this-app-renders',
+      '/ssr-hydration/hybrid-routes',
+    ],
   },
   {
     slug: 'promise',
@@ -1843,6 +1940,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/introduction/release-cycle', '/setup-cli/package-files'],
   },
   {
+    slug: 'seo',
+    term: 'SEO (Search Engine Optimization)',
+    short:
+      'Making pages easy for search engines to find and understand: real content in the HTML, a good title and description, a canonical URL and correct status codes.',
+    body: 'SSR and prerendering help because many bots do not run JavaScript. Angular sets the head with the `Title` and `Meta` services and route titles.',
+    related: ['ssr', 'prerendering'],
+    lessons: [
+      '/ssr-hydration/seo-meta',
+      '/ssr-hydration/hybrid-routes',
+      '/ssr-hydration/how-this-app-renders',
+    ],
+  },
+  {
     slug: 'server-state',
     term: 'Server state',
     short:
@@ -1935,6 +2045,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/services-di/singleton', '/state-management/signal-service-store'],
   },
   {
+    slug: 'skip-hydration',
+    term: 'ngSkipHydration',
+    short:
+      'An attribute on a component host that opts that component out of hydration: its server DOM is cleared and rendered again in the browser.',
+    body: 'A last resort for components that edit the DOM by hand. It only works on component hosts (NG0504 in development otherwise).',
+    example: { lang: 'angular-html', code: '<app-legacy-chart ngSkipHydration />' },
+    related: ['hydration'],
+    lessons: ['/ssr-hydration/skip-hydration'],
+  },
+  {
     slug: 'spa',
     term: 'SPA (Single Page Application)',
     short:
@@ -1953,6 +2073,10 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/introduction/spa-vs-mpa',
       '/setup-cli/cli-commands',
       '/deferrable-views/defer-blocks',
+      '/ssr-hydration/rendering-modes',
+      '/ssr-hydration/how-this-app-renders',
+      '/ssr-hydration/browser-only-code',
+      '/ssr-hydration/hybrid-routes',
     ],
   },
   {
@@ -2156,6 +2280,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['control-flow', 'dom'],
     lessons: ['/control-flow/for-track', '/performance/track'],
+  },
+  {
+    slug: 'transfer-state',
+    term: 'TransferState',
+    short:
+      'A key-value store that the server writes into the page as `<script id="ng-state">`, so the browser can read values instead of computing or fetching them again.',
+    body: 'The HTTP transfer cache stores `HttpClient` responses in it. For your own values use `makeStateKey()` with `set()` on the server and `get()` in the browser.',
+    example: {
+      lang: 'angular-ts',
+      code: "const KEY = makeStateKey<number>('lucky');\nstate.set(KEY, 42); // server\nstate.get(KEY, 0); // browser",
+    },
+    related: ['ssr', 'hydration', 'http-client'],
+    lessons: ['/ssr-hydration/transfer-cache', '/ssr-hydration/how-this-app-renders'],
   },
   {
     slug: 'transpile',

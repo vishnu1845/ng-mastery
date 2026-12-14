@@ -19,6 +19,7 @@ const TIMING = [
   '**/facts/change-detection.spec.ts',
   '**/facts/state-management.spec.ts',
   '**/facts/performance.spec.ts',
+  '**/facts/ssr-hydration.spec.ts',
 ];
 
 // END-TO-END CHECKS, against the real production build (run `npm run build` first)

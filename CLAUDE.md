@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-39 of 52 topics are done (316 of 405 lessons). **Next: topic 40, SSR & Hydration**: `src/app/topics/40-ssr-hydration/topic.ts` has the outline and an empty `lessons: []`. After that: 41 Build & Compilation, and so on.
+40 of 52 topics are done (326 of 405 lessons). **Next: topic 41, Build & Compilation**: `src/app/topics/41-build-compilation/topic.ts` has the outline and an empty `lessons: []`. After that: 42 Deployment, and so on.
 
 ## "next": the definition of done for a topic
 
