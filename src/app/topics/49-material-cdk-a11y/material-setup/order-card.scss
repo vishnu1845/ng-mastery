@@ -1,0 +1,16 @@
+// The theme itself is in ../_shared/material-theme.scss: the host has the app-material class
+:host {
+  display: block;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--mat-sys-surface);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-2);
+}
+
+mat-form-field {
+  width: 100%;
+}

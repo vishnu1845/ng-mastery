@@ -1,0 +1,63 @@
+<section class="panel block" aria-labelledby="card-title">
+  <h3 id="card-title" class="block-title">One Material card, one theme</h3>
+  <p class="line muted">
+    Every color, font and size below comes from the CSS variables that
+    <code>mat.theme()</code>
+    writes. Change the palette, the color scheme or the density: only the variables change.
+  </p>
+
+  <div class="segmented" role="radiogroup" aria-label="Palette">
+    @for (item of palettes; track item) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="palette() === item"
+        (click)="palette.set(item)"
+      >
+        {{ item }}
+      </button>
+    }
+  </div>
+  <div class="segmented" role="radiogroup" aria-label="Color scheme">
+    @for (item of schemes; track item) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="scheme() === item"
+        (click)="scheme.set(item)"
+      >
+        {{ item === 'site' ? 'same as the site' : item }}
+      </button>
+    }
+  </div>
+  <p class="line muted">Density (0 is the default):</p>
+  <div class="segmented" role="radiogroup" aria-label="Density">
+    @for (item of densities; track item) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="density() === item"
+        (click)="density.set(item)"
+      >
+        {{ item }}
+      </button>
+    }
+  </div>
+  <label class="row">
+    <input type="checkbox" [checked]="custom()" (change)="custom.set(!custom())" />
+    Override one token: an orange Order button
+  </label>
+
+  <app-order-card
+    data-testid="card"
+    [palette]="palette()"
+    [scheme]="scheme()"
+    [density]="density()"
+    [custom]="custom()"
+  />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

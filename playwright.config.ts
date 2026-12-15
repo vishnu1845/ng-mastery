@@ -4,6 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
 // so they run one at a time, after everything else has finished
 const TIMING = [
   '**/facts/animations.spec.ts',
+  '**/facts/material-cdk-a11y.spec.ts',
   '**/facts/error-handling.spec.ts',
   '**/facts/typescript.spec.ts',
   '**/facts/rxjs-*.spec.ts',

@@ -1,0 +1,98 @@
+// THE MATERIAL THEME of topic 49. Built as its own file (angular.json: `inject: false`), so it is
+// not part of the site's CSS: the lessons add it with useMaterialTheme(). A real app puts the
+// first block on `html` (ng add does that) and loads it with the rest of its styles.
+@use '@angular/material' as mat;
+
+.app-material {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: 'Geist Variable',
+        brand-family: 'Geist Variable',
+      ),
+      density: 0,
+    )
+  );
+
+  // The page itself uses the system tokens, like ng add's body rule
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // GLOBAL CSS LEAKS IN: this site styles every button and input (min-height, and a border,
+  // background and padding on inputs). Material sets no min-height, and the site's
+  // `input:not([type='checkbox'])` beats Material's one class. Undo both inside Material parts.
+  button {
+    min-height: 0;
+  }
+
+  input:not([type='checkbox']),
+  textarea {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+}
+
+// OTHER PALETTES: only the colors change
+.app-material.rose {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$rose-palette,
+        tertiary: mat.$red-palette,
+      ),
+    )
+  );
+}
+
+.app-material.cyan {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+    )
+  );
+}
+
+// DENSITY: smaller numbers make the components shorter
+.app-material.density-1 {
+  @include mat.theme(
+    (
+      density: -1,
+    )
+  );
+}
+
+.app-material.density-2 {
+  @include mat.theme(
+    (
+      density: -2,
+    )
+  );
+}
+
+.app-material.density-3 {
+  @include mat.theme(
+    (
+      density: -3,
+    )
+  );
+}
+
+// ONE TOKEN OVERRIDE: only the filled button changes
+.app-material.custom {
+  @include mat.button-overrides(
+    (
+      filled-container-color: #e65100,
+      filled-label-text-color: #fff,
+    )
+  );
+}

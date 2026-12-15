@@ -40,6 +40,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/resources/cancellation'],
   },
   {
+    slug: 'accessibility',
+    term: 'Accessibility (a11y)',
+    short:
+      'Making an app usable for everyone: with a keyboard, a screen reader, zoom or voice control, not only with a mouse and good eyes.',
+    body: 'Most of it comes from semantic HTML (real buttons, links, labels and headings), visible focus and good contrast. ARIA fills the gaps HTML can\'t express. "a11y" is "accessibility" with its 11 middle letters counted.',
+    related: ['semantic-html', 'aria', 'screen-reader', 'focus-trap', 'live-region'],
+    lessons: [
+      '/material-cdk-a11y/accessibility',
+      '/material-cdk-a11y/angular-aria',
+      '/material-cdk-a11y/cdk-drag-drop',
+    ],
+  },
+  {
     slug: 'action',
     term: 'Action (NgRx)',
     short:
@@ -74,6 +87,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/animations/legacy-animations'],
   },
   {
+    slug: 'angular-aria',
+    term: 'Angular Aria',
+    short:
+      '`@angular/aria`: headless directives (listbox, tabs, menu, combobox, tree, grid…) that add ARIA roles, keyboard navigation and selection, with no styles.',
+    body: 'You write the HTML and CSS and style the states it sets (`aria-selected`, `data-active`). Use it for your own design system; use Angular Material when its look is fine.',
+    example: {
+      lang: 'angular-html',
+      code: '<ul ngListbox [(value)]="broth" aria-label="Broth">\n  <li ngOption value="miso" label="Miso">Miso</li>\n</ul>',
+    },
+    related: ['headless-component', 'roving-tabindex', 'aria', 'accessibility'],
+    lessons: ['/material-cdk-a11y/angular-aria'],
+  },
+  {
     slug: 'angular-cli',
     term: 'Angular CLI',
     short:
@@ -98,6 +124,15 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/build-compilation/esbuild-vite',
       '/deployment/build-configs',
     ],
+  },
+  {
+    slug: 'angular-material',
+    term: 'Angular Material',
+    short:
+      "Google's Material Design component library for Angular: buttons, form fields, tables, dialogs, snack bars and more, built on the CDK.",
+    body: "`ng add @angular/material` installs it with the CDK and adds a Material 3 theme to `styles.scss`. Components read their colors and sizes from the theme's design tokens.",
+    related: ['cdk', 'design-token', 'overlay'],
+    lessons: ['/material-cdk-a11y/material-setup', '/material-cdk-a11y/material-components'],
   },
   {
     slug: 'animate-enter',
@@ -179,8 +214,13 @@ export const GLOSSARY: GlossaryTerm[] = [
       lang: 'angular-html',
       code: '<div role="progressbar" [attr.aria-valuenow]="percent()"></div>',
     },
-    related: ['attribute-binding', 'html-attribute'],
-    lessons: ['/data-binding/attribute', '/components/host-bindings'],
+    related: ['attribute-binding', 'html-attribute', 'accessibility', 'screen-reader'],
+    lessons: [
+      '/data-binding/attribute',
+      '/components/host-bindings',
+      '/material-cdk-a11y/accessibility',
+      '/material-cdk-a11y/angular-aria',
+    ],
   },
   {
     slug: 'async-pipe',
@@ -361,6 +401,20 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'cdk',
+    term: 'Component Dev Kit (CDK)',
+    short:
+      '`@angular/cdk`: unstyled building blocks for components: overlays, drag and drop, virtual scrolling, focus traps, live announcer, harnesses.',
+    body: 'Angular Material is built on it, and you can use it on its own for your own components. It gives behaviour, not looks.',
+    related: ['angular-material', 'overlay', 'drag-and-drop', 'virtual-scroll', 'focus-trap'],
+    lessons: [
+      '/material-cdk-a11y/cdk-overlay',
+      '/material-cdk-a11y/cdk-drag-drop',
+      '/material-cdk-a11y/accessibility',
+      '/performance/virtual-scroll',
+    ],
+  },
+  {
     slug: 'change-detection',
     term: 'Change detection',
     short:
@@ -483,7 +537,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A test API for a component, from `@angular/cdk/testing`: methods like `getName()` or `order()` instead of CSS selectors. Every call waits for Angular to be stable.',
     body: 'Extend `ComponentHarness`, set `hostSelector`, find inner elements with `locatorFor()`. Load it with `TestbedHarnessEnvironment.loader(fixture)`. Angular Material ships one for every component.',
-    related: ['testbed', 'component-fixture', 'end-to-end-test'],
+    related: ['testbed', 'component-fixture', 'end-to-end-test', 'cdk'],
     lessons: ['/testing-advanced/harnesses'],
   },
   {
@@ -727,6 +781,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/metadata'],
   },
   {
+    slug: 'design-token',
+    term: 'Design tokens',
+    short:
+      'Named design values (colors, fonts, sizes) stored as CSS custom properties, like `--mat-sys-primary`, that components read instead of hard-coding.',
+    body: "Change a token and every component that reads it follows. Material's `mat.theme()` writes about 165 of them; `mat.button-overrides()` and friends change single tokens.",
+    example: {
+      lang: 'scss',
+      code: 'button {\n  background: var(--mat-sys-primary);\n}',
+    },
+    related: ['angular-material'],
+    lessons: ['/material-cdk-a11y/material-setup'],
+  },
+  {
     slug: 'destroy-ref',
     term: 'DestroyRef',
     short:
@@ -803,6 +870,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['sanitization', 'xss'],
     lessons: ['/security/dom-sanitizer'],
+  },
+  {
+    slug: 'drag-and-drop',
+    term: 'Drag and drop (CDK)',
+    short:
+      '`cdkDrag` and `cdkDropList` from the CDK: sortable lists and boards. The CDK animates; your `drop()` handler updates the data.',
+    body: 'Use `moveItemInArray()` inside one list and `transferArrayItem()` between lists. It has no keyboard support, so add buttons that do the same move.',
+    related: ['cdk', 'accessibility'],
+    lessons: ['/material-cdk-a11y/cdk-drag-drop'],
   },
   {
     slug: 'dynamic-component',
@@ -1014,6 +1090,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     related: ['computed', 'lazy-loading'],
   },
   {
+    slug: 'focus-trap',
+    term: 'Focus trap',
+    short:
+      'Keeping keyboard focus inside a box (a dialog) so Tab cycles through its controls instead of the page behind it.',
+    body: "The CDK's `cdkTrapFocus` adds an invisible anchor before and after the box that sends focus back in. `MatDialog` traps focus, then returns it to the opener when it closes.",
+    related: ['accessibility', 'cdk'],
+    lessons: ['/material-cdk-a11y/accessibility', '/material-cdk-a11y/material-components'],
+  },
+  {
     slug: 'fork-join',
     term: 'forkJoin',
     short:
@@ -1129,6 +1214,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Without it, errors thrown in a `setTimeout` or a promise nobody catches never reach the handler. `ng new` adds it to `app.config.ts`.',
     related: ['error-handler'],
     lessons: ['/error-handling/global-error-handler'],
+  },
+  {
+    slug: 'headless-component',
+    term: 'Headless component',
+    short:
+      'A component or directive that brings behaviour (keyboard, focus, ARIA, state) but no styles, so it fits any design.',
+    body: 'Angular Aria and the CDK are headless; Angular Material is fully styled on top of them.',
+    related: ['angular-aria', 'cdk'],
+    lessons: ['/material-cdk-a11y/angular-aria'],
   },
   {
     slug: 'higher-order-observable',
@@ -1593,6 +1687,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/advanced-signals/linked-signal', '/advanced-signals/which-one'],
   },
   {
+    slug: 'live-region',
+    term: 'Live region',
+    short:
+      'An element with `aria-live` whose text screen readers read out when it changes, for updates that happen without a page load.',
+    body: "`polite` waits for a pause, `assertive` interrupts. The region must exist before its text changes. The CDK's `LiveAnnouncer` manages one for you.",
+    example: {
+      lang: 'angular-html',
+      code: '<p aria-live="polite">{{ status() }}</p>',
+    },
+    related: ['aria', 'screen-reader', 'accessibility'],
+    lessons: ['/material-cdk-a11y/accessibility', '/material-cdk-a11y/material-components'],
+  },
+  {
     slug: 'locale-id',
     term: 'LOCALE_ID',
     short:
@@ -1682,6 +1789,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-errors-sharing/unsubscribe-patterns',
       '/state-management/behavior-subject-store',
       '/performance/memory-leaks',
+      '/material-cdk-a11y/cdk-overlay',
     ],
   },
   {
@@ -1984,6 +2092,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/build-compilation/output-hashing', '/deployment/hosting-spa-fallback'],
   },
   {
+    slug: 'overlay',
+    term: 'Overlay (CDK)',
+    short:
+      "A floating panel above the page (dropdown, tooltip, dialog). The CDK's overlay puts it at the end of `<body>` and positions it next to an element or on the screen.",
+    body: "Being outside your component means no `overflow: hidden` or `z-index` can clip it. In v22 each overlay is also a popover in the browser's top layer.",
+    related: ['cdk', 'top-layer', 'angular-material'],
+    lessons: ['/material-cdk-a11y/cdk-overlay', '/material-cdk-a11y/material-components'],
+  },
+  {
     slug: 'patch-state',
     term: 'patchState',
     short:
@@ -2196,7 +2313,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }',
     },
     related: ['animate-enter', 'view-transitions'],
-    lessons: ['/animations/animate-enter-leave', '/animations/view-transitions'],
+    lessons: [
+      '/animations/animate-enter-leave',
+      '/animations/view-transitions',
+      '/material-cdk-a11y/material-setup',
+    ],
   },
   {
     slug: 'reducer',
@@ -2393,6 +2514,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/testing-advanced/guard-router-test'],
   },
   {
+    slug: 'roving-tabindex',
+    term: 'Roving tabindex',
+    short:
+      'A keyboard pattern for lists and tab bars: only the active item has `tabindex="0"`, the rest have `-1`, and arrow keys move it. The widget is one Tab stop.',
+    body: 'The other pattern keeps focus on the container and points `aria-activedescendant` at the active item. Angular Aria supports both (`focusMode`).',
+    related: ['angular-aria', 'accessibility'],
+    lessons: ['/material-cdk-a11y/angular-aria'],
+  },
+  {
     slug: 'rtl',
     term: 'RTL (right to left)',
     short:
@@ -2453,12 +2583,32 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/renderer2', '/security/xss-sanitization', '/security/dom-sanitizer'],
   },
   {
+    slug: 'screen-reader',
+    term: 'Screen reader',
+    short:
+      'Software (NVDA, JAWS, VoiceOver, TalkBack) that reads the page aloud for blind and low-vision users, using roles, names and states from the HTML and ARIA.',
+    related: ['aria', 'accessibility', 'live-region'],
+    lessons: ['/material-cdk-a11y/accessibility'],
+  },
+  {
     slug: 'selector',
     term: 'Selector',
     short:
       'The CSS-style pattern in `@Component` that tells Angular where to place a component: an element (`app-user`), an attribute (`[appUser]`) or a class.',
     related: ['component', 'host-element'],
     lessons: ['/components/selectors'],
+  },
+  {
+    slug: 'semantic-html',
+    term: 'Semantic HTML',
+    short:
+      'Using the element that means what you want (`<button>`, `<a href>`, `<label>`, `<nav>`, headings) instead of styled `<div>`s, so focus, keys and roles come free.',
+    example: {
+      lang: 'angular-html',
+      code: '<!-- not <div (click)="order()"> -->\n<button type="button" (click)="order()">Place order</button>',
+    },
+    related: ['accessibility', 'aria'],
+    lessons: ['/material-cdk-a11y/accessibility'],
   },
   {
     slug: 'semver',
@@ -2853,6 +3003,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'top-layer',
+    term: 'Top layer',
+    short:
+      'A browser layer above the whole page where popovers and modal `<dialog>`s show. Nothing in the page, whatever its `z-index`, can cover them.',
+    body: 'CDK overlays use it through `popover="manual"` (`usePopover: true`, the v22 default). Within the top layer, the element shown last is on top.',
+    related: ['overlay'],
+    lessons: ['/material-cdk-a11y/cdk-overlay'],
+  },
+  {
     slug: 'touched',
     term: 'Touched / untouched',
     short:
@@ -2906,6 +3065,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/bootstrapping/standalone-vs-ngmodule',
       '/performance/bundle-analysis',
       '/build-compilation/build-pipeline',
+      '/material-cdk-a11y/cdk-overlay',
     ],
   },
   {
@@ -3054,7 +3214,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'Rendering only the rows you can see, plus a small buffer, instead of the whole list. The Angular CDK has it: `<cdk-virtual-scroll-viewport>` with `*cdkVirtualFor`.',
     body: 'Rows must have a fixed height that matches `itemSize`, because the CDK computes positions instead of measuring. 10,000 items cost about as much as 20.',
-    related: ['track', 'dom'],
+    related: ['track', 'dom', 'cdk'],
     lessons: ['/performance/virtual-scroll', '/performance/track'],
   },
   {

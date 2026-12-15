@@ -1,0 +1,22 @@
+.roster {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--mat-sys-surface);
+
+  .roster-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    mat-form-field {
+      flex: 1 1 10rem;
+    }
+  }
+
+  table {
+    width: 100%;
+  }
+}

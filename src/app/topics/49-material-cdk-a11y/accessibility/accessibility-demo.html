@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="desk-title">
+  <h3 id="desk-title" class="block-title">The order desk, with a mouse and without one</h3>
+  <p class="line muted">
+    Put the mouse away and press Tab: focus skips the div and stops on the real button. Press Enter
+    or Space on it. "Confirm the order…" opens a box that keeps focus inside until you answer or
+    press Escape.
+  </p>
+  <app-order-desk data-testid="desk" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-48 of 52 topics are done (375 of 405 lessons). **Next: topic 49, Angular Material, CDK & Accessibility**: `src/app/topics/49-material-cdk-a11y/topic.ts` has the outline and an empty `lessons: []`. After that: 50 Project Architecture & Best Practices, and so on.
+49 of 52 topics are done (381 of 405 lessons). **Next: topic 50, Project Architecture & Best Practices**: `src/app/topics/50-architecture/topic.ts` has the outline and an empty `lessons: []`. After that: 51 What's New: Angular v16 → v22 & Migrations, and so on.
 
 ## "next": the definition of done for a topic
 
@@ -111,6 +111,9 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **NgRx in one lesson route:** `Actions`, `EffectSources` and `EffectsRunner` are `providedIn: 'root'`, so route-level `provideEffects()` also lists those three (see `38-state-management/lessons.ts`); otherwise NG0201 for `Store`.
 - **Mock API paging:** `?limit=` works only together with `?page=`.
 - **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47 `animate.enter`: +10 kB; topic 48 the i18n runtime: +14 kB; budget now 570 kB). Check `Initial total` after a topic that uses a new framework API.
+- **A Material theme doesn't fit a component's style budget** (one `mat.theme()` is about 8 kB of CSS; the budget errors at 8 kB). Topic 49's theme is its own non-injected stylesheet (`angular.json` → `styles` with `inject: false`, served unhashed as `/material-theme.css`), added by `useMaterialTheme()` from `49-material-cdk-a11y/_shared/material-theme.ts`, and themed parts carry the `app-material` class (dialogs and snack bars through `panelClass`).
+- **Synthetic drags for the CDK** need `view: window` on the `MouseEvent` (without it `pageY` ignores the scroll and the list never sorts), `buttons: 1` and `detail: 1` (0 looks like a screen reader), and several small moves. In Playwright, scroll the list into view before `page.mouse`.
+- **Libraries that set state in effects (Angular Aria) need `measure(..., { attach: true })`:** a detached mount never runs effects, so the first option had no `tabindex="0"` there but has it on a real page.
 - **Testing APIs stay out of the app.** Importing `@angular/core/testing`, `vitest` or `@angular/cdk/testing` into a demo pulls JIT code into the shared core chunk (over the budget). Put them in a lab entry of `scripts/build-testing-lab.mjs` (also listed in `tsconfig.lab.json`) and load it with `loadTestbedLab()`-style helpers from `43-testing-basics/_shared/lab.ts`. The lab builds before `npm start` and `npm run build`; never rebuild it while a build runs.
 - **Error experiments run in a hidden-iframe app** (`46-error-handling/_shared/error-lab.ts` → `startLab()`), so the site's own `ErrorHandler` and console stay clean. Two cross-realm traps: `appRef.bootstrap(Comp, el)` checks `instanceof Element` and fails for an iframe element (pass `{ hostElement: el }`), and a main-page function run by the frame's `setTimeout` reports its error to the main window (build it with the frame's `Function`: `lab.inWindow(code)`).
 - **`retry()` inside an interceptor replays the mock API's answer:** the mock API is itself an interceptor that answers when `next(req)` is called, not on subscribe. Wrap it in `defer()` for retry demos (see `error-layers-demo.ts` → `freshMock`); a real backend re-sends.

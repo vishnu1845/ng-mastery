@@ -13,6 +13,20 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('angular-material', '49-material-cdk-a11y/material-setup', [r'\*\*Angular Material\*\*', r'\bAngular Material\b']),
+    ('design-token', '49-material-cdk-a11y/material-setup', [r'\*\*design tokens\*\*', r'\bdesign tokens?\b']),
+    ('cdk', '49-material-cdk-a11y/cdk-overlay', [r'\*\*Component Dev Kit \(CDK\)\*\*', r'\bComponent Dev Kit\b']),
+    ('top-layer', '49-material-cdk-a11y/cdk-overlay', [r'\*\*top layer\*\*', r'\btop layer\b']),
+    ('overlay', '49-material-cdk-a11y/cdk-overlay', [r'\*\*overlay\*\*']),
+    ('drag-and-drop', '49-material-cdk-a11y/cdk-drag-drop', [r'\*\*drag and drop\*\*', r'\bdrag and drop\b']),
+    ('angular-aria', '49-material-cdk-a11y/angular-aria', [r'\*\*Angular Aria\*\*', r'\bAngular Aria\b']),
+    ('headless-component', '49-material-cdk-a11y/angular-aria', [r'\*\*headless\*\*', r'\bheadless\b']),
+    ('roving-tabindex', '49-material-cdk-a11y/angular-aria', [r'\*\*roving tabindex\*\*', r'\broving tabindex\b']),
+    ('semantic-html', '49-material-cdk-a11y/accessibility', [r'\*\*semantic HTML\*\*', r'\bsemantic HTML\b']),
+    ('screen-reader', '49-material-cdk-a11y/accessibility', [r'\*\*screen reader\*\*', r'\bscreen readers?\b']),
+    ('live-region', '49-material-cdk-a11y/accessibility', [r'\*\*live region\*\*', r'\blive regions?\b']),
+    ('focus-trap', '49-material-cdk-a11y/accessibility', [r'\*\*focus trap\*\*', r'\bfocus trap\b']),
+    ('accessibility', '49-material-cdk-a11y/accessibility', [r'\*\*Accessibility \(a11y\)\*\*', r'\baccessibility\b']),
     ('i18n', '48-i18n/localize', [r'\*\*Internationalization \(i18n\)\*\*']),
     ('localize', '48-i18n/localize', [r'\*\*`\$localize`\*\*', r'`\$localize`']),
     ('icu-expression', '48-i18n/localize', [r'\*\*ICU expressions\*\*', r'ICU expressions?']),

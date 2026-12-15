@@ -68,7 +68,12 @@
             "styles": [
               "node_modules/@fontsource-variable/geist/wght.css",
               "node_modules/@fontsource-variable/geist-mono/wght.css",
-              "src/styles.scss"
+              "src/styles.scss",
+              {
+                "input": "src/app/topics/49-material-cdk-a11y/_shared/material-theme.scss",
+                "bundleName": "material-theme",
+                "inject": false
+              }
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",

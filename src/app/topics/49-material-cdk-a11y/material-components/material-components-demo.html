@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="roster-title">
+  <h3 id="roster-title" class="block-title">
+    A ninja roster: table, dialog, form field, snack bar
+  </h3>
+  <p class="line muted">
+    Sort by a column header, type in the filter, change pages. "Add ninja" opens a dialog with a
+    form; after you add someone, a snack bar offers to undo it.
+  </p>
+  <app-ninja-roster data-testid="roster" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

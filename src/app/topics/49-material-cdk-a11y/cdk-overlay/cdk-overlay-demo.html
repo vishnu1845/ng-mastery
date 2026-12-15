@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="picker-title">
+  <h3 id="picker-title" class="block-title">A dropdown that never gets cut off</h3>
+  <p class="line muted">
+    Open the panel, then scroll so the button sits near the bottom of the screen and open it again:
+    the overlay flips above the button. Click outside or press Escape to close it.
+  </p>
+  <app-topping-picker data-testid="picker" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
