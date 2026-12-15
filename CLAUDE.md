@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-46 of 52 topics are done (367 of 405 lessons). **Next: topic 47, Animations**: `src/app/topics/47-animations/topic.ts` has the outline and an empty `lessons: []`. After that: 48 i18n, and so on.
+47 of 52 topics are done (371 of 405 lessons). **Next: topic 48, Internationalization (i18n)**: `src/app/topics/48-i18n/topic.ts` has the outline and an empty `lessons: []`. After that: 49 Material, CDK & Accessibility, and so on.
 
 ## "next": the definition of done for a topic
 
@@ -110,7 +110,8 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Scripted edits:** in a JS `replace()` the replacement string treats `$'` and `` $` `` as special (pass a function instead), and `` typed into a heredoc can arrive as a backspace byte. Use the Edit tool, or splice in text from a file you wrote.
 - **NgRx in one lesson route:** `Actions`, `EffectSources` and `EffectsRunner` are `providedIn: 'root'`, so route-level `provideEffects()` also lists those three (see `38-state-management/lessons.ts`); otherwise NG0201 for `Store`.
 - **Mock API paging:** `?limit=` works only together with `?page=`.
-- **Testing APIs stay out of the app.** Importing `@angular/core/testing`, `vitest` or `@angular/cdk/testing` into a demo pulls JIT code into the shared core chunk (over the 550 kB budget). Put them in a lab entry of `scripts/build-testing-lab.mjs` (also listed in `tsconfig.lab.json`) and load it with `loadTestbedLab()`-style helpers from `43-testing-basics/_shared/lab.ts`. The lab builds before `npm start` and `npm run build`; never rebuild it while a build runs.
+- **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47: +10 kB, budget raised to 560 kB). Check `Initial total` after a topic that uses a new framework API.
+- **Testing APIs stay out of the app.** Importing `@angular/core/testing`, `vitest` or `@angular/cdk/testing` into a demo pulls JIT code into the shared core chunk (over the budget). Put them in a lab entry of `scripts/build-testing-lab.mjs` (also listed in `tsconfig.lab.json`) and load it with `loadTestbedLab()`-style helpers from `43-testing-basics/_shared/lab.ts`. The lab builds before `npm start` and `npm run build`; never rebuild it while a build runs.
 - **Error experiments run in a hidden-iframe app** (`46-error-handling/_shared/error-lab.ts` → `startLab()`), so the site's own `ErrorHandler` and console stay clean. Two cross-realm traps: `appRef.bootstrap(Comp, el)` checks `instanceof Element` and fails for an iframe element (pass `{ hostElement: el }`), and a main-page function run by the frame's `setTimeout` reports its error to the main window (build it with the frame's `Function`: `lab.inWindow(code)`).
 - **`retry()` inside an interceptor replays the mock API's answer:** the mock API is itself an interceptor that answers when `next(req)` is called, not on subscribe. Wrap it in `defer()` for retry demos (see `error-layers-demo.ts` → `freshMock`); a real backend re-sends.
 - **On battery, local timing specs drift** (the RxJS marble lanes, `run-outside-angular`): they fail locally but pass on CI. Plug in, or let CI decide for those specs only.

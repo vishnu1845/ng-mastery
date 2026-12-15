@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="queue-title">
+  <h3 id="queue-title" class="block-title">A ramen queue</h3>
+  <p class="line muted">
+    New orders slide in one after another; served ones fade out while the rest stay put. Reverse
+    moves the rows: Angular keeps them, but a row it re-inserts plays its enter animation again.
+  </p>
+  <div data-testid="queue">
+    <app-order-queue />
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

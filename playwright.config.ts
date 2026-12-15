@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // FACTS MEASURED WITH REAL TIMERS (debounce, delays, intervals): a busy CPU shifts them,
 // so they run one at a time, after everything else has finished
 const TIMING = [
+  '**/facts/animations.spec.ts',
   '**/facts/error-handling.spec.ts',
   '**/facts/typescript.spec.ts',
   '**/facts/rxjs-*.spec.ts',

@@ -1,0 +1,18 @@
+<section class="panel block" aria-labelledby="legacy-title">
+  <h3 id="legacy-title" class="block-title">The same toast, the old way</h3>
+  <p class="line muted">
+    A trigger from
+    <code>&#64;angular/animations</code>
+    , bound with
+    <code>&#64;toast</code>
+    . It runs in a small second app with
+    <code>provideAnimationsAsync()</code>
+    in its bootstrap providers: the animation code downloads the first time an animation runs.
+  </p>
+  <div data-testid="legacy" #stage></div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

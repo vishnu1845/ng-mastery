@@ -65,6 +65,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'angular-animations-package',
+    term: '@angular/animations',
+    short:
+      'The old animation package: `trigger()`, `state()`, `transition()` and `animate()` in TypeScript, bound with `@name` in templates. Deprecated since 20.2.',
+    body: "It needs `provideAnimationsAsync()` in the app's root providers. New code uses `animate.enter`, `animate.leave` and CSS instead.",
+    related: ['animate-enter', 'animate-leave'],
+    lessons: ['/animations/legacy-animations'],
+  },
+  {
     slug: 'angular-cli',
     term: 'Angular CLI',
     short:
@@ -89,6 +98,26 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/build-compilation/esbuild-vite',
       '/deployment/build-configs',
     ],
+  },
+  {
+    slug: 'animate-enter',
+    term: 'animate.enter',
+    short:
+      'A template attribute (Angular 20.2) that adds CSS classes to an element when it is created and removes them when their animation ends.',
+    body: 'Bind a function instead, `(animate.enter)="fn($event)"`, to animate with JavaScript. It needs no package and no providers, and does nothing on the server.',
+    example: { lang: 'angular-html', code: '<p animate.enter="toast-in">Saved</p>' },
+    related: ['animate-leave', 'view-transitions'],
+    lessons: ['/animations/animate-enter-leave', '/animations/list-animations'],
+  },
+  {
+    slug: 'animate-leave',
+    term: 'animate.leave',
+    short:
+      'A template attribute (Angular 20.2) that adds CSS classes to an element that is about to be removed, and keeps it in the DOM until their animation ends.',
+    body: 'With a function, `(animate.leave)="fn($event)"`, the element stays until you call `event.animationComplete()`, or until `MAX_ANIMATION_TIMEOUT` (4000 ms by default) runs out.',
+    example: { lang: 'angular-html', code: '<p animate.leave="toast-out">Saved</p>' },
+    related: ['animate-enter', 'track'],
+    lessons: ['/animations/animate-enter-leave', '/animations/list-animations'],
   },
   {
     slug: 'aot-compilation',
@@ -2091,6 +2120,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/guards-resolvers/return-types', '/guards-resolvers/resolvers'],
   },
   {
+    slug: 'reduced-motion',
+    term: 'prefers-reduced-motion',
+    short: 'A CSS media feature that is true when the user asked the system for less motion.',
+    body: 'Turn animations off inside `@media (prefers-reduced-motion: reduce)`; Angular then finds no animation and removes leaving elements at once. For view transitions, call `transition.skipTransition()`.',
+    example: {
+      lang: 'scss',
+      code: '@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }',
+    },
+    related: ['animate-enter', 'view-transitions'],
+    lessons: ['/animations/animate-enter-leave', '/animations/view-transitions'],
+  },
+  {
     slug: 'reducer',
     term: 'Reducer',
     short:
@@ -2738,7 +2779,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@for (user of users(); track user.id) {\n  <li>{{ user.name }}</li>\n}',
     },
     related: ['control-flow', 'dom'],
-    lessons: ['/control-flow/for-track', '/performance/track'],
+    lessons: ['/control-flow/for-track', '/performance/track', '/animations/list-animations'],
   },
   {
     slug: 'transfer-state',
@@ -2900,6 +2941,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       "How Angular keeps a component's styles inside that component: `Emulated` (the default), `None` or `ShadowDom`.",
     related: ['shadow-dom', 'component', 'host-element'],
     lessons: ['/components/view-encapsulation'],
+  },
+  {
+    slug: 'view-transitions',
+    term: 'View Transitions API',
+    short:
+      'A browser API: `document.startViewTransition(update)` takes a picture of the page, runs `update`, then animates from the old picture to the new page.',
+    body: '`withViewTransitions()` makes the Angular router use it for every navigation. Elements with the same `view-transition-name` on both pages morph into each other. Browsers without it just navigate.',
+    example: {
+      lang: 'angular-ts',
+      code: 'provideRouter(routes, withViewTransitions({ skipInitialTransition: true }))',
+    },
+    related: ['animate-enter'],
+    lessons: ['/animations/view-transitions'],
   },
   {
     slug: 'virtual-scroll',

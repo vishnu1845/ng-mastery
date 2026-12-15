@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="dishes-title">
+  <h3 id="dishes-title" class="block-title">A small app with view transitions</h3>
+  <p class="line muted">
+    Open a dish: the browser morphs its small swatch into the big one, because both have the same
+    <code>view-transition-name</code>
+    . Its own router runs here, so this page's address does not change.
+  </p>
+  <div class="dish-stage" data-testid="dishes" #stage></div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

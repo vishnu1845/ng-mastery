@@ -1662,6 +1662,52 @@ export class Player {
     related: ['NG0955', 'NG8007'],
   },
   {
+    code: 'NG05105',
+    title: 'Animation binding without animation providers',
+    kind: 'runtime',
+    devOnly: true,
+    summary:
+      'A template uses an old `@angular/animations` trigger (`[@name]` or `(@name.done)`), but the app has no animation providers.',
+    cause:
+      "Bindings that start with `@` belong to the deprecated `@angular/animations` package. They only work when the app's root providers include `provideAnimationsAsync()`, `provideAnimations()` or `provideNoopAnimations()`, which replace the renderer with one that understands them. Without them, development builds throw when Angular sets up such a binding (the message says `listener` for `(@name.done)` and `property` for `[@name]`). Production builds skip the check: the element shows, but nothing animates.",
+    fix: "Add `provideAnimationsAsync()` to `app.config.ts` (a route's `providers` is not enough: its animations never run). Better, move to `animate.enter` and `animate.leave`, which need no providers and no package.",
+    cases: [
+      {
+        message: `Unexpected synthetic property @fadeIn found. Please make sure that:
+  - Make sure \`provideAnimationsAsync()\`, \`provideAnimations()\` or \`provideNoopAnimations()\` call was added to a list of providers used to bootstrap an application.
+  - There is a corresponding animation configuration named \`@fadeIn\` defined in the \`animations\` field of the \`@Component\` decorator (see https://angular.dev/api/core/Component#animations).`,
+        broken: `@Component({
+  selector: 'app-badge',
+  animations: [fadeIn],
+  template: '<span [@fadeIn]="state">New</span>',
+})
+export class Badge {
+  state = 'in';
+}
+
+// app.config.ts: no animation providers
+export const appConfig: ApplicationConfig = { providers: [] };`,
+        fixed: `@Component({
+  selector: 'app-badge',
+  animations: [fadeIn],
+  template: '<span [@fadeIn]="state">New</span>',
+})
+export class Badge {
+  state = 'in';
+}
+
+export const appConfig: ApplicationConfig = { providers: [provideAnimationsAsync()] };`,
+        setup: `import { animate, style, transition, trigger } from '@angular/animations';
+import { ApplicationConfig } from '@angular/core';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+const fadeIn = trigger('fadeIn', [
+  transition(':enter', [style({ opacity: 0 }), animate('300ms', style({ opacity: 1 }))]),
+]);`,
+      },
+    ],
+    lessons: ['/animations/legacy-animations'],
+  },
+  {
     code: 'NG8001',
     title: 'Unknown element',
     kind: 'build',

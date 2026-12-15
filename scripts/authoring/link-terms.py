@@ -13,6 +13,11 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('animate-enter', '47-animations/animate-enter-leave', [r'\*\*`animate\.enter`\*\*', r'`animate\.enter`']),
+    ('animate-leave', '47-animations/animate-enter-leave', [r'\*\*`animate\.leave`\*\*', r'`animate\.leave`']),
+    ('view-transitions', '47-animations/view-transitions', [r'\*\*View Transitions API\*\*', r'View Transitions API']),
+    ('angular-animations-package', '47-animations/legacy-animations', [r'\*\*`@angular/animations`\*\*', r'`@angular/animations`']),
+    ('reduced-motion', '', [r'`prefers-reduced-motion`']),
     ('error-handler', '46-error-handling/global-error-handler', [r'\*\*`ErrorHandler`\*\*', r'`ErrorHandler`']),
     ('global-error-listeners', '46-error-handling/global-error-handler', [r'\*\*`provideBrowserGlobalErrorListeners\(\)`\*\*', r'`provideBrowserGlobalErrorListeners\(\)`']),
     ('boundary-block', '46-error-handling/error-ui', [r'\*\*`@boundary`\*\*', r'`@boundary`']),
