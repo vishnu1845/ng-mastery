@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="race-title">
+  <h3 id="race-title" class="block-title">Race: a component test vs a browser test</h3>
+  <p class="line muted">
+    The same check twice: click "Order" on a Ramen card and read the result. Once in TestBed, once
+    by loading the real page in a hidden frame, the way an end-to-end test drives a browser.
+  </p>
+  <div class="row">
+    <button type="button" (click)="runRace()">Run both</button>
+  </div>
+  <p class="line" data-testid="race">{{ race() || 'Not run yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

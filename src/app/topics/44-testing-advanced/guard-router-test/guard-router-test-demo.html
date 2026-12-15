@@ -1,0 +1,18 @@
+<section class="panel block" aria-labelledby="nav-title">
+  <h3 id="nav-title" class="block-title">Navigate inside a test</h3>
+  <div class="row" role="group" aria-label="Who is signed in">
+    <button type="button" [attr.aria-pressed]="user() === null" (click)="user.set(null)">
+      Guest
+    </button>
+    <button type="button" [attr.aria-pressed]="user() === 'Sanji'" (click)="user.set('Sanji')">
+      Signed in as Sanji
+    </button>
+    <button type="button" (click)="navigate()">navigateByUrl('/kitchen')</button>
+  </div>
+  <p class="line" data-testid="result">{{ result() || 'Not run yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

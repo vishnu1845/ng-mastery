@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="sig-title">
+  <h3 id="sig-title" class="block-title">The effect, live</h3>
+  <div class="row">
+    <button type="button" (click)="add(1)">+1 bowl</button>
+    <button type="button" (click)="add(3)">+3 bowls at once</button>
+  </div>
+  <p class="line" data-testid="total">{{ totals.bowls() }} bowls · {{ totals.total() }} yen</p>
+  <p class="line" data-testid="effect-log">
+    Effect runs: {{ effectRuns().join(' · ') || 'none yet' }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

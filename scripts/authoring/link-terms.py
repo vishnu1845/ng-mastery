@@ -13,6 +13,12 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('http-testing-controller', '44-testing-advanced/http-testing', [r'\*\*HttpTestingController\*\*', r'\bHttpTestingController\b']),
+    ('router-testing-harness', '44-testing-advanced/guard-router-test', [r'\*\*`RouterTestingHarness`\*\*', r'`RouterTestingHarness`']),
+    ('component-harness', '44-testing-advanced/harnesses', [r'\*\*component harness\*\*', r'\b[Cc]omponent harness(es)?\b']),
+    ('fake-timers', '44-testing-advanced/fake-timers', [r'\*\*Fake timers\*\*', r'\b[Ff]ake timers\b']),
+    ('end-to-end-test', '44-testing-advanced/e2e-playwright', [r'\*\*end-to-end \(e2e\) test\*\*', r'\bend-to-end tests?\b', r'\be2e tests?\b']),
+    ('playwright', '44-testing-advanced/e2e-playwright', [r'\*\*Playwright\*\*', r'\bPlaywright\b']),
     ('unit-test', '43-testing-basics/why-test', [r'\b[Uu]nit tests?\b']),
     ('vitest', '43-testing-basics/vitest-basics', [r'\*\*Vitest\*\*', r'\bVitest\b']),
     ('matcher', '43-testing-basics/vitest-basics', [r'\*\*matcher\*\*', r'\bmatchers?\b']),

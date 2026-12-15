@@ -15,6 +15,7 @@ const outdir = join(root, 'public/testing-lab');
 const entries = {
   'testbed-lab': 'src/app/topics/43-testing-basics/_lab/testbed-lab.ts',
   'vitest-lab': 'src/app/topics/43-testing-basics/_lab/vitest-lab.ts',
+  'advanced-lab': 'src/app/topics/44-testing-advanced/_lab/advanced-lab.ts',
 };
 
 rmSync(outdir, { recursive: true, force: true });

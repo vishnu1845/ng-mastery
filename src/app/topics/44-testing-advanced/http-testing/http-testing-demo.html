@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="answer-title">
+  <h3 id="answer-title" class="block-title">Answer MenuApi's request from the test</h3>
+  <div class="row">
+    <button type="button" (click)="answer('flush')">flush([Ramen])</button>
+    <button type="button" (click)="answer('serverError')">flush with 500</button>
+    <button type="button" (click)="answer('verify')">Leave it open, verify()</button>
+  </div>
+  <p class="line" data-testid="result">{{ result() || 'Not run yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

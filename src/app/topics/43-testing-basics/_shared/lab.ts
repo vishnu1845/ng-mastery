@@ -21,3 +21,7 @@ export const loadVitest = () => load<typeof VitestLab>('vitest-lab');
 
 /** The real TestBed with the lesson components, compiled like `ng test` compiles them. */
 export const loadTestbedLab = () => load<typeof TestbedLab>('testbed-lab');
+
+/** Topic 44's lab: components, services, HTTP, router and harness tests. */
+export const loadAdvancedLab = () =>
+  load<typeof import('../../44-testing-advanced/_lab/advanced-lab')>('advanced-lab');

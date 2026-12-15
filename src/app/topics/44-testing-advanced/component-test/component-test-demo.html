@@ -1,0 +1,30 @@
+<section class="panel block" aria-labelledby="card-title">
+  <h3 id="card-title" class="block-title">The component under test</h3>
+  <div class="row">
+    <label class="field">
+      quantity
+      <input
+        type="number"
+        min="1"
+        data-testid="quantity"
+        [value]="quantity()"
+        (input)="quantity.set(+$any($event.target).value || 1)"
+      />
+    </label>
+  </div>
+  <div class="box">
+    <app-order-card
+      [item]="item"
+      [quantity]="quantity()"
+      (ordered)="orders.update((list) => [...list, $event])"
+    />
+  </div>
+  <p class="line" data-testid="orders">
+    Emitted: {{ orders().length ? (orders() | json) : 'nothing yet' }}
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -209,7 +209,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '<p [appHighlight]="\'gold\'">Hover me</p>',
     },
     related: ['directive', 'structural-directive', 'host-element'],
-    lessons: ['/directives/directive-types', '/directives/custom-attribute'],
+    lessons: [
+      '/directives/directive-types',
+      '/directives/custom-attribute',
+      '/testing-advanced/pipe-directive-test',
+    ],
   },
   {
     slug: 'base-href',
@@ -421,7 +425,20 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'const fixture = TestBed.createComponent(RamenCounter);\nawait fixture.whenStable();',
     },
     related: ['testbed', 'zoneless', 'pending-tasks'],
-    lessons: ['/testing-basics/testbed-fixture', '/testing-basics/zoneless-tests'],
+    lessons: [
+      '/testing-basics/testbed-fixture',
+      '/testing-basics/zoneless-tests',
+      '/testing-advanced/component-test',
+    ],
+  },
+  {
+    slug: 'component-harness',
+    term: 'Component harness',
+    short:
+      'A test API for a component, from `@angular/cdk/testing`: methods like `getName()` or `order()` instead of CSS selectors. Every call waits for Angular to be stable.',
+    body: 'Extend `ComponentHarness`, set `hostSelector`, find inner elements with `locatorFor()`. Load it with `TestbedHarnessEnvironment.loader(fixture)`. Angular Material ships one for every component.',
+    related: ['testbed', 'component-fixture', 'end-to-end-test'],
+    lessons: ['/testing-advanced/harnesses'],
   },
   {
     slug: 'component-input-binding',
@@ -736,7 +753,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "constructor() {\n  effect(() => localStorage.setItem('draft', this.draft()));\n}",
     },
     related: ['signal', 'computed', 'injection-context'],
-    lessons: ['/signals-basics/effect', '/signals-basics/injection-context'],
+    lessons: [
+      '/signals-basics/effect',
+      '/signals-basics/injection-context',
+      '/testing-advanced/signals-test',
+    ],
   },
   {
     slug: 'element-injector',
@@ -755,6 +776,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Use it to read from the DOM or to call `focus()`, inside `afterNextRender`. For changing the DOM, a binding or [[renderer2|Renderer2]] comes first.',
     related: ['renderer2', 'dom', 'host-element'],
     lessons: ['/directives/renderer2', '/directives/custom-attribute'],
+  },
+  {
+    slug: 'end-to-end-test',
+    term: 'End-to-end (e2e) test',
+    short:
+      'A test that drives the real app in a real browser, through the real server: open a page, click, type, check what the user sees.',
+    body: "It catches what unit tests can't (routing, the server, CSS), but is slower, so keep it for the main journeys. Angular apps usually use Playwright or Cypress.",
+    related: ['playwright', 'unit-test'],
+    lessons: ['/testing-advanced/e2e-playwright'],
   },
   {
     slug: 'entity-adapter',
@@ -833,6 +863,16 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A service that hides the state layer from components: they call `cart.add()` and read `cart.count()`, and only the facade knows whether NgRx Store, a SignalStore or a plain service is behind it.',
     related: ['service', 'ngrx', 'signal-store', 'dependency-injection'],
     lessons: ['/state-management/facade'],
+  },
+  {
+    slug: 'fake-timers',
+    term: 'Fake timers',
+    short:
+      'A clock the test controls: after `vi.useFakeTimers()`, `vi.advanceTimersByTime(300)` fires a 300 ms timer at once, and `vi.setSystemTime()` sets `new Date()`.',
+    body: "They make timer code fast and exact to test. In zoneless apps they replace Angular's `fakeAsync()` and `tick()`, which need Zone.js.",
+    example: { lang: 'angular-ts', code: 'vi.useFakeTimers();\nvi.advanceTimersByTime(300);' },
+    related: ['vitest', 'test-double'],
+    lessons: ['/testing-advanced/fake-timers'],
   },
   {
     slug: 'field-tree',
@@ -1050,7 +1090,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "private readonly http = inject(HttpClient);\n\nusers$ = this.http.get<User[]>('api/users');",
     },
     related: ['observable', 'cold-observable', 'interceptor', 'service'],
-    lessons: ['/http-client/provide-http-client', '/http-client/crud'],
+    lessons: [
+      '/http-client/provide-http-client',
+      '/http-client/crud',
+      '/testing-advanced/http-testing',
+    ],
   },
   {
     slug: 'http-resource',
@@ -1070,6 +1114,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/ssr-hydration/transfer-cache',
       '/ssr-hydration/pending-tasks',
     ],
+  },
+  {
+    slug: 'http-testing-controller',
+    term: 'HttpTestingController',
+    short:
+      'The fake HTTP backend for tests. With `provideHttpClientTesting()`, requests wait in it until the test answers them with `expectOne(…).flush(body)`.',
+    body: '`verify()` fails if any request is still open, which catches forgotten or duplicate calls. Errors: `flush(body, { status: 500, statusText })`.',
+    example: {
+      lang: 'angular-ts',
+      code: "http.expectOne('/api/menu').flush([{ name: 'Ramen', price: 980 }]);",
+    },
+    related: ['http-client', 'testbed', 'test-double'],
+    lessons: ['/testing-advanced/http-testing'],
   },
   {
     slug: 'hybrid-rendering',
@@ -1151,6 +1208,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-basics/injection-context',
       '/advanced-di/injection-context',
       '/deferrable-views/prefetch',
+      '/testing-advanced/service-test',
+      '/testing-advanced/signals-test',
     ],
   },
   {
@@ -1769,7 +1828,20 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "<p>{{ price | currency: 'INR' }}</p>\n<p>{{ joined | date: 'dd/MM/yyyy' }}</p>",
     },
     related: ['pure-pipe', 'async-pipe', 'template'],
-    lessons: ['/pipes/built-in', '/pipes/custom-pipe'],
+    lessons: ['/pipes/built-in', '/pipes/custom-pipe', '/testing-advanced/pipe-directive-test'],
+  },
+  {
+    slug: 'playwright',
+    term: 'Playwright',
+    short:
+      "A browser automation and e2e test tool. Tests find elements with locators like `getByRole('button', { name: 'Order' })`, and assertions like `toHaveText()` wait until they pass.",
+    body: "It runs Chromium, Firefox and WebKit, can start your server (`webServer`), and records traces of failures. This site's e2e suite uses it.",
+    example: {
+      lang: 'angular-ts',
+      code: "await page.getByRole('button', { name: 'Order' }).click();",
+    },
+    related: ['end-to-end-test'],
+    lessons: ['/testing-advanced/e2e-playwright'],
   },
   {
     slug: 'polling',
@@ -2035,7 +2107,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "export const authGuard: CanActivateFn = () =>\n  inject(Auth).isLoggedIn() || inject(Router).parseUrl('/login');",
     },
     related: ['resolver', 'redirect-command', 'can-match'],
-    lessons: ['/guards-resolvers/can-activate', '/guards-resolvers/return-types'],
+    lessons: [
+      '/guards-resolvers/can-activate',
+      '/guards-resolvers/return-types',
+      '/testing-advanced/guard-router-test',
+    ],
   },
   {
     slug: 'route-param',
@@ -2077,6 +2153,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'A parent page with child routes has its own outlet. A named outlet (`<router-outlet name="panel" />`) shows a second, independent route.',
     related: ['route', 'router-link'],
     lessons: ['/routing-basics/outlet-and-links', '/routing-basics/named-outlets'],
+  },
+  {
+    slug: 'router-testing-harness',
+    term: 'RouterTestingHarness',
+    short:
+      "Runs real navigations in a test: `await RouterTestingHarness.create()`, then `navigateByUrl('/kitchen')`, and check the URL and the routed component.",
+    body: 'Use it with `provideRouter(routes)` to test guards, resolvers and redirects through the real router. It replaced `RouterTestingModule`.',
+    example: {
+      lang: 'angular-ts',
+      code: "const harness = await RouterTestingHarness.create();\nawait harness.navigateByUrl('/kitchen', KitchenPage);",
+    },
+    related: ['route-guard', 'testbed'],
+    lessons: ['/testing-advanced/guard-router-test'],
   },
   {
     slug: 'runtime-config',
@@ -2453,7 +2542,11 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Vitest makes them with `vi.fn()` and `vi.spyOn()`; Jasmine with `jasmine.createSpy()` and `spyOn()`. In TestBed, fakes go in `providers`.',
     example: { lang: 'angular-ts', code: 'const notify = vi.fn().mockReturnValue(true)' },
     related: ['vitest', 'testbed', 'jasmine'],
-    lessons: ['/testing-basics/vitest-basics', '/testing-basics/jasmine-karma'],
+    lessons: [
+      '/testing-basics/vitest-basics',
+      '/testing-basics/jasmine-karma',
+      '/testing-advanced/mocking',
+    ],
   },
   {
     slug: 'testbed',
@@ -2466,7 +2559,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'TestBed.configureTestingModule({ imports: [RamenCounter], providers: [{ provide: RamenPrices, useValue: fake }] })',
     },
     related: ['component-fixture', 'test-double', 'provider'],
-    lessons: ['/testing-basics/testbed-fixture'],
+    lessons: [
+      '/testing-basics/testbed-fixture',
+      '/testing-advanced/component-test',
+      '/testing-advanced/service-test',
+    ],
   },
   {
     slug: 'throttling',
@@ -2629,7 +2726,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A small piece of code that calls one unit of your app (a function, class or component) with known input and checks the result. Fast enough to run on every save.',
     body: 'Its main job is catching regressions: a change that breaks something that used to work. Angular runs unit tests with `ng test`.',
     related: ['vitest', 'testbed', 'aaa-pattern'],
-    lessons: ['/testing-basics/why-test'],
+    lessons: ['/testing-basics/why-test', '/testing-advanced/component-test'],
   },
   {
     slug: 'untracked',

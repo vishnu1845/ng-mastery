@@ -7,6 +7,7 @@
   },
   "files": [
     "src/app/topics/43-testing-basics/_lab/testbed-lab.ts",
-    "src/app/topics/43-testing-basics/_lab/vitest-lab.ts"
+    "src/app/topics/43-testing-basics/_lab/vitest-lab.ts",
+    "src/app/topics/44-testing-advanced/_lab/advanced-lab.ts"
   ]
 }

@@ -27,15 +27,15 @@ it('adds a bowl on click and uses the fake price', async () => {
 
 - **Measured in the demo** (the real TestBed, started in your browser for each test and reset after it):
 
-  | Measured                                                          | Result                                                                                                                                                               |
-  | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `createComponent()`, read before any render                       | `"Add a bowl"`: only static text, the bindings are empty                                                                                                             |
-  | The TestBed bundle, downloaded on the first click                 | 1.74 MB: its own copy of Angular, TestBed and the compiler, built apart from the app like `ng test` builds it (not mangled, so error messages keep real class names) |
-  | `setInput('customer', 'Goku')`: right away / after `whenStable()` | `"Naruto's order"` / `"Goku's order"`                                                                                                                                |
-  | `triggerEventHandler('click')` twice + `whenStable()`             | `"Bowls: 2"`; `query(By.css('h4'))` finds `<h4>`, `queryAll(By.css('p'))` finds 2                                                                                    |
-  | A fake `RamenPrices` with `useValue`                              | `"Total: 1000 yen"`, while the real price on the page is 980                                                                                                         |
-  | `TestBed.inject(RamenPrices)`                                     | the same object the component got, not the page's one                                                                                                                |
-  | Two tests in a row                                                | the first ends at `"Bowls: 2"`, the second starts at `"Bowls: 0"`                                                                                                    |
+  | Measured                                                          | Result                                                                                                                                                                    |
+  | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `createComponent()`, read before any render                       | `"Add a bowl"`: only static text, the bindings are empty                                                                                                                  |
+  | The TestBed bundle, downloaded on the first click                 | about 1.8 MB: its own copy of Angular, TestBed and the compiler, built apart from the app like `ng test` builds it (not mangled, so error messages keep real class names) |
+  | `setInput('customer', 'Goku')`: right away / after `whenStable()` | `"Naruto's order"` / `"Goku's order"`                                                                                                                                     |
+  | `triggerEventHandler('click')` twice + `whenStable()`             | `"Bowls: 2"`; `query(By.css('h4'))` finds `<h4>`, `queryAll(By.css('p'))` finds 2                                                                                         |
+  | A fake `RamenPrices` with `useValue`                              | `"Total: 1000 yen"`, while the real price on the page is 980                                                                                                              |
+  | `TestBed.inject(RamenPrices)`                                     | the same object the component got, not the page's one                                                                                                                     |
+  | Two tests in a row                                                | the first ends at `"Bowls: 2"`, the second starts at `"Bowls: 0"`                                                                                                         |
 
 - **Standalone components go in `imports`**, not `declarations`. Their own imports come with them.
 - **Replace real [[service|services]] with fakes** through `providers`: `useValue`, `useClass` or `useFactory`. `TestBed.overrideComponent()` replaces providers or imports declared on the component itself.

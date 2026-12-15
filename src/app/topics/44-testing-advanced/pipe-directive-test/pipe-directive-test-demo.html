@@ -1,0 +1,28 @@
+<section class="panel block" aria-labelledby="pd-title">
+  <h3 id="pd-title" class="block-title">The pipe and the directive, live</h3>
+  <div class="fields">
+    <label class="field">
+      amount
+      <input
+        type="number"
+        data-testid="amount"
+        [value]="amount()"
+        (input)="amount.set(+$any($event.target).value)"
+      />
+    </label>
+    <label class="field">
+      color
+      <select data-testid="color" (change)="color.set($any($event.target).value)">
+        <option value="gold">gold</option>
+        <option value="tomato">tomato</option>
+        <option value="">(empty: the default)</option>
+      </select>
+    </label>
+  </div>
+  <p class="line" data-testid="painted" [appHighlight]="color()">{{ amount() | yen }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

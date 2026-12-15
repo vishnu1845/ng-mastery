@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="deb-title">
+  <h3 id="deb-title" class="block-title">The real debounce, with real time</h3>
+  <label class="field">
+    Search the menu (300 ms debounce)
+    <input data-testid="search" (input)="typed($any($event.target).value)" />
+  </label>
+  <p class="line" data-testid="counts">
+    Keystrokes: {{ keystrokes() }} · searches: {{ searches().length }}
+    @if (searches().length) {
+      · last: "{{ searches()[searches().length - 1] }}"
+    }
+  </p>
+  <p class="line muted">A test of this would wait 300 ms per check. Fake timers make it instant.</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured with Vitest's fake timers</h3>
+  <app-case-list [cases]="cases" />
+</section>

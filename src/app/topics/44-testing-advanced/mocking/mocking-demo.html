@@ -1,0 +1,29 @@
+<section class="panel block" aria-labelledby="fake-title">
+  <h3 id="fake-title" class="block-title">Checkout with a fake PaymentApi</h3>
+  <div class="row" role="group" aria-label="What the fake answers">
+    <button type="button" [attr.aria-pressed]="answer() === 'paid'" (click)="answer.set('paid')">
+      Answers "paid"
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="answer() === 'declined'"
+      (click)="answer.set('declined')"
+    >
+      Answers "declined"
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="answer() === 'throws'"
+      (click)="answer.set('throws')"
+    >
+      Throws
+    </button>
+    <button type="button" (click)="pay()">Run checkout.pay(1960)</button>
+  </div>
+  <p class="line" data-testid="result">{{ result() || 'Not run yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>

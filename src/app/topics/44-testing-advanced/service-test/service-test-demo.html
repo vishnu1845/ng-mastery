@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="cart-title">
+  <h3 id="cart-title" class="block-title">The real CartService on this page</h3>
+  <div class="row">
+    <button type="button" (click)="cart.add('Ramen')">Add Ramen</button>
+    <button type="button" (click)="cart.add('Gyoza')">Add Gyoza</button>
+  </div>
+  <p class="line" data-testid="total">Total: {{ cart.total() }} yen</p>
+  <p class="line muted">
+    This one lives for the whole visit. Each test gets a fresh one from TestBed.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured in TestBed</h3>
+  <app-case-list [cases]="cases" />
+</section>
