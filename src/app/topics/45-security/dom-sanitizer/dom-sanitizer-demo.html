@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="embed-title">
+  <h3 id="embed-title" class="block-title">Embed a video: check first, then trust</h3>
+  <p class="line muted">
+    <code>VideoEmbed</code>
+    only calls
+    <code>bypassSecurityTrustResourceUrl()</code>
+    for URLs of one known player. Try another site.
+  </p>
+  <label class="field">
+    Video URL
+    <input data-testid="url" [value]="url()" (input)="url.set($any($event.target).value)" />
+  </label>
+  <div class="row">
+    <button type="button" (click)="check()">Embed it</button>
+  </div>
+  <p class="line" data-testid="decision">{{ decision() || 'Not embedded yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

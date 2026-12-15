@@ -363,7 +363,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Continuous integration runs the same checks (lint, tests, build) on a clean machine for every push; continuous delivery ships a commit that passed.',
     body: 'With GitHub Actions the pipeline is a YAML file in `.github/workflows/`. A failed step skips the rest, so nothing broken ships.',
     related: ['build-configuration'],
-    lessons: ['/deployment/ci-cd', '/testing-basics/why-test'],
+    lessons: ['/deployment/ci-cd', '/testing-basics/why-test', '/security/no-secrets'],
   },
   {
     slug: 'cls',
@@ -550,6 +550,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/template-driven-forms/custom-validators'],
   },
   {
+    slug: 'csp',
+    term: 'Content Security Policy (CSP)',
+    short:
+      'A header or `<meta>` tag that tells the browser which scripts and styles may run, so injected inline scripts are blocked.',
+    body: "Angular's `autoCsp` build option writes a hash-based policy for `index.html`, and `CSP_NONCE` adds a nonce to Angular's `<style>` tags.",
+    example: { lang: 'angular-ts', code: "Content-Security-Policy: script-src 'self'" },
+    related: ['xss', 'trusted-types'],
+    lessons: ['/security/csp-trusted-types'],
+  },
+  {
     slug: 'csr',
     term: 'CSR (Client-Side Rendering)',
     short:
@@ -720,6 +730,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A value on an element's JavaScript object, like `input.value` or `button.disabled`. It holds the current value and can be any type.",
     related: ['html-attribute', 'property-binding', 'dom'],
     lessons: ['/data-binding/property-vs-attribute', '/data-binding/property'],
+  },
+  {
+    slug: 'dom-sanitizer',
+    term: 'DomSanitizer',
+    short:
+      "The service behind Angular's XSS protection: `sanitize(context, value)` cleans a value, and `bypassSecurityTrust…()` marks one as trusted.",
+    body: "A bypassed value is used exactly as given, so only bypass values you control or checked against an allowlist. Resource URLs like an iframe's `[src]` always need `bypassSecurityTrustResourceUrl()`.",
+    example: {
+      lang: 'angular-ts',
+      code: 'this.sanitizer.bypassSecurityTrustResourceUrl(checkedUrl);',
+    },
+    related: ['sanitization', 'xss'],
+    lessons: ['/security/dom-sanitizer'],
   },
   {
     slug: 'dynamic-component',
@@ -1129,6 +1152,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/testing-advanced/http-testing'],
   },
   {
+    slug: 'httponly-cookie',
+    term: 'httpOnly cookie',
+    short:
+      'A cookie the server marks `HttpOnly`: the browser sends it with requests, but no script in the page can read it through `document.cookie`.',
+    body: 'A safer home for a session than `localStorage`, because an XSS bug cannot steal it. It needs XSRF protection and `SameSite`.',
+    related: ['jwt', 'xsrf', 'xss'],
+    lessons: ['/security/jwt-storage'],
+  },
+  {
     slug: 'hybrid-rendering',
     term: 'Hybrid rendering',
     short:
@@ -1282,6 +1314,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/http-interceptors/execution-order',
       '/http-client/http-context',
       '/performance/network-caching',
+      '/security/guards-not-security',
     ],
   },
   {
@@ -1341,7 +1374,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'JSON Web Token: a signed token the server gives you at login. The app sends it on each request as `Authorization: Bearer <token>`, usually from an interceptor.',
     body: 'It has three base64 parts: header, payload (like the user and an `exp` expiry time) and signature. The payload is readable by anyone, so it never holds secrets. A short-lived access token is renewed with a refresh token.',
     related: ['interceptor', 'refresh-token'],
-    lessons: ['/http-interceptors/auth-token', '/http-interceptors/refresh-token'],
+    lessons: [
+      '/http-interceptors/auth-token',
+      '/http-interceptors/refresh-token',
+      '/security/jwt-storage',
+    ],
   },
   {
     slug: 'karma',
@@ -2011,7 +2048,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A long-lived token used only to get a new access token when the short-lived one expires, so the user stays logged in.',
     body: 'An interceptor catches the 401, calls the refresh endpoint once (shared by every request that failed at the same time), then sends the original requests again. If the refresh fails, the user is logged out. Best stored in an HttpOnly cookie.',
     related: ['jwt', 'interceptor'],
-    lessons: ['/http-interceptors/refresh-token'],
+    lessons: ['/http-interceptors/refresh-token', '/security/jwt-storage'],
   },
   {
     slug: 'renderer2',
@@ -2111,6 +2148,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/guards-resolvers/can-activate',
       '/guards-resolvers/return-types',
       '/testing-advanced/guard-router-test',
+      '/security/guards-not-security',
     ],
   },
   {
@@ -2212,7 +2250,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'Cleaning a value before it goes into the DOM, so it cannot run a script. Angular does it automatically for template bindings like `[innerHTML]`.',
     related: ['renderer2', 'dom'],
-    lessons: ['/directives/renderer2'],
+    lessons: ['/directives/renderer2', '/security/xss-sanitization', '/security/dom-sanitizer'],
   },
   {
     slug: 'selector',
@@ -2670,6 +2708,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'trusted-types',
+    term: 'Trusted Types',
+    short:
+      "A browser feature that, under `require-trusted-types-for 'script'`, refuses plain strings in DOM sinks like `innerHTML` and accepts only values from a named policy.",
+    body: "Angular's sanitizer creates its values through a policy named `angular`, so an Angular app keeps working while direct `innerHTML` writes fail.",
+    related: ['csp', 'xss', 'sanitization'],
+    lessons: ['/security/csp-trusted-types'],
+  },
+  {
     slug: 'two-way-binding',
     term: 'Two-way binding',
     short:
@@ -2835,6 +2882,28 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'It keeps the wrong URL in the address bar. Placed first, it would hide every route after it.',
     related: ['route'],
     lessons: ['/routing-basics/redirects-404'],
+  },
+  {
+    slug: 'xsrf',
+    term: 'XSRF / CSRF',
+    short:
+      "Cross-site request forgery: another site makes the user's browser send a request to your server, cookies included.",
+    body: 'The defense is a double-submit token: the server sets an `XSRF-TOKEN` cookie, HttpClient copies it into the `X-XSRF-TOKEN` header on same-origin requests that change data, and the server compares them.',
+    example: {
+      lang: 'angular-ts',
+      code: "provideHttpClient(withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }));",
+    },
+    related: ['http-client', 'httponly-cookie'],
+    lessons: ['/security/xsrf'],
+  },
+  {
+    slug: 'xss',
+    term: 'XSS (cross-site scripting)',
+    short:
+      'An attack where someone gets their own script to run in your page, usually hidden in text the app shows: a comment, a name, a link.',
+    body: 'Angular blocks it by default: interpolation renders text, and `[innerHTML]`, `[href]` and `[src]` are sanitized. The risk is code that skips Angular, like `element.innerHTML = …` or `bypassSecurityTrust…` on user input.',
+    related: ['sanitization', 'dom-sanitizer', 'csp'],
+    lessons: ['/security/xss-sanitization'],
   },
   {
     slug: 'zone-js',

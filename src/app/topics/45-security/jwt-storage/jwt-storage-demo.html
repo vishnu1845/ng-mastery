@@ -1,0 +1,23 @@
+<section class="panel block" aria-labelledby="local-title">
+  <h3 id="local-title" class="block-title">Way 1: the token in localStorage</h3>
+  <div class="row">
+    <button type="button" (click)="saveToken()">Log in (save the JWT)</button>
+    <button type="button" (click)="steal()">Run an injected script</button>
+  </div>
+  <p class="line" data-testid="stolen">{{ stolen() || 'Nothing stolen yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="cookie-title">
+  <h3 id="cookie-title" class="block-title">Way 2: an httpOnly session cookie</h3>
+  <div class="row">
+    <button type="button" (click)="login()">Log in (server sets the cookie)</button>
+    <button type="button" (click)="readCookies()">Run an injected script</button>
+    <button type="button" (click)="logout()">Log out</button>
+  </div>
+  <p class="line" data-testid="cookie-view">{{ cookieView() || 'Not logged in yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

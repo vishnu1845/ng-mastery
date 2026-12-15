@@ -706,6 +706,46 @@ class SalesChart {}`,
     docs: `${OFFICIAL}NG0750`,
   },
   {
+    code: 'NG0904',
+    title: 'Unsafe value in a resource URL',
+    kind: 'runtime',
+    summary: "A plain string was bound to a binding that loads code, like an iframe's `[src]`.",
+    cause:
+      "Some bindings load and run code from a URL: `<iframe [src]>`, `<script [src]>`, `<embed [src]>`, `<object [data]>`. Angular calls these resource URLs and never sanitizes them: it refuses every plain string, even one that points at your own site, because a URL from data could lead to an attacker's page. In production the error shows only the code.",
+    fix: 'Check the URL against a strict allowlist, then mark it as trusted with `DomSanitizer.bypassSecurityTrustResourceUrl()`. Keep the check and the bypass together in one component or service. A URL written directly in the template (`<iframe src="/player.html">`) is a constant and needs nothing.',
+    cases: [
+      {
+        message:
+          'unsafe value used in a resource URL context (see https://angular.dev/best-practices/security#preventing-cross-site-scripting-xss).',
+        broken: `@Component({
+  selector: 'app-video',
+  template: '<iframe [src]="url()" title="Video"></iframe>',
+})
+export class Video {
+  readonly url = input('https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ');
+}`,
+        fixed: `@Component({
+  selector: 'app-video',
+  template: '<iframe [src]="src()" title="Video"></iframe>',
+})
+export class Video {
+  private readonly sanitizer = inject(DomSanitizer);
+  readonly url = input('https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ');
+  // checked first: only one known player
+  protected readonly src = computed(() =>
+    this.url().startsWith('https://www.youtube-nocookie.com/embed/')
+      ? this.sanitizer.bypassSecurityTrustResourceUrl(this.url())
+      : null,
+  );
+}`,
+        setup: `import { Component, computed, inject, input } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';`,
+      },
+    ],
+    lessons: ['/security/dom-sanitizer'],
+    docs: `${OFFICIAL}NG0904`,
+  },
+  {
     code: 'NG0908',
     title: 'Zone.js is required but not loaded',
     kind: 'runtime',

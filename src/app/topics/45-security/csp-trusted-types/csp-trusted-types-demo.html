@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="csp-title">
+  <h3 id="csp-title" class="block-title">A page with a Content Security Policy</h3>
+  <p class="line muted">
+    Each try opens a hidden page from this site with the policy in a
+    <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>
+    tag, then attacks it.
+  </p>
+  <label class="field">
+    Policy
+    <select data-testid="policy" (change)="policy.set($any($event.target).value)">
+      <option value="none">none</option>
+      <option value="self" selected>script-src 'self'</option>
+      <option value="trustedTypes">require-trusted-types-for 'script'</option>
+    </select>
+  </label>
+  <div class="row">
+    <button type="button" (click)="injectScript()">Inject an inline script</button>
+    <button type="button" (click)="setHtml()">Set innerHTML</button>
+  </div>
+  <p class="line" data-testid="result">{{ result() || 'Pick a policy and attack' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

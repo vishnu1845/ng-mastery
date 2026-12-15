@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-44 of 52 topics are done (355 of 405 lessons). **Next: topic 45, Security**: `src/app/topics/45-security/topic.ts` has the outline and an empty `lessons: []`. After that: 46 Error Handling, and so on.
+45 of 52 topics are done (362 of 405 lessons). **Next: topic 46, Error Handling**: `src/app/topics/46-error-handling/topic.ts` has the outline and an empty `lessons: []`. After that: 47 Animations, and so on.
 
 ## "next": the definition of done for a topic
 

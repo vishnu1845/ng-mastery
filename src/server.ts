@@ -25,6 +25,61 @@ const angularApp = new AngularNodeAppEngine();
  */
 
 /**
+ * Security lessons: a real httpOnly session cookie, a real XSRF check, and a key that stays on the
+ * server. Demo data only; every cookie expires after 10 minutes
+ */
+const COOKIE = 'Path=/; SameSite=Strict; Max-Age=600';
+const DEMO_COOKIES = ['demo_session', 'demo_theme', 'XSRF-TOKEN'];
+const cookiesOf = (header = '') =>
+  Object.fromEntries(
+    header
+      .split(';')
+      .map((part) => part.trim().split('='))
+      .filter(([name]) => DEMO_COOKIES.includes(name)),
+  ) as Record<string, string>;
+const FORECAST_KEY = process.env['FORECAST_KEY'] ?? 'server-only-forecast-key';
+
+app.get('/demo-session/login', (req, res) => {
+  res.setHeader('Set-Cookie', [
+    `demo_session=sasuke-${Date.now().toString(36)}; HttpOnly; ${COOKIE}`,
+    `demo_theme=dark; ${COOKIE}`,
+  ]);
+  res.json({ user: 'Sasuke' });
+});
+
+app.get('/demo-session/me', (req, res) => {
+  res.json({ cookies: Object.keys(cookiesOf(req.headers.cookie)).sort() });
+});
+
+app.get('/demo-session/xsrf', (req, res) => {
+  res.setHeader('Set-Cookie', `XSRF-TOKEN=xsrf-${Date.now().toString(36)}; ${COOKIE}`);
+  res.json({ issued: true });
+});
+
+app.post('/demo-session/transfer', (req, res) => {
+  const cookie = cookiesOf(req.headers.cookie)['XSRF-TOKEN'];
+  const header = req.headers['x-xsrf-token'];
+  if (!cookie || header !== cookie) {
+    res.status(403).json({ error: header ? 'XSRF token does not match' : 'XSRF token missing' });
+    return;
+  }
+  res.json({ done: 'Sent 500 coins to Zoro' });
+});
+
+app.get('/demo-session/forecast', (req, res) => {
+  // the key is used here, on the server; the browser only gets the answer
+  res.json({ city: 'Konoha', forecast: 'Sunny, 24 °C', keyLength: FORECAST_KEY.length });
+});
+
+app.get('/demo-session/clear', (req, res) => {
+  res.setHeader(
+    'Set-Cookie',
+    DEMO_COOKIES.map((name) => `${name}=; Path=/; Max-Age=0`),
+  );
+  res.json({ cleared: DEMO_COOKIES });
+});
+
+/**
  * The source files the Code tab shows. Dotfiles allowed (.nvmrc, .github/workflows), and no
  * long cache: these keep their names when they change
  */

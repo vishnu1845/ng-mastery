@@ -1,0 +1,30 @@
+<section class="panel block" aria-labelledby="bank-title">
+  <h3 id="bank-title" class="block-title">Send 500 coins to Zoro</h3>
+  <p class="line muted">
+    This site's server only accepts the transfer when the
+    <code>X-XSRF-TOKEN</code>
+    header matches the
+    <code>XSRF-TOKEN</code>
+    cookie. A forged request from another site gets the cookie sent, but cannot read it to set the
+    header.
+  </p>
+  <div class="row">
+    <button type="button" (click)="getToken()">1. Get the token cookie</button>
+    <button type="button" (click)="transfer()">2. Send with HttpClient</button>
+    <button type="button" (click)="forged()">Forged request</button>
+    <button type="button" (click)="clear()">Clear cookies</button>
+  </div>
+  <p class="line" data-testid="cookies">
+    Cookies this page can read: {{ cookies().join(', ') || 'none' }}
+  </p>
+  <ol class="steps" data-testid="log">
+    @for (line of log(); track $index) {
+      <li>{{ line }}</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

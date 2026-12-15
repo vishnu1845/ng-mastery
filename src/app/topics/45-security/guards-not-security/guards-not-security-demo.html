@@ -1,0 +1,26 @@
+<section class="panel block" aria-labelledby="guard-title">
+  <h3 id="guard-title" class="block-title">The payroll page, admins only</h3>
+  <p class="line muted">
+    The guard reads the role from
+    <code>localStorage</code>
+    , like many apps keep what the login said. Anyone can change it in DevTools.
+  </p>
+  <div class="row">
+    <button type="button" [attr.aria-pressed]="role() === 'guest'" (click)="role.set('guest')">
+      Guest
+    </button>
+    <button type="button" [attr.aria-pressed]="role() === 'admin'" (click)="role.set('admin')">
+      Set role = admin in DevTools
+    </button>
+  </div>
+  <div class="row">
+    <button type="button" (click)="open()">Open /payroll</button>
+    <button type="button" (click)="importPage()">import() the page</button>
+  </div>
+  <p class="line" data-testid="screen">{{ screen() || 'Nothing opened yet' }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -13,6 +13,12 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('xss', '45-security/xss-sanitization', [r'\*\*Cross-site scripting \(XSS\)\*\*', r'\bXSS\b']),
+    ('dom-sanitizer', '45-security/dom-sanitizer', [r'\*\*`DomSanitizer`\*\*', r'`DomSanitizer`']),
+    ('xsrf', '45-security/xsrf', [r'\*\*Cross-site request forgery \(CSRF or XSRF\)\*\*', r'\bXSRF\b']),
+    ('httponly-cookie', '45-security/jwt-storage', [r'\*\*httpOnly cookie\*\*', r'\bhttpOnly cookies?\b']),
+    ('csp', '45-security/csp-trusted-types', [r'\*\*Content Security Policy \(CSP\)\*\*', r'\bContent Security Policy\b']),
+    ('trusted-types', '45-security/csp-trusted-types', [r'\*\*Trusted Types\*\*', r'\bTrusted Types\b']),
     ('http-testing-controller', '44-testing-advanced/http-testing', [r'\*\*HttpTestingController\*\*', r'\bHttpTestingController\b']),
     ('router-testing-harness', '44-testing-advanced/guard-router-test', [r'\*\*`RouterTestingHarness`\*\*', r'`RouterTestingHarness`']),
     ('component-harness', '44-testing-advanced/harnesses', [r'\*\*component harness\*\*', r'\b[Cc]omponent harness(es)?\b']),
