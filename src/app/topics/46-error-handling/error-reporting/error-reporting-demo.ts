@@ -74,13 +74,27 @@ export default class ErrorReportingDemo {
         providers: [provideHttpClient(), { provide: ErrorHandler, useClass: ErrorReporter }],
       });
       this.reporter = this.lab.appRef.injector.get(ErrorHandler) as ErrorReporter;
-      // the reporter sends by itself after 1 s: keep both numbers on screen fresh
-      const timer = setInterval(() => void this.refresh(), 500);
       destroyRef.onDestroy(() => {
-        clearInterval(timer);
+        clearInterval(this.poll);
         this.lab?.destroy();
       });
     });
+  }
+
+  // WATCH: the reporter sends by itself after 1 s, so refresh both numbers until it has sent
+  // (only while errors wait: a page that polls forever never goes quiet on the network)
+  private poll: ReturnType<typeof setInterval> | undefined;
+
+  private watch(): void {
+    void this.refresh();
+    this.poll ??= setInterval(() => {
+      const sent = this.reporter?.waiting === 0;
+      void this.refresh();
+      if (sent) {
+        clearInterval(this.poll);
+        this.poll = undefined;
+      }
+    }, 500);
   }
 
   private async refresh(): Promise<void> {
@@ -91,17 +105,17 @@ export default class ErrorReportingDemo {
 
   protected throwSame(): void {
     this.reporter?.handleError(new Error('The kitchen is closed'));
-    void this.refresh();
+    this.watch();
   }
 
   protected throwOther(): void {
     this.reporter?.handleError(new TypeError('The menu has no price'));
-    void this.refresh();
+    this.watch();
   }
 
   protected notFound(): void {
     this.reporter?.handleError(new HttpErrorResponse({ status: 404, url: 'api/products/99' }));
-    void this.refresh();
+    this.watch();
   }
 
   protected readonly cases: Case[] = [
