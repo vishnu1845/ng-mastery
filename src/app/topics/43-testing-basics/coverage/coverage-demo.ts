@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { afterNextRender, Component, computed, signal } from '@angular/core';
 import { Case, CaseList } from '../../18-rxjs-subjects/_shared/case-list';
 import { failure, loadVitest } from '../_shared/run-tests';
 import { emptyHits, Hits, instrumentedShippingFee, percent, STATEMENTS } from './instrumented';
@@ -61,7 +61,8 @@ export default class CoverageDemo {
   protected readonly summary = computed(() => report(this.hits()));
 
   constructor() {
-    void this.rerun();
+    // The test lab loads from the page URL, so it runs in the browser only (not while prerendering)
+    afterNextRender(() => void this.rerun());
   }
 
   protected async toggle(index: number): Promise<void> {

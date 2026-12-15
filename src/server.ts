@@ -141,10 +141,15 @@ app.use((req, res, next) => {
 
 /**
  * Unknown URLs: every real page is prerendered, so anything left gets the prerendered
- * not-found page, with a real 404 status for browsers and search engines
+ * not-found page, with a real 404 status for browsers and search engines.
+ * `ng serve` has no prerendered pages, so there it answers a plain 404 instead of logging an error.
  */
 app.use((req, res) => {
-  res.status(404).sendFile(join(browserDistFolder, '404', 'index.html'));
+  res.status(404).sendFile(join(browserDistFolder, '404', 'index.html'), (error) => {
+    if (error && !res.headersSent) {
+      res.type('text').send('Not found');
+    }
+  });
 });
 
 /**
