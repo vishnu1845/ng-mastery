@@ -7,7 +7,7 @@
 ```json
 "production": {
   "budgets": [
-    { "type": "initial", "maximumWarning": "560kB", "maximumError": "1MB" },
+    { "type": "initial", "maximumWarning": "570kB", "maximumError": "1MB" },
     { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" },
     { "type": "bundle", "name": "admin", "maximumWarning": "100kB" }
   ]
@@ -20,12 +20,12 @@
 
   | Measured                                 | Result                                                              |
   | ---------------------------------------- | ------------------------------------------------------------------- |
-  | Initial bundle in production             | 17 files, 551.09 kB: the same total `ng build` printed              |
-  | Against this site's budget (560kB / 1MB) | no warning, no error, 8.91 kB of room                               |
-  | With 500kB / 520kB                       | a warning and an error, "not met by 51.09 kB" and "31.09 kB"        |
+  | Initial bundle in production             | 18 files, 565.17 kB: the same total `ng build` printed              |
+  | Against this site's budget (570kB / 1MB) | no warning, no error, 4.83 kB of room                               |
+  | With 500kB / 520kB                       | a warning and an error, "not met by 65.17 kB" and "45.17 kB"        |
   | Units: `550kB`, `550KB`, `550`, `1MB`    | 550,000 · 550,000 · 550 (bytes!) · 1,000,000                        |
   | `10%` with a `500kB` baseline            | 550,000 bytes                                                       |
-  | `minimumWarning: '600kB'`                | "failed to meet minimum budget … not met by 48.91 kB"               |
+  | `minimumWarning: '600kB'`                | "failed to meet minimum budget … not met by 34.83 kB"               |
   | A real `ng build` with 500kB / 520kB     | `✘ [ERROR] bundle initial exceeded maximum budget.` and exit code 1 |
 
 - **The exact message:** `bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 36.92 kB with a total of 536.92 kB.` Warnings start with `▲ [WARNING]`, errors with `✘ [ERROR]`.
@@ -38,4 +38,4 @@
 
 ## Say it like this
 
-"Budgets are size limits in angular.json that ng build checks after every production build. Each one has a type, like initial or anyComponentStyle, and a warning limit and an error limit; the error fails the build. They use raw minified size and 1 kilobyte means 1000 bytes, and a value without a unit means bytes. In the demo, the initial bundle was 551.09 kilobytes, under our 560 kilobyte warning, and a budget of 500 and 520 gave both a warning and an error."
+"Budgets are size limits in angular.json that ng build checks after every production build. Each one has a type, like initial or anyComponentStyle, and a warning limit and an error limit; the error fails the build. They use raw minified size and 1 kilobyte means 1000 bytes, and a value without a unit means bytes. In the demo, the initial bundle was 565.17 kilobytes, under our 570 kilobyte warning, and a budget of 500 and 520 gave both a warning and an error."

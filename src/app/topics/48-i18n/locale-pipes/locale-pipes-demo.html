@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="receipt-title">
+  <h3 id="receipt-title" class="block-title">One receipt, any locale</h3>
+  <p class="line muted">
+    The same numbers and the same date, formatted by Angular's pipes with each locale's rules:
+    separators, symbols, word order and the 12 or 24 hour clock.
+  </p>
+  <div class="box" data-testid="receipt">
+    <app-receipt />
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

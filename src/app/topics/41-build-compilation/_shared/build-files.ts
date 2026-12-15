@@ -75,14 +75,17 @@ export interface InitialFile {
 }
 
 /**
- * The initial bundle of this page: main.js, every file it imports statically (and what those
- * import), and the global styles. The same set as "Initial chunk files" in the `ng build` table.
+ * The initial bundle of this page: main.js and polyfills.js, every file they import statically (and
+ * what those import), and the global styles. The same set as "Initial chunk files" in the `ng build` table.
  */
 export async function initialBundle(): Promise<InitialFile[]> {
   const main = mainScript();
   if (!main) return [];
+  const polyfills = document.querySelector<HTMLScriptElement>(
+    'script[type=module][src*="polyfills"]',
+  );
   const seen = new Map<string, number>();
-  const queue = [main.src];
+  const queue = polyfills ? [main.src, polyfills.src] : [main.src];
   while (queue.length) {
     const url = queue.shift()!;
     if (seen.has(url)) continue;

@@ -1,0 +1,16 @@
+{
+  "locale": "ja",
+  "translations": {
+    "menuTitle": "本日のラーメン",
+    "2935952501642421402": "ようこそ、{$INTERPOLATION}さん！",
+    "3325683814800145293": "{VAR_PLURAL, plural, =0 {まだありません} other {{INTERPOLATION}杯}}",
+    "2148797328950916728": "{VAR_SELECT, select, mild {あっさりスープ} hot {辛口スープ} other {定番スープ}}",
+    "1799158920593963390": "麺を追加してください",
+    "8298846739942904274": " 替え玉 ",
+    "orderTitle": "ご注文",
+    "1919460873481618290": "{$INTERPOLATION}さんの注文：{$ICU}",
+    "8354568764283311037": "{VAR_PLURAL, plural, other {{INTERPOLATION}杯}}",
+    "3489593325740504759": "合計：{$INTERPOLATION}",
+    "4286811962782233590": "{$minutes}分でできあがり"
+  }
+}

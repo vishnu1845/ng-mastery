@@ -17,11 +17,21 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "fr": "src/locale/messages.fr.json",
+          "ja": "src/locale/messages.ja.json"
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "polyfills": [
+              "@angular/localize/init"
+            ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -30,7 +40,7 @@
                 "input": "public"
               },
               {
-                "glob": "**/*.{ts,html,scss,md}",
+                "glob": "**/*.{ts,html,scss,md,json}",
                 "input": "src",
                 "output": "code/src"
               },
@@ -77,7 +87,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "560kB",
+                  "maximumWarning": "570kB",
                   "maximumError": "1MB"
                 },
                 {
@@ -116,6 +126,12 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "ng-mastery:build"
+          }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",

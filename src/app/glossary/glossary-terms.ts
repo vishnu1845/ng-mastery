@@ -740,6 +740,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/lifecycle-hooks/destroy-ref', '/performance/memory-leaks'],
   },
   {
+    slug: 'directionality',
+    term: 'Directionality',
+    short:
+      'The Angular CDK service (`@angular/cdk/bidi`) that tells a component whether it is in a left-to-right or right-to-left part of the page.',
+    body: "The root one reads `dir` from `<body>` or `<html>` once. Import the CDK's `Dir` directive so an element with `dir` provides its own, with a `dirChange` output.",
+    example: {
+      lang: 'angular-ts',
+      code: 'readonly direction = inject(Directionality); // .value, .valueSignal(), .change',
+    },
+    related: ['rtl'],
+    lessons: ['/i18n/rtl'],
+  },
+  {
     slug: 'directive',
     term: 'Directive',
     short:
@@ -1283,6 +1296,32 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'i18n',
+    term: 'i18n (internationalization)',
+    short:
+      'Building an app so it can be shown in many languages: marking every visible text for translation and formatting dates, numbers and currencies per locale.',
+    body: 'In Angular: `i18n` attributes in templates, `$localize` in TypeScript, `ng extract-i18n` to collect the messages, and the locale-aware pipes. Localization (l10n) is the next step: one translated version per language.',
+    example: {
+      lang: 'angular-html',
+      code: '<h4 i18n="menu card|The heading of the menu card@@menuTitle">Today\'s ramen</h4>',
+    },
+    related: ['localize', 'icu-expression', 'locale-id'],
+    lessons: ['/i18n/localize', '/i18n/runtime-translation'],
+  },
+  {
+    slug: 'icu-expression',
+    term: 'ICU expression',
+    short:
+      'A message that picks its wording at runtime: `plural` by a number, `select` by a string.',
+    body: "Each language's translation has its own cases, so French can say `un bol` where Japanese has one form for every number. The ICU becomes its own message; the text around it gets an `{$ICU}` placeholder.",
+    example: {
+      lang: 'angular-html',
+      code: '<p i18n>{bowls(), plural, =0 {No bowls yet} =1 {One bowl} other {{{ bowls() }} bowls}}</p>',
+    },
+    related: ['i18n', 'localize'],
+    lessons: ['/i18n/localize', '/i18n/runtime-translation'],
+  },
+  {
     slug: 'immutability',
     term: 'Immutability',
     short:
@@ -1552,6 +1591,29 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['signal', 'computed', 'effect'],
     lessons: ['/advanced-signals/linked-signal', '/advanced-signals/which-one'],
+  },
+  {
+    slug: 'locale-id',
+    term: 'LOCALE_ID',
+    short:
+      'The injection token that tells the date, number, percent and currency pipes which locale to format for. Default: `en-US`.',
+    body: 'It follows `$localize.locale` when the app starts. A component can provide its own for its subtree. Every locale except `en-US` needs `registerLocaleData()`.',
+    example: { lang: 'angular-ts', code: "providers: [{ provide: LOCALE_ID, useValue: 'fr' }]" },
+    related: ['register-locale-data', 'pipe'],
+    lessons: ['/i18n/locale-pipes', '/i18n/runtime-translation'],
+  },
+  {
+    slug: 'localize',
+    term: '$localize',
+    short:
+      'A global tagged template from `@angular/localize`: it marks a string in TypeScript for translation, and the compiler turns `i18n` template text into the same calls.',
+    body: 'Metadata goes before the text (`:meaning|description@@id:`), placeholder names after an expression (`:name:`). It needs `@angular/localize/init` in `polyfills`; without it, a template with `i18n` throws `ReferenceError: $localize is not defined`.',
+    example: {
+      lang: 'angular-ts',
+      code: 'const status = $localize`:order status:Ready in ${minutes}:minutes: minutes`;',
+    },
+    related: ['i18n', 'icu-expression'],
+    lessons: ['/i18n/localize', '/i18n/runtime-translation'],
   },
   {
     slug: 'location-strategy',
@@ -1955,7 +2017,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "<p>{{ price | currency: 'INR' }}</p>\n<p>{{ joined | date: 'dd/MM/yyyy' }}</p>",
     },
     related: ['pure-pipe', 'async-pipe', 'template'],
-    lessons: ['/pipes/built-in', '/pipes/custom-pipe', '/testing-advanced/pipe-directive-test'],
+    lessons: [
+      '/pipes/built-in',
+      '/pipes/custom-pipe',
+      '/testing-advanced/pipe-directive-test',
+      '/i18n/locale-pipes',
+    ],
   },
   {
     slug: 'playwright',
@@ -2153,6 +2220,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/http-interceptors/refresh-token', '/security/jwt-storage'],
   },
   {
+    slug: 'register-locale-data',
+    term: 'registerLocaleData()',
+    short:
+      "Adds one locale's CLDR data (separators, month names, currency symbols) so Angular's pipes can format for it. Only `en-US` is built in.",
+    body: "Without it, a locale throws NG0701, except `en-…` locales like `en-GB`, which silently fall back to US formats. Build-time localization registers each locale's data by itself.",
+    example: {
+      lang: 'angular-ts',
+      code: "import localeFr from '@angular/common/locales/fr';\nregisterLocaleData(localeFr);",
+    },
+    related: ['locale-id'],
+    lessons: ['/i18n/locale-pipes'],
+  },
+  {
     slug: 'renderer2',
     term: 'Renderer2',
     short:
@@ -2311,6 +2391,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['route-guard', 'testbed'],
     lessons: ['/testing-advanced/guard-router-test'],
+  },
+  {
+    slug: 'rtl',
+    term: 'RTL (right to left)',
+    short:
+      'Languages like Arabic, Hebrew, Persian and Urdu, written from right to left. `dir="rtl"` on an element mirrors its text, flex rows and logical CSS.',
+    body: "Write logical CSS (`margin-inline-start`, `inset-inline-start`) so one attribute mirrors the layout. Physical properties like `margin-left` don't move.",
+    example: {
+      lang: 'scss',
+      code: '.price { margin-inline-start: auto; } /* the right side in RTL */',
+    },
+    related: ['directionality'],
+    lessons: ['/i18n/rtl'],
   },
   {
     slug: 'runtime-config',
@@ -2502,7 +2595,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'A last resort for components that edit the DOM by hand. It only works on component hosts (NG0504 in development otherwise).',
     example: { lang: 'angular-html', code: '<app-legacy-chart ngSkipHydration />' },
     related: ['hydration'],
-    lessons: ['/ssr-hydration/skip-hydration'],
+    lessons: ['/ssr-hydration/skip-hydration', '/i18n/runtime-translation'],
   },
   {
     slug: 'source-map',

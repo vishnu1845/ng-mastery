@@ -8,7 +8,7 @@ The **[[bundle|bundle]]** is the JavaScript and CSS the browser downloads. The *
 "configurations": {
   "production": {
     "budgets": [
-      { "type": "initial", "maximumWarning": "560kB", "maximumError": "1MB" },
+      { "type": "initial", "maximumWarning": "570kB", "maximumError": "1MB" },
       { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
     ]
   }
@@ -21,14 +21,14 @@ The **[[bundle|bundle]]** is the JavaScript and CSS the browser downloads. The *
 
   | What                                                                                                | Result                                                                 |
   | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-  | `fetch('/code/angular.json')`: this site's budgets                                                  | initial: warning at 560kB, error at 1MB · anyComponentStyle: 4kB / 8kB |
+  | `fetch('/code/angular.json')`: this site's budgets                                                  | initial: warning at 570kB, error at 1MB · anyComponentStyle: 4kB / 8kB |
   | `await import('./sales-report')`, the first time                                                    | **2 new JavaScript files** downloaded (`chunk-….js`)                   |
   | The same `import()` again                                                                           | **0 new files**: a module loads once                                   |
   | `CsvExporter`: `providedIn: 'root'`, no file imports it                                             | in the downloaded code: **false**                                      |
   | `PdfExporter`: in `providers: [PdfExporter]`, never injected                                        | in the downloaded code: **true**                                       |
   | `XlsxExporter`: `providedIn: 'root'`, never injected, but its file is imported for `EXPORT_FORMATS` | in the downloaded code: **true**                                       |
 
-- **This site's own build** reports an initial total of about **551 kB raw** (about 155 kB after compression), just under its 560 kB warning.
+- **This site's own build** reports an initial total of about **565 kB raw** (about 160 kB after compression), just under its 570 kB warning.
 - **What `providedIn: 'root'` really buys** (measured): a [[service|service]] that only its users import disappears when nobody uses it. A class listed in a `providers` array always ships, because the array imports it. But a never-injected `providedIn: 'root'` class still ships when its file is imported for something else: the bundler keeps the class because of its static Angular fields. Keep services in their own files.
 - **Make the initial bundle smaller:** [[lazy-loading|lazy load]] routes (`loadComponent`, `loadChildren`), wrap heavy parts of a page in [[defer-block|`@defer`]], import big libraries with `import()` where they are used, and prefer small libraries (`date-fns` over `moment`, one `lodash-es` function over all of `lodash`).
 - **Read a build:** the `ng build` table lists initial and lazy files with raw and transfer (compressed) sizes. Budgets measure the **raw** size.

@@ -663,6 +663,39 @@ export class Clock {
     lessons: ['/signals-rxjs-interop/to-signal'],
   },
   {
+    code: 'NG0701',
+    title: 'Missing locale data',
+    kind: 'runtime',
+    summary:
+      'A pipe or a format function was asked to format for a locale whose data was never registered.',
+    cause:
+      'Angular formats dates, numbers and currencies with its own copy of the CLDR locale data, and only `en-US` is built in. Any other locale needs `registerLocaleData()` first. The check is lenient in one way: a locale like `en-GB` or `en-IN` silently falls back to the `en` data (US formats), so it never throws; it just formats wrongly. The currency pipe throws NG0701 directly; the date, number and percent pipes wrap it in NG02100.',
+    fix: "Import the locale's data from `@angular/common/locales/…` and call `registerLocaleData()` once, before anything formats for it (in `main.ts` or `app.config.ts`). For `en-GB` and `en-IN`, register them too, or they look like US English.",
+    cases: [
+      {
+        message: 'Missing locale data for the locale "es".',
+        broken: `@Component({
+  selector: 'app-price',
+  imports: [CurrencyPipe],
+  template: \`{{ 9.5 | currency: 'EUR' : 'symbol' : undefined : 'es' }}\`,
+})
+export class Price {}`,
+        fixed: `registerLocaleData(localeEs);
+
+@Component({
+  selector: 'app-price',
+  imports: [CurrencyPipe],
+  template: \`{{ 9.5 | currency: 'EUR' : 'symbol' : undefined : 'es' }}\`,
+})
+export class Price {}`,
+        setup: `import { CurrencyPipe, registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';`,
+      },
+    ],
+    lessons: ['/i18n/locale-pipes'],
+    related: ['NG02100'],
+  },
+  {
     code: 'NG0750',
     title: '@defer dependencies failed to load',
     kind: 'runtime',
@@ -1339,6 +1372,66 @@ export class UserStore {
     ],
     lessons: ['/services-di/service-decorator', '/services-di/inject-vs-constructor'],
     related: ['NG0201', 'TS2729'],
+  },
+  {
+    code: 'NG02100',
+    title: 'Invalid pipe argument',
+    kind: 'runtime',
+    summary: "A built-in pipe got a value or a locale it can't format.",
+    cause:
+      "The date, number, percent and currency pipes catch what goes wrong inside and throw it again as NG02100, with the first error's message inside quotes. Two common causes: a locale whose data was never registered (the inner message is NG0701), and a string the date pipe can't read as a date, like `'next Friday'` (the inner message starts with `NG02311`; the pipe accepts `Date` objects, numbers and ISO 8601 strings).",
+    fix: 'Read the message in the quotes: it names the real problem. Register the locale data with `registerLocaleData()`, or turn the value into a `Date` (or an ISO string) before it reaches the pipe.',
+    cases: [
+      {
+        label: 'Missing locale data',
+        message:
+          "InvalidPipeArgument: 'NG0701: Missing locale data for the locale \"it\".' for pipe 'DatePipe'",
+        broken: `@Component({
+  selector: 'app-order-date',
+  imports: [DatePipe],
+  template: \`{{ orderedAt | date: 'short' : undefined : 'it' }}\`,
+})
+export class OrderDate {
+  orderedAt = new Date(2026, 2, 15);
+}`,
+        fixed: `registerLocaleData(localeIt);
+
+@Component({
+  selector: 'app-order-date',
+  imports: [DatePipe],
+  template: \`{{ orderedAt | date: 'short' : undefined : 'it' }}\`,
+})
+export class OrderDate {
+  orderedAt = new Date(2026, 2, 15);
+}`,
+        setup: `import { DatePipe, registerLocaleData } from '@angular/common';
+import localeIt from '@angular/common/locales/it';`,
+      },
+      {
+        label: 'A string that is not a date',
+        message:
+          "InvalidPipeArgument: 'NG02311: Unable to convert \"next Friday\" into a date' for pipe 'DatePipe'",
+        broken: `@Component({
+  selector: 'app-pickup',
+  imports: [DatePipe],
+  template: \`{{ pickup | date }}\`,
+})
+export class Pickup {
+  pickup = 'next Friday';
+}`,
+        fixed: `@Component({
+  selector: 'app-pickup',
+  imports: [DatePipe],
+  template: \`{{ pickup | date }}\`,
+})
+export class Pickup {
+  pickup = '2026-03-20';
+}`,
+        setup: `import { DatePipe } from '@angular/common';`,
+      },
+    ],
+    lessons: ['/i18n/locale-pipes'],
+    related: ['NG0701'],
   },
   {
     code: 'NG02824',

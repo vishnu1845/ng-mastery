@@ -1,0 +1,19 @@
+{
+  "locale": "en-US",
+  "translations": {
+    "5729254158603619368": "Hello from a probe",
+    "hello": "Hello {$name}!",
+    "menuTitle": "Today's ramen",
+    "2935952501642421402": "Welcome, {$INTERPOLATION}!",
+    "3325683814800145293": "{VAR_PLURAL, plural, =0 {No bowls yet} =1 {One bowl} other {{INTERPOLATION} bowls}}",
+    "2148797328950916728": "{VAR_SELECT, select, mild {Mild broth} hot {Spicy broth} other {Classic broth}}",
+    "1799158920593963390": "More noodles, please",
+    "8298846739942904274": " Extra noodles ",
+    "orderTitle": "Your order",
+    "1919460873481618290": "{$INTERPOLATION} ordered {$ICU}.",
+    "8354568764283311037": "{VAR_PLURAL, plural, =1 {one bowl} other {{INTERPOLATION} bowls}}",
+    "3489593325740504759": "Total: {$INTERPOLATION}",
+    "4286811962782233590": "Ready in {$minutes} minutes",
+    "soupOfTheDay": "Soup of the day"
+  }
+}

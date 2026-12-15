@@ -1,0 +1,41 @@
+<section class="panel block" aria-labelledby="menu-title">
+  <h3 id="menu-title" class="block-title">A menu card marked for translation</h3>
+  <p class="line muted">
+    Every text on the card has an
+    <code>i18n</code>
+    marker. Change the order and watch the plural and select messages pick their wording. The page
+    shows the source language, English.
+  </p>
+  <div class="fields">
+    <label class="field">
+      Customer
+      <select data-testid="customer" (change)="name.set($any($event.target).value)">
+        @for (customer of customers; track customer) {
+          <option [value]="customer">{{ customer }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      Broth
+      <select data-testid="broth" [value]="broth()" (change)="broth.set($any($event.target).value)">
+        <option value="classic">classic</option>
+        <option value="mild">mild</option>
+        <option value="hot">hot</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" (click)="bowls.set(bowls() - 1)" [disabled]="bowls() === 0">
+      − bowl
+    </button>
+    <button type="button" class="btn" (click)="bowls.set(bowls() + 1)">+ bowl</button>
+  </div>
+  <div class="box" data-testid="menu">
+    <app-ramen-menu [name]="name()" [bowls]="bowls()" [broth]="broth()" />
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

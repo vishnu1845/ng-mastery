@@ -1,0 +1,16 @@
+{
+  "locale": "fr",
+  "translations": {
+    "menuTitle": "Les ramens du jour",
+    "2935952501642421402": "Bienvenue, {$INTERPOLATION} !",
+    "3325683814800145293": "{VAR_PLURAL, plural, =0 {Pas encore de bol} =1 {Un bol} other {{INTERPOLATION} bols}}",
+    "2148797328950916728": "{VAR_SELECT, select, mild {Bouillon doux} hot {Bouillon épicé} other {Bouillon classique}}",
+    "1799158920593963390": "Plus de nouilles, s'il vous plaît",
+    "8298846739942904274": " Nouilles en plus ",
+    "orderTitle": "Votre commande",
+    "1919460873481618290": "{$INTERPOLATION} a commandé {$ICU}.",
+    "8354568764283311037": "{VAR_PLURAL, plural, =1 {un bol} other {{INTERPOLATION} bols}}",
+    "3489593325740504759": "Total : {$INTERPOLATION}",
+    "4286811962782233590": "Prêt dans {$minutes} minutes"
+  }
+}

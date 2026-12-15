@@ -80,7 +80,7 @@ test('bundle-analysis: import() loads a chunk once; what tree shaking really dro
   await expect(demo(page).locator('app-sales-report table')).toContainText('Naruto');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ initial: warning at 560kB, error at 1MB · anyComponentStyle: warning at 4kB, error at 8kB',
+    '→ initial: warning at 570kB, error at 1MB · anyComponentStyle: warning at 4kB, error at 8kB',
     '→ already loaded: 0 new files',
     '→ 0 new files: a module loads once',
     '→ production build: false',

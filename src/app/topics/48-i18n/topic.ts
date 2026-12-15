@@ -6,5 +6,11 @@ export const i18nTopic: Topic = {
   title: 'Internationalization (i18n)',
   part: 'extras',
   outline: ['localize', 'locale-pipes', 'runtime-translation', 'rtl'],
-  lessons: [],
+  lessons: [
+    { slug: 'localize', title: 'Marking text for translation: i18n and $localize' },
+    { slug: 'locale-pipes', title: 'Dates, numbers and currencies in any locale' },
+    { slug: 'runtime-translation', title: 'Loading translations: build time or runtime' },
+    { slug: 'rtl', title: 'Right-to-left languages' },
+  ],
+  content: () => import('./lessons'),
 };

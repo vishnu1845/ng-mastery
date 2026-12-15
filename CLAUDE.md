@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-47 of 52 topics are done (371 of 405 lessons). **Next: topic 48, Internationalization (i18n)**: `src/app/topics/48-i18n/topic.ts` has the outline and an empty `lessons: []`. After that: 49 Material, CDK & Accessibility, and so on.
+48 of 52 topics are done (375 of 405 lessons). **Next: topic 49, Angular Material, CDK & Accessibility**: `src/app/topics/49-material-cdk-a11y/topic.ts` has the outline and an empty `lessons: []`. After that: 50 Project Architecture & Best Practices, and so on.
 
 ## "next": the definition of done for a topic
 
@@ -105,16 +105,17 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Phone width:** long unbreakable words (like `ExpressionChangedAfterItHasBeenChecked`) can overflow 360px on CI fonts even when they fit locally. Use `overflow-wrap: anywhere` on titles that can hold them.
 - **Known flaky timing tests** (not related to new work; they pass on rerun): `resources` "details-page", the RxJS merge-vs-concat timing test. CI retries once. A test that waits for `log.last()` to say "Scroll" can pass on the _previous_ navigation's line: wait for the new content itself (`expect.poll`), as `routing-basics` "router-events" now does.
 - **`@defer` on `ng serve`:** HMR (on by default) makes every `@defer` dependency eager, so no chunk downloads. Measure `@defer` in production; slow or broken chunks for demos use `37-deferrable-views/_shared/network.ts` (skipped under HMR).
-- **On Windows:** `python3` is not on PATH (use `py` or the full path), and stopping the background `serve:ssr` task can leave `node dist/ng-mastery/server/server.mjs` holding port 4000: stop that process before restarting.
+- **On Windows:** `python3` is not on PATH (use `py` or the full path; set `PYTHONUTF8=1` for `link-terms.py` when notes hold non-Latin text), and stopping the background `serve:ssr` task can leave `node dist/ng-mastery/server/server.mjs` holding port 4000: stop that process before restarting.
 - An edit that `prettier` reformats can silently fail to apply in a later scripted replace: assert the old text exists before replacing.
 - **Scripted edits:** in a JS `replace()` the replacement string treats `$'` and `` $` `` as special (pass a function instead), and `` typed into a heredoc can arrive as a backspace byte. Use the Edit tool, or splice in text from a file you wrote.
 - **NgRx in one lesson route:** `Actions`, `EffectSources` and `EffectsRunner` are `providedIn: 'root'`, so route-level `provideEffects()` also lists those three (see `38-state-management/lessons.ts`); otherwise NG0201 for `Store`.
 - **Mock API paging:** `?limit=` works only together with `?page=`.
-- **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47: +10 kB, budget raised to 560 kB). Check `Initial total` after a topic that uses a new framework API.
+- **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47 `animate.enter`: +10 kB; topic 48 the i18n runtime: +14 kB; budget now 570 kB). Check `Initial total` after a topic that uses a new framework API.
 - **Testing APIs stay out of the app.** Importing `@angular/core/testing`, `vitest` or `@angular/cdk/testing` into a demo pulls JIT code into the shared core chunk (over the budget). Put them in a lab entry of `scripts/build-testing-lab.mjs` (also listed in `tsconfig.lab.json`) and load it with `loadTestbedLab()`-style helpers from `43-testing-basics/_shared/lab.ts`. The lab builds before `npm start` and `npm run build`; never rebuild it while a build runs.
 - **Error experiments run in a hidden-iframe app** (`46-error-handling/_shared/error-lab.ts` → `startLab()`), so the site's own `ErrorHandler` and console stay clean. Two cross-realm traps: `appRef.bootstrap(Comp, el)` checks `instanceof Element` and fails for an iframe element (pass `{ hostElement: el }`), and a main-page function run by the frame's `setTimeout` reports its error to the main window (build it with the frame's `Function`: `lab.inWindow(code)`).
 - **`retry()` inside an interceptor replays the mock API's answer:** the mock API is itself an interceptor that answers when `next(req)` is called, not on subscribe. Wrap it in `defer()` for retry demos (see `error-layers-demo.ts` → `freshMock`); a real backend re-sends.
 - **On battery, local timing specs drift** (the RxJS marble lanes, `run-outside-angular`): they fail locally but pass on CI. Plug in, or let CI decide for those specs only.
+- **i18n:** the site runs `@angular/localize` (polyfill in `angular.json`, source texts in `src/locale/messages.json`). Prettier wrapping a `<p i18n>` onto new lines adds spaces to the message and changes its id, so translations stop matching: keep `// prettier-ignore` above i18n templates and rerun `npx ng extract-i18n --format=json --output-path=src/locale` after changing marked text. `ng build --localize` needs the default `outputMode: server`. A bare `href="?lang=fr"` resolves against `<base href="/">` (the home page): build links from the full path.
 
 ## Notion page format
 

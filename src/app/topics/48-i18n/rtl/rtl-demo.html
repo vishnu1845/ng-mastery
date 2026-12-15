@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="card-title">
+  <h3 id="card-title" class="block-title">One order row, both directions</h3>
+  <p class="line muted">
+    Switch the direction. The row built with logical CSS mirrors: the stripe, the price and the
+    arrow move to the other side. The row built with left and right keeps its stripe on the left.
+  </p>
+  <div class="box">
+    <app-direction-card />
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

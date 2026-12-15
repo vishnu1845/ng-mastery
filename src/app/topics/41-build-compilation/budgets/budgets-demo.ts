@@ -25,7 +25,7 @@ export default class BudgetsDemo {
   protected readonly files = signal<InitialFile[]>([]);
   protected readonly size = computed(() => total(this.files()));
 
-  protected readonly maximumWarning = signal('560kB');
+  protected readonly maximumWarning = signal('570kB');
   protected readonly maximumError = signal('1MB');
   protected readonly baseline = signal('');
 
@@ -61,7 +61,7 @@ export default class BudgetsDemo {
       },
     },
     {
-      code: "This page's initial bundle: main, everything it imports statically, and the styles",
+      code: "This page's initial bundle: main and polyfills, everything they import statically, and the styles",
       run: async () => {
         const files = await initialBundle();
         return `${this.build} build: ${files.length} files · ${formatSize(total(files))}`;

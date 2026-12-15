@@ -13,6 +13,13 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('i18n', '48-i18n/localize', [r'\*\*Internationalization \(i18n\)\*\*']),
+    ('localize', '48-i18n/localize', [r'\*\*`\$localize`\*\*', r'`\$localize`']),
+    ('icu-expression', '48-i18n/localize', [r'\*\*ICU expressions\*\*', r'ICU expressions?']),
+    ('register-locale-data', '48-i18n/locale-pipes', [r'\*\*`registerLocaleData\(\)`\*\*', r'`registerLocaleData\(\)`']),
+    ('locale-id', '48-i18n/locale-pipes', [r'\*\*`LOCALE_ID`\*\*', r'`LOCALE_ID`']),
+    ('directionality', '48-i18n/rtl', [r'\*\*`Directionality`\*\*', r'`Directionality`']),
+    ('rtl', '48-i18n/rtl', [r'\*\*right to left \(RTL\)\*\*', r'\bRTL\b']),
     ('animate-enter', '47-animations/animate-enter-leave', [r'\*\*`animate\.enter`\*\*', r'`animate\.enter`']),
     ('animate-leave', '47-animations/animate-enter-leave', [r'\*\*`animate\.leave`\*\*', r'`animate\.leave`']),
     ('view-transitions', '47-animations/view-transitions', [r'\*\*View Transitions API\*\*', r'View Transitions API']),
