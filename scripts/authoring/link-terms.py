@@ -13,6 +13,11 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('error-handler', '46-error-handling/global-error-handler', [r'\*\*`ErrorHandler`\*\*', r'`ErrorHandler`']),
+    ('global-error-listeners', '46-error-handling/global-error-handler', [r'\*\*`provideBrowserGlobalErrorListeners\(\)`\*\*', r'`provideBrowserGlobalErrorListeners\(\)`']),
+    ('boundary-block', '46-error-handling/error-ui', [r'\*\*`@boundary`\*\*', r'`@boundary`']),
+    ('http-error-response', '46-error-handling/error-layers', [r'`HttpErrorResponse`']),
+    ('error-reporting', '46-error-handling/error-reporting', [r'\*\*reports\*\* them']),
     ('xss', '45-security/xss-sanitization', [r'\*\*Cross-site scripting \(XSS\)\*\*', r'\bXSS\b']),
     ('dom-sanitizer', '45-security/dom-sanitizer', [r'\*\*`DomSanitizer`\*\*', r'`DomSanitizer`']),
     ('xsrf', '45-security/xsrf', [r'\*\*Cross-site request forgery \(CSRF or XSRF\)\*\*', r'\bXSRF\b']),

@@ -1,0 +1,28 @@
+<section class="panel block" aria-labelledby="shop-title">
+  <h3 id="shop-title" class="block-title">A shop with bugs</h3>
+  <p class="line muted">
+    The shop is a small second app with
+    <code>provideErrorHandling()</code>
+    : a custom
+    <code>ErrorHandler</code>
+    plus the global listeners. Break it, then look at what the handler caught.
+  </p>
+  <div class="lab-box" data-testid="shop" #shop></div>
+  <div class="row">
+    <button type="button" (click)="timer()">setTimeout throws</button>
+    <button type="button" (click)="promise()">A promise rejects</button>
+  </div>
+  <p class="line">Caught by AppErrorHandler:</p>
+  <ol class="steps" data-testid="caught">
+    @for (message of caught(); track $index) {
+      <li>{{ message }}</li>
+    } @empty {
+      <li class="muted">nothing yet</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

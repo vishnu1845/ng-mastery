@@ -80,6 +80,32 @@ app.get('/demo-session/clear', (req, res) => {
 });
 
 /**
+ * Error handling lessons: the app sends its error reports here. They are kept in memory (the last
+ * 100) and grouped by the session id the page sends, so every visitor only reads their own
+ */
+interface ErrorReport {
+  session: string;
+  [field: string]: unknown;
+}
+const errorReports: ErrorReport[] = [];
+
+app.post('/demo-session/errors', express.json({ limit: '16kb' }), (req, res) => {
+  if (req.query['down']) {
+    res.status(503).json({ error: 'The report server is down' });
+    return;
+  }
+  const batch = (Array.isArray(req.body) ? req.body : []) as ErrorReport[];
+  errorReports.push(...batch.filter((report) => typeof report?.session === 'string'));
+  errorReports.splice(0, Math.max(0, errorReports.length - 100));
+  res.json({ stored: batch.length });
+});
+
+app.get('/demo-session/errors', (req, res) => {
+  const session = String(req.query['session'] ?? '');
+  res.json(errorReports.filter((report) => report.session === session));
+});
+
+/**
  * The source files the Code tab shows. Dotfiles allowed (.nvmrc, .github/workflows), and no
  * long cache: these keep their names when they change
  */

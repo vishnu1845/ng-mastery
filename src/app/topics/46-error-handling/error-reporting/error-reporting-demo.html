@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="report-title">
+  <h3 id="report-title" class="block-title">Report errors to this site's server</h3>
+  <p class="line muted">
+    The reporter groups the same error, skips expected ones, and sends one batch a second later.
+  </p>
+  <div class="row">
+    <button type="button" (click)="throwSame()">The kitchen is closed</button>
+    <button type="button" (click)="throwOther()">The menu has no price</button>
+    <button type="button" (click)="notFound()">A 404 (expected)</button>
+  </div>
+  <p class="line" data-testid="waiting">Waiting to send: {{ waiting() }}</p>
+  <p class="line">The server stored:</p>
+  <ol class="steps" data-testid="server">
+    @for (report of server(); track $index) {
+      <li>{{ report.name }}: {{ report.message }} ×{{ report.count }}</li>
+    } @empty {
+      <li class="muted">nothing yet</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -253,6 +253,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/bootstrapping/execution-flow', '/bootstrapping/main-ts'],
   },
   {
+    slug: 'boundary-block',
+    term: '@boundary',
+    short:
+      'A template block (Angular 22.2) that catches errors while its content renders and shows its `@error` block instead.',
+    body: 'Inside `@error`, `$error` is the error and `$reset()` renders the content again. Several `@error (when …)` blocks can pick a message per kind of error. Event handler errors are not caught: they go to the `ErrorHandler`.',
+    example: {
+      lang: 'angular-html',
+      code: '@boundary { <app-weather-card /> } @error (let reset = $reset) { <button (click)="reset()">Retry</button> }',
+    },
+    related: ['error-handler', 'defer-block'],
+    lessons: ['/error-handling/error-ui', '/error-handling/defer-resource-errors'],
+  },
+  {
     slug: 'build-configuration',
     term: 'Build configuration',
     short:
@@ -312,7 +325,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'this.api.getUsers().pipe(catchError(() => of([])));',
     },
     related: ['retry', 'observable', 'operator'],
-    lessons: ['/rxjs-errors-sharing/catch-error', '/state-management/ngrx-effects'],
+    lessons: [
+      '/rxjs-errors-sharing/catch-error',
+      '/state-management/ngrx-effects',
+      '/error-handling/error-layers',
+    ],
   },
   {
     slug: 'change-detection',
@@ -654,6 +671,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/deferrable-views/defer-vs-lazy-route',
       '/deferrable-views/testing-defer',
       '/ssr-hydration/incremental-hydration',
+      '/error-handling/defer-resource-errors',
     ],
   },
   {
@@ -829,6 +847,29 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: '`provideRouter()`, `provideHttpClient()` and other `provideX()` functions return `EnvironmentProviders`, which only environment injectors accept.',
     related: ['injector', 'element-injector', 'lazy-loading'],
     lessons: ['/advanced-di/injector-tree', '/advanced-di/provide-functions'],
+  },
+  {
+    slug: 'error-handler',
+    term: 'ErrorHandler',
+    short:
+      "The one place Angular sends every error it catches: event handlers, templates, effects and lifecycle hooks. The default one only prints `console.error('ERROR', error)`.",
+    body: 'Replace it with `{ provide: ErrorHandler, useClass: AppErrorHandler }` to show a message or report errors. Its optional `onViewError(error, details)` gets rendering errors with details about where they happened.',
+    example: { lang: 'angular-ts', code: '{ provide: ErrorHandler, useClass: AppErrorHandler }' },
+    related: ['global-error-listeners', 'boundary-block', 'error-reporting'],
+    lessons: [
+      '/error-handling/global-error-handler',
+      '/error-handling/error-ui',
+      '/error-handling/error-reporting',
+    ],
+  },
+  {
+    slug: 'error-reporting',
+    term: 'Error reporting',
+    short:
+      "Sending the errors that happen on users' screens to a server, so the team can see and fix them.",
+    body: 'A reporting `ErrorHandler` groups repeats, skips expected errors, sends batches (with `navigator.sendBeacon()` when the tab closes) and never throws. Readable stacks need source maps.',
+    related: ['error-handler', 'source-map'],
+    lessons: ['/error-handling/error-reporting'],
   },
   {
     slug: 'esbuild',
@@ -1039,6 +1080,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/typescript/generics'],
   },
   {
+    slug: 'global-error-listeners',
+    term: 'provideBrowserGlobalErrorListeners()',
+    short:
+      "Listens to the window's `error` and `unhandledrejection` events and sends those errors to the `ErrorHandler`.",
+    body: 'Without it, errors thrown in a `setTimeout` or a promise nobody catches never reach the handler. `ng new` adds it to `app.config.ts`.',
+    related: ['error-handler'],
+    lessons: ['/error-handling/global-error-handler'],
+  },
+  {
     slug: 'higher-order-observable',
     term: 'Higher-order Observable',
     short:
@@ -1120,6 +1170,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'http-error-response',
+    term: 'HttpErrorResponse',
+    short:
+      "What `HttpClient` gives you when a request fails: `status`, `statusText`, `url`, the server's `error` body and a `message`.",
+    body: '`status` 0 means no answer at all (offline, CORS), 4xx means the request was wrong, 5xx means the server failed. Retry only the ones that can work next time.',
+    related: ['http-client', 'catch-error', 'retry'],
+    lessons: ['/error-handling/error-layers', '/error-handling/defer-resource-errors'],
+  },
+  {
     slug: 'http-resource',
     term: 'httpResource',
     short:
@@ -1136,6 +1195,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/state-management/state-types',
       '/ssr-hydration/transfer-cache',
       '/ssr-hydration/pending-tasks',
+      '/error-handling/defer-resource-errors',
     ],
   },
   {
@@ -1315,6 +1375,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/http-client/http-context',
       '/performance/network-caching',
       '/security/guards-not-security',
+      '/error-handling/error-layers',
     ],
   },
   {
@@ -2105,7 +2166,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'person = resource({\n  params: () => this.id(),\n  loader: ({ params, abortSignal }) => fetchPerson(params, abortSignal),\n});',
     },
     related: ['http-resource', 'rx-resource', 'signal', 'abort-signal'],
-    lessons: ['/resources/resource', '/resources/status-reload', '/resources/vs-subscribe'],
+    lessons: [
+      '/resources/resource',
+      '/resources/status-reload',
+      '/resources/vs-subscribe',
+      '/error-handling/defer-resource-errors',
+    ],
   },
   {
     slug: 'retry',
@@ -2118,7 +2184,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'this.api.getUser().pipe(\n  retry({ count: 3, delay: 500 }),\n  catchError(() => of(null)),\n);',
     },
     related: ['catch-error', 'cold-observable', 'operator'],
-    lessons: ['/rxjs-errors-sharing/retry'],
+    lessons: ['/rxjs-errors-sharing/retry', '/error-handling/error-layers'],
   },
   {
     slug: 'route',
@@ -2404,7 +2470,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A file that maps bundled code back to your original source files, so the browser dev tools can show your TypeScript and stop at your breakpoints.',
     body: 'A bundle ends with a `//# sourceMappingURL=` comment that points to its map. `ng serve` puts the map inline in each file; production builds make no maps unless `sourceMap` is turned on.',
     related: ['minification', 'hmr'],
-    lessons: ['/build-compilation/source-maps-hmr'],
+    lessons: ['/build-compilation/source-maps-hmr', '/error-handling/error-reporting'],
   },
   {
     slug: 'spa',
@@ -2649,6 +2715,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-rxjs-interop/to-signal',
       '/signals-rxjs-interop/when-to-use',
       '/state-management/behavior-subject-store',
+      '/error-handling/error-layers',
     ],
   },
   {

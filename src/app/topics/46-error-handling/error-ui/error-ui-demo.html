@@ -1,0 +1,31 @@
+<section class="panel block" aria-labelledby="dashboard-title">
+  <h3 id="dashboard-title" class="block-title">A dashboard with one &#64;boundary per card</h3>
+  <p class="line muted">
+    Weather and Ramen have their own
+    <code>&#64;boundary</code>
+    and a Retry button. News has none. Break a card and watch the others.
+  </p>
+  <div class="lab-box" data-testid="dashboard" #board></div>
+  <div class="row">
+    <button type="button" (click)="dashboard()?.weatherBroken?.set(true)">Break weather</button>
+    <button type="button" (click)="dashboard()?.ramenBroken?.set('timeout')">Ramen: timeout</button>
+    <button type="button" (click)="dashboard()?.ramenBroken?.set('type')">Ramen: TypeError</button>
+    <button type="button" (click)="dashboard()?.newsBroken?.set(true)">
+      Break news (no boundary)
+    </button>
+    <button type="button" (click)="fixAll()">Fix the news</button>
+  </div>
+  <p class="line">ErrorHandler got:</p>
+  <ol class="steps" data-testid="caught">
+    @for (message of caught(); track $index) {
+      <li>{{ message }}</li>
+    } @empty {
+      <li class="muted">nothing yet</li>
+    }
+  </ol>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

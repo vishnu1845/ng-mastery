@@ -702,7 +702,7 @@ export class SalesDashboard {}`,
 class SalesChart {}`,
       },
     ],
-    lessons: ['/deferrable-views/loading-states'],
+    lessons: ['/deferrable-views/loading-states', '/error-handling/defer-resource-errors'],
     docs: `${OFFICIAL}NG0750`,
   },
   {

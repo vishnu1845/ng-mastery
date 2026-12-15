@@ -1,0 +1,32 @@
+<section class="panel block" aria-labelledby="menu-title">
+  <h3 id="menu-title" class="block-title">A resource that can fail</h3>
+  <p class="line muted">
+    Close the kitchen, then reload: the template shows the error branch. Open it, then
+    <em>Try again</em>
+    .
+  </p>
+  <div class="lab-box" data-testid="menu">
+    <app-today-menu #menu />
+  </div>
+  <div class="row">
+    <button type="button" (click)="menu.closed = true; menu.menu.reload()">
+      Close the kitchen
+    </button>
+    <button type="button" (click)="menu.closed = false">Open the kitchen</button>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="reviews-title">
+  <h3 id="reviews-title" class="block-title">A &#64;defer block whose chunk is gone</h3>
+  <p class="line muted">
+    The reviews chunk fails like an old file after a new deploy (only in a production build).
+  </p>
+  <div class="lab-box" data-testid="reviews">
+    <app-reviews />
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

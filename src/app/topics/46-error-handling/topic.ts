@@ -12,5 +12,12 @@ export const errorHandlingTopic: Topic = {
     'defer-resource-errors',
     'error-reporting',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'global-error-handler', title: 'A global ErrorHandler' },
+    { slug: 'error-layers', title: 'Catch errors in layers: HTTP, router, component' },
+    { slug: 'error-ui', title: 'Error UI with @boundary' },
+    { slug: 'defer-resource-errors', title: 'Errors in @defer blocks and resources' },
+    { slug: 'error-reporting', title: 'Report errors to a server' },
+  ],
+  content: () => import('./lessons'),
 };

@@ -1,0 +1,9 @@
+// SHARED LAYOUT for the error lessons: a box where a small second app renders
+
+// THE LAB APP: its markup comes from another app, so only global classes style it
+.lab-box {
+  padding: var(--space-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
