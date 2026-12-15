@@ -54,4 +54,4 @@ ng extract-i18n --format=json --output-path=src/locale   # writes src/locale/mes
 
 ## Say it like this
 
-"I mark every visible text with an i18n attribute, attributes with i18n-title and similar, and TypeScript strings with the $localize tag. I can add a meaning, a description and a custom id. ng extract-i18n writes all messages into one file for translators. Plurals and choices use ICU expressions. In the demo, the extracted file held eleven messages, each id was a hash of the text and the meaning, so a changed description kept the id, and a template rendered without the localize polyfill threw a ReferenceError."
+"I mark every visible text with an i18n attribute, attributes with i18n-title and similar, and TypeScript strings with the $localize tag. I can add a meaning, a description and a custom id. ng extract-i18n writes all messages into one file for translators. Plurals and choices use ICU expressions. In the demo, the extracted file held fourteen messages, each id was a hash of the text and the meaning, so a changed description kept the id, and a template rendered without the localize polyfill threw a ReferenceError."
