@@ -79,8 +79,8 @@ test('style-guide: what ng generate writes today', async ({ page }) => {
   await expect(viewer.getByTestId('file')).toContainText('export class MenuCardComponent');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ order-card.spec.ts, order-card.ts, order-card.css, order-card.html · class OrderCard',
-    '→ menu-card.component.spec.ts, menu-card.component.ts, menu-card.component.css, menu-card.component.html · class MenuCardComponent',
+    '→ order-card.css, order-card.html, order-card.spec.ts, order-card.ts · class OrderCard',
+    '→ menu-card.component.css, menu-card.component.html, menu-card.component.spec.ts, menu-card.component.ts · class MenuCardComponent',
     "→ service: @Service() · --injectable: @Injectable({ providedIn: 'root', })",
     '→ price-pipe.spec.ts, price-pipe.ts · class PricePipe | auth-guard.spec.ts, auth-guard.ts · const authGuard | auth-interceptor.spec.ts, auth-interceptor.ts · const authInterceptor | highlight.spec.ts, highlight.ts · class Highlight',
     '→ 2025: app.config.ts, app.css, app.html, app.routes.ts, app.spec.ts, app.ts · schematics: {} · 2016: app.component.css, app.component.html, app.component.spec.ts, app.component.ts, app.config.ts, app.routes.ts · schematics: component {"type":"component","addTypeToClassName":false}, directive {"type":"directive","addTypeToClassName":false}, service {"type":"service","addTypeToClassName":false}, …',
@@ -104,7 +104,7 @@ test('ngmodule-structure: core, shared and a lazy feature module', async ({ page
     '→ OrdersModule sees: toasts at the bottom',
     '→ first: "Ichiraku opened at 11:00" · second: CoreModule is already loaded. Import it in AppModule only.',
     '→ Miso ramen ¥980 · Gyoza ¥450',
-    '→ files: orders-routing-module.ts, orders-module.ts · OrdersModule declarations: [OrderList], imports: [CommonModule, OrdersRoutingModule] · order-list.ts writes standalone: false: true',
+    '→ files: orders-module.ts, orders-routing-module.ts · OrdersModule declarations: [OrderList], imports: [CommonModule, OrdersRoutingModule] · order-list.ts writes standalone: false: true',
   ]);
 });
 
@@ -162,7 +162,7 @@ test('libraries-monorepo: the files of ng g library and a published package', as
   await expect(viewer.getByTestId('file')).toContainText('"dest": "../../dist/ninja-ui"');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ projects/ninja-ui/: ng-package.json, package.json, README.md, tsconfig.lib.json, tsconfig.lib.prod.json, tsconfig.spec.json, src/public-api.ts, src/lib/ninja-ui.spec.ts, src/lib/ninja-ui.ts · changed at the root: angular.json, package.json, tsconfig.json',
+    '→ projects/ninja-ui/: README.md, ng-package.json, package.json, src/lib/ninja-ui.spec.ts, src/lib/ninja-ui.ts, src/public-api.ts, tsconfig.lib.json, tsconfig.lib.prod.json, tsconfig.spec.json · changed at the root: angular.json, package.json, tsconfig.json',
     '→ projectType "library", prefix "lib", build builder "@angular/build:ng-packagr"',
     '→ dest "../../dist/ninja-ui", entryFile "src/public-api.ts" · public-api.ts: export * from \'./lib/ninja-ui\';',
     '→ peerDependencies {"@angular/common":"^22.2.0","@angular/core":"^22.2.0"} · dependencies {"tslib":"^2.3.0"} · sideEffects false',

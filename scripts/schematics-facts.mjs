@@ -79,7 +79,9 @@ export async function schematicsFacts(root) {
     const project = schematic === 'library' ? {} : { project: 'shop' };
     tree = await runner.runSchematic(schematic, { ...options, ...project }, tree);
     const files = {};
-    for (const [path, content] of snapshot(tree)) {
+    // Sorted by code unit: the tree's own order differs between Windows and Linux
+    const after = [...snapshot(tree)].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    for (const [path, content] of after) {
       if (before.get(path) === content) continue;
       // Long generated files the lessons don't show: keep the name only
       // The templates' line endings follow the OS: keep one kind, so every machine saves the same

@@ -391,10 +391,10 @@ async function migrations(root) {
     for (const [file, content] of Object.entries(MODULE_APP)) tree.create(file, content);
     const files = () => {
       const result = {};
-      tree.visit((file) => {
+      for (const file of visited(tree)) {
         if (file.startsWith('/projects/shop/src/') && file.endsWith('.ts'))
           result[file.replace('/projects/shop/src/', '')] = tree.readContent(file);
-      });
+      }
       return result;
     };
     facts.standalone.before = files();
@@ -430,15 +430,22 @@ async function migrations(root) {
     facts.aiConfig = { files: {}, byTool: {} };
     for (const tool of ['claude-code', 'cursor', 'gemini-cli', 'open-ai-codex', 'vscode']) {
       const tree = await cli.runSchematic('ai-config', { tool: [tool] }, await workspace());
-      facts.aiConfig.byTool[tool] = [];
-      tree.visit((file) => {
-        if (before.has(file)) return;
-        facts.aiConfig.byTool[tool].push(file);
-        facts.aiConfig.files[file] = tree.readContent(file);
-      });
+      // the rules file first, then the MCP settings
+      const added = visited(tree)
+        .filter((file) => !before.has(file))
+        .sort((a, b) => Number(!a.endsWith('.md')) - Number(!b.endsWith('.md')));
+      facts.aiConfig.byTool[tool] = added;
+      for (const file of added) facts.aiConfig.files[file] = tree.readContent(file);
     }
   }
   return facts;
+}
+
+/** Every path in a schematic tree, sorted by code unit: the tree's own order differs by OS. */
+function visited(tree) {
+  const paths = [];
+  tree.visit((file) => paths.push(file));
+  return paths.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 export async function whatsNewFacts(root) {

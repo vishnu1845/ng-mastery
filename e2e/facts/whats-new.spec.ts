@@ -151,7 +151,7 @@ const STANDALONE = [
   '→ changed: app/app-module.ts, app/menu-list.ts · MenuList imports: [NgFor] · AppModule imports: [BrowserModule, MenuList]',
   '→ app.ts still has standalone: false: true',
   '→ changed: none',
-  '→ changed: main.ts, app/app-module.ts (deleted), app/app.ts · main.ts: bootstrapApplication(App, { providers: [importProvidersFrom(BrowserModule)] }); · App imports: [MenuList]',
+  '→ changed: app/app-module.ts (deleted), app/app.ts, main.ts · main.ts: bootstrapApplication(App, { providers: [importProvidersFrom(BrowserModule)] }); · App imports: [MenuList]',
   '→ platformBrowser, bootstrapApplication, AppModule, App, importProvidersFrom · BrowserModule imported: false · unused: platformBrowser, AppModule',
   "→ Failed reference lookup for node BrowserModule Could not find source file: 'projects/shop/src/app/app-module.ts'. · Failed reference lookup for node AppModule Could not find source file: 'projects/shop/src/app/app-module.ts'.",
 ];
