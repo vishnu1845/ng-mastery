@@ -1,3 +1,4 @@
+import { SEO_PRODUCTS } from './seo-product';
 import { DOCUMENT } from '@angular/common';
 import { ApplicationRef, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -47,13 +48,16 @@ export default class SeoMetaDemo {
   protected readonly head = signal<Head | null>(null);
 
   constructor() {
-    // LIVE: read the <head> again after every navigation
+    // LIVE: read the <head> again after every navigation, once the app is stable
+    // (the site's description of a page can load a moment later, as a pending task)
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => setTimeout(() => this.head.set(readHead(this.document))));
+      .subscribe(() => {
+        void this.appRef.whenStable().then(() => this.head.set(readHead(this.document)));
+      });
   }
 
   /** Navigates in this tab and waits until the page and the title are updated. */
@@ -93,7 +97,8 @@ export default class SeoMetaDemo {
       run: async () => {
         await this.go(`${LESSON}/products/2`);
         const head = await this.go(LESSON);
-        return `description is the site default again: ${head.description.startsWith('Learn Angular 22')} · og:title ${head.ogTitle} · canonical ${head.canonical}`;
+        const canonicals = this.document.head.querySelectorAll('link[rel=canonical]').length;
+        return `product tags gone: ${!Object.values(SEO_PRODUCTS).some((item) => item.blurb === head.description)} · og:title "${head.ogTitle}" · canonical links: ${canonicals} · ${pathOf(head.canonical)}`;
       },
     },
     {

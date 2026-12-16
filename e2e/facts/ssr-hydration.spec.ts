@@ -106,13 +106,14 @@ test('seo-meta: title, description and canonical in the server HTML; updateTag n
   await demo(page).getByRole('link', { name: 'Mouse' }).click();
   await expect(box(page, 'head')).toContainText('Mouse | NgMastery');
   await demo(page).getByRole('link', { name: 'Close the product' }).click();
-  await expect(box(page, 'head')).toContainText('Learn Angular 22');
+  // The site's own tags take over again: the lesson's description
+  await expect(box(page, 'head')).toContainText('Search engines and link previews');
 
   expect(await runCases(cases(page))).toEqual([
     '→ <title> "Mouse | NgMastery" · description "A light wireless mouse with a two-month battery." · og:title "Mouse" · canonical /ssr-hydration/seo-meta/products/2',
     '→ 1: updateTag() replaced the default',
     '→ title "Monitor | NgMastery" · description "A 27-inch 4K monitor with a stand that rotates." · canonical links: 1 · /ssr-hydration/seo-meta/products/3',
-    '→ description is the site default again: true · og:title (none) · canonical (none)',
+    '→ product tags gone: true · og:title "SEO: Title, Meta and canonical links | SSR, SSG & Hydration | NgMastery" · canonical links: 1 · /ssr-hydration/seo-meta',
     '→ addTag ×2: 2 tags · updateTag ×2: 1 tag',
     '→ "SEO: Title, Meta and canonical links | SSR, SSG & Hydration | NgMastery"',
   ]);

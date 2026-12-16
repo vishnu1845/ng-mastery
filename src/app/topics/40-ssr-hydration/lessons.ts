@@ -63,7 +63,10 @@ export default {
   'seo-meta': {
     component: () => import('./seo-meta/seo-meta-demo'),
     notes: () => import('./seo-meta/notes.md'),
-    children: [{ path: 'products/:id', component: SeoProduct, title: productTitle }],
+    // ownMeta: the product page sets its own tags, so the site's PageTitle leaves them alone
+    children: [
+      { path: 'products/:id', component: SeoProduct, title: productTitle, data: { ownMeta: true } },
+    ],
     files: [`${FOLDER}/seo-meta/seo-product.ts`],
     factsTested: true,
   },

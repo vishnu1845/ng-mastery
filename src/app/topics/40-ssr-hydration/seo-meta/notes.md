@@ -26,13 +26,14 @@ document.head.appendChild(link); // appendChild: the server DOM has no append()
   | The server HTML of `products/2`                            | `<title>` "Mouse \| NgMastery" · its description · `og:title` "Mouse" · canonical `/…/products/2` |
   | `<meta name="description">` tags in that HTML              | **1**: `updateTag()` replaced the one from `index.html`                                           |
   | Navigate to `products/1`, then `products/3` in the browser | title "Monitor \| NgMastery" · its description · **1 canonical link**                             |
-  | Then leave the product page                                | the site's description is back · no `og:title` · no canonical                                     |
+  | Then leave the product page                                | the product's tags are gone · the site's own tags for the lesson are back · **1 canonical link**  |
   | `addTag()` twice vs `updateTag()` twice                    | **2 tags** vs 1 tag                                                                               |
   | `Title.getTitle()` on this lesson                          | "SEO: Title, Meta and canonical links \| SSR, SSG & Hydration \| NgMastery"                       |
 
 - **`updateTag()` over `addTag()`:** `addTag()` always adds, so a page that runs it twice (or a site default plus a page tag) ends with duplicates. `updateTag()` changes the tag if it exists and adds it if not.
 - **The router reuses the [[component|component]]** when only `:id` changes, so set the tags from the `paramMap` stream (or a [[signal|signal]]), not just once in the constructor.
 - **Clean up on destroy:** tags you set stay after the page is gone. Restore the defaults in `DestroyRef.onDestroy()`.
+- **One place for the whole site:** this site sets the description, `og:title` and canonical link of every page in its `TitleStrategy`, which runs after each navigation. A page that sets its own tags (the product page here) marks its route with `data: { ownMeta: true }`, and the strategy leaves it alone.
 - **`Meta` has no API for `<link>`.** Use `inject(DOCUMENT)` and plain [[dom|DOM]] calls; the server's DOM is limited (measured: `append()` threw there, so the canonical link was missing until it used `appendChild()`).
 - **Titles belong on routes:** a route `title` works for SSR, client navigation and screen readers, and a custom `TitleStrategy` adds the " \| Site" suffix in one place.
 

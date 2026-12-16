@@ -31,7 +31,7 @@ src/
     │   ├── interview/    # "Say it like this" answers per topic + practice marks (localStorage)
     │   ├── mock-api/     # fake backend (interceptor + in-memory tables)
     │   ├── platform/     # SSR-safe localStorage
-    │   ├── seo/          # page title strategy
+    │   ├── seo/          # page titles, description, canonical URL and share tags per page
     │   ├── boot/         # performance marks at each startup step (read by Topic 04)
     │   ├── icons.ts      # icons used by the app frame
     │   └── app-links.ts  # GitHub / LinkedIn links

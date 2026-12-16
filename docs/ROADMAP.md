@@ -155,13 +155,11 @@ The questions are built from the notes that already exist ("Say it like this" an
 
 ### 3. Going public
 
-The site runs only on localhost today. Nobody can choose it until it has a URL.
-
-| Feature | Notes                                                                                  |
-| ------- | -------------------------------------------------------------------------------------- |
-| Deploy  | Every page is already prerendered, so free static hosting works                        |
-| SEO     | A description per lesson, sitemap, canonical URLs, a share image                       |
-| README  | Screenshots and a short clip of a demo, since the README is the first thing people see |
+| Feature | Notes                                                                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Deploy  | Shipped: `render.yaml` runs the SSR server on Render's free plan (see the README)                                                        |
+| SEO     | Shipped: a description per page (a lesson's definition), canonical URLs, share cards, `sitemap.xml` (written by the build), `robots.txt` |
+| README  | Screenshots and a short clip of a demo, since the README is the first thing people see                                                   |
 
 ### 4. Later
 
