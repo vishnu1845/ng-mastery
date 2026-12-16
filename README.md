@@ -63,7 +63,7 @@ npm start          # http://localhost:4200
 
 ## Deploy (free, on Render)
 
-The site needs its Node server (SSR and the small demo API in `src/server.ts`), so it runs as a Render **web service**. `render.yaml` holds the whole setup, and it works with a private repo.
+The site needs its Node server (SSR and the small demo API in `src/server.ts`), so it runs as a Render **web service**. `render.yaml` holds the whole setup.
 
 1. Sign in at [render.com](https://render.com) with GitHub and allow it to read this repo.
 2. **New → Blueprint** → pick `ng-mastery` → **Apply**. The first build takes about 5 minutes.

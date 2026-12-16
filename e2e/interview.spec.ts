@@ -91,8 +91,10 @@ test('a lesson links its sections, its topic practice and its notes on GitHub', 
     'href',
     '/interview/scenarios',
   );
-  // the source is private (APP_LINKS.repoIsPublic): no edit link
-  await expect(page.getByRole('link', { name: /Edit these notes on GitHub/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Edit these notes on GitHub/ })).toHaveAttribute(
+    'href',
+    'https://github.com/vishnu1845/ng-mastery/edit/main/src/app/topics/52-scenarios/crud-app/notes.md',
+  );
 
   await page.getByRole('link', { name: 'Link to Key points' }).click();
   await expect(page).toHaveURL(/#key-points$/);
