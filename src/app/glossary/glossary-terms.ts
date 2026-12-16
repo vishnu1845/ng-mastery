@@ -110,7 +110,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'ng new my-app\nng serve\nng g c features/user-card\nng build',
     },
     related: ['angular-json', 'node-js', 'npm'],
-    lessons: ['/setup-cli/cli-commands', '/architecture/style-guide'],
+    lessons: [
+      '/setup-cli/cli-commands',
+      '/architecture/style-guide',
+      '/whats-new/ai-tooling',
+      '/whats-new/upgrade-old-app',
+    ],
   },
   {
     slug: 'angular-json',
@@ -631,7 +636,13 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@if (user(); as user) {\n  <p>Hi {{ user.name }}</p>\n} @else {\n  <p>Please log in</p>\n}',
     },
     related: ['template', 'track', 'structural-directive'],
-    lessons: ['/control-flow/if-else', '/control-flow/for-track', '/control-flow/switch'],
+    lessons: [
+      '/control-flow/if-else',
+      '/control-flow/for-track',
+      '/control-flow/switch',
+      '/whats-new/migrations',
+      '/whats-new/version-timeline',
+    ],
   },
   {
     slug: 'control-value-accessor',
@@ -803,6 +814,18 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/metadata'],
   },
   {
+    slug: 'deprecation',
+    term: 'Deprecation',
+    short:
+      'An API marked as "still works, but will be removed": its docs get a `@deprecated` tag and the editor strikes it through. Angular keeps a deprecated API for at least two major versions and says what to use instead.',
+    example: {
+      lang: 'angular-html',
+      code: '<!-- NgIf: @deprecated 20.0, use @if -->\n<p *ngIf="open">Open</p>',
+    },
+    related: ['developer-preview', 'ng-update', 'migration-schematic'],
+    lessons: ['/whats-new/version-timeline', '/whats-new/migrations'],
+  },
+  {
     slug: 'design-token',
     term: 'Design tokens',
     short:
@@ -827,6 +850,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['injection-context', 'lifecycle-hook', 'memory-leak', 'observable'],
     lessons: ['/lifecycle-hooks/destroy-ref', '/performance/memory-leaks'],
+  },
+  {
+    slug: 'developer-preview',
+    term: 'Developer preview',
+    short:
+      'The stage between experimental and stable: an API that works and is meant to be tried, but whose shape can still change in a minor version. Stable APIs follow the deprecation rules; previews do not.',
+    body: 'Angular tags each public API in its type definitions: `@experimental` (may change or go away), `@developerPreview` (usable, may still change) and `@publicApi 20.0` (stable since 20.0). Signals, for example, went from developer preview in v16 to stable in v17 to v20.',
+    related: ['deprecation', 'semver'],
+    lessons: ['/whats-new/version-timeline'],
   },
   {
     slug: 'directionality',
@@ -1715,7 +1747,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@let total = price() * qty();\n<p>Total ₹{{ total }}</p>',
     },
     related: ['template', 'async-pipe', 'template-reference-variable'],
-    lessons: ['/control-flow/let'],
+    lessons: ['/control-flow/let', '/whats-new/version-timeline'],
   },
   {
     slug: 'library',
@@ -1803,7 +1835,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'The period after active development when a version only gets security and critical fixes. Each Angular major gets 12 months of LTS.',
     related: ['semver'],
-    lessons: ['/introduction/release-cycle'],
+    lessons: ['/introduction/release-cycle', '/whats-new/upgrade-old-app'],
   },
   {
     slug: 'main-thread',
@@ -1832,6 +1864,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     example: { lang: 'angular-ts', code: "expect(user).toEqual({ name: 'Naruto' })" },
     related: ['vitest', 'aaa-pattern'],
     lessons: ['/testing-basics/vitest-basics'],
+  },
+  {
+    slug: 'mcp',
+    term: 'MCP (Model Context Protocol)',
+    short:
+      "An open protocol that lets an AI assistant call tools on our machine. `ng mcp` starts the Angular CLI's MCP server, with tools to search angular.dev, read the best practices, list projects, build and plan a zoneless migration.",
+    example: { lang: 'bash', code: 'npx -y @angular/cli mcp --read-only --local-only' },
+    related: ['angular-cli', 'zoneless'],
+    lessons: ['/whats-new/ai-tooling', '/whats-new/zoneless-migration'],
   },
   {
     slug: 'memoization',
@@ -1874,6 +1915,22 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "The host downloads the remote's built bundle (`import(url)`) and shows it, often as a custom element. Without shared dependencies each remote brings its own copy of Angular; Module Federation or Native Federation share it.",
     related: ['module-federation', 'custom-element', 'lazy-loading', 'monorepo'],
     lessons: ['/architecture/micro-frontends'],
+  },
+  {
+    slug: 'migration-schematic',
+    term: 'Migration schematic',
+    short:
+      'A schematic that rewrites existing code. `ng update` runs the required ones of each version by itself; optional ones (control flow, signal inputs, `inject()`, standalone…) run with `ng generate @angular/core:<name>`.',
+    example: {
+      lang: 'bash',
+      code: 'ng generate @angular/core:control-flow\nng generate @angular/core:signal-input-migration',
+    },
+    related: ['schematic', 'ng-update', 'deprecation'],
+    lessons: [
+      '/whats-new/migrations',
+      '/whats-new/standalone-migration',
+      '/whats-new/upgrade-old-app',
+    ],
   },
   {
     slug: 'minification',
@@ -2016,6 +2073,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/content-projection/template-outlet', '/architecture/reusable-components'],
   },
   {
+    slug: 'ng-update',
+    term: 'ng update',
+    short:
+      "The Angular CLI command that updates packages to a new version and runs that version's migrations. It moves one major version at a time and needs a clean git tree.",
+    example: { lang: 'bash', code: 'ng update @angular/core@22 @angular/cli@22' },
+    related: ['migration-schematic', 'angular-cli', 'semver', 'lts'],
+    lessons: ['/whats-new/upgrade-old-app', '/whats-new/migrations'],
+  },
+  {
     slug: 'ng-zone',
     term: 'NgZone',
     short:
@@ -2026,7 +2092,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "this.zone.runOutsideAngular(() => {\n  window.addEventListener('scroll', this.onScroll);\n});",
     },
     related: ['zone-js', 'zoneless', 'change-detection'],
-    lessons: ['/change-detection/run-outside-angular', '/change-detection/zone-vs-zoneless'],
+    lessons: [
+      '/change-detection/run-outside-angular',
+      '/change-detection/zone-vs-zoneless',
+      '/whats-new/zoneless-migration',
+    ],
   },
   {
     slug: 'ngmodule',
@@ -2038,6 +2108,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/bootstrapping/standalone-vs-ngmodule',
       '/deferrable-views/what-gets-deferred',
       '/architecture/ngmodule-structure',
+      '/whats-new/standalone-migration',
     ],
   },
   {
@@ -2140,6 +2211,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/testing-basics/zoneless-tests',
       '/architecture/smart-vs-dumb',
       '/architecture/style-guide',
+      '/whats-new/version-timeline',
+      '/whats-new/zoneless-migration',
     ],
   },
   {
@@ -2730,7 +2803,11 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A code generator the Angular CLI runs: `ng generate component`, `ng new`, `ng add` and `ng update` migrations are all schematics that create or change files.',
     related: ['angular-cli', 'style-guide'],
-    lessons: ['/architecture/style-guide', '/architecture/libraries-monorepo'],
+    lessons: [
+      '/architecture/style-guide',
+      '/architecture/libraries-monorepo',
+      '/whats-new/migrations',
+    ],
   },
   {
     slug: 'screen-reader',
@@ -2767,7 +2844,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Version numbers in the form `major.minor.patch`. Only a major release may contain breaking changes.',
     body: 'In `package.json`, `^22.0.0` allows minor and patch updates, and `~7.8.0` allows only patches.',
     related: ['npm', 'lts'],
-    lessons: ['/introduction/release-cycle', '/setup-cli/package-files'],
+    lessons: [
+      '/introduction/release-cycle',
+      '/setup-cli/package-files',
+      '/whats-new/upgrade-old-app',
+    ],
   },
   {
     slug: 'seo',
@@ -2848,7 +2929,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A reactive state variable. We read it by calling it, `count()`, and change it with `.set()` or `.update()`; Angular then updates exactly what depends on it.',
     example: { lang: 'angular-ts', code: 'count = signal(0);\nthis.count.update((n) => n + 1);' },
     related: ['computed', 'effect', 'change-detection', 'zoneless'],
-    lessons: ['/signals-basics/what-is-a-signal', '/signals-basics/signal-set-update'],
+    lessons: [
+      '/signals-basics/what-is-a-signal',
+      '/signals-basics/signal-set-update',
+      '/whats-new/version-timeline',
+    ],
   },
   {
     slug: 'signal-forms',
@@ -2958,7 +3043,11 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A component that lists its own dependencies in its `imports` array and needs no NgModule. The default since Angular 19.',
     related: ['ngmodule', 'component'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule'],
+    lessons: [
+      '/bootstrapping/standalone-vs-ngmodule',
+      '/whats-new/standalone-migration',
+      '/whats-new/version-timeline',
+    ],
   },
   {
     slug: 'state-management',
@@ -3461,6 +3550,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/signals-basics/signal-vs-property',
       '/change-detection/zone-vs-zoneless',
       '/change-detection/run-outside-angular',
+      '/whats-new/zoneless-migration',
     ],
   },
   {
@@ -3476,6 +3566,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/change-detection/how-it-works',
       '/performance/profiling',
       '/testing-basics/zoneless-tests',
+      '/whats-new/zoneless-migration',
+      '/whats-new/version-timeline',
     ],
   },
 ];

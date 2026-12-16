@@ -13,6 +13,11 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('ng-update', '51-whats-new/upgrade-old-app', [r'\*\*ng update\*\*', r'\`ng update\`']),
+    ('migration-schematic', '51-whats-new/migrations', [r'\*\*migration schematics?\*\*', r'\bmigration schematics?\b']),
+    ('deprecation', '51-whats-new/version-timeline', [r'\*\*deprecation\*\*', r'\bdeprecation\b']),
+    ('developer-preview', '51-whats-new/version-timeline', [r'\*\*developer preview\*\*', r'\bdeveloper preview\b']),
+    ('mcp', '51-whats-new/ai-tooling', [r'\*\*MCP\*\*', r'\bMCP server\b']),
     ('presentational-component', '50-architecture/smart-vs-dumb', [r'\*\*presentational component\*\*', r'\bpresentational components?\b']),
     ('smart-component', '50-architecture/smart-vs-dumb', [r'\*\*smart component\*\*', r'\bsmart components?\b']),
     ('style-guide', '50-architecture/style-guide', [r'\*\*Angular style guide\*\*', r'\bAngular style guide\b']),

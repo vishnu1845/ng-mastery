@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="config-title">
+  <h3 id="config-title" class="block-title">What ng new writes for an AI assistant</h3>
+  <p class="line muted">
+    The real
+    <code>ai-config</code>
+    schematic, run once per tool during this site's build. Each tool gets a rules file and the
+    settings that start the Angular CLI's MCP server.
+  </p>
+  <app-ai-config-viewer data-testid="viewer" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

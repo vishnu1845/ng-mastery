@@ -55,7 +55,7 @@
                 "output": "code/.github/workflows"
               },
               {
-                "glob": "{build-testing-lab,schematics-facts,quality-facts}.mjs",
+                "glob": "{build-testing-lab,schematics-facts,quality-facts,whatsnew-facts}.mjs",
                 "input": "scripts",
                 "output": "code/scripts"
               },

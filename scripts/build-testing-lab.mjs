@@ -11,6 +11,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { qualityFacts } from './quality-facts.mjs';
 import { schematicsFacts } from './schematics-facts.mjs';
+import { whatsNewFacts } from './whatsnew-facts.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const outdir = join(root, 'public/testing-lab');
@@ -103,9 +104,10 @@ const [remoteFile] = Object.keys(remote.metafile.outputs);
 manifest['remote-menu'] = basename(remoteFile);
 writeFileSync(join(outdir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 
-// SECTION GENERATOR AND CODE-QUALITY OUTPUT (topic 50)
+// SECTION GENERATOR, CODE-QUALITY AND MIGRATION OUTPUT (topics 50 and 51)
 writeFileSync(join(outdir, 'schematics.json'), JSON.stringify(await schematicsFacts(root)) + '\n');
 writeFileSync(join(outdir, 'quality.json'), JSON.stringify(await qualityFacts(root)) + '\n');
+writeFileSync(join(outdir, 'whatsnew.json'), JSON.stringify(await whatsNewFacts(root)) + '\n');
 
 const bytes = Object.values(result.metafile.outputs).reduce((sum, output) => sum + output.bytes, 0);
 console.log(

@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="timeline-title">
+  <h3 id="timeline-title" class="block-title">Seven versions, one line each</h3>
+  <p class="line muted">
+    Pick a version. The list under it comes from the installed packages: Angular writes the version
+    an API became stable (or deprecated) into its type definitions.
+  </p>
+  <app-version-timeline />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <p class="line muted">Each version's main feature, tried in this Angular 22 app.</p>
+  <app-case-list [cases]="cases" />
+</section>

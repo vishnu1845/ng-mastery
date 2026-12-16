@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="steps-title">
+  <h3 id="steps-title" class="block-title">An NgModule app, migrated in three runs</h3>
+  <p class="line muted">
+    A small app the way
+    <code>ng new --no-standalone</code>
+    used to write it: an
+    <code>AppModule</code>
+    that declares
+    <code>App</code>
+    and
+    <code>MenuList</code>
+    . During this site's build the real
+    <code>ng g &#64;angular/core:standalone</code>
+    runs on it three times, once per mode. Each button is one file one step changed.
+  </p>
+  <app-before-after data-testid="viewer" [changes]="changes()" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

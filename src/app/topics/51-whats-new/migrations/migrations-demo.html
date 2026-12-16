@@ -1,0 +1,20 @@
+<section class="panel block" aria-labelledby="viewer-title">
+  <h3 id="viewer-title" class="block-title">One component, eight migrations</h3>
+  <p class="line muted">
+    An old-style component with
+    <code>*ngIf</code>
+    ,
+    <code>&#64;Input()</code>
+    ,
+    <code>&#64;ViewChild()</code>
+    and constructor injection. During this site's build, each real migration from
+    <code>&#64;angular/core</code>
+    runs on a fresh copy of it. Red lines are gone, green lines are new.
+  </p>
+  <app-before-after data-testid="viewer" [changes]="changes()" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

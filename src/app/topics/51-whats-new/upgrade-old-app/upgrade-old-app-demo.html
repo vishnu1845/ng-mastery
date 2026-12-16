@@ -1,0 +1,25 @@
+<section class="panel block" aria-labelledby="plan-title">
+  <h3 id="plan-title" class="block-title">The upgrade path</h3>
+  <p class="line muted">
+    Pick the version an app is on. Each line is one
+    <code>ng update</code>
+    , then a build, the tests and a commit before the next one.
+  </p>
+  <app-upgrade-planner />
+</section>
+
+<section class="panel block" aria-labelledby="v22-title">
+  <h3 id="v22-title" class="block-title">The last step: what ng update to v22 changed</h3>
+  <p class="line muted">
+    The real v22 migrations, run during this site's build on an app written for v21. They keep its
+    old behaviour: every component stays Eager, and a tsconfig that never set
+    <code>strictTemplates</code>
+    keeps the loose template checks.
+  </p>
+  <app-before-after data-testid="viewer" [changes]="changes()" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

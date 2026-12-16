@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="bell-title">
+  <h3 id="bell-title" class="block-title">Code written for Zone.js, in a zoneless app</h3>
+  <p class="line muted">
+    This site has no Zone.js. Click "Old code": the timer changes the field, but the screen keeps
+    the old number until something else renders (click any button and it catches up). Both fixes
+    show the new number at once.
+  </p>
+  <app-order-bell data-testid="bell" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <p class="line muted">The last two cases load Zone.js into this page: reload to remove it.</p>
+  <app-case-list [cases]="cases" />
+</section>

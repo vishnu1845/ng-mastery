@@ -13,5 +13,16 @@ export const whatsNewTopic: Topic = {
     'zoneless-migration',
     'ai-tooling',
   ],
-  lessons: [],
+  lessons: [
+    { slug: 'version-timeline', title: 'Angular v16 to v22: what each version brought' },
+    { slug: 'migrations', title: 'Migration schematics: ng generate @angular/core:…' },
+    {
+      slug: 'upgrade-old-app',
+      title: 'Upgrading an old app: one major version at a time with ng update',
+    },
+    { slug: 'standalone-migration', title: 'NgModule to standalone: the three-step migration' },
+    { slug: 'zoneless-migration', title: 'Zone.js to zoneless: what breaks and how to fix it' },
+    { slug: 'ai-tooling', title: 'AI tooling: ng mcp and ng new --ai-config' },
+  ],
+  content: () => import('./lessons'),
 };
