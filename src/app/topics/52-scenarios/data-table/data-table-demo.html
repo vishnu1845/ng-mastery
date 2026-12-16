@@ -1,0 +1,12 @@
+<section class="panel block" aria-labelledby="table-title">
+  <h3 id="table-title" class="block-title">Users: filter, sort, pages</h3>
+  <p class="line muted">
+    One request loads the users. Filtering, sorting and paging then run in the browser.
+  </p>
+  <app-user-table data-testid="table" [users]="users.value() ?? []" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="search-title">
+  <h3 id="search-title" class="block-title">Search users as you type</h3>
+  <p class="line muted">
+    Type quickly: one request goes out after you pause for 300 ms. Each answer takes about 400 ms
+    here, like a real network. Try "na", "editor" or "pune".
+  </p>
+  <app-user-search data-testid="search" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <p class="line muted">
+    Cases type into a fresh search box with real timers, so each takes about a second.
+  </p>
+  <app-case-list [cases]="cases" />
+</section>

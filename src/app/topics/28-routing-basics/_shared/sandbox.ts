@@ -3,6 +3,7 @@ import { MockPlatformLocation } from '@angular/common/testing';
 import {
   ApplicationRef,
   Component,
+  EnvironmentInjector,
   EnvironmentProviders,
   Provider,
   Service,
@@ -39,6 +40,8 @@ export class SandboxTitle extends TitleStrategy {
 
 export interface Sandbox {
   readonly router: Router;
+  /** The sandbox app's root injector, for reading its services. */
+  readonly injector: EnvironmentInjector;
   /** The sandbox's address bar: a fake browser location, so this tab's URL never changes. */
   readonly address: MockPlatformLocation;
   /** The rendered app, for reading the DOM. */
@@ -84,6 +87,7 @@ export async function sandbox(routes: Routes, options: SandboxOptions = {}): Pro
   const title = app.injector.get(TitleStrategy) as SandboxTitle;
   return {
     router,
+    injector: app.injector,
     address: app.injector.get(PlatformLocation) as MockPlatformLocation,
     host,
     title: () => title.title(),

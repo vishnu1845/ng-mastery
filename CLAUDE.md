@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-51 of 52 topics are done (396 of 412 lessons). **Next: topic 52, Scenario & Machine-Test Questions** (16 lessons, the last topic): `src/app/topics/52-scenarios/topic.ts` has the outline and an empty `lessons: []`.
+All 52 topics are done (412 lessons, 324 glossary terms, 76 error codes). The syllabus is complete: new work is site features (see `docs/ROADMAP.md`) and keeping lessons in step with new Angular releases.
 
 ## "next": the definition of done for a topic
 
@@ -110,7 +110,7 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Scripted edits:** in a JS `replace()` the replacement string treats `$'` and `` $` `` as special (pass a function instead), and `` typed into a heredoc can arrive as a backspace byte. Use the Edit tool, or splice in text from a file you wrote.
 - **NgRx in one lesson route:** `Actions`, `EffectSources` and `EffectsRunner` are `providedIn: 'root'`, so route-level `provideEffects()` also lists those three (see `38-state-management/lessons.ts`); otherwise NG0201 for `Store`.
 - **Mock API paging:** `?limit=` works only together with `?page=`.
-- **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47 `animate.enter`: +10 kB; topic 48 the i18n runtime: +14 kB; budget now 570 kB). Check `Initial total` after a topic that uses a new framework API.
+- **Framework features used only by a lazy lesson still grow the initial bundle:** esbuild keeps each `@angular/*` module in one shared chunk, so the first lesson that uses `animate.enter` or `withViewTransitions()` adds that runtime to the initial download (topic 47 `animate.enter`: +10 kB; topic 48 the i18n runtime: +14 kB; topic 52 and the interview pages pushed it to 580 kB). Check `Initial total` after a topic that uses a new framework API.
 - **A Material theme doesn't fit a component's style budget** (one `mat.theme()` is about 8 kB of CSS; the budget errors at 8 kB). Topic 49's theme is its own non-injected stylesheet (`angular.json` → `styles` with `inject: false`, served unhashed as `/material-theme.css`), added by `useMaterialTheme()` from `49-material-cdk-a11y/_shared/material-theme.ts`, and themed parts carry the `app-material` class (dialogs and snack bars through `panelClass`).
 - **Synthetic drags for the CDK** need `view: window` on the `MouseEvent` (without it `pageY` ignores the scroll and the list never sorts), `buttons: 1` and `detail: 1` (0 looks like a screen reader), and several small moves. In Playwright, scroll the list into view before `page.mouse`.
 - **Libraries that set state in effects (Angular Aria) need `measure(..., { attach: true })`:** a detached mount never runs effects, so the first option had no `tabindex="0"` there but has it on a real page.
@@ -121,6 +121,8 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **`retry()` inside an interceptor replays the mock API's answer:** the mock API is itself an interceptor that answers when `next(req)` is called, not on subscribe. Wrap it in `defer()` for retry demos (see `error-layers-demo.ts` → `freshMock`); a real backend re-sends.
 - **On battery, local timing specs drift** (the RxJS marble lanes, `run-outside-angular`): they fail locally but pass on CI. Plug in, or let CI decide for those specs only.
 - **Read the whole build log, not just the exit code:** an `unhandledRejection` or `ReferenceError` printed while prerendering does not fail the build or CI. Code that touches `window`/`location` (test lab, `fetch` of build files) must start in `afterNextRender()`, never in a constructor.
+- **Components that load data in `afterNextRender()` load twice in an attached `measure()`** when the case also calls `load()`, so the request log shows an extra GET. Topic 52's `START_ON_RENDER` token (false inside `scenarioProviders()`) lets cases make every request themselves.
+- **Run a facts spec against the dev server** with a throwaway config that spreads `playwright.config.ts` and sets `use.baseURL` to the dev port and `webServer: undefined`; delete it afterwards.
 - **i18n:** the site runs `@angular/localize` (polyfill in `angular.json`, source texts in `src/locale/messages.json`). Prettier wrapping a `<p i18n>` onto new lines adds spaces to the message and changes its id, so translations stop matching: keep `// prettier-ignore` above i18n templates and rerun `npx ng extract-i18n --format=json --output-path=src/locale` after changing marked text. `ng build --localize` needs the default `outputMode: server`. A bare `href="?lang=fr"` resolves against `<base href="/">` (the home page): build links from the full path.
 
 ## Notion page format

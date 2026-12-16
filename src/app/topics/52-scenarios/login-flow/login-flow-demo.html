@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="app-title">
+  <h3 id="app-title" class="block-title">A tiny app with a login</h3>
+  <p class="line muted">
+    It has its own router, so this page's address does not change. Open "My account" while signed
+    out, sign in, then log out.
+  </p>
+  <p class="line mono address" data-testid="address">Address: {{ address() }}</p>
+  <div class="login-stage" data-testid="login-app" #stage></div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

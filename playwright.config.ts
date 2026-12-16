@@ -7,6 +7,7 @@ const TIMING = [
   '**/facts/material-cdk-a11y.spec.ts',
   '**/facts/architecture.spec.ts',
   '**/facts/whats-new.spec.ts',
+  '**/facts/scenarios.spec.ts',
   '**/facts/error-handling.spec.ts',
   '**/facts/typescript.spec.ts',
   '**/facts/rxjs-*.spec.ts',

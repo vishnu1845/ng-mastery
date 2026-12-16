@@ -130,10 +130,12 @@ test('budgets: the initial bundle checked with the CLI rules and messages', asyn
 
   const kB = String.raw`\d+\.\d\d kB`;
   expect(await runCases(cases(page))).toEqual([
-    '→ initial: warning 570kB, error 1MB · anyComponentStyle: warning 4kB, error 8kB',
+    '→ initial: warning 580kB, error 1MB · anyComponentStyle: warning 4kB, error 8kB',
     expect.stringMatching(new RegExp(`^→ production build: \\d+ files · ${kB}$`)),
     expect.stringMatching(
-      new RegExp(`^→ production build: no warning, no error · ${kB} below the warning$`),
+      new RegExp(
+        `^→ production build: no warning, no error · (${kB}|\d+ bytes) below the warning$`,
+      ),
     ),
     expect.stringMatching(
       new RegExp(

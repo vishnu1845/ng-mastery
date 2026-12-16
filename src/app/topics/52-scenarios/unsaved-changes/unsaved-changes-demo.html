@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="editor-title">
+  <h3 id="editor-title" class="block-title">A profile form that warns before you leave</h3>
+  <p class="line muted">
+    Open the profile, change the name, then click "Back to home". Save first and it lets you go.
+    This tiny app has its own router, so this page's address does not change.
+  </p>
+  <p class="line mono address" data-testid="address">Address: {{ address() }}</p>
+  <div data-testid="editor-app" #stage></div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

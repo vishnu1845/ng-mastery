@@ -64,6 +64,13 @@ describe('renderMarkdown', () => {
     expect(html).toContain('<div class="table-wrap"><table>');
     expect(html).toContain('</table></div>');
   });
+
+  it('drops HTML comments, so the sanitizer has nothing to strip', () => {
+    const html = renderMarkdown('<!-- prettier-ignore -->\n```html\n<!-- kept in code -->\n```');
+
+    expect(html).not.toContain('<!--');
+    expect(html).toContain('&lt;!-- kept in code --&gt;');
+  });
 });
 
 describe('glossary links', () => {

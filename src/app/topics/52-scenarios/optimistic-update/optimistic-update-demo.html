@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="optimistic-title">
+  <h3 id="optimistic-title" class="block-title">Ticks that don't wait for the server</h3>
+  <p class="line muted">
+    Tick a todo: it changes at once, and the server answers 400 ms later. Tick "Make the next save
+    fail", then tick a todo: it changes, then jumps back with an error.
+  </p>
+  <app-optimistic-todos data-testid="optimistic" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

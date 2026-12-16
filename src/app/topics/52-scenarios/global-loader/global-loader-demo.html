@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="loader-title">
+  <h3 id="loader-title" class="block-title">One loading bar for every request</h3>
+  <app-top-loader data-testid="top-loader" />
+  <p class="line mono" data-testid="active">Running requests: {{ store.active() }}</p>
+  <div class="row">
+    <button type="button" class="btn-ghost" (click)="send([1500])">1 slow request (1.5 s)</button>
+    <button type="button" class="btn-ghost" (click)="send([500, 1000, 1500])">3 at once</button>
+    <button type="button" class="btn-ghost" (click)="send([80])">A fast one (80 ms)</button>
+    <button type="button" class="btn-ghost" (click)="send([1500], true)">
+      Background (SKIP_LOADER)
+    </button>
+  </div>
+  <p class="line muted">
+    The fast request finishes before 200 ms, so the bar never flashes. The background one runs
+    without the bar.
+  </p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -152,8 +152,11 @@ const markdown = new Marked({
 export function renderMarkdown(source: string): string {
   const html = markdown.parse(source, { async: false });
 
-  // Wide tables scroll inside their own box on phones (.table-wrap is a global utility)
+  // Wide tables scroll inside their own box on phones (.table-wrap is a global utility).
+  // HTML comments (the notes' "prettier-ignore" lines) go: Angular's sanitizer would strip them
+  // anyway and warn about it in the console. A comment inside code is escaped, so it stays.
   return html
+    .replace(/<!--[\s\S]*?-->\n?/g, '')
     .replaceAll('<table>', '<div class="table-wrap"><table>')
     .replaceAll('</table>', '</table></div>');
 }

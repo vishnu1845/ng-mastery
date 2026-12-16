@@ -34,7 +34,7 @@ describe('Topic registry', () => {
       const content = (await topic.content!()).default;
       expect(Object.keys(content)).toEqual(topic.lessons.map((lesson) => lesson.slug));
     }
-  });
+  }, 20_000); // imports every topic's lessons.ts
 
   it('loads notes for every finished lesson', async () => {
     for (const topic of TOPICS.filter((topic) => topic.content)) {

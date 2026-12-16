@@ -25,7 +25,7 @@ export default class BudgetsDemo {
   protected readonly files = signal<InitialFile[]>([]);
   protected readonly size = computed(() => total(this.files()));
 
-  protected readonly maximumWarning = signal('570kB');
+  protected readonly maximumWarning = signal('580kB');
   protected readonly maximumError = signal('1MB');
   protected readonly baseline = signal('');
 

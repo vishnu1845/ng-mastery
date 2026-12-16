@@ -1482,7 +1482,11 @@ export class Upload {
 }`,
       },
     ],
-    lessons: ['/http-client/upload-progress', '/http-client/provide-http-client'],
+    lessons: [
+      '/http-client/upload-progress',
+      '/http-client/provide-http-client',
+      '/scenarios/file-upload',
+    ],
   },
   {
     code: 'NG02954',

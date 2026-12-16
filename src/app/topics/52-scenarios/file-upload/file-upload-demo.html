@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="upload-title">
+  <h3 id="upload-title" class="block-title">Upload a file</h3>
+  <p class="line muted">
+    PNG, JPEG or PDF up to 1 MB. The upload is slowed to 1.5 s so you can watch the bar and cancel
+    it. Nothing leaves your computer: the mock server only counts the bytes.
+  </p>
+  <app-file-uploader data-testid="uploader" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

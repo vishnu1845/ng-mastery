@@ -1,0 +1,29 @@
+<div class="cols">
+  <section class="panel block" aria-labelledby="form-title">
+    <h3 id="form-title" class="block-title">A form built from config</h3>
+    <p class="line muted">
+      Choose the plan "team" and a new field appears. Submit shows the value.
+    </p>
+    <app-dynamic-form data-testid="dynamic" [fields]="config" />
+  </section>
+  <section class="panel block" aria-labelledby="config-title">
+    <h3 id="config-title" class="block-title">The config it reads</h3>
+    <ul class="log">
+      @for (field of config; track field.key) {
+        <li>
+          {{ field.key }}: {{ field.type }}{{ field.required ? ', required' : ''
+          }}{{
+            field.showWhen
+              ? ', only when ' + field.showWhen.key + ' = ' + field.showWhen.equals
+              : ''
+          }}
+        </li>
+      }
+    </ul>
+  </section>
+</div>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

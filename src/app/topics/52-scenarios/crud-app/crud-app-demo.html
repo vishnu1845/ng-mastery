@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="crud-title">
+  <h3 id="crud-title" class="block-title">Todos on the mock REST API</h3>
+  <p class="line muted">
+    Add, edit (Enter saves, Escape cancels), tick and delete. Each change goes to the server first,
+    then the list updates from its answer. Changes last until you reload the page.
+  </p>
+  <app-todo-crud data-testid="crud" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <p class="line muted">Each case uses its own fresh copy of the server's tables.</p>
+  <app-case-list [cases]="cases" />
+</section>

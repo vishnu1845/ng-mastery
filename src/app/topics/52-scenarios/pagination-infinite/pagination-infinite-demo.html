@@ -1,0 +1,19 @@
+<div class="cols">
+  <section class="panel block" aria-labelledby="pages-title">
+    <h3 id="pages-title" class="block-title">Numbered pages</h3>
+    <p class="line muted">
+      One request per page. The page count comes from the X-Total-Count header.
+    </p>
+    <app-product-pages data-testid="pages" />
+  </section>
+  <section class="panel block" aria-labelledby="infinite-title">
+    <h3 id="infinite-title" class="block-title">Infinite scroll</h3>
+    <p class="line muted">Scroll the box: the next 4 products load when the end comes into view.</p>
+    <app-infinite-products data-testid="infinite" />
+  </section>
+</div>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

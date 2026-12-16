@@ -1,0 +1,22 @@
+<section class="panel block" aria-labelledby="live-title">
+  <h3 id="live-title" class="block-title">Live dish prices over a WebSocket</h3>
+  <p class="line muted">
+    Tick a dish to watch it: prices move every second. "Drop the connection" cuts it like lost
+    Wi-Fi; the feed reconnects 1 second later. The server runs inside this page, so nothing leaves
+    your computer.
+  </p>
+  <app-live-prices data-testid="live" />
+  <div class="row">
+    <button type="button" class="btn-ghost drop" (click)="server.drop()">
+      Drop the connection
+    </button>
+    <span class="muted mono" data-testid="connections">
+      Connections opened: {{ server.connections() }}
+    </span>
+  </div>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

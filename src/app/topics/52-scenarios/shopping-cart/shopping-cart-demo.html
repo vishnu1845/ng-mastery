@@ -1,0 +1,16 @@
+<section class="panel block" aria-labelledby="shop-title">
+  <h3 id="shop-title" class="block-title">A shop with a cart</h3>
+  <p class="line muted">
+    Add products, change quantities, then reload the page: the cart comes back from localStorage.
+    Over ₹20,000 you get 10% off.
+  </p>
+  <app-shop-cart data-testid="shop" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <p class="line muted">
+    Cases use their own cart and an in-memory storage, so your cart above stays.
+  </p>
+  <app-case-list [cases]="cases" />
+</section>

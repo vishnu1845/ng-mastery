@@ -7,7 +7,7 @@
 ```json
 "production": {
   "budgets": [
-    { "type": "initial", "maximumWarning": "570kB", "maximumError": "1MB" },
+    { "type": "initial", "maximumWarning": "580kB", "maximumError": "1MB" },
     { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" },
     { "type": "bundle", "name": "admin", "maximumWarning": "100kB" }
   ]
@@ -20,22 +20,22 @@
 
   | Measured                                 | Result                                                              |
   | ---------------------------------------- | ------------------------------------------------------------------- |
-  | Initial bundle in production             | 18 files, 565.17 kB: the same total `ng build` printed              |
-  | Against this site's budget (570kB / 1MB) | no warning, no error, 4.83 kB of room                               |
-  | With 500kB / 520kB                       | a warning and an error, "not met by 65.17 kB" and "45.17 kB"        |
+  | Initial bundle in production             | 21 files, 570.72 kB: the same total `ng build` printed              |
+  | Against this site's budget (580kB / 1MB) | no warning, no error, 9.28 kB of room                               |
+  | With 500kB / 520kB                       | a warning and an error, "not met by 70.72 kB" and "50.72 kB"        |
   | Units: `550kB`, `550KB`, `550`, `1MB`    | 550,000 · 550,000 · 550 (bytes!) · 1,000,000                        |
   | `10%` with a `500kB` baseline            | 550,000 bytes                                                       |
-  | `minimumWarning: '600kB'`                | "failed to meet minimum budget … not met by 34.83 kB"               |
+  | `minimumWarning: '600kB'`                | "failed to meet minimum budget … not met by 29.28 kB"               |
   | A real `ng build` with 500kB / 520kB     | `✘ [ERROR] bundle initial exceeded maximum budget.` and exit code 1 |
 
-- **The exact message:** `bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 36.92 kB with a total of 536.92 kB.` Warnings start with `▲ [WARNING]`, errors with `✘ [ERROR]`.
+- **The exact message:** `bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 70.72 kB with a total of 570.72 kB.` Warnings start with `▲ [WARNING]`, errors with `✘ [ERROR]`.
 - **Gotcha:** a number with no unit means bytes. `"maximumWarning": "550"` warns at 550 bytes, so every build warns.
 - **Gotcha:** units are case-insensitive and decimal: `1MB` is 1,000,000 bytes, not 1,048,576.
-- **Raw, not transfer size:** the build table also shows the gzip estimate (151 kB here), but budgets use the raw size.
+- **Raw, not transfer size:** the build table also shows the gzip estimate (163 kB here), but budgets use the raw size.
 - `anyComponentStyle` checks each [[component|component]] stylesheet on its own. It caught this topic's shared stylesheet at 4.25 kB; we split it into two files.
 - Budgets live in the `production` configuration, so `ng serve` never checks them. Run `ng build` in CI to enforce them.
 - Interview angle: "How do you stop bundle growth?" Budgets in CI, [[lazy-loading|lazy loading]], [[defer-block|`@defer`]], and checking the build table on each change.
 
 ## Say it like this
 
-"Budgets are size limits in angular.json that ng build checks after every production build. Each one has a type, like initial or anyComponentStyle, and a warning limit and an error limit; the error fails the build. They use raw minified size and 1 kilobyte means 1000 bytes, and a value without a unit means bytes. In the demo, the initial bundle was 565.17 kilobytes, under our 570 kilobyte warning, and a budget of 500 and 520 gave both a warning and an error."
+"Budgets are size limits in angular.json that ng build checks after every production build. Each one has a type, like initial or anyComponentStyle, and a warning limit and an error limit; the error fails the build. They use raw minified size and 1 kilobyte means 1000 bytes, and a value without a unit means bytes. In the demo, the initial bundle was 570.72 kilobytes, under our 580 kilobyte warning, and a budget of 500 and 520 gave both a warning and an error."

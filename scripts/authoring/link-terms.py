@@ -13,6 +13,19 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('multipart-form-data', '52-scenarios/file-upload', [r'\bmultipart/form-data\b']),
+    ('open-redirect', '52-scenarios/login-flow', [r'\*\*open redirect\*\*', r'\bopen redirects?\b']),
+    ('infinite-scroll', '52-scenarios/pagination-infinite', [r'\*\*infinite scroll\*\*', r'\binfinite scroll(?:ing)?\b']),
+    ('pagination', '52-scenarios/pagination-infinite', [r'\*\*pagination\*\*', r'\bpagination\b']),
+    ('can-deactivate', '31-guards-resolvers/can-deactivate', [r'`canDeactivate`', r'`CanDeactivateFn`']),
+    ('beforeunload', '52-scenarios/unsaved-changes', [r'`beforeunload`']),
+    ('dynamic-form', '52-scenarios/dynamic-form', [r'\*\*dynamic form\*\*', r'\bdynamic forms?\b']),
+    ('exhaust-map', '21-rxjs-flattening/exhaust-map', [r'`exhaustMap`']),
+    ('http-context', '23-http-client/http-context', [r'`HttpContext`', r'`HttpContextToken`']),
+    ('websocket', '52-scenarios/websocket-live', [r'\*\*WebSocket\*\*', r'\bWebSockets?\b']),
+    ('rest-api', '52-scenarios/crud-app', [r'\*\*REST API\*\*', r'\bREST APIs?\b']),
+    ('rbac', '52-scenarios/role-based-ui', [r'\bRBAC\b']),
+    ('crud', '52-scenarios/crud-app', [r'\bCRUD\b']),
     ('ng-update', '51-whats-new/upgrade-old-app', [r'\*\*ng update\*\*', r'\`ng update\`']),
     ('migration-schematic', '51-whats-new/migrations', [r'\*\*migration schematics?\*\*', r'\bmigration schematics?\b']),
     ('deprecation', '51-whats-new/version-timeline', [r'\*\*deprecation\*\*', r'\bdeprecation\b']),

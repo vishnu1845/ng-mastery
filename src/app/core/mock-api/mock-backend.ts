@@ -25,7 +25,7 @@ const DEFAULT_DELAY_MS = 400;
  *   POST   api/auth/refresh       { refreshToken } → a new access token (also takes ?ttl=)
  *   GET    api/me                 the logged-in user; 401 without a valid, unexpired Bearer token
  *   ANY    api/echo               the request as the server saw it: method, URL, params, headers, body
- *   POST   api/upload             accepts a file; reports upload progress when the request asks for it
+ *   POST   api/upload             accepts a file (or FormData); reports upload progress when asked
  *
  * Any URL also accepts ?delay=2000 (slow network), ?fail=500 (forced error), and
  * ?flaky=2&key=abc (the first 2 requests with that key fail with 503, then it works).
@@ -187,7 +187,7 @@ function echo(req: HttpRequest<unknown>, url: URL) {
 
 /** A pretend upload: 10 progress events spread over `latency` ms, like a slow network. */
 function upload(req: HttpRequest<unknown>, latency: number): Observable<HttpEvent<unknown>> {
-  const size = req.body instanceof Blob ? req.body.size : 0;
+  const size = bodySize(req.body);
   const progress$: Observable<HttpEvent<unknown>> = timer(0, latency / 10).pipe(
     take(10),
     map((step) => ({
@@ -199,6 +199,18 @@ function upload(req: HttpRequest<unknown>, latency: number): Observable<HttpEven
   const done = new HttpResponse({ body: { size }, status: 201, url: req.url });
   const reports = req.reportUploadProgress || req.reportProgress;
   return reports ? concat(progress$, of(done)) : timer(latency).pipe(map(() => done));
+}
+
+/** Bytes in an uploaded body: a File/Blob, or the files inside a FormData. */
+function bodySize(body: unknown): number {
+  if (body instanceof Blob) return body.size;
+  if (body instanceof FormData) {
+    return [...body.values()].reduce(
+      (sum, value) => sum + (value instanceof Blob ? value.size : 0),
+      0,
+    );
+  }
+  return 0;
 }
 
 function ok(

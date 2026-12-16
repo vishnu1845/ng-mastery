@@ -313,6 +313,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/deployment/base-href'],
   },
   {
+    slug: 'beforeunload',
+    term: 'beforeunload event',
+    short:
+      'The window event fired before the tab closes, reloads or leaves the app. Calling `event.preventDefault()` makes the browser ask "Leave site?".',
+    body: 'A [[can-deactivate|`canDeactivate`]] guard only runs for router navigations, so closing or reloading the tab needs this event too. Browsers show their own text and ignore custom messages. Add the listener only while there are unsaved changes: it can keep the page out of the back/forward cache.',
+    example: {
+      lang: 'angular-ts',
+      code: "@Component({ host: { '(window:beforeunload)': 'beforeUnload($event)' } })\n// …\nbeforeUnload(event: BeforeUnloadEvent) {\n  if (this.form.dirty) event.preventDefault();\n}",
+    },
+    related: ['can-deactivate', 'dirty'],
+    lessons: ['/scenarios/unsaved-changes'],
+  },
+  {
     slug: 'behavior-subject',
     term: 'BehaviorSubject',
     short:
@@ -389,6 +402,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/performance/bundle-analysis', '/build-compilation/budgets'],
   },
   {
+    slug: 'can-deactivate',
+    term: 'canDeactivate guard',
+    short:
+      'A route guard that runs before the router leaves a route. It gets the current component, so it can ask "unsaved changes?" and return `true`, `false` or a `Promise` from a confirm dialog.',
+    body: 'Write it once against an interface such as `hasUnsavedChanges()`, so every editing page can use it. It cannot stop a reload or a closed tab; use the [[beforeunload|`beforeunload`]] event for those.',
+    example: {
+      lang: 'angular-ts',
+      code: "export const unsavedChangesGuard: CanDeactivateFn<LeavesSafely> = (page) =>\n  !page.hasUnsavedChanges() || inject(ConfirmLeave).ask('Leave anyway?');",
+    },
+    related: ['route-guard', 'beforeunload', 'dirty'],
+    lessons: ['/guards-resolvers/can-deactivate', '/scenarios/unsaved-changes'],
+  },
+  {
     slug: 'can-match',
     term: 'canMatch',
     short:
@@ -399,7 +425,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "{ path: 'admin', canMatch: [() => inject(Auth).isAdmin()], loadChildren: () => import('./admin.routes') }",
     },
     related: ['lazy-loading', 'route', 'preloading'],
-    lessons: ['/lazy-loading/can-match', '/guards-resolvers/can-match'],
+    lessons: ['/lazy-loading/can-match', '/guards-resolvers/can-match', '/scenarios/role-based-ui'],
   },
   {
     slug: 'catch-error',
@@ -416,6 +442,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-errors-sharing/catch-error',
       '/state-management/ngrx-effects',
       '/error-handling/error-layers',
+      '/scenarios/search-debounce',
+      '/scenarios/parallel-dashboard',
     ],
   },
   {
@@ -597,7 +625,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A read-only signal derived from other signals. It is lazy and cached, and recalculates only when a signal it read changes.',
     example: { lang: 'angular-ts', code: 'total = computed(() => this.price() * this.qty());' },
     related: ['signal', 'effect'],
-    lessons: ['/signals-basics/computed', '/performance/template-calls'],
+    lessons: [
+      '/signals-basics/computed',
+      '/performance/template-calls',
+      '/scenarios/data-table',
+      '/scenarios/shopping-cart',
+    ],
   },
   {
     slug: 'content-projection',
@@ -683,6 +716,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/template-driven-forms/custom-validators'],
   },
   {
+    slug: 'crud',
+    term: 'CRUD',
+    short:
+      'Create, Read, Update, Delete: the four basic actions on data. In a [[rest-api|REST API]] they are POST, GET, PUT or PATCH, and DELETE.',
+    body: 'The most common machine test is a CRUD screen: an API service with one method per call, a list in a signal, and an update of that list from each server answer instead of a full reload.',
+    related: ['rest-api', 'http-client', 'optimistic-update'],
+    lessons: ['/http-client/crud', '/reactive-forms/crud-form', '/scenarios/crud-app'],
+  },
+  {
     slug: 'csp',
     term: 'Content Security Policy (CSP)',
     short:
@@ -745,7 +787,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Waiting until events stop for a while, then reacting once to the last one. In RxJS: `debounceTime(ms)`.',
     body: 'The classic use is a search box: one request after the user stops typing, instead of one per key. Compare [[throttling|throttling]], which reacts at once and then ignores events for a while.',
     related: ['throttling', 'operator'],
-    lessons: ['/rxjs-basic-operators/debounce-throttle', '/performance/network-caching'],
+    lessons: [
+      '/rxjs-basic-operators/debounce-throttle',
+      '/performance/network-caching',
+      '/scenarios/search-debounce',
+    ],
   },
   {
     slug: 'decorator',
@@ -948,6 +994,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/dynamic-components/create-component'],
   },
   {
+    slug: 'dynamic-form',
+    term: 'Dynamic form',
+    short:
+      'A form built from data, such as a list of field configs from the server, instead of a hand-written template: one control per field, the input picked by the field type.',
+    body: 'Fields that depend on others are disabled while hidden, so they skip validation and leave `form.value`. A bound `[type]` attribute loses the number value accessor; use a static `type="number"`.',
+    related: ['reactive-form', 'form-group', 'form-record', 'validator'],
+    lessons: ['/reactive-forms/dynamic-json-form', '/scenarios/dynamic-form'],
+  },
+  {
     slug: 'eager-change-detection',
     term: 'Eager (change detection)',
     short:
@@ -1094,6 +1149,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/ssr-hydration/hydration-event-replay', '/ssr-hydration/incremental-hydration'],
   },
   {
+    slug: 'exhaust-map',
+    term: 'exhaustMap',
+    short:
+      'A flattening operator that ignores new values while its inner Observable is still running. Use it for a submit button that must not send twice, or for polling a slow server.',
+    body: 'Compare: [[switch-map|`switchMap`]] cancels the running inner Observable, `concatMap` queues the new value, `mergeMap` runs both.',
+    example: {
+      lang: 'angular-ts',
+      code: 'timer(0, 2000).pipe(exhaustMap(() => this.http.get(url)))',
+    },
+    related: ['switch-map', 'higher-order-observable', 'polling'],
+    lessons: ['/rxjs-flattening/exhaust-map', '/rxjs-flattening/compared', '/scenarios/polling'],
+  },
+  {
     slug: 'export-as',
     term: 'exportAs',
     short:
@@ -1198,7 +1266,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'forkJoin({ user: this.api.getUser(id), orders: this.api.getOrders(id) })\n  .subscribe(({ user, orders }) => this.show(user, orders));',
     },
     related: ['combine-latest', 'observable', 'promise'],
-    lessons: ['/rxjs-combination/fork-join', '/rxjs-combination/compared'],
+    lessons: [
+      '/rxjs-combination/fork-join',
+      '/rxjs-combination/compared',
+      '/scenarios/parallel-dashboard',
+    ],
   },
   {
     slug: 'form-array',
@@ -1245,7 +1317,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "readonly profile = new FormGroup({\n  name: new FormControl('', Validators.required),\n  address: new FormGroup({ city: new FormControl('') }),\n});",
     },
     related: ['form-control', 'form-array', 'form-record', 'reactive-form'],
-    lessons: ['/reactive-forms/controls-groups', '/reactive-forms/cross-field'],
+    lessons: [
+      '/reactive-forms/controls-groups',
+      '/reactive-forms/cross-field',
+      '/scenarios/multi-step-form',
+      '/scenarios/dynamic-form',
+    ],
   },
   {
     slug: 'form-record',
@@ -1395,6 +1472,23 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'http-context',
+    term: 'HttpContext',
+    short:
+      'Extra settings for one request that only interceptors read: `new HttpContext().set(TOKEN, value)` on the request, `req.context.get(TOKEN)` in the interceptor. It is never sent to the server.',
+    body: "Each `HttpContextToken` has a default from its factory, so requests that don't set it get the default. Typical uses: skip the loading bar, skip the cache, or count retries.",
+    example: {
+      lang: 'angular-ts',
+      code: 'export const SKIP_LOADER = new HttpContextToken<boolean>(() => false);\n\nthis.http.get(url, { context: new HttpContext().set(SKIP_LOADER, true) });',
+    },
+    related: ['interceptor', 'http-client'],
+    lessons: [
+      '/http-client/http-context',
+      '/http-interceptors/skip-context',
+      '/scenarios/global-loader',
+    ],
+  },
+  {
     slug: 'http-error-response',
     term: 'HttpErrorResponse',
     short:
@@ -1421,6 +1515,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/ssr-hydration/transfer-cache',
       '/ssr-hydration/pending-tasks',
       '/error-handling/defer-resource-errors',
+      '/scenarios/pagination-infinite',
     ],
   },
   {
@@ -1517,6 +1612,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/state-management/signal-service-store',
       '/state-management/ngrx-actions-reducers',
       '/architecture/smart-vs-dumb',
+      '/scenarios/crud-app',
     ],
   },
   {
@@ -1540,6 +1636,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['hydration', 'defer-block', 'event-replay'],
     lessons: ['/ssr-hydration/incremental-hydration'],
+  },
+  {
+    slug: 'infinite-scroll',
+    term: 'Infinite scroll',
+    short:
+      'Loading the next page and adding it to the list when the user nears the end, usually with an [[intersection-observer|IntersectionObserver]] on a marker under the list.',
+    body: 'Guard against loading the same page twice, stop at the end, and observe the marker again after each load. Very long lists also need [[virtual-scroll|virtual scrolling]]; keep a "Load more" button for keyboard users.',
+    related: ['pagination', 'intersection-observer', 'virtual-scroll'],
+    lessons: ['/scenarios/pagination-infinite'],
   },
   {
     slug: 'injection-context',
@@ -1633,6 +1738,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/performance/network-caching',
       '/security/guards-not-security',
       '/error-handling/error-layers',
+      '/scenarios/login-flow',
+      '/scenarios/global-loader',
     ],
   },
   {
@@ -1652,7 +1759,11 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'Angular uses it for `@defer (on viewport)`. Its `rootMargin` option grows the watched area, so content starts loading before it scrolls into view.',
     example: { lang: 'angular-html', code: "@defer (on viewport({ rootMargin: '400px' })) { … }" },
     related: ['defer-trigger', 'mutation-observer'],
-    lessons: ['/deferrable-views/triggers', '/deferrable-views/testing-defer'],
+    lessons: [
+      '/deferrable-views/triggers',
+      '/deferrable-views/testing-defer',
+      '/scenarios/pagination-infinite',
+    ],
   },
   {
     slug: 'ivy',
@@ -1696,6 +1807,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/http-interceptors/auth-token',
       '/http-interceptors/refresh-token',
       '/security/jwt-storage',
+      '/scenarios/login-flow',
     ],
   },
   {
@@ -1782,7 +1894,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'selected = linkedSignal(() => this.options()[0]);',
     },
     related: ['signal', 'computed', 'effect'],
-    lessons: ['/advanced-signals/linked-signal', '/advanced-signals/which-one'],
+    lessons: [
+      '/advanced-signals/linked-signal',
+      '/advanced-signals/which-one',
+      '/scenarios/pagination-infinite',
+      '/scenarios/data-table',
+    ],
   },
   {
     slug: 'live-region',
@@ -1881,7 +1998,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Remembering the result of a function for a given input, so the same input does not run the function again.',
     body: 'A [[pure-pipe|pure pipe]] and a [[computed|computed()]] are both memoized. A method call in a template is not.',
     related: ['pure-pipe', 'computed'],
-    lessons: ['/pipes/pipe-vs-method', '/state-management/ngrx-selectors'],
+    lessons: ['/pipes/pipe-vs-method', '/state-management/ngrx-selectors', '/scenarios/data-table'],
   },
   {
     slug: 'memory-leak',
@@ -1976,6 +2093,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A website that loads a brand-new HTML page from the server every time the user navigates.',
     related: ['spa', 'ssr'],
     lessons: ['/introduction/spa-vs-mpa'],
+  },
+  {
+    slug: 'multipart-form-data',
+    term: 'multipart/form-data',
+    short:
+      'The body format for file uploads: a `FormData` object holds files and fields, split by a boundary string that the browser writes into the `Content-Type` header.',
+    body: 'Never set the `Content-Type` yourself for `FormData`: a hand-written header has no `boundary=` part and the server cannot read the body.',
+    example: {
+      lang: 'angular-ts',
+      code: "const body = new FormData();\nbody.append('file', file, file.name);\nthis.http.post('api/upload', body);",
+    },
+    related: ['http-client'],
+    lessons: ['/scenarios/file-upload'],
   },
   {
     slug: 'mutation-observer',
@@ -2216,6 +2346,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'open-redirect',
+    term: 'Open redirect',
+    short:
+      'A security hole where a link such as `/login?returnUrl=//evil.example` sends the user to another site after signing in. Allow only paths that start with a single `/`.',
+    body: '`//evil.example` starts with a slash but is a different site. The check matters most where the URL reaches `location.href` or a server redirect.',
+    example: {
+      lang: 'angular-ts',
+      code: "const url = params.get('returnUrl') ?? '';\nreturn url.startsWith('/') && !url.startsWith('//') ? url : '/account';",
+    },
+    related: ['xss', 'route-guard'],
+    lessons: ['/scenarios/login-flow'],
+  },
+  {
     slug: 'operator',
     term: 'Operator (RxJS)',
     short:
@@ -2238,7 +2381,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Showing a change on screen before the server confirms it, then undoing it if the save fails.',
     body: 'The app feels instant. With a resource: `update()` the value, save with `HttpClient`, and call `reload()` in the error handler to bring back the server value.',
     related: ['resource'],
-    lessons: ['/resources/local-updates'],
+    lessons: ['/resources/local-updates', '/scenarios/optimistic-update'],
   },
   {
     slug: 'output',
@@ -2269,6 +2412,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "Being outside your component means no `overflow: hidden` or `z-index` can clip it. In v22 each overlay is also a popover in the browser's top layer.",
     related: ['cdk', 'top-layer', 'angular-material'],
     lessons: ['/material-cdk-a11y/cdk-overlay', '/material-cdk-a11y/material-components'],
+  },
+  {
+    slug: 'pagination',
+    term: 'Pagination',
+    short:
+      'Loading a list one page at a time (`?page=2&limit=10`), with the total count from the server to draw the page buttons.',
+    body: "Offset paging can skip or repeat rows when data changes between pages. Cursor paging (`?after=<last id>`) asks for the rows after the last one you have, so it doesn't skip. See also [[infinite-scroll|infinite scroll]].",
+    related: ['infinite-scroll', 'http-resource', 'linked-signal', 'query-param'],
+    lessons: ['/scenarios/pagination-infinite', '/scenarios/data-table'],
   },
   {
     slug: 'patch-state',
@@ -2313,7 +2465,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'inject(PendingTasks).run(async () => this.data.set(await loadData()));',
     },
     related: ['app-stability', 'ssr'],
-    lessons: ['/ssr-hydration/pending-tasks', '/testing-basics/zoneless-tests'],
+    lessons: [
+      '/ssr-hydration/pending-tasks',
+      '/testing-basics/zoneless-tests',
+      '/scenarios/global-loader',
+    ],
   },
   {
     slug: 'pipe',
@@ -2352,7 +2508,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Asking the server again and again on a timer to keep data fresh, like a job status. In RxJS: `timer(0, ms)` plus `exhaustMap` or `switchMap`.',
     body: 'Prefer `exhaustMap`: with a slow server, `switchMap` cancels every request before it answers. A timer never completes, so stop it with `takeUntilDestroyed()` or `toSignal()`, or it becomes a [[memory-leak|memory leak]].',
     related: ['switch-map', 'memory-leak', 'observable'],
-    lessons: ['/rxjs-errors-sharing/polling'],
+    lessons: ['/rxjs-errors-sharing/polling', '/scenarios/polling'],
   },
   {
     slug: 'prefetch',
@@ -2497,6 +2653,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'rbac',
+    term: 'Role-based access control (RBAC)',
+    short:
+      'Deciding what a user may see and do from their role, through one table of permissions. Code asks "can delete?", never "is admin?".',
+    body: 'In Angular: a [[structural-directive|structural directive]] shows or removes controls and a [[can-match|`canMatch`]] guard keeps lazy routes from even downloading. Hiding is not security: the server checks every request.',
+    related: ['can-match', 'route-guard', 'structural-directive'],
+    lessons: ['/scenarios/role-based-ui'],
+  },
+  {
     slug: 'reactive-form',
     term: 'Reactive form',
     short:
@@ -2631,6 +2796,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'rest-api',
+    term: 'REST API',
+    short:
+      'An HTTP API built around resources at URLs (`/api/todos/2`) and the HTTP methods: GET reads, POST creates, PUT or PATCH updates, DELETE deletes. Status codes give the result.',
+    body: 'PUT replaces the whole resource; PATCH sends only the changed fields. A POST answers with the new resource, including the id the server gave it.',
+    related: ['crud', 'http-client', 'cors'],
+    lessons: ['/http-client/crud', '/scenarios/crud-app'],
+  },
+  {
     slug: 'retry',
     term: 'retry',
     short:
@@ -2641,7 +2815,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'this.api.getUser().pipe(\n  retry({ count: 3, delay: 500 }),\n  catchError(() => of(null)),\n);',
     },
     related: ['catch-error', 'cold-observable', 'operator'],
-    lessons: ['/rxjs-errors-sharing/retry', '/error-handling/error-layers'],
+    lessons: [
+      '/rxjs-errors-sharing/retry',
+      '/error-handling/error-layers',
+      '/scenarios/polling',
+      '/scenarios/websocket-live',
+    ],
   },
   {
     slug: 'route',
@@ -2672,6 +2851,9 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/guards-resolvers/return-types',
       '/testing-advanced/guard-router-test',
       '/security/guards-not-security',
+      '/scenarios/login-flow',
+      '/scenarios/role-based-ui',
+      '/scenarios/unsaved-changes',
     ],
   },
   {
@@ -2961,6 +3143,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/state-management/ngrx-signal-store',
       '/state-management/facade',
       '/state-management/choosing',
+      '/scenarios/shopping-cart',
     ],
   },
   {
@@ -3076,7 +3259,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A directive that adds or removes elements in the DOM, written with a `*` like `*ngIf` and `*ngFor`.',
     body: 'The `*` is short for wrapping the element in an [[ng-template|<ng-template>]]. The built-in ones are deprecated since v20 in favour of [[control-flow|control flow]] blocks. We can still write our own.',
     related: ['directive', 'control-flow', 'ng-template'],
-    lessons: ['/directives/custom-structural', '/control-flow/legacy-structural'],
+    lessons: [
+      '/directives/custom-structural',
+      '/control-flow/legacy-structural',
+      '/scenarios/role-based-ui',
+    ],
   },
   {
     slug: 'structured-clone',
@@ -3112,7 +3299,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       'hot-observable',
       'observable',
     ],
-    lessons: ['/rxjs-subjects/subject', '/rxjs-subjects/late-subscriber-lab'],
+    lessons: [
+      '/rxjs-subjects/subject',
+      '/rxjs-subjects/late-subscriber-lab',
+      '/scenarios/search-debounce',
+      '/scenarios/websocket-live',
+    ],
   },
   {
     slug: 'subscription',
@@ -3143,6 +3335,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/rxjs-flattening/compared',
       '/state-management/ngrx-effects',
       '/performance/network-caching',
+      '/scenarios/search-debounce',
     ],
   },
   {
@@ -3290,7 +3483,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@for (user of users(); track user.id) {\n  <li>{{ user.name }}</li>\n}',
     },
     related: ['control-flow', 'dom'],
-    lessons: ['/control-flow/for-track', '/performance/track', '/animations/list-animations'],
+    lessons: [
+      '/control-flow/for-track',
+      '/performance/track',
+      '/animations/list-animations',
+      '/scenarios/crud-app',
+    ],
   },
   {
     slug: 'transfer-state',
@@ -3507,6 +3705,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['main-thread', 'structured-clone'],
     lessons: ['/performance/web-worker'],
+  },
+  {
+    slug: 'websocket',
+    term: 'WebSocket',
+    short:
+      'A connection that stays open so the browser and the server can both send messages at any time; the server pushes updates without [[polling]].',
+    body: 'RxJS `webSocket()` gives a Subject: subscribe for messages, `next()` to send. `multiplex()` runs many streams over one socket, and `retry({ delay })` reconnects after a drop. There is no `WebSocket` during SSR, so start it in the browser only.',
+    example: {
+      lang: 'angular-ts',
+      code: "const socket = webSocket<Message>('wss://example.com/live');\nsocket.multiplex(\n  () => ({ type: 'subscribe', dish }),\n  () => ({ type: 'unsubscribe', dish }),\n  (message) => message.dish === dish,\n);",
+    },
+    related: ['polling', 'subject', 'observable', 'retry'],
+    lessons: ['/resources/streaming', '/scenarios/websocket-live'],
   },
   {
     slug: 'wildcard-route',

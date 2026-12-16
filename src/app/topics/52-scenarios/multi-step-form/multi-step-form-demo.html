@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="wizard-title">
+  <h3 id="wizard-title" class="block-title">Sign up in three steps</h3>
+  <p class="line muted">
+    Next checks only the current step. Back keeps what you typed. A step in the stepper opens only
+    when the steps before it are valid.
+  </p>
+  <app-signup-wizard data-testid="wizard" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

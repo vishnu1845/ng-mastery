@@ -1,0 +1,13 @@
+<section class="panel block" aria-labelledby="dash-title">
+  <h3 id="dash-title" class="block-title">A dashboard of four API calls</h3>
+  <p class="line muted">
+    Each call takes about 400 ms here. In parallel the page is ready in about 400 ms, not 1600. Tick
+    "Make the posts call fail": the other three tiles still show.
+  </p>
+  <app-dashboard data-testid="dashboard" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
