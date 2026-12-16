@@ -23,7 +23,7 @@ test('a topic hides answers until opened, and saves the marks', async ({ page })
   await expect(first.locator('app-markdown')).toBeHidden();
   await first.getByText('Show the answer').click();
   await expect(first.locator('app-markdown')).toContainText('CRUD');
-  await expect(first.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute(
+  await expect(first.getByRole('link', { name: /^Lesson: / })).toHaveAttribute(
     'href',
     '/scenarios/crud-app',
   );
@@ -91,10 +91,8 @@ test('a lesson links its sections, its topic practice and its notes on GitHub', 
     'href',
     '/interview/scenarios',
   );
-  await expect(page.getByRole('link', { name: /Edit these notes on GitHub/ })).toHaveAttribute(
-    'href',
-    'https://github.com/vishnu1845/ng-mastery/edit/main/src/app/topics/52-scenarios/crud-app/notes.md',
-  );
+  // the source is private (APP_LINKS.repoIsPublic): no edit link
+  await expect(page.getByRole('link', { name: /Edit these notes on GitHub/ })).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Link to Key points' }).click();
   await expect(page).toHaveURL(/#key-points$/);

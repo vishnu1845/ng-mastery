@@ -19,4 +19,6 @@ The **Router** swaps [[component|components]] inside `<router-outlet>` when the 
 
 ## Say it like this
 
-"In an MPA, every click goes to the server and we get a brand new HTML page, so the screen reloads and in-memory state is lost. In an SPA, the browser loads the app only once. After that, the router just swaps components and we fetch only JSON data, so navigation feels instant, like a mobile app. The trade-off is SEO and the first load, and that's exactly why Angular gives us SSR and prerendering."
+**Q: What is the difference between an SPA and an MPA?**
+
+"In an MPA, every click asks the server for a new HTML page, so the screen reloads. In an SPA, the app loads once, then the router swaps components and only JSON data comes from the server. That feels instant. The trade-off is SEO and first load, which SSR solves."

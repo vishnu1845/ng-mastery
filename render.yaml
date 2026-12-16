@@ -1,0 +1,17 @@
+# RENDER: free hosting for the full site (SSR + the demo API in src/server.ts)
+# render.com → New → Blueprint → pick this repo. Render reads this file.
+services:
+  - type: web
+    name: ng-mastery
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run serve:ssr
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      # Angular SSR answers only these hostnames (see "allowedHosts" in angular.json)
+      - key: NG_ALLOWED_HOSTS
+        value: localhost,*.onrender.com

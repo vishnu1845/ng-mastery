@@ -27,4 +27,6 @@ We call a library when we need it. A framework calls our code. This is called **
 
 ## Say it like this
 
-"The main difference is control. With a library, we call it only when we need it, like Chart.js just for charts. With a framework, the framework calls our code and gives us the full structure. That's why Angular is a framework: routing, forms, HTTP, dependency injection and the CLI all come built in. React, on the other hand, is a UI library, so we pick separate libraries for routing, forms and data fetching."
+**Q: What is the difference between a framework and a library?**
+
+"The difference is who is in control. I call a library when I need it, like Chart.js for charts. A framework calls my code and gives the whole structure. Angular is a framework because routing, forms, HTTP and dependency injection are built in. React is a UI library."

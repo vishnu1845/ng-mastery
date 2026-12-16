@@ -50,13 +50,23 @@ One small, realistic code block.
 
 ## Say it like this
 
-"One paragraph of 80–90 words in simple spoken English, ready to say in an interview, that ends with what the demo measured."
+**Q: What is a signal in Angular?**
+
+"The interview answer: 35–55 words, learnt by heart and spoken in about 20 seconds."
 ```
+
+### Interview answers ("Say it like this")
+
+This section is the lesson's interview answer and the `/interview` practice page shows it, so it must sound like a good candidate, not like documentation:
+
+- **The question** is how an interviewer really asks it ("What is…?", "What is the difference between X and Y?", "When would you use…?", "How do you…?"), on its own line as `**Q: …?**`.
+- **The answer** is 35–55 words (the unit test fails outside 30–60): 3–4 short sentences. First sentence answers the question directly (the definition). Then how or why it works. Then one point that shows real experience: when to use it, the main trap, or what changed in modern Angular.
+- Simple spoken English: "I", "we", short words, no lists, no code, at most 2–3 API names. No "in my demo", no measured numbers (those stay in Key points), no glossary links.
+- Write them with `scripts/authoring/set-interview.py` (a JSON of `"topic-folder/lesson": [question, answer]`); it prints each word count. Topics 01 and 36 are the reference.
 
 - Escape pipes inside table cells (`\|`), **glossary links too**: `[[ngmodule\|NgModule]]` (an unescaped one splits the row).
 - **HTML examples with `@if`/`@for`/`@defer` blocks:** put `<!-- prettier-ignore -->` on the line before the fence, or Prettier strips the indentation inside the blocks.
 - Write NG codes as plain text (`NG0100`): they link to `/errors` by themselves. No glossary links in headings, code or "Say it like this".
-- Check the "Say it like this" length: `awk '/^## Say it like this/{getline; getline; print}' notes.md | wc -w`.
 
 ## Demo helpers you can reuse
 

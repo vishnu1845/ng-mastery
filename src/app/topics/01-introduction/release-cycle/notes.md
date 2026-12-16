@@ -24,4 +24,6 @@ Angular follows **[[semver|semantic versioning]]** (`major.minor.patch`) and a f
 
 ## Say it like this
 
-"Angular follows a predictable schedule. Since version 22, a new major ships once a year, and each major is supported for 24 months: 12 months active plus 12 months LTS. Before that it was every six months. The big shift started in v16 with signals, then v17 gave us the new control flow and @defer, and from v19 to v21 Angular moved to standalone by default, stable signals and zoneless apps. Now in v22, OnPush is the default and Signal Forms are stable, so modern Angular is fully signal-first."
+**Q: How does Angular release new versions?**
+
+"Angular follows semantic versioning. Since version 22, a new major ships once a year, in June, and each major is supported for 24 months: 12 months active, then 12 months LTS. Minor versions bring features in between. ng update upgrades the app one major at a time and runs migrations for me."

@@ -17,7 +17,9 @@
 
 ## Say it like this
 
-"AngularJS was the first version, written in JavaScript and based on MVC with `$scope` and a digest cycle, and that digest cycle got slow in large apps. So Google rewrote it from scratch as Angular 2 in TypeScript, with a component-based architecture, hierarchical DI, AOT compilation and the CLI. AngularJS support ended in January 2022, so today when we say Angular, we mean Angular 2 and above."
+**Q: What is the difference between Angular and AngularJS?**
+
+"AngularJS was the first version, written in JavaScript with MVC, scope and a digest cycle that got slow in big apps. Angular 2 was a full rewrite in TypeScript with components, hierarchical dependency injection, AOT compilation and the CLI. AngularJS support ended in 2022, so Angular today means version 2 and above."
 
 ## Rapid-fire
 

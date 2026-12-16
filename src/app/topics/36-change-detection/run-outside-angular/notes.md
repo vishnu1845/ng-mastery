@@ -53,4 +53,6 @@ export class MouseTracker {
 
 ## Say it like this
 
-"In a Zone.js app, every event and timer inside the Angular zone ends with change detection, so a mousemove or scroll listener can run it dozens of times a second. runOutsideAngular runs code outside the zone, so its listeners and timers never trigger it, and zone.run steps back in for the moment that matters. In my demo twenty mouse moves gave twenty runs inside the zone and zero outside. Signals still scheduled one run. In a zoneless app it is just a plain function call."
+**Q: What is runOutsideAngular and when do you use it?**
+
+"In a Zone.js app, every event inside the Angular zone triggers change detection. runOutsideAngular runs code outside the zone, so things like scroll, mousemove or a polling timer don't trigger it. When I need the screen to update, I step back in with zone.run. In a zoneless app it is just a normal function call."

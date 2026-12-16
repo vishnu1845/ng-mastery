@@ -15,4 +15,6 @@ Modern Angular (v22) is built with **[[standalone-component|standalone component
 
 ## Say it like this
 
-"Angular is an open-source framework by Google, built on TypeScript, that we use to build Single Page Applications. So instead of reloading the whole page on every click, Angular loads the app once and then updates only the parts that change. And in modern Angular, we build everything with standalone components and signals, which keeps the code simple and the app fast."
+**Q: What is Angular?**
+
+"Angular is an open-source framework by Google, built on TypeScript, for building single-page applications. It loads the app once and then updates only the parts of the page that change. Modern Angular uses standalone components and signals, which keeps the code simple and the app fast."

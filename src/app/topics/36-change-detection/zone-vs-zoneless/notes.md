@@ -39,4 +39,6 @@ setTimeout(() => this.count.update((n) => n + 1), 0); // both: screen updates
 
 ## Say it like this
 
-"Zone.js patches timers, events and promises, so in older Angular apps change detection ran after every async task without being told. Zoneless, the default since Angular 21, drops it: Angular checks only when a signal, a template event, the async pipe or markForCheck tells it. In my demo a timer that changed a plain field updated the screen with Zone.js but not zoneless. Even with Zone.js, an OnPush component stayed old, and a native async function changed the field after the check had already run."
+**Q: What is the difference between Zone.js and zoneless Angular?**
+
+"Zone.js patches timers, events and promises, so Angular ran change detection after every async task without being told. Zoneless, the default since Angular 21, drops Zone.js. Angular checks only when signals, template events, the async pipe or markForCheck tell it. That means a smaller bundle, fewer checks and cleaner stack traces."

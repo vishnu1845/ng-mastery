@@ -9,6 +9,8 @@ export interface Answer {
   slug: string;
   title: string;
   url: string;
+  /** How an interviewer asks it: the notes' "**Q: …**" line, or the lesson title. */
+  question: string;
   /** Markdown, without the quotes around it. */
   answer: string;
 }
@@ -20,23 +22,33 @@ export async function loadAnswers(topic: Topic): Promise<Answer[]> {
   return Promise.all(
     topic.lessons.map(async (lesson) => {
       const notes = parseNotes((await content[lesson.slug].notes()).default);
+      const { question, answer } = sayIt(notes.sections);
       return {
         key: `${topic.slug}/${lesson.slug}`,
         slug: lesson.slug,
         title: lesson.title,
         url: lessonUrl(topic, lesson),
-        answer: sayItText(notes.sections),
+        question: question ?? lesson.title,
+        answer,
       };
     }),
   );
 }
 
-function sayItText(sections: ReturnType<typeof parseNotes>['sections']): string {
+/** The question line ("**Q: What is …?**") and the answer under it. */
+const QUESTION = /^\*\*Q:\s*(.+?)\*\*\s*/;
+
+export function sayIt(sections: ReturnType<typeof parseNotes>['sections']): {
+  question?: string;
+  answer: string;
+} {
   const section = sections.find((item) => item.title.toLowerCase() === 'say it like this');
-  const text = (section?.blocks ?? [])
+  let text = (section?.blocks ?? [])
     .map((block) => (block.kind === 'text' ? block.markdown : ''))
     .join('\n\n')
     .trim();
+  const question = QUESTION.exec(text)?.[1];
+  if (question) text = text.replace(QUESTION, '');
   // The notes write the answer as one quoted paragraph
-  return text.replace(/^[“"]/, '').replace(/[”"]$/, '');
+  return { question, answer: text.replace(/^[“"]/, '').replace(/[”"]$/, '') };
 }

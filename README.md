@@ -61,6 +61,16 @@ npm start          # http://localhost:4200
 | `npm run check:errors` | Compile every error-index snippet with the real Angular compiler           |
 | `npm run e2e`          | Playwright checks against the production build (run `npm run build` first) |
 
+## Deploy (free, on Render)
+
+The site needs its Node server (SSR and the small demo API in `src/server.ts`), so it runs as a Render **web service**. `render.yaml` holds the whole setup, and it works with a private repo.
+
+1. Sign in at [render.com](https://render.com) with GitHub and allow it to read this repo.
+2. **New → Blueprint** → pick `ng-mastery` → **Apply**. The first build takes about 5 minutes.
+3. The site goes live at `https://ng-mastery.onrender.com` (or the name Render shows), and every push to `main` deploys again.
+
+The free plan sleeps after 15 minutes without visits, so the first visit after that waits about a minute. To use your own domain, add it in Render and to `NG_ALLOWED_HOSTS` in `render.yaml`.
+
 ## How the content is checked
 
 Every push to `main` runs all of this in CI, so when Angular changes, a test fails instead of a page quietly going wrong:

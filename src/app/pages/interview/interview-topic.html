@@ -7,7 +7,7 @@
     </h1>
     <p class="lead">
       {{ topic.lessons.length }} questions, one per lesson. Say your answer out loud first, then
-      open the model answer: about 40 seconds each.
+      open the model answer: about 20 seconds each, short enough to learn by heart.
     </p>
     <p class="tally" data-testid="tally">
       Knew it: {{ tally().knew }} · To revise: {{ tally().revise }} · Not tried:
@@ -21,11 +21,11 @@
       <p class="muted">Card {{ position() + 1 }} of {{ deck()!.length }}</p>
       @for (answer of [current]; track answer.key) {
         <article class="question">
-          <h2 id="card-title" class="prompt">{{ answer.title }}</h2>
+          <h2 id="card-title" class="prompt">{{ answer.question }}</h2>
           <details class="answer">
             <summary>Show the answer</summary>
             <app-markdown [content]="answer.answer" />
-            <a class="lesson-link" [routerLink]="answer.url">Open the lesson</a>
+            <a class="lesson-link" [routerLink]="answer.url">Lesson: {{ answer.title }}</a>
           </details>
           <div class="marks" role="group" aria-label="How did it go?">
             <button type="button" class="btn-ghost knew" (click)="answerCard(answer, 'knew')">
@@ -78,11 +78,11 @@
     <ol class="questions">
       @for (answer of visible(); track answer.key) {
         <li class="question" [id]="answer.slug">
-          <h2 class="prompt">{{ answer.title }}</h2>
+          <h2 class="prompt">{{ answer.question }}</h2>
           <details class="answer">
             <summary>Show the answer</summary>
             <app-markdown [content]="answer.answer" />
-            <a class="lesson-link" [routerLink]="answer.url">Open the lesson</a>
+            <a class="lesson-link" [routerLink]="answer.url">Lesson: {{ answer.title }}</a>
           </details>
           <div class="marks" role="group" [attr.aria-label]="'How did it go: ' + answer.title">
             <button

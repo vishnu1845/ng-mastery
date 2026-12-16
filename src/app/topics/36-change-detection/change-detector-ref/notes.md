@@ -49,4 +49,6 @@ export class Ticker {
 
 ## Say it like this
 
-"ChangeDetectorRef is a component's handle on its own change detection. markForCheck marks the view and its ancestors for the next tick, and in a zoneless app it schedules that tick. detectChanges refreshes this view and its children right now. detach takes the view out of automatic updates, and reattach puts it back. In my demo markForCheck made a timer's change appear with one tick, detectChanges updated the screen on the very next line, and a detached view ignored even a signal until I reattached it."
+**Q: What do markForCheck, detectChanges and detach do?**
+
+"They come from ChangeDetectorRef. markForCheck marks the component and its parents to be checked in the next cycle. detectChanges checks this component and its children right now. detach removes the view from automatic checks until reattach. With signals, I rarely need any of them."

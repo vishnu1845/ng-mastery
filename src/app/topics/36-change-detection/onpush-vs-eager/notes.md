@@ -49,4 +49,6 @@ export class LegacyCard {
 
 ## Say it like this
 
-"The change detection strategy decides whether a check that reaches a component refreshes its template. OnPush refreshes only when the component is marked: a new input reference, an event inside it, a signal it reads, the async pipe, or markForCheck. Eager, the old Default, refreshes every time its parent is checked. Since Angular 22 OnPush is the default. In my demo a changed plain field showed in the Eager child but not the OnPush one, and a mutated input object was ignored while a new object worked."
+**Q: What is the difference between OnPush and the Default (Eager) strategy?**
+
+"Eager, the old Default, checks a component every time its parent is checked. OnPush checks it only when an input reference changes, an event fires inside it, a signal it reads changes, or markForCheck is called. Since Angular 22, OnPush is the default for new components."

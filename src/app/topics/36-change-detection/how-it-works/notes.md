@@ -50,4 +50,6 @@ export class Triggers {
 
 ## Say it like this
 
-"Change detection keeps the screen in step with the data. Angular runs a tick: it walks the component tree from the root and updates only the DOM values that changed. In a zoneless app Angular must be told when to tick: by a signal the template reads, a template event, the async pipe, or markForCheck. In my demo three signal updates gave one tick, and the screen changed only after the current task. A setTimeout that changed a plain field gave no tick at all, so the screen stayed old."
+**Q: How does change detection work in Angular?**
+
+"Change detection keeps the screen in sync with the data. Angular walks the component tree from the root and updates only the DOM values that changed. In a zoneless app, Angular runs it only when it is told: a signal changes, a template event fires, the async pipe emits, or markForCheck is called."

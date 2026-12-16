@@ -70,7 +70,7 @@ export default class TopicShell {
   /** The lesson's notes.md on GitHub, opened in the web editor. */
   protected readonly editUrl = computed(() => {
     const lesson = this.lesson();
-    if (!lesson) return null;
+    if (!lesson || !APP_LINKS.repoIsPublic) return null;
     const path = `src/app/topics/${topicFolder(this.topic())}/${lesson.slug}/notes.md`;
     return `${APP_LINKS.repo}/edit/main/${path}`;
   });

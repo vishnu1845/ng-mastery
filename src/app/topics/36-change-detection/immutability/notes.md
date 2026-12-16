@@ -42,4 +42,6 @@ ninja.update((n) => ({ ...n, address: { ...n.address, city: 'Suna' } }));
 
 ## Say it like this
 
-"Immutability means I never change an array or object in place; I create a new one with the change. Angular checks changes by reference, for OnPush inputs and for signals, so a mutated array looks unchanged. In my demo, pushing into the parent's array left the OnPush child showing two names, while a new array showed three. A signal update that pushed and returned the same array didn't notify, and computed kept the old count. For nested data I copy every level down to the change with the spread operator."
+**Q: Why does immutability matter with OnPush and signals?**
+
+"Angular compares inputs and signal values by reference. If I push into an existing array, the reference stays the same, so Angular sees no change and the view doesn't update. So I always create a new array or object, for example with the spread operator, copying every level down to the change."

@@ -15,5 +15,9 @@ export class Topbar {
   readonly menuClick = output<void>();
   readonly searchClick = output<void>();
 
-  protected readonly repoUrl = APP_LINKS.repo;
+  // the source when it is public, else the author's GitHub profile
+  protected readonly repoUrl = APP_LINKS.repoIsPublic ? APP_LINKS.repo : APP_LINKS.github;
+  protected readonly repoLabel = APP_LINKS.repoIsPublic
+    ? 'Source code on GitHub'
+    : 'Vishnu on GitHub';
 }

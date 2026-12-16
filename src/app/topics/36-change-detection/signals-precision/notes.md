@@ -39,4 +39,6 @@ store.count.set(1); // Leaf A and App (parity changed to "odd")
 
 ## Say it like this
 
-"Every template tracks the signals it reads. When a signal changes, Angular refreshes only the views that read it, and just walks through their ancestors without re-running them. In my demo, setting a count read by one leaf ran only that leaf's template, two levels down. A computed parity in the root ran only when its value actually changed, and setting an equal value ran nothing. A click or markForCheck is different: it refreshes the whole path to the root, plus any Eager children on the way."
+**Q: How do signals make change detection faster?**
+
+"Each template tracks the signals it reads. When a signal changes, Angular refreshes only the components that read it, and just passes through their parents without re-running them. A click or markForCheck refreshes the whole path to the root. So with signals, the work depends on what changed, not on the size of the app."

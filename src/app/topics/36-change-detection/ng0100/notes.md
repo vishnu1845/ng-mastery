@@ -47,4 +47,6 @@ ngOnInit() {
 
 ## Say it like this
 
-"NG0100, ExpressionChangedAfterItHasBeenChecked, means a binding changed during change detection, after Angular had rendered it. In development Angular reads the bindings a second time after each tick and throws when a value differs. Production skips that read, so the screen silently keeps the old value. In my demo setting a field in ngAfterViewInit threw in development and showed stale text in production. A signal set at the same moment, or a value set in ngOnInit, rendered correctly. The fix is a one-way data flow, not hiding the error."
+**Q: What is ExpressionChangedAfterItHasBeenCheckedError?**
+
+"It is error NG0100. A value used in the template changed after Angular had already checked it, for example in ngAfterViewInit. In development, Angular checks twice and throws. In production, there is no error, but the screen shows the old value. I fix it with a signal, or by setting the value earlier, in ngOnInit."
