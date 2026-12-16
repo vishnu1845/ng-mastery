@@ -18,6 +18,7 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 - **No backend needed.** A mock API runs as an HTTP interceptor with real latency and errors you can force on purpose.
 - **Dark by default.** Light and system modes plus three accent colors, with no theme flash on load.
 - **An Angular error index.** Every error code the lessons run into has a page at `/errors`: the exact message, why it happens, the broken code next to the fixed one, and for runtime errors a button that runs both in the page. Paste a whole error into the search box and it finds the page.
+- **Interview practice.** `/interview` turns every lesson into a question with its spoken answer hidden until you open it. Mark each one "knew it" or "revise", filter to what needs work, or practise one shuffled card at a time. Marks stay in your browser.
 - **Checked on every push.** The facts on the site are tested, not just written down (see below).
 
 ## Syllabus

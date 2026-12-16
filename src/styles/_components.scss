@@ -252,3 +252,31 @@ label {
     padding-left: 1.25rem;
   }
 }
+
+// HEADING LINKS: a quiet # after a heading that shows on hover or focus, so one answer can be shared
+.anchor {
+  margin-left: var(--space-2);
+  color: var(--text-faint);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+
+  :hover > &,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+// A SMALL LINK WITH AN ICON: "Practise every question →", "Edit these notes on GitHub"
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+
+  &.is-quiet {
+    color: var(--text-muted);
+  }
+}

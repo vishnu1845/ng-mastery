@@ -28,6 +28,7 @@ src/
     │   ├── theme/        # ThemeStore (dark / light / system + accent)
     │   ├── progress/     # ProgressStore ("mark as done", last lesson)
     │   ├── content/      # notes parser, markdown renderer, Shiki highlighter
+    │   ├── interview/    # "Say it like this" answers per topic + practice marks (localStorage)
     │   ├── mock-api/     # fake backend (interceptor + in-memory tables)
     │   ├── platform/     # SSR-safe localStorage
     │   ├── seo/          # page title strategy
@@ -41,7 +42,7 @@ src/
     │   └── term-preview/ # hover card for glossary words (loaded when the browser is idle)
     ├── shared/           # reusable UI (markdown, code-block, code-viewer, and later demo helpers)
     ├── glossary/         # glossary-terms.ts (every term, A–Z) + its tests
-    ├── pages/            # home, about, not-found, glossary (index + one page per term)
+    ├── pages/            # home, about, not-found, glossary, errors, interview (index + one page per topic)
     └── topics/
         ├── parts.ts          # the 17 parts
         ├── topic-registry.ts # TOPICS: 01 → 52

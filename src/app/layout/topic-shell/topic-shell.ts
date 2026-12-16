@@ -1,7 +1,9 @@
+import { ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   Injector,
@@ -20,7 +22,9 @@ import { ProgressStore } from '@core/progress/progress-store';
 import { CodeBlock } from '@shared/ui/code-block/code-block';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { CodeViewer } from '@shared/ui/code-viewer/code-viewer';
-import { Catalog, lessonUrl, topicNumber } from '@topics/catalog';
+import { APP_LINKS } from '@core/app-links';
+import { termSlug } from '@core/content/notes';
+import { Catalog, lessonUrl, topicFolder, topicNumber } from '@topics/catalog';
 
 type LessonTab = 'notes' | 'code';
 
@@ -63,9 +67,31 @@ export default class TopicShell {
     return lesson ? this.catalog.neighbours(this.topic(), lesson) : {};
   });
 
+  /** The lesson's notes.md on GitHub, opened in the web editor. */
+  protected readonly editUrl = computed(() => {
+    const lesson = this.lesson();
+    if (!lesson) return null;
+    const path = `src/app/topics/${topicFolder(this.topic())}/${lesson.slug}/notes.md`;
+    return `${APP_LINKS.repo}/edit/main/${path}`;
+  });
+
+  /** "Key points" → "key-points", the #link of a notes section. */
+  protected sectionId(title: string): string {
+    return termSlug(title);
+  }
+
   protected readonly notes = resource({
     params: () => this.lesson(),
     loader: async ({ params }) => parseNotes((await params.notes()).default),
+  });
+
+  // SHARED #LINKS: the router scrolls before the notes load, so scroll again once they render
+  private readonly scrollToSection = effect(() => {
+    if (!this.notes.value()) return;
+    const fragment = this.router.parseUrl(this.router.url).fragment;
+    if (!fragment) return;
+    const scroller = this.injector.get(ViewportScroller);
+    afterNextRender(() => scroller.scrollToAnchor(fragment), { injector: this.injector });
   });
 
   protected readonly isDone = computed(() => {

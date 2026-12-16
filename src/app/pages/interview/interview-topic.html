@@ -1,0 +1,118 @@
+@if (entry(); as topic) {
+  <header class="intro">
+    <a class="back" routerLink="/interview">← All topics</a>
+    <h1>
+      <span class="topic-no">{{ number() }}</span>
+      {{ topic.title }}
+    </h1>
+    <p class="lead">
+      {{ topic.lessons.length }} questions, one per lesson. Say your answer out loud first, then
+      open the model answer: about 40 seconds each.
+    </p>
+    <p class="tally" data-testid="tally">
+      Knew it: {{ tally().knew }} · To revise: {{ tally().revise }} · Not tried:
+      {{ tally().fresh }}
+    </p>
+  </header>
+
+  @if (card(); as current) {
+    <!-- PRACTICE: one card at a time -->
+    <section class="practice" aria-labelledby="card-title">
+      <p class="muted">Card {{ position() + 1 }} of {{ deck()!.length }}</p>
+      @for (answer of [current]; track answer.key) {
+        <article class="question">
+          <h2 id="card-title" class="prompt">{{ answer.title }}</h2>
+          <details class="answer">
+            <summary>Show the answer</summary>
+            <app-markdown [content]="answer.answer" />
+            <a class="lesson-link" [routerLink]="answer.url">Open the lesson</a>
+          </details>
+          <div class="marks" role="group" aria-label="How did it go?">
+            <button type="button" class="btn-ghost knew" (click)="answerCard(answer, 'knew')">
+              Knew it
+            </button>
+            <button type="button" class="btn-ghost revise" (click)="answerCard(answer, 'revise')">
+              Revise
+            </button>
+          </div>
+        </article>
+      }
+      <button type="button" class="btn-ghost" (click)="stopPractice()">Stop practice</button>
+    </section>
+  } @else if (deck()) {
+    <section class="practice" aria-label="Practice finished">
+      <p>That was every card. Knew it: {{ tally().knew }} · To revise: {{ tally().revise }}</p>
+      <div class="row">
+        <button type="button" class="btn-primary" (click)="startPractice()">Again</button>
+        <button type="button" class="btn-ghost" (click)="stopPractice()">Back to the list</button>
+      </div>
+    </section>
+  } @else {
+    <!-- THE LIST: answers hidden until opened -->
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show">
+        @for (item of filters; track item.id) {
+          <button
+            type="button"
+            class="btn-ghost"
+            [attr.aria-pressed]="filter() === item.id"
+            (click)="filter.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="!visible().length"
+        (click)="startPractice()"
+      >
+        Practice one at a time
+      </button>
+    </div>
+
+    @if (loading()) {
+      <p class="muted">Loading the questions…</p>
+    }
+    <ol class="questions">
+      @for (answer of visible(); track answer.key) {
+        <li class="question" [id]="answer.slug">
+          <h2 class="prompt">{{ answer.title }}</h2>
+          <details class="answer">
+            <summary>Show the answer</summary>
+            <app-markdown [content]="answer.answer" />
+            <a class="lesson-link" [routerLink]="answer.url">Open the lesson</a>
+          </details>
+          <div class="marks" role="group" [attr.aria-label]="'How did it go: ' + answer.title">
+            <button
+              type="button"
+              class="btn-ghost knew"
+              [attr.aria-pressed]="store.markOf(answer.key) === 'knew'"
+              (click)="store.toggle(answer.key, 'knew')"
+            >
+              Knew it
+            </button>
+            <button
+              type="button"
+              class="btn-ghost revise"
+              [attr.aria-pressed]="store.markOf(answer.key) === 'revise'"
+              (click)="store.toggle(answer.key, 'revise')"
+            >
+              Revise
+            </button>
+          </div>
+        </li>
+      } @empty {
+        @if (!loading()) {
+          <li class="empty muted">No questions here yet. Try “All”.</li>
+        }
+      }
+    </ol>
+  }
+} @else {
+  <header class="intro">
+    <h1>No such topic</h1>
+    <p class="lead"><a routerLink="/interview">See every topic's questions</a></p>
+  </header>
+}

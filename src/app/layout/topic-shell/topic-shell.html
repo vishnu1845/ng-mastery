@@ -105,8 +105,22 @@
     <div class="tab-panel" role="tabpanel">
       @if (tab() === 'notes') {
         @for (section of notes.value()?.sections; track section.title) {
-          <section class="note" [class.say-it]="section.title === 'Say it like this'">
-            <h3 class="note-title">{{ section.title }}</h3>
+          <section
+            class="note"
+            [class.say-it]="section.title === 'Say it like this'"
+            [id]="sectionId(section.title)"
+          >
+            <h3 class="note-title">
+              {{ section.title }}
+              <a
+                class="anchor"
+                [routerLink]="[]"
+                [fragment]="sectionId(section.title)"
+                [attr.aria-label]="'Link to ' + section.title"
+              >
+                #
+              </a>
+            </h3>
             @for (block of section.blocks; track $index) {
               @if (block.kind === 'code') {
                 <app-code-block [code]="block.code" [lang]="block.lang" [label]="block.label" />
@@ -114,7 +128,19 @@
                 <app-markdown [content]="block.markdown" />
               }
             }
+            @if (section.title === 'Say it like this') {
+              <a class="icon-link" [routerLink]="['/interview', topic().slug]">
+                Practise every question of this topic
+                <ng-icon name="lucideArrowRight" aria-hidden="true" />
+              </a>
+            }
           </section>
+        }
+        @if (editUrl(); as url) {
+          <a class="icon-link is-quiet" [href]="url" target="_blank" rel="noopener">
+            <ng-icon name="lucideExternalLink" aria-hidden="true" />
+            Found a mistake? Edit these notes on GitHub
+          </a>
         }
       } @else {
         <app-code-viewer [files]="files()" />

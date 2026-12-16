@@ -81,9 +81,21 @@ export class Catalog {
         url: `/${topic.slug}`,
       }));
 
-    return [...topics, ...lessons].slice(0, limit);
+    const pages = SITE_PAGES.filter((page) =>
+      `${page.label} ${page.keywords}`.toLowerCase().includes(term),
+    ).map(({ label, url }) => ({ label, context: 'Page', url }));
+
+    return [...pages, ...topics, ...lessons].slice(0, limit);
   }
 }
+
+// SITE PAGES: found by search too, so "interview" or "flashcards" leads somewhere
+const SITE_PAGES = [
+  { label: 'Interview practice', url: '/interview', keywords: 'questions answers flashcards quiz' },
+  { label: 'Glossary', url: '/glossary', keywords: 'terms dictionary' },
+  { label: 'Angular errors', url: '/errors', keywords: 'messages' },
+  { label: 'About this project', url: '/about', keywords: 'github' },
+];
 
 // HELPERS
 

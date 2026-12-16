@@ -34,6 +34,16 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/errors/error-page'),
       },
       {
+        path: 'interview',
+        title: 'Interview practice',
+        loadComponent: () => import('./pages/interview/interview-index'),
+      },
+      {
+        path: 'interview/:topic',
+        title: interviewTitle,
+        loadComponent: () => import('./pages/interview/interview-topic'),
+      },
+      {
         path: 'about',
         title: 'About this project',
         loadComponent: () => import('./pages/about/about'),
@@ -57,6 +67,12 @@ export const routes: Routes = [
     ],
   },
 ];
+
+/** "Routing Basics | Interview practice". */
+function interviewTitle(route: ActivatedRouteSnapshot): string {
+  const topic = TOPICS.find((item) => item.slug === route.paramMap.get('topic'));
+  return `${topic?.title ?? 'Unknown topic'} | Interview practice`;
+}
 
 /** "Signal | Glossary". The glossary data loads lazily, only for glossary pages. */
 function glossaryTitle(route: ActivatedRouteSnapshot): Promise<string> {

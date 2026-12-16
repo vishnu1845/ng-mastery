@@ -20,6 +20,12 @@
 
 <!-- REFERENCE: for people who arrive with a word or an error to look up -->
 <nav class="reference" aria-label="Reference">
+  <a class="ref" routerLink="/interview">
+    <span class="ref-title">Interview practice</span>
+    <span class="ref-text">
+      One question per lesson. Say your answer, then check it against the model answer.
+    </span>
+  </a>
   <a class="ref" routerLink="/errors">
     <span class="ref-title">Angular errors</span>
     <span class="ref-text">
@@ -37,8 +43,13 @@
   <div class="map-head">
     <h2 id="map-title">The syllabus</h2>
     <p class="map-hint">
-      {{ liveTopicCount }} of {{ catalog.topics.length }} topics are ready. The rest follow in this
-      order, and each topic uses only what the topics before it teach.
+      @if (liveTopicCount === catalog.topics.length) {
+        All {{ liveTopicCount }} topics are ready. Each one uses only what the topics before it
+        teach.
+      } @else {
+        {{ liveTopicCount }} of {{ catalog.topics.length }} topics are ready. The rest follow in
+        this order, and each topic uses only what the topics before it teach.
+      }
     </p>
   </div>
 

@@ -19,11 +19,11 @@ Every feature and lesson below is judged against these four.
 
 |                | Done | Total                 |
 | -------------- | ---- | --------------------- |
-| Topics         | 51   | 52                    |
-| Lessons        | 396  | 412                   |
-| Glossary terms | 311  | grows with each topic |
+| Topics         | 52   | 52                    |
+| Lessons        | 412  | 412                   |
+| Glossary terms | 324  | grows with each topic |
 
-Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 76 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
+Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 76 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, interview practice (`/interview`: one question per lesson with the "Say it like this" answer hidden, "knew it" / "revise" marks saved in the browser, and a one-card-at-a-time practice mode), `#` links on every notes section, an "Edit these notes on GitHub" link, `←` / `→` between lessons, site pages in search, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
 ## Syllabus check
 
@@ -133,23 +133,23 @@ In priority order. Each one makes the site easier to read or more useful before 
 
 ### 1. Reading
 
-| Feature               | What the reader gets                                                         |
-| --------------------- | ---------------------------------------------------------------------------- |
-| "On this page" list   | The sections of the lesson, with the current one highlighted while scrolling |
-| Heading links         | Every heading has a `#link`, so one exact answer can be shared               |
-| Keyboard navigation   | `←` / `→` for previous and next lesson                                       |
-| "Edit on GitHub" link | One click to fix a typo, which is how open-source docs get contributors      |
+| Feature               | What the reader gets                                                              |
+| --------------------- | --------------------------------------------------------------------------------- |
+| "On this page" list   | The sections of the lesson, with the current one highlighted while scrolling      |
+| Heading links         | Every heading has a `#link`, so one exact answer can be shared (shipped)          |
+| Keyboard navigation   | `←` / `→` for previous and next lesson (shipped)                                  |
+| "Edit on GitHub" link | One click to fix a typo, which is how open-source docs get contributors (shipped) |
 
 ### 2. Interview mode
 
 This is what no official documentation has, so it is our strongest feature.
 
-| Feature             | What the reader gets                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| Questions per topic | Every question of a topic on one page, answers hidden until clicked                       |
-| `/interview` page   | All questions across topics, filtered by topic and level (fresher, 2 years, senior)       |
-| Flashcards          | Question on the front, "Say it like this" on the back, with "knew it" / "revise" tracking |
-| Cheat sheet         | One printable page per topic                                                              |
+| Feature             | What the reader gets                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Questions per topic | Every question of a topic on one page, answers hidden until clicked (shipped)                                                   |
+| `/interview` page   | All questions across topics, by topic (shipped); a level filter is still to do                                                  |
+| Flashcards          | Question on the front, "Say it like this" on the back, with "knew it" / "revise" tracking (shipped as "Practice one at a time") |
+| Cheat sheet         | One printable page per topic                                                                                                    |
 
 The questions are built from the notes that already exist ("Say it like this" and the rapid-fire lists), so nothing is written twice.
 

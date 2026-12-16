@@ -1,0 +1,30 @@
+<header class="intro">
+  <h1>Interview practice</h1>
+  <p class="lead">
+    {{ total }} questions, one for every lesson. Pick a topic, say your answer out loud, then open
+    the model answer and mark how it went. Your marks stay in this browser.
+  </p>
+  <p class="tally" data-testid="practised">Answers marked so far: {{ practised() }}</p>
+</header>
+
+@for (part of parts(); track part.title) {
+  <section class="part" [attr.aria-label]="part.title">
+    <h2 class="part-title">{{ part.title }}</h2>
+    <ul class="topics">
+      @for (topic of part.topics; track topic.slug) {
+        <li>
+          <a class="topic" [routerLink]="['/interview', topic.slug]">
+            <span class="topic-no">{{ topic.number }}</span>
+            <span class="name">{{ topic.title }}</span>
+            <span class="counts muted">
+              {{ topic.questions }} questions
+              @if (topic.knew || topic.revise) {
+                · {{ topic.knew }} knew · {{ topic.revise }} to revise
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

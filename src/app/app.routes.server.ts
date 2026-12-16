@@ -13,6 +13,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'interview/:topic',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { TOPICS } = await import('./topics/topic-registry');
+      return TOPICS.filter((topic) => topic.lessons.length).map(({ slug }) => ({ topic: slug }));
+    },
+  },
+  {
     path: 'errors/:code',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
