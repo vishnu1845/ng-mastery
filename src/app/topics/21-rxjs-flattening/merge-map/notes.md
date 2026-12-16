@@ -24,4 +24,6 @@ from(files).pipe(mergeMap((file) => this.api.upload(file), 2));
 
 ## Say it like this
 
-"mergeMap subscribes to all the inner observables in parallel and merges their results, with no cancellation and no waiting. Every request runs and every result comes through, but in finishing order, not request order: in my demo user 2 came back before user 1 because it was faster. It also takes a concurrency limit as a second argument, so I can upload many files two at a time, and with a limit of 1 it behaves like concatMap. I use it when every result matters and order doesn't, like independent loads or uploads, but never for search, because old results can arrive late."
+**Q: What does mergeMap do?**
+
+"mergeMap runs all inner Observables in parallel and merges their results, with no cancelling and no waiting. Results come in finishing order, not request order. It takes a concurrency limit, so I can upload files two at a time. I use it when every result matters and order doesn't, but never for search."

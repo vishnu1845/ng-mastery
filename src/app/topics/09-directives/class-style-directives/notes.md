@@ -45,4 +45,6 @@
 
 ## Say it like this
 
-"`NgClass`, `NgStyle` and `NgModel` are Angular's built-in attribute directives. `NgClass` and `NgStyle` set classes and styles from an object, and `NgModel` gives two-way binding plus state classes like `ng-dirty` and `ng-invalid`. For classes and styles, I use the plain `[class]` and `[style]` bindings today, because they need no import. The one thing to know is that the plain bindings only react to a new object, while `NgClass` also notices a change inside the same object."
+**Q: Should you use ngClass or the [class] binding?**
+
+"ngClass and ngStyle set classes and styles from an object, and ngModel gives two-way binding with state classes like ng-invalid. Today I use the plain [class] and [style] bindings, because they need no import. One difference: the plain bindings react only to a new object, while ngClass also notices changes inside the same object."

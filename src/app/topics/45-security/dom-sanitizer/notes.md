@@ -50,4 +50,6 @@ export class VideoEmbed {
 
 ## Say it like this
 
-"DomSanitizer is the service behind Angular's protection. I can sanitize a value myself, or mark it trusted with a bypassSecurityTrust method, which turns protection off for that value. Iframe src is a resource URL, so Angular refuses any plain string with NG0904, even my own page. I only bypass after checking an allowlist, like one video player. In the demo, a trusted HTML payload kept its onerror handler and ran, and trusting HTML for an href failed with Required a safe URL."
+**Q: What is DomSanitizer, and when do you bypass it?**
+
+"Angular sanitizes values bound to HTML, URLs and styles automatically to prevent XSS, and DomSanitizer is the service behind it. The bypassSecurityTrust methods turn that protection off for one value. I only bypass after checking an allowlist, like a known video URL, never for user input."

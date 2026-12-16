@@ -43,4 +43,6 @@ The same rule applies to `inject()`, `toSignal()` and `takeUntilDestroyed()`.
 
 ## Say it like this
 
-"`effect()` needs an injection context, so we create it in the constructor or as a field initializer. If we call it inside ngOnInit or a click handler, Angular throws NG0203, so there we pass the component's injector explicitly. Created the normal way, the effect is tied to the component and destroyed with it automatically. The leak happens when we attach it to a longer-lived injector, like the root injector: then it keeps running after the component is gone, so we have to destroy its EffectRef ourselves."
+**Q: Why does effect() need an injection context?**
+
+"effect() must be created where inject() works: in the constructor or a field initializer. There it is tied to the component and destroyed with it. Called later, like in ngOnInit or a click handler, it throws NG0203, so I pass the injector explicitly. On a longer-lived injector, I must destroy it myself."

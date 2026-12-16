@@ -53,4 +53,6 @@ export class OrdersModule {}
 
 ## Say it like this
 
-"In NgModule apps, a CoreModule holds the singletons and is imported once, guarded by injecting itself with skipSelf. A SharedModule declares and exports reusable components and pipes, and feature modules load lazily with loadChildren. Each lazy module gets its own injector, so a service in SharedModule's providers is duplicated per feature. ForRoot and forChild give providers to the root only. In the demo, the root and the lazy feature got counter one and counter two from the very same SharedModule import."
+**Q: How were NgModule apps usually structured?**
+
+"A CoreModule held the app-wide singletons and was imported once. A SharedModule declared and exported reusable components and pipes. Feature modules were lazy-loaded with loadChildren. The trap: services in SharedModule's providers were duplicated in every lazy module, which is why forRoot existed."

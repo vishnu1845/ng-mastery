@@ -57,4 +57,6 @@ export class UsernameFree implements AsyncValidator {
 
 ## Say it like this
 
-"A custom validator directive implements Validator and registers in NG_VALIDATORS, so ngModel on the same element uses it like required. An async one implements AsyncValidator, returns an Observable, and registers in NG_ASYNC_VALIDATORS. In my demo the async check never ran while a sync rule failed, the field was PENDING with ng-pending during the check, and typing five letters quickly started five checks but used only the last answer. Put on an ngModelGroup, a validator compares fields; the passwords mismatch error lived on the group, not on the confirm field."
+**Q: How do you write a custom validator for template-driven forms?**
+
+"I create a directive that implements Validator and registers in NG_VALIDATORS, so ngModel on the same element uses it like required. An async validator implements AsyncValidator and returns an Observable. For comparing fields, like password and confirm, I put the validator on an ngModelGroup."

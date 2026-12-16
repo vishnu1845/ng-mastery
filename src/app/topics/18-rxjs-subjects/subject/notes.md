@@ -64,4 +64,6 @@ this.bus.events$.subscribe((message) => this.toast.set(message));
 
 ## Say it like this
 
-"A Subject is both an Observable and an Observer: it can emit values using next and also be subscribed to. It's multicast, so all subscribers share the same execution, and a late subscriber only gets values sent after it joined. Because it's also an observer, I can pass it to a cold Observable's subscribe, and then the producer runs once for all subscribers; in my demo it ran once instead of twice. In a service I keep the Subject private and expose it with asObservable, so components can listen but only the service can call next. One detail: to end a Subject I call complete; calling unsubscribe on the Subject itself makes every later next throw ObjectUnsubscribedError."
+**Q: What is a Subject in RxJS?**
+
+"A Subject is both an Observable and an Observer: I can call next on it and subscribe to it. It's multicast, so all subscribers share the same values, and a late subscriber only gets values sent after it joined. In a service I keep it private and expose asObservable, so only the service can emit."

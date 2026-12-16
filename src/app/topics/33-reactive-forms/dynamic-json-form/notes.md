@@ -60,4 +60,6 @@ readonly form = computed(() => buildForm(this.fields()));
 
 ## Say it like this
 
-"A dynamic form is built from data: a JSON list of fields with a name, label, type and rules becomes a FormRecord, and the template loops over the fields with @switch to pick the right input. The JSON never contains code. In my demo the feedback config built five controls with their start values, and age 16 failed min 18. Building the form in a computed from the config input meant switching to another config rebuilt the form, from five fields to two."
+**Q: How do you build a form from JSON configuration?**
+
+"Each field in the JSON has a name, label, type and rules. I turn the list into a FormRecord with the right validators, and the template loops over the fields with @switch to render the right input. The config holds only data, never code."

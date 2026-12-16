@@ -45,4 +45,6 @@ import { NinjaButton } from 'ninja-ui';
 
 ## Say it like this
 
-"An Angular library is shared code, generated with ng g library and built with ng-packagr into the Angular Package Format. Its public API is one public-api file, and only what it exports can be imported. Angular goes in peerDependencies so apps keep one copy, and it's compiled in partial mode so any compatible app can link it. A monorepo keeps apps and libraries together, and Nx adds caching and affected builds. In the demo, the generator mapped ninja-ui to dist in tsconfig paths."
+**Q: What is an Angular library, and when do you use a monorepo?**
+
+"A library is shared code, created with ng generate library and built with ng-packagr. Its public API is one file, and Angular goes in peerDependencies so apps keep one copy. A monorepo keeps several apps and libraries in one repo, and tools like Nx add caching and build only what changed."

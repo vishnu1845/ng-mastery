@@ -22,7 +22,7 @@ test('a topic hides answers until opened, and saves the marks', async ({ page })
   const first = questions.first();
   await expect(first.locator('app-markdown')).toBeHidden();
   await first.getByText('Show the answer').click();
-  await expect(first.locator('app-markdown')).toContainText('CRUD');
+  await expect(first.locator('app-markdown')).toContainText('small API service');
   await expect(first.getByRole('link', { name: /^Lesson: / })).toHaveAttribute(
     'href',
     '/scenarios/crud-app',

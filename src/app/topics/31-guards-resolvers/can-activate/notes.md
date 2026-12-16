@@ -48,4 +48,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"A route guard is a function the router runs before a navigation completes, to decide if it may go on. canActivate guards a route: return true to open it, false to stay, or a UrlTree to redirect. In my demo, opening Account logged out sent me to login with a returnUrl, and after logging in I landed back on Account; a normal user opening Admin was sent to a forbidden page by a role guard reading route data. Guards only protect the UI, so the API must still check permissions."
+**Q: What is a route guard, and how does canActivate work?**
+
+"A route guard is a function the router runs before a navigation completes. canActivate decides if a route may open: it returns true, false, or a UrlTree to redirect, like sending a logged-out user to login with a returnUrl. Guards only protect the UI, so the API must still check permissions."

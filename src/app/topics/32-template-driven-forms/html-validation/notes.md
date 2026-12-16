@@ -47,4 +47,6 @@ In a [[template-driven-form|template-driven form]], you add **validation with pl
 
 ## Say it like this
 
-"In template-driven forms I validate with HTML attributes like required, minlength, pattern and email; FormsModule turns each one into an Angular validator, and failures appear in the control's errors object with details like requiredLength. Angular also adds novalidate to the form. My demo showed some surprises: three spaces pass required, an empty value passes minlength, type email alone validates nothing, a pattern is anchored so ABCD fails [A-Z]{3}, and the email validator accepts naruto@example. The browser itself stops typing at maxlength."
+**Q: How does validation work in template-driven forms?**
+
+"I use HTML attributes like required, minlength, pattern and email, and FormsModule turns each one into an Angular validator. Failures appear in the control's errors object. There are surprises: spaces pass required, an empty value passes minlength, and the email validator accepts addresses without a domain ending."

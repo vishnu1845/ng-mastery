@@ -43,4 +43,6 @@ export class UserPage {
 
 ## Say it like this
 
-"Route resources, a developer preview in Angular 22.2, let a route create resources from its params, enabled with withRouterResources. By default they're blocking: the navigation waits like a resolver, and the page's input gets the value. Wrapped in nonBlocking, the page opens at once and the input gets the resource itself, which fills in later. In my test app the blocking route took about 300 ms and the page got 'Naruto'; the non-blocking one took no time and showed the value 400 ms later. It's still a preview."
+**Q: What are route resources in Angular 22.2?**
+
+"Route resources, a developer preview in Angular 22.2, let a route create resources from its params. By default they're blocking, so the navigation waits like a resolver and the page gets the value. With nonBlocking, the page opens at once and gets the resource, which fills in later. It's still a preview."

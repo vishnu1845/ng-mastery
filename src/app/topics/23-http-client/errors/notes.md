@@ -42,4 +42,6 @@ function friendlyMessage(error: HttpErrorResponse): string {
 
 ## Say it like this
 
-"A failed request sends an HttpErrorResponse to the error callback. The status tells me what happened: 4xx is the request's fault, 5xx is the server's, and 0 means no usable response, like offline, CORS or a timeout. In my demo a missing file gave 404, a dead port gave 0, and a text file read as JSON gave status 200 but still failed, as a parse error. I catch errors with catchError, show a friendly message by status, and handle global cases like 401 in an interceptor."
+**Q: How do you handle HTTP errors in Angular?**
+
+"A failed request sends an HttpErrorResponse to the error path. The status tells me what happened: 4xx is the request's fault, 5xx is the server's, and 0 means no response, like offline or CORS. I catch errors with catchError, show a friendly message by status, and handle global cases like 401 in an interceptor."

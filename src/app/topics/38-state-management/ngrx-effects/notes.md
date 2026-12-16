@@ -46,4 +46,6 @@ providers: [provideStore({ products: productsReducer }), provideEffects({ loadPr
 
 ## Say it like this
 
-"Effects handle side effects in NgRx. A component dispatches Load, the effect listens with ofType, calls HTTP inside switchMap, and maps the answer to Load Success or Load Failure, so reducers stay pure. The catchError must be inside the switchMap. In my demo, two quick loads sent two requests but only one success, because switchMap cancelled the first. Without catchError, NgRx resubscribed the effect after ten errors, then the eleventh killed it, and a later good load did nothing at all."
+**Q: What are NgRx effects?**
+
+"Effects handle side effects like HTTP calls outside components and reducers. An effect listens for an action with ofType, calls the API inside switchMap, and maps the answer to a success or failure action, so reducers stay pure. catchError must go inside the switchMap, or one error kills the effect."

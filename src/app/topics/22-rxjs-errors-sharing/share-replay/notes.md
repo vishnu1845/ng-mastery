@@ -39,4 +39,6 @@ user = toSignal(inject(UserService).user$);
 
 ## Say it like this
 
-"shareReplay(1) shares one HTTP response across all subscribers instead of triggering a fresh call for each. It caches the last emitted value and replays it, so I avoid duplicate network requests when multiple components need the same data. share() also shares one execution, but has no cache. In my demo, three widgets subscribed at 0, 100 and 900 milliseconds: without sharing that was three requests, with share it was two, because the footer came after the request had finished, and with shareReplay(1) it was one, and the footer got the cached value instantly. For streams that never complete, I use refCount: true, otherwise the source keeps running after everyone unsubscribes; in my test it kept ticking ten times a second. And errors aren't cached, so a failed request is retried by the next subscriber."
+**Q: What is the difference between share and shareReplay?**
+
+"Both share one execution between subscribers, so several components don't trigger several HTTP calls. share has no cache, so a late subscriber after completion starts a new request. shareReplay(1) also caches the last value and replays it to late subscribers. For streams that never complete, I use refCount: true so it stops when nobody listens."

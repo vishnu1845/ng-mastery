@@ -61,4 +61,6 @@ export class ProductCard {
 
 ## Say it like this
 
-"For parent to child, the child declares an `input()`, and the parent binds a value with square brackets. For child to parent, the child declares an `output()` and calls `emit()`, and the parent listens with parentheses, where `$event` is exactly the value that was emitted. The new functions replace `@Input()` and `@Output()` with `EventEmitter`. The big difference is that an `input()` is a signal, so a `computed()` follows it automatically, where the old `@Input()` needed `ngOnChanges`."
+**Q: How do input() and output() work?**
+
+"For parent to child, the child declares an input() and the parent binds it with square brackets. For child to parent, the child declares an output() and calls emit(), and the parent listens with parentheses, getting the value as $event. They replace @Input and @Output, and because input() is a signal, computed can follow it."

@@ -53,4 +53,6 @@ export class DropdownDecorators {
 
 ## Say it like this
 
-"To bind something on the host element, I use the `host` property in the decorator. It holds class, attribute and style bindings and event listeners in one place, and it reads signals directly. `@HostBinding` and `@HostListener` are the older decorators for the same thing. They are not deprecated, but the style guide recommends `host`. For events outside the element, we prefix the event with `document:` or `window:`, and Angular removes the listener automatically when the directive is destroyed."
+**Q: What is the difference between the host property and @HostListener?**
+
+"Both bind things on the host element. The host property in the decorator holds class, attribute and style bindings and event listeners in one place, and it reads signals directly. @HostBinding and @HostListener are the older decorators; they still work, but the style guide recommends host. A document: or window: prefix listens globally."

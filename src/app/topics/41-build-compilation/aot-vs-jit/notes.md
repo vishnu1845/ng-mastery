@@ -41,4 +41,6 @@ static ɵcmp = ɵɵdefineComponent({ type: JitCard, decls: 2, vars: 1,
 
 ## Say it like this
 
-"AOT means the Angular compiler turns templates into JavaScript during ng build, so the browser only runs ready code. JIT means the browser downloads the compiler and compiles templates at runtime. Both use Ivy and give the same output: in the demo, a template compiled in the browser had the same decls and vars as the AOT version. But the compiler cost 521 kilobytes in production, a typo compiled without any error, and adding one runtime decorator grew the initial bundle by 53 kilobytes."
+**Q: What is the difference between AOT and JIT compilation?**
+
+"With AOT, the Angular compiler turns templates into JavaScript at build time, so the browser runs ready code. With JIT, the browser downloads the compiler and compiles templates at runtime. AOT is the default because it's faster, the bundle is smaller, and template errors fail the build instead of breaking in production."

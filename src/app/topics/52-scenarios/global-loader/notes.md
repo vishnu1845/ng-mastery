@@ -61,4 +61,6 @@ this.http.get('api/notifications', { context: new HttpContext().set(SKIP_LOADER,
 
 ## Say it like this
 
-"I write an HTTP interceptor that increments a counter in a loading service when a request starts and decrements it in finalize, which runs on success, error and cancel. It's a counter, not a boolean, so the first request to finish doesn't hide the bar. The bar shows only after 200 milliseconds to avoid flicker, and background calls opt out with an HttpContext token. In the demo, three requests went one-two-three-two-one-zero, a fifty millisecond call never showed the bar, and failed and cancelled calls brought the count back to zero."
+**Q: How would you build a global loading indicator?**
+
+"An HTTP interceptor increments a counter in a loading service when a request starts and decrements it in finalize, which runs on success, error and cancel. I use a counter, not a boolean, so the first finished request doesn't hide the bar. Background calls opt out with an HttpContext token."

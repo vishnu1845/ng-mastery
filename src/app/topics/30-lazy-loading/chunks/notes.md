@@ -36,4 +36,6 @@ import StaticPage from './static-page'; // in an eagerly loaded file
 
 ## Say it like this
 
-"Every dynamic import is a split point: the bundler puts that file, and whatever only it uses, into its own chunk. Code two lazy files share goes into a shared chunk, and code that eager files import normally stays in the main bundle. In my demo, a page imported only through import() downloaded its own chunk, but a page also imported statically by the demo downloaded just an 89-byte stub, because its code was already loaded. Two pages sharing a helper: the first downloaded two files, the second only one."
+**Q: How does the build split lazy routes into chunks?**
+
+"Every dynamic import is a split point: the bundler puts that file and whatever only it uses into its own chunk. Code shared by several lazy files goes into a shared chunk. But if an eager file also imports the same code normally, it stays in the main bundle, so the lazy split gains nothing."

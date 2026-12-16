@@ -39,4 +39,6 @@ ng generate @angular/core:ngclass-to-class        # [ngClass] → [class.x]
 
 ## Say it like this
 
-"Angular ships migrations as schematics in the core package. Ng update runs the required ones during an upgrade, and the optional ones I run myself with ng generate at-angular-core, like control-flow, signal inputs, outputs, queries and inject. They read the real TypeScript program, so they are safer than search and replace, and they skip what they can't migrate. I run them one at a time with a build in between. In the demo, eight real migrations rewrote the same old component, from star-ngIf to the new at-if block."
+**Q: How do you migrate an old Angular codebase to modern APIs?**
+
+"Angular ships migrations as schematics. ng update runs the required ones during upgrades, and I run optional ones with ng generate @angular/core, like control-flow, signal inputs, outputs, queries and inject. They understand the real code, so they're safer than search and replace. I run them one at a time, building in between."

@@ -45,4 +45,6 @@ export class Tabs {
 
 ## Say it like this
 
-"A content query, contentChild or contentChildren, finds things in the content projected into my component, what the parent put between my tags. A tabs component uses contentChildren to find its tab children and build the header. By default contentChildren only looks at direct children, so a tab wrapped in a div is missed unless I set descendants to true, while contentChild searches all levels. The signal versions update automatically when the parent adds or removes content."
+**Q: What is the difference between contentChildren and viewChildren?**
+
+"viewChildren finds things in my own template, while contentChildren finds things the parent projected between my tags. A tabs component uses contentChildren to find its tab children and build the header. By default it only looks at direct children, so I set descendants: true for nested ones. The signal versions update automatically."

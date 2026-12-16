@@ -35,4 +35,6 @@ Straight from Angular's `KeyEventsPlugin` source (v22):
 
 ## Say it like this
 
-"Key event filters let us listen to one specific key right in the template, like `(keydown.enter)` or `(keyup.escape)`, so we don't need an if-check on `event.key` in TypeScript. We can combine modifiers like `(keydown.control.s)`, and the match is exact, so `(keydown.enter)` doesn't fire on Shift+Enter. That's exactly how we build a chat box: Enter sends, and Shift+Enter adds a new line."
+**Q: What are key event filters in Angular?**
+
+"Key event filters listen to one specific key right in the template, like (keydown.enter) or (keyup.escape), so I don't need an if-check on event.key. I can combine modifiers, like (keydown.control.s), and the match is exact. That's how I build a chat box: Enter sends, and Shift plus Enter adds a new line."

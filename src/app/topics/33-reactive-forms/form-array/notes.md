@@ -48,4 +48,6 @@ private phone(value = '') { return this.fb.control(value, Validators.required); 
 
 ## Say it like this
 
-"A FormArray is a list of controls whose length changes at runtime, like phone numbers. I use push, removeAt and clear, and in the template each input binds formControlName to its index. In my demo patchValue with five values on a three-item array dropped the extra two, setValue with one value threw NG01002, and reset kept all three controls. So to load a server list I clear the array and push a control per item. I track by the control itself, so removing an item keeps the other inputs."
+**Q: What is a FormArray, and when do you use it?**
+
+"A FormArray is a list of controls whose length changes at runtime, like phone numbers. I use push, removeAt and clear, and bind each input to its index. patchValue doesn't add or remove items, so to load a list from the server, I clear the array and push one control per item."

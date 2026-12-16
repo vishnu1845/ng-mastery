@@ -43,4 +43,6 @@ export class EditorPage implements HasUnsavedChanges {
 
 ## Say it like this
 
-"canDeactivate is a guard that runs when you try to leave a route. It gets the page component itself, so it can ask whether there are unsaved changes, and then allow the navigation or cancel it. In my demo, leaving the editor with a draft opened a confirm dialog; the guard returned its promise, so the navigation waited, and Stay kept me on the editor, even with the Back button. After saving, it let me go. It doesn't cover closing the tab, so I add a beforeunload listener for that."
+**Q: What is canDeactivate used for?**
+
+"canDeactivate runs when the user tries to leave a route. It receives the page component, so it can check for unsaved changes and ask for confirmation, allowing or cancelling the navigation. It doesn't cover closing the tab, so I also add a beforeunload listener for that."

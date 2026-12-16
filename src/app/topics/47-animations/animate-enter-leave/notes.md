@@ -53,4 +53,6 @@
 
 ## Say it like this
 
-"Angular has animate.enter and animate.leave built in, so I just use CSS. animate.enter adds a class while the enter animation runs. animate.leave adds a class and keeps the element in the DOM until that animation ends. For JavaScript animations I bind a function and call animationComplete when it finishes. In the demo, a leaving element stayed for its 300 milliseconds and then went away on its own, and a function that never called animationComplete was removed after the four second default timeout."
+**Q: How do you animate elements entering and leaving in modern Angular?**
+
+"Angular has animate.enter and animate.leave built in, so I just use CSS. animate.enter adds a class while the element enters, and animate.leave adds a class and keeps the element in the DOM until its animation ends. For JavaScript animations I bind a function and call animationComplete when done."

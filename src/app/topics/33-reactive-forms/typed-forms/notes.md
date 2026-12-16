@@ -54,4 +54,6 @@ consents.addControl('sms', new FormControl(false, { nonNullable: true }));
 
 ## Say it like this
 
-"Since Angular 14, reactive forms are typed: a FormControl infers its type from the start value, and a FormGroup knows its controls, so the compiler catches a number in a string control, a typo in a control name, or setValue with a missing key. form.value is Partial because disabled controls are left out: in my demo, disabling age removed it from value, while getRawValue kept it. FormRecord is for keys that come from data, and UntypedFormGroup turns the types off."
+**Q: What are typed reactive forms?**
+
+"Since Angular 14, reactive forms are typed: a FormControl infers its type from the start value, and a FormGroup knows its controls, so the compiler catches wrong types and misspelled names. form.value is Partial, because disabled controls are left out; getRawValue includes them. FormRecord is for dynamic keys."

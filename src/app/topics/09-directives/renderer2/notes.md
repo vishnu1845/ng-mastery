@@ -43,4 +43,6 @@ The demo does the same job three ways and measures the result:
 
 ## Say it like this
 
-"`ElementRef` gives direct access to the DOM element through `nativeElement`. `Renderer2` is Angular's abstraction over DOM changes, so it does not depend on the browser's global objects, and the elements it creates get the component's scoped styles. But neither of them sanitizes HTML, only template bindings do that. So my order is: a template or host binding first, `Renderer2` when I have to create or change elements in code, and `nativeElement` for reading from the DOM or calling `focus()`, inside `afterNextRender` so it only runs in the browser."
+**Q: What is the difference between ElementRef and Renderer2?**
+
+"ElementRef gives direct access to the DOM element through nativeElement. Renderer2 is Angular's safe layer for changing the DOM, so it doesn't depend on browser globals and works with server rendering. Neither sanitizes HTML. I prefer template bindings first, Renderer2 for creating or changing elements in code, and nativeElement only for reading or focus()."

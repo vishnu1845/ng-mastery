@@ -52,4 +52,6 @@ readonly signup = form(this.model, (path) => {
 
 ## Say it like this
 
-"Angular offers three form styles. Template-driven forms put the form in the template with ngModel and attributes like required. Reactive forms build a FormGroup in the class. Signal Forms, stable in Angular 22, wrap your own signal with form(). In my demo the template-driven form's value was an empty object right after the first render, because each ngModel registers a microtask later; the other two had the value at once. Signal Forms added no ng-invalid classes. I use template-driven forms for small forms, reactive or Signal Forms for big ones."
+**Q: What are the ways to build forms in Angular?**
+
+"There are three. Template-driven forms put the form in the template with ngModel and attributes like required. Reactive forms build a FormGroup in the class, which is easier to test and scale. Signal Forms, stable in Angular 22, wrap my own signal with form(). I use template-driven only for small, simple forms."

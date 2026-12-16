@@ -42,4 +42,6 @@ provideRouter(routes, withPreloading(PreloadMarked));
 
 ## Say it like this
 
-"Preloading downloads lazy routes in the background after the app starts, so the first visit is instant. I pick a strategy with withPreloading: NoPreloading is the default, PreloadAllModules loads every lazy route, or I write a PreloadingStrategy that decides per route, for example by a preload flag in route data. In my test apps, PreloadAllModules downloaded all three routes before any click, including a loadComponent route, and my custom strategy downloaded only the marked one. It starts after the first navigation, so it never slows the first page."
+**Q: What is preloading in Angular routing?**
+
+"Preloading downloads lazy routes in the background after the app starts, so the first visit to them is instant. With withPreloading I choose PreloadAllModules for every lazy route, or a custom strategy, for example using a preload flag in route data. It never slows the first page."

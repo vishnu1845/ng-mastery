@@ -48,4 +48,6 @@ providers: [{ provide: TitleStrategy, useClass: AppTitle }];
 
 ## Say it like this
 
-"A route's title property sets the browser tab title when the route opens. It can be a string or a resolver function, so I can build it from params, like Message #7. The router uses the deepest route that has a title; in my demo, a page without a title kept its parent's. To add the app name everywhere I extend TitleStrategy. A title resolver runs before the page opens, so a slow one delays the navigation, which I measured at 300 ms. Every route should have one for accessibility."
+**Q: How do you set the page title with the router?**
+
+"Each route can have a title, either a string or a resolver function, so I can build it from params, like the product name. The router uses the deepest route that has one. To add the app name to every title, I extend TitleStrategy. Every route should have a title for accessibility."

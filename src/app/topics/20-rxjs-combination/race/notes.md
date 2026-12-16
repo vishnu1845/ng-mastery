@@ -25,4 +25,6 @@ race([this.api.load(), timer(5000).pipe(map(() => 'timeout'))]);
 
 ## Say it like this
 
-"race subscribes to several observables and mirrors whichever one emits first, then unsubscribes from all the others. In my demo, three servers answered at 300, 500 and 700 milliseconds; race returned the 300 one, and the other two requests were cancelled. Two things to remember: an error counts as emitting, so a fast failure wins the race; and it's about the first event, not the best one. I'd use it for several mirrors, or a request against a timer, though for timeouts the timeout operator is usually clearer."
+**Q: What does the race operator do?**
+
+"race subscribes to several Observables and follows whichever emits first, then unsubscribes from the rest. I could use it for several mirror servers, where the fastest answer wins and the others are cancelled. An error counts as emitting, so a fast failure also wins. For timeouts, the timeout operator is clearer."

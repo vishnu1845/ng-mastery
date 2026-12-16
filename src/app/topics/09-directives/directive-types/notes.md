@@ -44,4 +44,6 @@ A directive is a class with the `@Directive` [[decorator|decorator]]. Angular at
 
 ## Say it like this
 
-"A directive is a class that adds behavior to an element in the template. There are three types. A component is a directive with its own template. A structural directive adds or removes elements, like the old `*ngIf` and `*ngFor`. And an attribute directive changes the look or behavior of an existing element, like `ngClass` or `ngModel`. In modern Angular, the built-in `@if` and `@for` blocks replaced the structural ones, but we still write custom directives for reusable behavior."
+**Q: What is a directive, and what are its types?**
+
+"A directive is a class that adds behaviour to an element. There are three types: a component is a directive with its own template, a structural directive adds or removes elements, and an attribute directive changes the look or behaviour of an element, like ngModel. I still write custom directives for reusable behaviour."

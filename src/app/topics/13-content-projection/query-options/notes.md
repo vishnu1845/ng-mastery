@@ -46,4 +46,6 @@ export class QueryOptionsDemo {
 
 ## Say it like this
 
-"Queries take options. read chooses what I get back from the matched element: the ElementRef, a directive on it, a ViewContainerRef, or a TemplateRef. Without read, I get the component, the TemplateRef or the ElementRef, depending on what is there. required removes undefined from the type and throws NG0951 if nothing is found. static is only for the old decorators, to resolve a query before ngOnInit. Signal queries don't have it, because they resolve whenever they are read. And descendants controls how deep a content query looks."
+**Q: What options do view and content queries take?**
+
+"read chooses what I get from the match: the ElementRef, a directive, a ViewContainerRef or a TemplateRef. required removes undefined from the type and throws if nothing is found. descendants controls how deep a content query looks. static only exists on the old decorators; signal queries resolve whenever they're read."

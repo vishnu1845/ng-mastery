@@ -43,4 +43,6 @@ export class UserSearch {
 
 ## Say it like this
 
-"toObservable turns a signal into an Observable, so I can use RxJS operators like debounceTime and switchMap on it, and then often turn the result back into a signal with toSignal. It's built on an effect, so it emits asynchronously, and several sets in a row become one emission. In my demo, three sets before the first emission produced only the last value, 'c'. For a search box that's perfect: typing 'pune' made one request. But it's not a way to catch every single event."
+**Q: What does toObservable() do?**
+
+"toObservable turns a signal into an Observable, so I can use RxJS operators like debounceTime and switchMap on it, often turning the result back with toSignal. It's built on an effect, so it emits asynchronously, and several quick sets become one emission. That's perfect for a search box, but not for catching every single event."

@@ -28,4 +28,6 @@ There are two broad categories, based on how the components are related:
 
 ## Say it like this
 
-"Angular components communicate in two broad categories. For parent and child, the parent sends data down with `input()`, the child pushes events up with `output()`, and `model()` does both for two-way binding. The parent can also pull from the child, with a template reference in the template or with `viewChild()` in the class. For siblings or unrelated components, I use a shared service that holds the state in signals. And to pass data between pages, I use route params, query params or navigation state."
+**Q: How do components communicate in Angular?**
+
+"A parent sends data down with input(), a child sends events up with output(), and model() does both for two-way binding. A parent can also pull from a child with a template reference or viewChild(). For siblings or unrelated components, I use a shared service with signals, and between pages, route params or query params."

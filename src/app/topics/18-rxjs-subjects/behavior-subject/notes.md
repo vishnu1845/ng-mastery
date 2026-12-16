@@ -65,4 +65,6 @@ this.store.theme$.subscribe((theme) => this.theme.set(theme));
 
 ## Say it like this
 
-"A Subject doesn't have an initial value and doesn't emit anything to a late subscriber until the next .next() call. A BehaviorSubject requires an initial value and always emits its current value immediately when someone subscribes, and I can read it any time with .value. That's why it's used for shared state, like a data store, while Subject is used for one-off events. Two details I measured: after complete, a late subscriber gets only the complete notification, no value, even though .value still returns it; and after an error, reading .value throws. In new code I'd often use a signal for simple state, and keep BehaviorSubject where I need RxJS operators."
+**Q: What is the difference between a Subject and a BehaviorSubject?**
+
+"A BehaviorSubject needs an initial value, always holds the current value, and gives it immediately to every new subscriber; I can also read it with .value. A plain Subject has no value and only emits future values. So BehaviorSubject suits shared state, and Subject suits events."

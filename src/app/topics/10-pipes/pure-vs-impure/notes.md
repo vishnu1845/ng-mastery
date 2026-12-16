@@ -50,4 +50,6 @@ The demo counts the real runs of both pipes:
 
 ## Say it like this
 
-"A pure pipe runs again only when the input reference changes. So if I `push()` into an array, which is a mutation, the reference is the same, the pipe does not run, and the UI looks stale. There are two fixes. I can make the pipe impure, so it runs on every change detection cycle, but that costs performance. Or better, I follow immutability and create a new array with spread, so the pure pipe detects the change. Immutability is the correct fix, and impure pipes are the last resort."
+**Q: What is the difference between pure and impure pipes?**
+
+"A pure pipe runs again only when its input reference changes. So if I push into an array, the reference stays the same and the pipe doesn't run. An impure pipe runs on every change detection cycle, which costs performance. The better fix is immutability: create a new array so the pure pipe notices it."

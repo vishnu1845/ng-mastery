@@ -52,4 +52,6 @@ this.route.paramMap
 
 ## Say it like this
 
-"When each value should start an HTTP call, map isn't enough: it gives me an Observable of Observables, and nothing even subscribes to the inner ones. The beginner fix is subscribing inside subscribe, but that's an anti-pattern: I can't cancel the inner requests, and old responses can overwrite new ones. In my demo a slow search for 'an' arrived after a fast one for 'ang', and the screen showed the wrong results. Flattening operators solve it: they subscribe to the inner Observable for me and decide what happens when a new value comes while a request is still running. switchMap cancels the old one, mergeMap runs them in parallel, concatMap queues them, and exhaustMap ignores the new one."
+**Q: Why do we need flattening operators like switchMap?**
+
+"When each value should start an HTTP call, map gives an Observable of Observables, and nobody subscribes to the inner ones. Subscribing inside subscribe is an anti-pattern: requests can't be cancelled, and old responses can overwrite new ones. Flattening operators subscribe for me and decide what happens when a new value arrives mid-request."

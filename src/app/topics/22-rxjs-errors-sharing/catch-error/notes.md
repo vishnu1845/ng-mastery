@@ -55,4 +55,6 @@ this.search.valueChanges.pipe(
 
 ## Say it like this
 
-"catchError catches an error in the stream and replaces it with a new Observable: a fallback value with of, nothing with EMPTY, or a better error with throwError. It doesn't resume the source; the source is finished either way. The important thing is where I put it. In my demo, a catchError after the switchMap gave a fallback for the failed search, but then the whole search stream completed and the next search never ran. Putting it inside the switchMap, on the inner request, replaced only the failed request, and the next search worked. So for long-lived streams like a search box, I always catch inside."
+**Q: How does catchError work, and where should you put it?**
+
+"catchError replaces an error with a new Observable: a fallback value, EMPTY, or a better error. The source is finished either way. So in a search stream, catchError on the outer stream ends the whole search after one failure. I put it inside the switchMap, so the next search still works."

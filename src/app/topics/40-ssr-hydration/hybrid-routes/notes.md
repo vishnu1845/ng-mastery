@@ -39,4 +39,6 @@ if (!product && response) response.status = 404;
 
 ## Say it like this
 
-"Hybrid rendering means every route gets its own mode in the server routes. Prerender routes with params list them with getPrerenderParams, and the fallback decides what happens for other values: Server by default, Client, or None. Routes can also set a status and headers, and a component can set a 404 with RESPONSE_INIT. In my demo product one was prerendered, product four was rendered per request, product ninety-nine answered 404, an unlisted deal came back as an empty client shell, and the maintenance page answered 503 with Retry-After."
+**Q: What is hybrid rendering in Angular?**
+
+"Hybrid rendering means each route gets its own render mode in the server routes config: Prerender, Server or Client. For prerendered routes with params, getPrerenderParams lists the values, and a fallback handles the rest. Routes can also set an HTTP status and headers, like a real 404."

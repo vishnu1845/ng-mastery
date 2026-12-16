@@ -52,4 +52,6 @@ readonly register = form(this.model, (path) => {
 
 ## Say it like this
 
-"Async validation in Signal Forms uses resources: validateHttp creates an httpResource from the field's value and maps the response to errors. debounce waits for a pause before updating the model and checking. For saving, submit marks every field touched, runs my async action only if the form is valid, and tracks submitting. In my demo submitting an empty form never called the action, a valid one returned true, and when the server answered 409 the action's error landed on the email field and cleared when I edited it."
+**Q: How do async validation and submit work in Signal Forms?**
+
+"validateHttp creates an HTTP request from a field's value and maps the response to errors, and debounce waits for a pause first. submit() marks every field touched and runs my save action only if the form is valid, tracking submitting. Errors the server returns can be placed on the right field."

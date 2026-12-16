@@ -48,4 +48,6 @@ user = httpResource<User>(() => `api/users/${this.id()}`);
 
 ## Say it like this
 
-"I compared three ways to load a user by id. With manual subscribe, a slow first request finished last and showed the wrong user, and I have to track loading and error myself. toSignal with switchMap cancelled that, but a 404 ended the stream, so the next pick did nothing. httpResource handled both: it cancelled the old request, showed the error, and recovered on the next id. So for loading data from signals I use a resource, and HttpClient directly for saving."
+**Q: Why use a resource instead of subscribe or toSignal for loading data?**
+
+"With a manual subscribe, a slow old request can finish last and show the wrong data, and I track loading and errors myself. With toSignal, one error ends the stream. A resource cancels old requests, shows the error and recovers on the next params. For saving, I still use HttpClient."

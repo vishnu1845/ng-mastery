@@ -28,4 +28,6 @@ appRef.bootstrap(MiniCounter, hostElement); // root component rendered
 
 ## Say it like this
 
-"`main.ts` is the entry point the build starts from. In a standalone app, it just calls `bootstrapApplication()` with two things: our root component `App` and the `appConfig`. That one call starts Angular, sets up the providers and renders the root component. If anything fails during startup, the catch block logs the error."
+**Q: What does main.ts do?**
+
+"main.ts is the entry point of the app. In a standalone app, it calls bootstrapApplication with two things: the root component and the app config. That one call starts Angular, sets up the providers and renders the root component. If startup fails, the catch block logs the error."

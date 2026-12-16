@@ -40,4 +40,6 @@ export class CartStore {
 
 ## Say it like this
 
-"My default store is a root service with a private writable signal. Components get read-only views, asReadonly and computed signals, and change the state only through methods like add or remove, which always create a new array. That keeps one place for the rules and makes changes visible to OnPush. In my demo, asReadonly really had no set method, the computed total ran only twice for ten reads, and pushing into the array in place left the total stuck at 49 dollars."
+**Q: How do you build a simple store with signals?**
+
+"I create a root service with a private writable signal. Components get read-only views, through asReadonly and computed signals, and change state only through methods like add or remove, which always create a new array. That keeps the rules in one place and works with OnPush."

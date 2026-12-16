@@ -43,4 +43,6 @@ Memory trick: **Changes → Init → DoCheck → Content (Init, Checked) → Vie
 
 ## Say it like this
 
-"The lifecycle is how Angular creates, renders, updates and destroys a component, and lifecycle hooks are the methods Angular calls at each stage. In order: ngOnChanges, ngOnInit, ngDoCheck, ngAfterContentInit, ngAfterContentChecked, ngAfterViewInit, ngAfterViewChecked, and ngOnDestroy. ngOnInit, the two Init hooks for content and view, and ngOnDestroy run once. ngOnChanges and the Check hooks can run many times. Creation goes from parent to child, but ngAfterViewInit finishes child first, because a parent's view is complete only when its children are."
+**Q: What are the lifecycle hooks in Angular, in order?**
+
+"Lifecycle hooks are methods Angular calls at each stage of a component's life. In order: ngOnChanges, ngOnInit, ngDoCheck, ngAfterContentInit, ngAfterContentChecked, ngAfterViewInit, ngAfterViewChecked and ngOnDestroy. The Init hooks and ngOnDestroy run once; ngOnChanges and the Checked hooks can run many times. ngAfterViewInit finishes children before the parent."

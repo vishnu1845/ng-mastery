@@ -57,4 +57,6 @@ export class UserCard {
 
 ## Say it like this
 
-"A path param is a variable part of the URL, declared with a colon, like users/:id. One route then serves every user, and the router gives me the id as a string. I read it as an input with withComponentInputBinding and load the data from it, for example with httpResource. In my demo, users/2 gave the string "2", and users/abc matched too, giving "abc", so validating it is my job. A URL without the id didn't match at all and threw NG04002."
+**Q: What are route path params, and how do you read them?**
+
+"A path param is a variable part of the URL, declared with a colon, like users/:id. One route serves every user, and the router gives me the id as a string. I read it as an input with withComponentInputBinding and load data from it, for example with httpResource. Validating the value is my job."

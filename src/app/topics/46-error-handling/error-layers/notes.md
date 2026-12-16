@@ -55,4 +55,6 @@ provideRouter(routes, withNavigationErrorHandler(() => new RedirectCommand(injec
 
 ## Say it like this
 
-"I catch errors in layers. An interceptor retries server errors twice, but never a 4xx and never a POST. The service uses catchError to turn a failure into a safe value plus a message for people. The router gets withNavigationErrorHandler, so a failed resolver redirects to an error page. ErrorHandler is the last net. In the demo, a flaky request worked on the third attempt, a 404 was not retried, and without the router handler navigateByUrl simply rejected and the user stayed put."
+**Q: How do you structure error handling in an Angular app?**
+
+"In layers. An interceptor retries server errors on GETs. Services use catchError to turn a failure into a safe value and a friendly message. The router's withNavigationErrorHandler redirects when a navigation fails. And a global ErrorHandler is the last safety net for everything else."

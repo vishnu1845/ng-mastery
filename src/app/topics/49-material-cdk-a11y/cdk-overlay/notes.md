@@ -68,4 +68,6 @@ ref.backdropClick().subscribe(() => ref.dispose());
 
 ## Say it like this
 
-"The CDK overlay is what Material's dropdowns, tooltips and dialogs are built on. It moves the panel to the end of the body, so no overflow hidden or z-index in a parent can cut it off, and positions it with a strategy: next to a button, trying positions in order, or fixed on the screen. In v22 each overlay is a popover, so it shows in the browser's top layer. In the demo, the same picker opened below a button at the top and above one at the bottom."
+**Q: What is the CDK Overlay used for?**
+
+"The CDK overlay is what Material's menus, tooltips and dialogs are built on. It renders the panel at the end of the body, so a parent's overflow or z-index can't cut it off, and positions it with a strategy, like below a button with fallbacks when there isn't room."

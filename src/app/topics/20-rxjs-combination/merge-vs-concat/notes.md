@@ -37,4 +37,6 @@ concat(this.api.save(draft), this.api.reload()).subscribe();
 
 ## Say it like this
 
-"merge runs multiple observables at the same time and emits values from all of them as they arrive, so the order depends on timing. concat runs them one after another: it waits for the first one to complete before it even subscribes to the next, so the order is guaranteed. In my demo the second source was subscribed at 900 milliseconds, exactly when the first completed. Two consequences: if the first never completes, the second never starts, and if the second is hot, like a Subject, concat misses whatever it sent in the meantime. I use merge for several triggers of the same action, and concat when the order matters, like save, then reload."
+**Q: What is the difference between merge and concat?**
+
+"merge subscribes to all sources at once and emits values as they arrive, so the order depends on timing. concat runs them one after another, starting the next only when the previous completes, so the order is guaranteed. If the first never completes, concat never starts the second."

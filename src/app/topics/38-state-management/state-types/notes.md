@@ -35,4 +35,6 @@ export class ShopPage {
 
 ## Say it like this
 
-"I sort state by who needs it and how long it must live. Local state is a signal inside one component and dies with it. Shared state lives in a root service. Filters and sort order go in the URL, so reload and shared links work. Server data is only a cached copy, so I keep it in one service. In my demo, a local counter went from 3 back to 0 after re-creating the component, the service counter kept 3, and sharing one httpResource cut two requests to one."
+**Q: What kinds of state does an Angular app have?**
+
+"Local state lives in one component and dies with it. Shared state lives in a root service. Filters and sorting go in the URL, so reload and shared links work. Server data is only a cached copy, so I keep it in one service or resource. Each kind needs a different tool."

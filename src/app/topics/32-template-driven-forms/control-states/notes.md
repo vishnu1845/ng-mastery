@@ -45,4 +45,6 @@ They answer different questions: validity says if the value is right, the others
 
 ## Say it like this
 
-"Every control tracks validity, touched, dirty and, on the form, submitted. Touched means focus left the field, so in my demo focusing alone changed nothing; blur did. Dirty means the user changed the value, and it never turns back: typing a and deleting it left the field dirty. Setting the value from code kept it pristine. Submitting set submitted but left every field untouched, which is why I show errors when touched or submitted. A disabled control was neither valid nor invalid, its status was DISABLED."
+**Q: What is the difference between touched and dirty?**
+
+"Touched means focus has left the field, so just focusing it changes nothing. Dirty means the user changed the value, and it stays dirty even if they change it back. Setting the value from code keeps it pristine. Submit sets submitted on the form, not touched on the fields."

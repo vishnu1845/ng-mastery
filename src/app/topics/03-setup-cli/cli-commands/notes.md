@@ -81,4 +81,6 @@ A component gets **its own folder**; everything else is created **flat** in the 
 
 ## Say it like this
 
-"The Angular CLI is our main tool. We install it once globally with npm, and then the `ng` command lets us create apps, generate code, run the dev server, build and test. To start a project, we run `ng new`, and flags like `--style=scss` or `--skip-tests` skip the questions. Day to day, we mostly use `ng serve` to run the app on port 4200, `ng generate` to create components, services and pipes, and `ng build` to create the production bundle in the dist folder. For libraries we prefer `ng add` over plain npm install, because it also configures the project, and `ng update` upgrades Angular and migrates our code. One nice detail: inside a project, the global `ng` hands over to the project's own local CLI version, so different projects can stay on different Angular versions."
+**Q: What is the Angular CLI, and which commands do you use most?**
+
+"The Angular CLI is the command-line tool for Angular projects. ng new creates an app, ng serve runs it on port 4200, ng generate creates components and services, and ng build makes the production bundle. For libraries I prefer ng add, because it also configures the project, and ng update upgrades Angular with migrations."

@@ -46,4 +46,6 @@ jobs:
 
 ## Say it like this
 
-"CI runs the same checks for every push and pull request on a clean machine: install with npm ci, lint, format, unit tests, build, and end-to-end tests. CD then ships a commit that passed. If a step fails, the later steps are skipped and nothing is deployed. In the demo I read this site's real GitHub Actions file: it runs on every push to main and every pull request, uses npm ci, takes Node from the .nvmrc file, and runs eight commands from lint to the Playwright end-to-end tests."
+**Q: What does a CI/CD pipeline for Angular look like?**
+
+"On every push and pull request, CI runs on a clean machine: npm ci, lint, unit tests, the production build, and end-to-end tests. If any step fails, the rest are skipped and nothing is deployed. CD then ships only a commit that passed every check."

@@ -46,4 +46,6 @@ export class OrderDetail {
 
 ## Say it like this
 
-"To pass data between pages, the router gives three options. Path params identify the page, like an order id. Query params carry options, like the selected tab or filters. Both live in the URL, so they survive a reload and work in shared links. Navigation state travels with the navigation but not in the URL, so it is lost when someone opens a copied link. On the target page, `withComponentInputBinding()` lets me receive params and query params directly as inputs."
+**Q: How do you pass data between pages with the router?**
+
+"Path params identify the page, like an order id, and query params carry options like filters or the selected tab. Both live in the URL, so they survive a reload and work in shared links. Navigation state is not in the URL, so it's lost on reload. withComponentInputBinding lets me receive params as inputs."

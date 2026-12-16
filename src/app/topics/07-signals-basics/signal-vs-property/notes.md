@@ -39,7 +39,9 @@ export class Clock {
 
 ## Say it like this
 
-"A plain property is just a value, so Angular can't know when it changes. It only shows the new value if something else triggers a refresh, like a click. A signal tells Angular itself that it changed. In a zoneless app, that difference is visible: if we update a plain property inside a setTimeout, the screen stays stale, but a signal updates right away. That's why in modern Angular, we keep every piece of state the template reads in a signal."
+**Q: What is the difference between a signal and a plain class property?**
+
+"A plain property is just a value, so Angular can't know when it changes. A signal tells Angular itself. In a zoneless app this matters: a plain property updated in a setTimeout leaves the screen stale, while a signal updates it. So I keep every value the template reads in a signal."
 
 ## Rapid-fire (whole topic)
 

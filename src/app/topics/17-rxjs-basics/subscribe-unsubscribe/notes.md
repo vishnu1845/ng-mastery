@@ -51,4 +51,6 @@ export class PriceWidget {
 
 ## Say it like this
 
-"subscribe starts the Observable and returns a Subscription. I pass it an observer object, or just a next function; the old style with three separate callbacks is deprecated. When the Observable never completes, like an interval, a Subject or valueChanges, I have to unsubscribe, otherwise it keeps running after the component is destroyed, which is a memory leak. In my demo, a widget that never unsubscribed left two feeds ticking after it was hidden twice, and the fixed version left zero. In modern Angular I mostly avoid manual subscriptions: the async pipe or toSignal handle it, and when I do subscribe, I use takeUntilDestroyed or unsubscribe in DestroyRef.onDestroy. HttpClient completes on its own, but unsubscribing early cancels the request."
+**Q: When do you need to unsubscribe from an Observable?**
+
+"I must unsubscribe from streams that never complete, like an interval, a Subject or form valueChanges; otherwise they keep running after the component is destroyed, which is a memory leak. HTTP calls complete on their own. In modern Angular I avoid manual subscriptions: the async pipe or toSignal handle it, or takeUntilDestroyed."

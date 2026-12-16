@@ -32,4 +32,6 @@ total = computed(() => this.price() * this.qty());
 
 ## Say it like this
 
-"A computed signal is a read-only value derived from other signals, like total from price and quantity. It's lazy, so it only runs when someone reads it, and it's cached, so reading it again is free until one of its dependencies changes. Angular tracks those dependencies automatically, only the signals it actually read in the last run. And since it's read-only and should stay pure, we never write to other signals inside it."
+**Q: What is a computed signal?**
+
+"A computed signal is a read-only value derived from other signals, like a total from price and quantity. It's lazy, so it runs only when someone reads it, and it's cached until one of its dependencies changes. Angular tracks the dependencies automatically. It must stay pure, so I never write to signals inside it."

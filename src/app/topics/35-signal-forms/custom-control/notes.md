@@ -51,4 +51,6 @@ post = form(this.model, (path) => {
 
 ## Say it like this
 
-"For Signal Forms, a custom control implements FormValueControl: a value model is the only required part. When I bind it with formField, the directive also fills optional inputs I declare, like errors, disabled, required and touched, and listens to a touch output. So the control shows its own state while the rules stay in the form. In my demo the tags control got required true from the rule, a minLength error after I removed the last tag and left it, and disabled true when a disabled rule locked it."
+**Q: How do you build a custom control for Signal Forms?**
+
+"A custom control implements FormValueControl, where a value model is the only required part. When I bind it with formField, the directive also fills optional inputs I declare, like errors, disabled and required, and listens to a touch output. So the control shows its own state while the rules stay in the form."

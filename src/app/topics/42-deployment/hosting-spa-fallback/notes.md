@@ -42,4 +42,6 @@ location / {
 
 ## Say it like this
 
-"A client-side Angular app has one real file, index.html, so refreshing a deep link asks the server for a file that does not exist. The fix is a fallback rule that serves index.html for any URL that is not a real file, like try_files in nginx or rewrites on Firebase. The rule must not catch missing JavaScript files. In the demo, this site's server served prerendered pages for deep links, returned a real 404 for an unknown route, and a real 404 for a missing chunk instead of HTML."
+**Q: Why does refreshing a deep link give 404 on some servers?**
+
+"A client-rendered Angular app has one real page, index.html, so refreshing /products/2 asks the server for a file that doesn't exist. The fix is a fallback rule that serves index.html for any URL that isn't a real file, like try_files in nginx. It must not catch missing JavaScript files."

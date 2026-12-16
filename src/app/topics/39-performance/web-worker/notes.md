@@ -38,4 +38,6 @@ worker.postMessage({ limit: 2_000_000 });
 
 ## Say it like this
 
-"The main thread runs my code, Angular and the painting, so a long calculation freezes the page. A web worker runs it on another thread with no DOM, and we talk with postMessage, where the data is copied. In my demo counting the primes below two million on the main thread painted zero frames, and in a worker the page kept painting. Changing an object in the worker didn't change the page's object, sending a function threw DataCloneError, and a transferred buffer left zero bytes behind."
+**Q: When would you use a web worker in Angular?**
+
+"When a long calculation would freeze the page. A web worker runs code on another thread with no DOM access, and we talk with postMessage, where data is copied, not shared. The main thread stays free to paint and respond, so the UI stays smooth during heavy work like parsing or image processing."

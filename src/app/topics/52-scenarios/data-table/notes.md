@@ -63,4 +63,6 @@ readonly visible = computed(() => {
 
 ## Say it like this
 
-"I build the table as a chain of computed signals: filtered reads the rows and filter text, sorted copies and sorts that, and visible slices one page. Each step re-runs only when what it reads changes. The page is a linkedSignal that resets to one when the filter or sort changes but can still be set by the buttons. I sort a copy because sort works in place. In the demo, changing the page ran only the slice, with zero filter and zero sort runs."
+**Q: How would you build a table with filtering, sorting and paging?**
+
+"I chain computed signals: filtered reads the rows and the filter text, sorted copies and sorts that, and visible takes one page. Each step re-runs only when its inputs change. The current page is a linkedSignal that resets to one when the filter changes. I sort a copy, because sort works in place."

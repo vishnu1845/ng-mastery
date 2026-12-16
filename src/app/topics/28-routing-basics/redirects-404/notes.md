@@ -46,4 +46,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"redirectTo sends one URL to another, like an empty path to home or an old URL to its new place, and it changes the URL. pathMatch full means match the whole path; the default prefix would make an empty-path redirect catch everything, and in my demo Angular threw NG04014 for that in dev mode. A wildcard route catches every unmatched URL for the 404 page, but it must be last: when I put it first, even /home showed 'Page not found'. A redirect loop threw NG04016."
+**Q: How do you set up redirects and a 404 page?**
+
+"redirectTo sends one URL to another, like an empty path to home. An empty-path redirect needs pathMatch full, otherwise it would match everything. For the 404 page, a wildcard route catches every unknown URL, and it must be the last route, because the router takes the first match."

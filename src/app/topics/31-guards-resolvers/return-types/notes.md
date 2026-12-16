@@ -46,4 +46,6 @@ export const sessionGuard: CanActivateFn = () =>
 
 ## Say it like this
 
-"A guard returns true, false, a UrlTree to redirect, or a RedirectCommand, which is a redirect with options like skipLocationChange. It can return it directly or through a Promise or Observable, and the router takes only the first value. In my test apps, a RedirectCommand with skipLocationChange showed the login page while the address bar kept /home, of(false, true) counted as false, and an Observable that never emitted left the navigation waiting forever. A guard that throws fails the navigation, so I catch errors inside it."
+**Q: What can a route guard return?**
+
+"A guard returns true, false, a UrlTree to redirect, or a RedirectCommand, which is a redirect with options like skipLocationChange. It can return these directly or through a Promise or Observable, and the router takes only the first value. An Observable that never emits leaves the navigation hanging, so I make sure it emits."

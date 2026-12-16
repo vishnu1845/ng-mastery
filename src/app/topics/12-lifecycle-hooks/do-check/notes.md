@@ -40,4 +40,6 @@ export class Watcher implements DoCheck {
 
 ## Say it like this
 
-"ngDoCheck runs whenever Angular checks the component's parent, and it lets us write custom change detection, like noticing a push into an array, which ngOnChanges misses because the reference is the same. It runs very often, so heavy logic there hurts performance. In a zoneless app with OnPush, it runs much less: only when the parent is actually checked. I rarely need it, because immutable updates and signals make changes visible without it."
+**Q: What is ngDoCheck, and when do you use it?**
+
+"ngDoCheck runs every time Angular checks the component's parent, and it lets us write custom change detection, like noticing a push into an array that ngOnChanges misses. Because it runs very often, heavy logic there hurts performance. I rarely need it, because immutable updates and signals make changes visible without it."

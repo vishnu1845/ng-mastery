@@ -39,4 +39,6 @@ A **method call in a [[template|template]]** (`{{ priceWithTax(product.price) }}
 
 ## Say it like this
 
-"A method call in a template runs on every change detection pass of that component, because Angular can't know the result is the same. A pure pipe runs only when its input changes, and computed only when its signals change. In my demo, ten passes where only a like counter changed gave fifty method calls, zero pure pipe calls and zero computed runs. With OnPush the child wasn't even checked. One gotcha: pushing into the same array didn't update the pure pipe's total."
+**Q: Why avoid method calls in templates?**
+
+"A method call in a template runs on every change detection pass of that component, because Angular can't know the result is unchanged. A pure pipe runs only when its input changes, and computed only when its signals change. So for derived values I use computed or a pure pipe."

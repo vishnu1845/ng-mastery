@@ -38,4 +38,6 @@ describe('cartTotal', () => {
 
 ## Say it like this
 
-"A unit test calls one small piece of my code with known input and checks the result, so I can run hundreds of them in seconds on every change. Their main value is catching regressions, when a cleanup quietly breaks something. In the demo, a refactor dropped the quantity from a cart total. Clicking through with one of each item showed the same 1430 yen, so nobody would notice, but two of the four tests failed at once with expected 2940, received 980."
+**Q: Why do we write unit tests?**
+
+"A unit test calls one small piece of code with known input and checks the result, so hundreds of them run in seconds on every change. Their main value is catching regressions: a refactor that quietly breaks something that clicking through the app wouldn't reveal. They also document how the code should behave."

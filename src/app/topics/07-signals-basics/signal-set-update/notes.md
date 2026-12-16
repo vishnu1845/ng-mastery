@@ -38,4 +38,6 @@ increment() {
 
 ## Say it like this
 
-"We create a signal with `signal()` and a start value, and we read it by calling it like a function. To change it, we use `set()` when we already have the new value, like resetting a counter to zero, and `update()` when the new value depends on the old one, like count plus one. And if we set the same value again, Angular doesn't notify anyone, because nothing really changed."
+**Q: What is the difference between set and update on a signal?**
+
+"set replaces the value when I already know the new one, like resetting a counter to zero. update calculates the new value from the old one, like count plus one. If I set the same value again, the signal doesn't notify anyone, because nothing really changed."

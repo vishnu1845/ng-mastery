@@ -46,4 +46,6 @@ export class ErrorReporter implements ErrorHandler {
 
 ## Say it like this
 
-"In production I can't see users' consoles, so my ErrorHandler reports errors to a server. It groups repeats with a count, skips expected answers like a 404, sends a batch after a second, uses sendBeacon when the tab closes, and never throws. It posts through HttpBackend, so a broken interceptor can't stop it. In the demo, three identical errors became one report with count three, the 404 was skipped, and a throwing interceptor was called zero times. Production stacks are minified, so I upload hidden source maps."
+**Q: How do you report frontend errors to a server?**
+
+"My ErrorHandler sends errors to a logging endpoint. It groups repeats with a count, skips expected answers like 404, sends batches, uses sendBeacon when the tab closes, and never throws itself. Production stacks are minified, so I upload hidden source maps to the error tool."

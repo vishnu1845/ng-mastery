@@ -40,4 +40,6 @@ ng test --watch=false --coverage
 
 ## Say it like this
 
-"Coverage tells me which statements, branches and functions my tests ran. I run ng test with coverage and read the branch number first, because it shows paths I never tried. But coverage only counts what ran, not what was checked. In the demo, one test covered 83 percent of statements but only half of the branches. With a bug that charged zero for express shipping, a test that called every path without any expect still had 100 percent coverage and passed, while the real tests failed."
+**Q: What does code coverage tell you, and what doesn't it?**
+
+"Coverage shows which statements, branches and functions my tests ran. I look at branch coverage first, because it shows paths I never tried. But coverage only counts what ran, not what was checked: a test with no assertions can reach 100 percent and still miss a bug."

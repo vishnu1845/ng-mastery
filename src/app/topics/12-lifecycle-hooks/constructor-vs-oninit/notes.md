@@ -43,4 +43,6 @@ export class UserList implements OnInit {
 
 ## Say it like this
 
-"The constructor is a TypeScript feature that runs first, when the class is created, so I use it only for dependency injection and reactive setup like effect or afterNextRender, which need the injection context. At that point the inputs are not set yet. ngOnInit is an Angular hook that runs after the inputs are bound, so initialization logic and API calls go there. Short version: constructor to inject, ngOnInit to initialize. And inject or effect called inside ngOnInit throws NG0203, because there is no injection context there."
+**Q: What is the difference between the constructor and ngOnInit?**
+
+"The constructor runs first, when the class is created, and inputs aren't set yet, so I use it only for dependency injection and setup like effect. ngOnInit runs after Angular sets the inputs, so initialization logic and API calls go there. In short: constructor to inject, ngOnInit to initialize."

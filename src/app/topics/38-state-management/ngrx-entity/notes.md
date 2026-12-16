@@ -47,4 +47,6 @@ export const { selectAll, selectTotal } = adapter.getSelectors(selectCatalogStat
 
 ## Say it like this
 
-"For collections in NgRx I use an entity adapter. The state becomes an ids array plus an entities object keyed by id, and the adapter gives me immutable addOne, upsertOne, updateOne and removeOne, plus selectAll and selectTotal. Lookups by id are direct, and an optional sortComparer keeps the ids sorted. In my demo, adding a duplicate id was ignored and returned the same state, upsertOne replaced it, and updateOne on the mouse created only one new object while reusing the ids array."
+**Q: What is @ngrx/entity used for?**
+
+"Entity adapter manages collections in NgRx. The state becomes an ids array plus an entities object keyed by id, so lookups by id are fast. The adapter gives immutable helpers like addOne, updateOne and removeOne, and selectors like selectAll and selectTotal."

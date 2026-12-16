@@ -49,4 +49,6 @@ export class NameNew {
 
 ## Say it like this
 
-"In modern signal-based Angular, I need fewer hooks. Instead of ngOnChanges, signal inputs with computed or effect react to input changes automatically, and computed only recalculates when the inputs it reads change. Instead of DOM work in ngAfterViewInit, I use afterNextRender, which is SSR-safe. Instead of unsubscribing in ngOnDestroy, I use takeUntilDestroyed or DestroyRef. ngOnInit and ngOnDestroy are still fully relevant, and the Check hooks are rarely needed in signals and zoneless apps."
+**Q: Which lifecycle hooks do you still need with signals?**
+
+"With signals I need far fewer hooks. Signal inputs with computed or effect replace ngOnChanges. afterNextRender replaces DOM work in ngAfterViewInit and is SSR-safe. DestroyRef and takeUntilDestroyed replace most ngOnDestroy code. ngOnInit is still useful, and the Check hooks are rarely needed in zoneless apps."

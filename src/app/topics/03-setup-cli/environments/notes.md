@@ -44,7 +44,9 @@ private apiUrl = environment.apiUrl;
 
 ## Say it like this
 
-"For values that change between dev and production, like the API URL, we run `ng generate environments`. It creates a base environment file for production and a development one, and adds `fileReplacements` in angular.json. So in our code we always import the base file, and at build time the CLI swaps in the right one. And we never keep secrets there, because everything ends up in the browser bundle."
+**Q: How do environment files work in Angular?**
+
+"Environment files hold values that change between builds, like the API URL. ng generate environments creates them and adds fileReplacements to angular.json. My code always imports the base file, and at build time the CLI swaps in the right one. I never put secrets there, because everything ends up in the browser bundle."
 
 ## Rapid-fire (whole topic)
 

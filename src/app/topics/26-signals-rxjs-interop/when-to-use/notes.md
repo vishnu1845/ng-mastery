@@ -52,4 +52,6 @@ export class ProductSearch {
 
 ## Say it like this
 
-"I use signals for state and RxJS for events and async work over time. Signals hold the current value, derived values and everything the template reads. RxJS handles debouncing, cancelling, retrying and WebSockets. In my demo, a search done with an effect showed results for 'a' after I typed 'ab', because the slow old request finished last; with toObservable and switchMap it showed 'ab'. So signals don't replace RxJS: they replace BehaviorSubject stores, and I connect the two with toSignal and toObservable."
+**Q: When do you use signals, and when RxJS?**
+
+"I use signals for state: the current value, derived values and everything the template reads. I use RxJS for events and async work over time: debouncing, cancelling, retrying and WebSockets. So signals don't replace RxJS; they replace BehaviorSubject stores. I connect the two with toSignal and toObservable."

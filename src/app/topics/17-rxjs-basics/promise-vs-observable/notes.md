@@ -51,4 +51,6 @@ subscription.unsubscribe(); // the request is cancelled
 
 ## Say it like this
 
-"A Promise resolves once with a single value and can't be cancelled. An Observable is a stream: it can emit multiple values over time, is lazy until subscribed, and gives us operators like map and switchMap to transform that stream. I measured it: a Promise's executor ran as soon as I created it, an Observable's producer didn't run at all until I subscribed. When I cancelled a request after 300 milliseconds, the Promise still finished at one second, but unsubscribing from the Observable ran its teardown and cancelled it. And a Promise is always async, while of(1) delivered its value during subscribe. That's why Angular uses Observables for HTTP, routing and forms."
+**Q: What is the difference between a Promise and an Observable?**
+
+"A Promise gives one value, starts immediately and can't be cancelled. An Observable is lazy, can emit many values over time, can be cancelled by unsubscribing, and has operators like map and switchMap. That's why Angular uses Observables for HTTP, routing and forms: for example, unsubscribing cancels an HTTP request."

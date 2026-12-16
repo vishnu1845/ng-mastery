@@ -39,4 +39,6 @@ label.set('Rate Naruto'); // the widget updates by itself
 
 ## Say it like this
 
-"For a dynamic component, the classic way to pass data is componentRef.setInput, called every time a value changes. It also marks the component for checking, which is why assigning instance properties directly doesn't update an OnPush component. Since Angular 20, createComponent takes bindings: inputBinding connects an input to a signal, outputBinding listens to an output, and twoWayBinding connects a model to a writable signal, and they stay in sync for the component's whole life. I pick one style per component, because calling setInput on a component that uses bindings throws NG0317 in development."
+**Q: How do you pass inputs to a dynamically created component?**
+
+"The classic way is componentRef.setInput, called whenever the value changes; it also marks the component for checking, unlike assigning instance properties directly. Since Angular 20, createComponent takes bindings: inputBinding connects an input to a signal and outputBinding listens to an output, and they stay in sync for the component's whole life."

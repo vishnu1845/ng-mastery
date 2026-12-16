@@ -67,4 +67,6 @@ export class GuestStepper implements ControlValueAccessor {
 
 ## Say it like this
 
-"A custom control can validate itself: it implements Validator and provides itself as NG_VALIDATORS next to NG_VALUE_ACCESSOR, so every form gets the rule. In my demo the FormControl had no validators, yet setValue(9) on a stepper with max 6 was invalid. When the rule depends on inputs, registerOnValidatorChange re-validates: changing min to 3 turned a valid 2 invalid. To read its own errors, a control can inject NgControl and set itself as the valueAccessor. But doing that while also providing NG_VALUE_ACCESSOR threw NG0200, a circular dependency."
+**Q: How can a custom control validate itself?**
+
+"It implements Validator and provides itself as NG_VALIDATORS next to NG_VALUE_ACCESSOR, so every form gets the rule automatically, like a stepper's max. When the rule depends on inputs, registerOnValidatorChange re-runs validation. To read its own errors, a control can inject NgControl instead, but not together with providing NG_VALUE_ACCESSOR."

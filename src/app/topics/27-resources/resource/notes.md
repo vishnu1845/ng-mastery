@@ -52,4 +52,6 @@ export class PersonCard {
 
 ## Say it like this
 
-"A resource loads async data into signals. I give it params, read from signals, and a loader that returns a Promise. When the params change it loads again and gives me value, status, error and isLoading. If params return undefined it stays idle and doesn't call the loader. One catch I measured: reading value() when the status is error throws, so I check error() or hasValue() first. It replaces the old effect plus subscribe plus loading-flag pattern."
+**Q: What is the resource() API?**
+
+"A resource loads async data into signals. I give it params, which read from signals, and a loader that returns a Promise. When the params change, it loads again and gives me value, status, error and isLoading. If params return undefined, it stays idle. It replaces the effect plus subscribe plus loading-flag pattern."

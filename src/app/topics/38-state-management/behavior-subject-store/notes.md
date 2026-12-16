@@ -41,4 +41,6 @@ export class RxCartStore {
 
 ## Say it like this
 
-"Before signals, I built stores on a private BehaviorSubject, because it always holds a current value and gives it to late subscribers. I exposed it with asObservable, so components couldn't call next, and made slices with map and distinctUntilChanged. Components used the async pipe or toSignal. In my demo, a late subscriber got 2 immediately, the count stream emitted twice while the state emitted four times, and a component without unsubscribe still got three values after it was destroyed, which is a memory leak."
+**Q: How do you build a store with a BehaviorSubject?**
+
+"A private BehaviorSubject holds the state, because it always has a current value for late subscribers. I expose it with asObservable, so components can't call next, and make slices with map and distinctUntilChanged. Components read it with the async pipe or toSignal. Today I'd usually use signals."

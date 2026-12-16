@@ -51,4 +51,6 @@
 
 ## Say it like this
 
-"Angular 22.2 added the @boundary block. It catches errors while its content renders, removes that content, and shows the @error block, where I can read $error and call $reset to retry. I put one boundary around each widget, so one bug breaks one card, not the page. In the demo, the weather card failed and the ramen and news cards kept working. A click handler error was not caught by the boundary, it went to ErrorHandler, and a fixed card stayed in its fallback until reset was called."
+**Q: What is the @boundary block in Angular?**
+
+"@boundary, added in Angular 22.2, catches errors while its content renders, removes that content, and shows an @error block where I can read the error and retry. I wrap each widget in its own boundary, so one bug breaks one card instead of the whole page. Errors in click handlers still go to ErrorHandler."

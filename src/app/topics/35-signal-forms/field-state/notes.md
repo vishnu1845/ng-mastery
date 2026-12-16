@@ -43,4 +43,6 @@ contact.email().getError('required'); // the first error of that kind, or undefi
 
 ## Say it like this
 
-"In Signal Forms every field, and the form itself, exposes its state as signals: value, valid, invalid, pending, errors, touched, dirty, disabled and more. I call the field to get them, and they combine up the tree. In my demo focusing alone didn't touch the field, blur did, typing and deleting made it dirty, and setting the value from code didn't. markAsTouched on the root touched every field, and reset cleared touched and dirty but kept the model's values. Being signals, they need no subscriptions."
+**Q: How do you read a field's state in Signal Forms?**
+
+"Every field, and the form itself, exposes its state as signals: value, valid, invalid, pending, errors, touched, dirty and disabled. I call the field to get them, and they combine up the tree. Because they're signals, there are no subscriptions. reset() clears touched and dirty but keeps the model's values."

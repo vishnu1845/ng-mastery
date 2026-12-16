@@ -49,4 +49,6 @@ this.api.create(user).subscribe((saved) => this.users.update((list) => [...list,
 
 ## Say it like this
 
-"HttpClient has a method for each HTTP verb: get reads, post creates, put replaces the whole record, patch changes some fields, delete removes. Each returns a cold Observable, so nothing is sent until I subscribe. In my demo a POST without subscribe sent nothing, and a PUT with only name and city wiped the user's email and role, while PATCH kept them. The generic type isn't checked: products typed as users gave undefined, with no error."
+**Q: What is the difference between PUT and PATCH?**
+
+"HttpClient has a method for each verb: get reads, post creates, put replaces, patch updates and delete removes. PUT replaces the whole record, so fields I don't send are wiped, while PATCH changes only the fields I send. Each method returns a cold Observable, so nothing is sent until someone subscribes."

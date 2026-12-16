@@ -44,4 +44,6 @@ class Badge {
 
 ## Say it like this
 
-"When I run ng build, the Angular compiler first turns every template into JavaScript, so decorators and types disappear. Then esbuild bundles the files, tree shaking removes code nobody imports, small lazy chunks are merged, and the minifier shrinks names and spaces. The styles get critical CSS inlined in the HTML. In the demo, the same component was 415 lines in the development chunk and 3 lines in production, its class name became just 'o', and an unused exported function was gone."
+**Q: What happens when you run ng build?**
+
+"The Angular compiler first turns every template into JavaScript, then esbuild bundles the files. Tree-shaking removes code nobody imports, small lazy chunks are merged, and the minifier shrinks the code. Critical CSS is inlined into the HTML. The result is small, hashed files in the dist folder."

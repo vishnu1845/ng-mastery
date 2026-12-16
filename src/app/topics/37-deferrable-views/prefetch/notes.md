@@ -51,4 +51,6 @@ async showPrice() {
 
 ## Say it like this
 
-"Prefetch separates downloading from rendering. I write the main trigger, like on interaction, and a prefetch trigger, like prefetch on idle or prefetch on hover. The chunk arrives early, so when the user clicks, the content appears instantly with no loading block. In my demo, without prefetch the click showed loading for 600 milliseconds; with prefetch on idle the file was already there and the click showed the content at once. Angular 22 adds injectAsync, which lazy-loads a service, with an onIdle prefetch option."
+**Q: What is prefetch in a defer block?**
+
+"Prefetch separates downloading from rendering. I write the main trigger, like on interaction, plus a prefetch trigger, like prefetch on idle. The chunk downloads early in the background, so when the user clicks, the content appears instantly with no loading state."

@@ -42,4 +42,6 @@ it('reports a failed payment', async () => {
 
 ## Say it like this
 
-"I fake the edges of the unit, like the payment API, and keep my own logic real. In Angular I plug fakes in through TestBed providers, useValue with vi.fn or useClass with a fake class, and I spy on real services with vi.spyOn. In the demo, a rejected fake made checkout return failed: Card declined and the spy saw the error event. Once-answers came back in order, declined then paid, and vi.spyOn still ran the real method until I mocked it."
+**Q: How do you mock dependencies in Angular tests?**
+
+"I fake the edges of the unit, like an API or payment service, and keep my own logic real. I plug fakes in through TestBed providers, with useValue and vi.fn or useClass with a fake class, and I spy on real services with vi.spyOn. That lets me test both success and failure paths easily."

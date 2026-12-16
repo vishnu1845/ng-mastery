@@ -50,4 +50,6 @@ export class JobStatus {
 
 ## Say it like this
 
-"Polling means asking the server again and again on a timer to keep data fresh. In RxJS I use timer(0, interval), which ticks immediately and then repeatedly, and a flattening operator to turn each tick into a request. In my demo I polled every second: with a fast server, switchMap and exhaustMap behaved the same. With a slow server that took 1.5 seconds, switchMap cancelled every request when the next tick came, so four requests started and none finished. exhaustMap skipped the ticks while a request was running, so two started and both finished. That's why I prefer exhaustMap for polling. I catch errors inside, so one failed poll doesn't kill it, and I stop it with toSignal or takeUntilDestroyed."
+**Q: How do you poll an API with RxJS?**
+
+"I use timer(0, interval), which ticks immediately and then repeatedly, with a flattening operator turning each tick into a request. I prefer exhaustMap: if the server is slow, it skips ticks instead of cancelling requests like switchMap would. I catch errors inside, so one failure doesn't stop the polling, and stop it with takeUntilDestroyed."

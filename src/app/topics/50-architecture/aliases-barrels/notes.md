@@ -47,4 +47,6 @@ import { misoPrice } from './menu/price'; // runs price.ts only
 
 ## Say it like this
 
-"A path alias in tsconfig paths gives a folder a short import name, like at-core, and a barrel is an index.ts that re-exports a folder. Both shorten imports, but importing one name from a barrel runs the top-level code of every file behind it, and barrels make circular imports very easy to create by accident. Tree-shaking still drops unused functions. In the demo, the barrel ran kitchen.ts too, and a file importing its own barrel got NaN in development but 900 in production."
+**Q: What are path aliases and barrel files, and what are their risks?**
+
+"A path alias in tsconfig gives a folder a short import name, and a barrel is an index.ts that re-exports a folder. Both shorten imports. But importing from a barrel loads every file behind it, and barrels make circular imports easy to create by accident, so I use them carefully."

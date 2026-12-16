@@ -43,4 +43,6 @@ ng generate ai-config                 # add it to an existing workspace
 
 ## Say it like this
 
-"The Angular CLI has two AI helpers. Ng new with ai-config writes a rules file with current best practices, like CLAUDE.md or AGENTS.md, plus the settings that start ng mcp. Ng mcp is the CLI's MCP server, so an assistant can search the docs for my version, read the best practices, list projects, run builds and plan a zoneless migration. Read-only and local-only flags limit what it can do. In the demo, the generated rules file had thirty-seven rules, and ng mcp offered nine tools."
+**Q: What AI tooling does the Angular CLI provide?**
+
+"ng new with the ai-config option writes a rules file with current Angular best practices for AI assistants. ng mcp starts the CLI's MCP server, so an assistant can search the docs for my Angular version, read best practices and run builds. Read-only and local-only flags limit what it can do."

@@ -30,4 +30,6 @@
 
 ## Say it like this
 
-"Multi-slot projection means several ng-content tags, each with a select attribute that takes a CSS selector, like an attribute or a class. Each piece of content goes to the first slot it matches, and anything else goes to the ng-content without a select, the default slot. If there is no default slot, unmatched content is not shown. Only top-level nodes are matched, so an element wrapped in a div doesn't reach its slot, and for grouping I use ngProjectAs."
+**Q: What is multi-slot content projection?**
+
+"Multi-slot projection uses several ng-content tags, each with a select attribute that takes a CSS selector. Each piece of content goes to the first slot it matches, and the rest goes to the default slot without a select. Only top-level nodes are matched, so wrapped elements don't reach their slot."

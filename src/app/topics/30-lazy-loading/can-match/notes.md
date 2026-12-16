@@ -49,4 +49,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"canMatch is a guard that runs while the router matches the URL. If it returns false, the route counts as not there: its lazy code isn't downloaded and the router tries the next route with the same path. In my demo the same dashboard URL showed a different page per role, and each role downloaded only its own chunk. In test apps, canActivate on a loadChildren route still downloaded it before blocking, canMatch didn't. But PreloadAllModules preloaded the canMatch route anyway. And guards aren't security; the API must check too."
+**Q: Why use canMatch with lazy-loaded routes?**
+
+"canMatch runs while the router matches the URL. If it returns false, the route counts as not there, so its lazy code isn't downloaded and the router tries the next route with the same path. That lets one URL show different pages per role. canActivate on a lazy route still downloads the code first."

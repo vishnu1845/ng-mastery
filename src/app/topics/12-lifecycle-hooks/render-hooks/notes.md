@@ -30,4 +30,6 @@ export class SearchBox {
 
 ## Say it like this
 
-"afterNextRender runs a callback once, after Angular next renders the app, and afterEveryRender runs it after every render. They are for DOM work like focusing an input, measuring an element or initializing a chart. They run only in the browser, never on the server, so they are SSR-safe, unlike ngAfterViewInit, which also runs during server rendering. They run after all the view hooks, and they have phases, earlyRead, write, mixedReadWrite and read, so reads and writes don't fight. I register them in the constructor, and I never set a signal inside afterEveryRender, because that would loop."
+**Q: What are afterNextRender and afterEveryRender?**
+
+"afterNextRender runs a callback once after the next render, and afterEveryRender after every render. They're for DOM work like focusing an input, measuring an element or starting a chart library. They run only in the browser, never on the server, so they're SSR-safe, unlike ngAfterViewInit. I register them in the constructor."

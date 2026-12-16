@@ -46,4 +46,6 @@ export class PostsTab {
 
 ## Say it like this
 
-"Relative navigation builds the new URL from where the route is, not from the root. In code I pass relativeTo: this.route; in a template, a routerLink without a leading slash is relative to the component that declares it. Two dots go up one URL segment. In my demo, from users/2/posts, '../profile' reached the sibling tab, but 'profile' went to users/2/posts/profile, which didn't exist. And '../..' landed on users, because users/:id is one route with two segments. Relative paths let me move a feature without changing it."
+**Q: How does relative navigation work in Angular?**
+
+"Relative navigation builds the new URL from the current route, not from the root. In code I pass relativeTo: this.route; in a template, a routerLink without a leading slash is relative. Two dots go up one level. Relative paths let me move a whole feature to a new URL without changing its links."

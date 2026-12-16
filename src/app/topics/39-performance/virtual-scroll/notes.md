@@ -43,4 +43,6 @@ export class TaskList {
 
 ## Say it like this
 
-"Virtual scrolling renders only the rows in view plus a small buffer. With the CDK I use a cdk-virtual-scroll-viewport with an itemSize and a fixed height, and cdkVirtualFor instead of for. The CDK computes positions from itemSize, so it must match the real row height. In my demo ten thousand tasks gave only seventeen rows in the DOM, and after scrolling to item five thousand still about twenty, while a plain for loop created all ten thousand rows, which is slow to render and heavy on memory."
+**Q: What is virtual scrolling?**
+
+"Virtual scrolling renders only the rows that are visible, plus a small buffer, instead of the whole list. With the CDK, I use cdk-virtual-scroll-viewport with an itemSize and cdkVirtualFor instead of @for. So ten thousand items keep only about twenty rows in the DOM. itemSize must match the real row height."

@@ -43,4 +43,6 @@ const fresh = new ReplaySubject<number>(Infinity, 1000); // all values, but only
 
 ## Say it like this
 
-"A ReplaySubject remembers values and replays them to every new subscriber: the last N values, and optionally only the ones from the last N milliseconds. Unlike a BehaviorSubject it needs no initial value, so a subscriber that comes before the first value gets nothing. Another difference I measured: after complete or error, a ReplaySubject still replays its buffer to a late subscriber, while a BehaviorSubject only sends the complete or error. I always give it a buffer size, because without one it keeps every value forever. For caching an HTTP call, shareReplay(1) is the shorter way, and it's built on a ReplaySubject."
+**Q: What is a ReplaySubject?**
+
+"A ReplaySubject remembers values and replays them to every new subscriber: the last N values, optionally only from a time window. Unlike a BehaviorSubject, it needs no initial value. I always give it a buffer size, otherwise it keeps everything forever. For caching an HTTP result, shareReplay(1) is shorter."

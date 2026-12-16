@@ -33,4 +33,6 @@ export const serverRoutes: ServerRoute[] = [
 
 ## Say it like this
 
-"CSR sends an empty page and the browser builds it. SSR runs Angular on the server for every request, and SSG runs it once at build time and saves the HTML. With SSR and SSG the browser then hydrates the server's DOM. In Angular 22 I choose per route with RenderMode in the server routes. In my demo the prerendered page had the same time on every fetch, the SSR page had a new time each fetch, and the client page's app-root had zero children."
+**Q: What is the difference between CSR, SSR and SSG?**
+
+"With CSR, the browser gets an empty page and builds it with JavaScript. With SSR, the server renders the HTML for every request. With SSG, or prerendering, the HTML is rendered once at build time. With SSR and SSG, the browser then hydrates that HTML. In Angular 22, I choose a mode per route."

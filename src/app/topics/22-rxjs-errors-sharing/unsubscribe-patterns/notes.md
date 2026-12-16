@@ -47,4 +47,6 @@ export class PriceWidget {
 
 ## Say it like this
 
-"A memory leak happens when a component is destroyed but a subscription it started keeps running, because the Observable never completes. To prevent it, I end every long-lived subscription when the component is destroyed. My first choice is not to subscribe by hand: toSignal or the async pipe subscribe and unsubscribe for me. When I do subscribe, I add takeUntilDestroyed, last in the pipe. In my demo, I wrote the same live price widget seven ways and hid it: with no cleanup one feed kept running, and with takeUntil placed before the switchMap it also leaked, because it only stopped the outer stream. Every other pattern left zero. HTTP calls complete on their own, so the real risks are intervals, events, Subjects and valueChanges."
+**Q: How do you prevent memory leaks from subscriptions?**
+
+"My first choice is not subscribing by hand: the async pipe or toSignal subscribe and unsubscribe for me. When I do subscribe, I add takeUntilDestroyed last in the pipe. HTTP calls complete on their own, so the real risks are intervals, DOM events, Subjects and form valueChanges."

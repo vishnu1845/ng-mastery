@@ -45,4 +45,6 @@ export class HasRole {
 
 ## Say it like this
 
-"A structural directive adds or removes elements. To write one, I inject `TemplateRef`, which is the element wrapped as a template, and `ViewContainerRef`, which is the place where it can be rendered. Then I call `createEmbeddedView` to show it and `clear` to remove it. The star in `*appHasRole` is sugar for wrapping the element in an `ng-template`. A typical use is a role directive that shows a button only to admins, but that is only for the UI, the server still has to check permissions."
+**Q: How do you create a custom structural directive?**
+
+"I inject TemplateRef, which is the element wrapped as a template, and ViewContainerRef, which is where it can be rendered. Then I call createEmbeddedView to show it and clear to remove it. The star syntax is sugar for an ng-template. A typical example is a role directive that shows a button only to admins."

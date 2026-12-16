@@ -34,4 +34,6 @@ this.submit$.pipe(exhaustMap(() => this.auth.login(this.form.value)));
 
 ## Say it like this
 
-"exhaustMap ignores new values while the current inner observable is still running, and only accepts the next one once it completes. The ignored values aren't queued, they're just dropped. That's exactly what I want for a pay or login button: in my demo, five fast clicks on Pay sent one payment and ignored the other four. Compared to the others: switchMap would cancel the first payment, mergeMap would send five, and concatMap would send five one after another. I still disable the button too, but exhaustMap guarantees no double submit."
+**Q: What does exhaustMap do?**
+
+"exhaustMap ignores new values while the current inner Observable is still running; they're dropped, not queued. That's exactly right for a pay or login button: five fast clicks send one request. switchMap would cancel the payment and mergeMap would send five. I still disable the button too."

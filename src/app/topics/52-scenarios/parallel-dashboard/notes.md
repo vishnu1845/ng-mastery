@@ -52,4 +52,6 @@ async load() {
 
 ## Say it like this
 
-"For a dashboard I send independent calls in parallel with forkJoin, using the object form so the results have names. It waits for the slowest call, not the sum. But one error fails the whole forkJoin and cancels the others, so I wrap each call in catchError and show a failed tile instead. In the demo, four calls finished in under nine hundred milliseconds instead of thirteen hundred, a failing posts call cancelled three others without the wrapper, and an EMPTY source meant forkJoin never emitted at all."
+**Q: How would you load a dashboard with several independent API calls?**
+
+"I send them in parallel with forkJoin in its object form, so it takes as long as the slowest call, not the sum. One failure would fail the whole forkJoin, so I wrap each call in catchError and show a failed tile for that one widget while the rest still load."

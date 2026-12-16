@@ -27,4 +27,6 @@
 
 ## Say it like this
 
-"Attribute binding uses `[attr.name]` to set an HTML attribute instead of a DOM property. We need it when the element has no matching property, like `colspan`, ARIA attributes or `data-*` attributes. For example, `[colspan]` is actually a compile error, so we write `[attr.colspan]`. And a nice trick: if we bind `null`, Angular removes the attribute completely, which is perfect for optional ARIA states."
+**Q: When do you need attribute binding?**
+
+"I use attribute binding, [attr.name], when the element has no matching DOM property, like colspan, ARIA attributes or data attributes. For example, [colspan] is a compile error, so I write [attr.colspan]. A nice detail: binding null removes the attribute completely, which is perfect for optional ARIA states."

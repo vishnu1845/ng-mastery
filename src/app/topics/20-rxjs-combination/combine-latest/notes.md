@@ -38,4 +38,6 @@ readonly products$ = combineLatest({
 
 ## Say it like this
 
-"combineLatest emits the latest value from each observable whenever any one of them emits, but only after all of them have emitted at least once. It's perfect for live combinations, like a product list that depends on a category, a sort order and a search box: whenever any filter changes, I get all three current values and recompute. The two traps: if one source never emits, combineLatest never emits, which is why I put startWith on form valueChanges; and it can glitch, meaning when two sources change from the same cause, it emits an in-between combination first. In my demo a derived value produced 2 plus 10, a pair that never really existed."
+**Q: What does combineLatest do?**
+
+"combineLatest emits the latest value of every source whenever any of them emits, but only after each has emitted at least once. It's great for live filters, like a product list depending on category, sort and search. If one source never emits, nothing comes out, so I put startWith on form valueChanges."

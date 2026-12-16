@@ -38,4 +38,6 @@ export class ForecastApi {
 
 ## Say it like this
 
-"Everything in an Angular app is sent to the browser, environment files included, so frontend code can only hold public values. A secret key must stay on a server: the app calls my own backend, and the backend calls the paid API with the key from its environment. In the demo, searching the JavaScript this page downloaded found the maps key in one file, still readable after minification. The forecast came from this site's server, which used a 24-character key, and that key was in zero of the downloaded files."
+**Q: How do you handle API keys in an Angular app?**
+
+"Everything in an Angular app goes to the browser, environment files included, so it can only hold public values. A secret key stays on a server: the app calls my own backend, and the backend calls the paid API with the key from its environment. Minification doesn't hide anything."

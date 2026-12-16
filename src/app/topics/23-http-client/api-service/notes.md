@@ -50,4 +50,6 @@ users = toSignal(inject(UsersApi).list(), { initialValue: [] });
 
 ## Say it like this
 
-"I put all requests for a resource in one API service. Components call methods like list or get and never see a URL or HttpClient. The service returns Observables and doesn't subscribe, so the caller can use the async pipe, toSignal or switchMap. The base URL comes from an InjectionToken set from the environment. In my demo the same component showed real users with the real service, and fake ones with no request when I provided a fake class."
+**Q: How do you structure API calls in an Angular app?**
+
+"I put all requests for a resource in one API service, with methods like list and get, so components never see URLs or HttpClient. The service returns Observables without subscribing, so callers can use the async pipe, toSignal or switchMap. The base URL comes from an injection token."

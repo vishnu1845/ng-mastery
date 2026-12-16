@@ -55,4 +55,6 @@ export class TaskStore {
 
 ## Say it like this
 
-"A simple store is a service with a private BehaviorSubject holding the state. It exposes read-only selectors, usually the state piped through map and distinctUntilChanged, and it changes the state only in its own methods, always by sending a new object. Components read it with the async pipe. The classic bug is mutating: if I push into the current array and call next with the same object, distinctUntilChanged sees the same reference and the screen doesn't update. In my demo the store had five tasks while the screen showed four, and a signal store had exactly the same bug, because signals also skip a value that's the same object. Today I'd usually write this store with signals, since it's shorter and needs no subscriptions, but the BehaviorSubject version is still everywhere and still the right fit when the state feeds RxJS operators."
+**Q: How do you build a simple store with a BehaviorSubject?**
+
+"I write a service with a private BehaviorSubject holding the state, expose read-only selectors with map and distinctUntilChanged, and change the state only in its methods, always with a new object. Components read it with the async pipe. The classic bug is mutating the state, which skips the update. Today I'd often use signals instead."

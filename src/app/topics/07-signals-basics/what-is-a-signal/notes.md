@@ -38,4 +38,6 @@ export class Cart {
 
 ## Say it like this
 
-"A signal is a reactive state variable. When its value changes, Angular knows exactly which parts of the UI depend on it and updates only those, instead of checking the whole component tree like it did with zone.js. We read it by calling it like a function, and change it with set or update. That's why Angular added signals: they make apps faster, they remove the need for zone.js, and they're the base for everything modern, like signal inputs, computed values and zoneless change detection."
+**Q: What is a signal in Angular?**
+
+"A signal is a reactive value. I read it by calling it like a function and change it with set or update. When it changes, Angular knows exactly which parts of the UI use it and updates only those. Signals made zoneless apps possible and are the base of modern Angular."

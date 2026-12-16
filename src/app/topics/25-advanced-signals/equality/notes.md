@@ -33,4 +33,6 @@ readonly filters = computed(() => ({ city: this.query().city }), {
 
 ## Say it like this
 
-"A signal only notifies when its value changes, and by default that's checked with Object.is, so a new object with the same data counts as a change. The equal option lets me define what 'same' means. In my demo, reloading the same user as a new object re-ran the effect each time with the default, and not at all when equal compared ids. I use it for objects from the server, but carefully: anything equal calls the same is dropped, so a changed name with the same id wouldn't show."
+**Q: How does signal equality work, and when do you customize it?**
+
+"A signal notifies only when its value changes, checked with Object.is by default, so a new object with the same data still counts as a change. The equal option lets me define what same means, like comparing ids for server objects. I use it carefully, because anything considered equal is dropped."

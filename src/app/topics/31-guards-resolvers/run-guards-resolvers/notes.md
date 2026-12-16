@@ -36,4 +36,6 @@ runGuardsAndResolvers: (from, to) => from.queryParamMap.get('tab') !== to.queryP
 
 ## Say it like this
 
-"runGuardsAndResolvers decides when a route's guards and resolvers run again while the route stays open. The default, paramsChange, re-runs them for path or matrix param changes but not query params. In my test app, the default skipped ?tab=posts and the fragment, paramsOrQueryParamsChange added the query change, always ran on all five URLs including a fragment change, and a custom function ran only when tab changed. The common bug is a resolver that reads a query param and keeps old data, so I set paramsOrQueryParamsChange there."
+**Q: What is runGuardsAndResolvers?**
+
+"It decides when a route's guards and resolvers run again while the route stays open. The default, paramsChange, re-runs them for path param changes but not query params. A common bug is a resolver that reads a query param and keeps old data, so there I set paramsOrQueryParamsChange."

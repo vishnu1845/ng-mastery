@@ -41,4 +41,6 @@ export class Collapse {
 
 ## Say it like this
 
-"By default, a template reference like `#box` gives the DOM element. With `exportAs`, a directive publishes a name, and then `#panel="appCollapse"` gives the directive instance, so the template can call its methods and read its state. The best-known example is `#email="ngModel"`, where we read `valid` and `touched` from the `NgModel` directive. In the class, I get the same instance with `viewChild`."
+**Q: What is exportAs used for?**
+
+"By default, a template reference like #box gives the DOM element. With exportAs, a directive publishes a name, so #panel="appCollapse" gives the directive instance, and the template can call its methods and read its state. The best-known example is #email="ngModel", where we read valid and touched."

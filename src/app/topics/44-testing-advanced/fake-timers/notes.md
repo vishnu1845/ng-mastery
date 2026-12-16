@@ -44,4 +44,6 @@ it('calls once, 300 ms after the last call', () => {
 
 ## Say it like this
 
-"Code with timers, like a 300 millisecond debounce, makes tests slow and flaky, so I use Vitest's fake timers: useFakeTimers, then advanceTimersByTime moves the clock instantly, and useRealTimers in afterEach. In the demo, after three keystrokes nothing was called at 299 milliseconds and exactly one search for Ram at 300. A 60-second timer fired in under 50 milliseconds, and setSystemTime made new Date return 2030. Angular's own fakeAsync helper needs Zone.js, so in a zoneless app it fails with a clear message."
+**Q: How do you test code that uses timers?**
+
+"I use Vitest's fake timers: useFakeTimers, then advanceTimersByTime moves the clock instantly, and useRealTimers in afterEach. So a 300 millisecond debounce test runs in no time and isn't flaky. Angular's old fakeAsync needs Zone.js, so in zoneless apps I use Vitest's timers."

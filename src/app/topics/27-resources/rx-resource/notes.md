@@ -39,4 +39,6 @@ export class UserCard {
 
 ## Say it like this
 
-"rxResource is resource for Observables: the stream option returns an Observable instead of a Promise, so my existing HttpClient services work as they are. Every emission becomes the new value, and when the params change it unsubscribes the old stream, like switchMap. In my demo I picked INFY, then TCS: INFY was unsubscribed after 2 prices, TCS gave all 5, so 7 emissions and 2 streams ended. A 404 put it in the error state, and the next pick recovered."
+**Q: What is rxResource?**
+
+"rxResource is resource for Observables: the stream option returns an Observable instead of a Promise, so my existing HttpClient services work as they are. Every emission becomes the new value, and when the params change it unsubscribes the old stream, like switchMap. Errors put it in the error state, and the next params recover it."

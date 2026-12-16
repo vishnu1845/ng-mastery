@@ -53,4 +53,6 @@ export class StoreDashboard {
 
 ## Say it like this
 
-"Not everything inside a defer block is deferred. The compiler only splits standalone components, directives and pipes used nowhere else in that file, neither outside the block nor in the class. In my demo, a chart used only in the block downloaded its own file on click. A map also used outside the block, and a price tag read by viewChild, downloaded nothing: they were already eager. A badge imported by another eager component downloaded a tiny file without its code. And under ng serve with HMR, nothing is deferred."
+**Q: What actually gets deferred inside a @defer block?**
+
+"Only standalone components, directives and pipes that are used nowhere else in the same file. If a component is also used outside the block, or referenced in the class, it's already eager and nothing is split. Also, during ng serve with hot reload, nothing is deferred, so I check in a production build."

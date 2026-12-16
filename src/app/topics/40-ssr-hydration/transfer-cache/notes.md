@@ -40,4 +40,6 @@ else this.lucky = state.get(LUCKY, 0);
 
 ## Say it like this
 
-"With SSR the server already fetched the data, so the browser shouldn't fetch again. The HTTP transfer cache stores the server's GET responses in TransferState, which goes into the page as the ng-state script, and the browser answers the same requests from it until the app is stable. I opt out per request with transferCache false. In my demo the server HTML held one cached response, the browser made only the one uncached request, a reload after stability hit the backend, and my own TransferState number matched on both sides."
+**Q: What is the HTTP transfer cache in SSR?**
+
+"With SSR, the server already fetched the data, so the browser shouldn't fetch it again. The transfer cache stores the server's GET responses in the page, and the browser answers the same requests from it during hydration. It's on by default with provideClientHydration, and I can opt out per request."

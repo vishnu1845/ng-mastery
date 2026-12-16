@@ -35,4 +35,6 @@ export const appConfig: ApplicationConfig = {
 
 ## Say it like this
 
-"Hydration means Angular reuses the server's DOM instead of building it again: it walks the nodes, matches them to the templates using the ngh data, and attaches listeners. Event replay records clicks that happen before that, through jsaction attributes, and replays them once the app is stable. Both are on with provideClientHydration. In my demo the paragraph and button were the same nodes after hydration, a different first element threw NG0500 in development, and a click made before hydration turned Likes zero into one after hydration."
+**Q: What is hydration, and what is event replay?**
+
+"Hydration means Angular reuses the DOM the server rendered instead of rebuilding it, and just attaches the listeners. Event replay records clicks that happen before hydration finishes and replays them afterwards, so no user action is lost. Both are turned on with provideClientHydration."

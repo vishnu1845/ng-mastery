@@ -44,4 +44,6 @@ this.http.get<User[]>('/api/users');
 
 ## Say it like this
 
-"CORS is a browser rule: a page can read a response from another origin only if that server allows it with Access-Control-Allow-Origin. Otherwise the browser blocks it and my code sees status 0. In my demo, localhost and 127.0.0.1 on the same port counted as different origins, and the request was blocked. It's enforced by the browser, which is why Postman works. In development I use a proxy.conf.json in the dev server; in production the API must send the CORS header, or sit on the same domain."
+**Q: What is CORS, and how do you handle it in development?**
+
+"CORS is a browser rule: a page can read a response from another origin only if that server allows it with an Access-Control-Allow-Origin header. Otherwise the browser blocks it and my code sees status 0. In development I use a proxy config in the dev server; in production the API must send the header."

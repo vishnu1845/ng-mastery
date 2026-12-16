@@ -33,4 +33,6 @@ export class LikeTotal {
 
 ## Say it like this
 
-"A singleton service has one instance for the whole app. With @Service, or @Injectable with providedIn root, Angular registers it in the root injector, creates it the first time someone injects it, and gives everyone that same instance, including lazy-loaded parts of the app. It lives as long as the app, so state in it survives navigation, which is great for things like the logged-in user or a cart. It's also tree-shakable: if nothing injects it, it isn't in the bundle. For state that belongs to a single screen or component, I provide the service at component level instead."
+**Q: What is a singleton service in Angular?**
+
+"A singleton service has one instance for the whole app. With providedIn root, Angular creates it the first time someone injects it and gives everyone that same instance, lazy routes too. Its state survives navigation, which suits things like the logged-in user or a cart. It's tree-shakable, so an unused service isn't bundled."

@@ -42,4 +42,6 @@ this.http.get<User[]>('api/users', { context: new HttpContext().set(CACHE, true)
 
 ## Say it like this
 
-"HttpContext carries extra information with one request, only for interceptors; it's never sent to the server. I create an HttpContextToken with a default value, set it on a request, and read it in the interceptor with req.context.get. In my demo a CACHE token let one interceptor cache only the requests that asked for it: three cached loads reached the server once. Tokens are matched by object, so I export one token and import it everywhere."
+**Q: What is HttpContext used for?**
+
+"HttpContext carries extra information with a request, only for interceptors; it's never sent to the server. I create an HttpContextToken with a default value, set it on a request, and read it in the interceptor. For example, a CACHE or SKIP_LOADER token lets one request opt into or out of global behaviour."

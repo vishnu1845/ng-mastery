@@ -45,4 +45,6 @@ export class PackageSearch {
 
 ## Say it like this
 
-"debounced, new and experimental in Angular 22, follows a signal but only takes its value once it stops changing for the given time, like debounceTime for signals. It returns a resource, so I read value, and status says loading while it waits. In my demo, typing 'angular' changed the query signal eight times, but the debounced value changed once, 300 milliseconds after the last key. Since it's experimental, for production I'd still use toObservable with debounceTime."
+**Q: How do you debounce a signal?**
+
+"Angular 22 added an experimental debounced function: it follows a signal but only takes its value once it stops changing for a given time, like debounceTime for signals. It returns a resource, so status shows loading while it waits. Because it's experimental, in production I'd still use toObservable with debounceTime."

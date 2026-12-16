@@ -46,4 +46,6 @@ export class ProfileForm {
 
 ## Say it like this
 
-"FormsModule gives me NgForm, which attaches to every form tag, and ngModel, which creates a FormControl for an input and registers it under the input's name. Two-way ngModel works with signals. Registration happens a microtask late, so in my demo f.value was empty right after the first render. Inside a form, name is required: development throws NG01352, while production silently stores the control under an empty key. Two inputs with the same name shared one control. For a control that shouldn't be in the form, I use standalone: true."
+**Q: How do ngForm and ngModel work?**
+
+"FormsModule attaches NgForm to every form tag, and each ngModel creates a FormControl and registers it under the input's name. Inside a form, the name attribute is required. Registration happens a moment after the first render, so the form value is empty at first. For a control outside the form value, I use standalone: true."

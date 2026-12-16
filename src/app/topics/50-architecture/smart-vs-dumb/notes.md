@@ -65,4 +65,6 @@ serve(id: number): void {
 
 ## Say it like this
 
-"A smart component, or container, owns the data: it injects services, keeps state and decides what an action means. A dumb component only gets inputs and emits outputs, so it's easy to reuse and test without any fake services. Data goes down, events go up, and the parent updates the data immutably so OnPush children re-render only when needed. In the demo, serving order two re-rendered only row two, while a mutated order kept its OnPush row stuck on cooking."
+**Q: What is the difference between smart and dumb components?**
+
+"A smart, or container, component owns the data: it injects services, keeps state and handles actions. A dumb, or presentational, component only takes inputs and emits outputs, so it's easy to reuse and test. Data goes down, events go up, and with OnPush the dumb ones re-render only when needed."

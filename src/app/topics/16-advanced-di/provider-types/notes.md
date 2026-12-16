@@ -39,4 +39,6 @@ export class Settings {}
 
 ## Say it like this
 
-"A provider tells the injector how to create the value for a token, and there are four kinds. useClass creates an instance of a class, useValue hands over a ready value like a config object, useFactory calls a function, which can use inject inside, and useExisting is an alias that points to another token. The difference interviewers like is useClass versus useExisting: in my demo, useExisting gave the same Logger instance, number one, while useClass gave a second one. And forwardRef is for referring to a class before it's declared. Older code also uses it in the NG_VALUE_ACCESSOR provider of a custom form control, though in Angular 22 a component can refer to itself there without it."
+**Q: What provider types does Angular have?**
+
+"There are four. useClass creates an instance of a class, useValue gives a ready value like a config object, useFactory calls a function that can use inject(), and useExisting creates an alias to another token. The classic question is useClass versus useExisting: useExisting shares the same instance, while useClass creates a new one."

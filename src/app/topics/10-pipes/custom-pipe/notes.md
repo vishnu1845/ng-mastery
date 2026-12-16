@@ -45,4 +45,6 @@ transform(value: Date, now: number): string { … }
 
 ## Say it like this
 
-"To create a custom pipe, I run `ng g p name`. That gives a class with the `@Pipe` decorator and a name, implementing `PipeTransform` with a `transform` method. The first parameter is the value before the pipe symbol, and the rest are the parameters after the colons. Then I import the pipe in the component and use it in the template. I have written pipes like truncate for long text and time-ago for dates. Custom pipes are pure by default, so anything that changes over time must come in as a parameter."
+**Q: How do you create a custom pipe?**
+
+"I run ng generate pipe, which creates a class with @Pipe that implements PipeTransform. The transform method gets the value first and the pipe arguments after it. Then I import it where I use it. Custom pipes are pure by default, so anything that changes over time must come in as an argument."

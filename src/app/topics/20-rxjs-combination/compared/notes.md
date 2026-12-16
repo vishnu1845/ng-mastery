@@ -57,4 +57,6 @@ b$.complete();
 
 ## Say it like this
 
-"The combination operators answer two questions: when to emit, and what to emit. merge passes every value through as it comes, concat does the same but one source after another. forkJoin emits once at the end, with the last value of each, so it suits parallel HTTP calls. combineLatest emits on every change with the latest of each, so it suits live filters. zip pairs values by position. withLatestFrom only emits when its source does, reading the latest of the other. And race just follows whichever emits first. The interview favourite is forkJoin versus combineLatest versus zip: once at the end, on every change, or once per position."
+**Q: What is the difference between forkJoin, combineLatest and zip?**
+
+"forkJoin emits once at the end, with the last value of each source, so it suits parallel HTTP calls. combineLatest emits on every change with the latest of each, so it suits live filters. zip pairs values by position. In short: once at the end, on every change, or once per position."

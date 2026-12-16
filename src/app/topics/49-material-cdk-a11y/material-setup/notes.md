@@ -76,4 +76,6 @@ body {
 
 ## Say it like this
 
-"Angular Material is the component library, and the CDK underneath it has the behaviour without the looks. ng add installs both and adds a Material 3 theme to styles.scss. The theme is a Sass mixin that writes CSS variables, the design tokens, and every component reads its colors and sizes from them. So I restyle by changing the theme or overriding one token, not the components' CSS. In the demo, one theme wrote 165 variables, and a button with no theme above it was simply transparent."
+**Q: How do you set up and theme Angular Material?**
+
+"ng add @angular/material installs Material and the CDK and adds a Material 3 theme to styles.scss. The theme is a Sass mixin that writes CSS variables, called design tokens, and every component reads its colors and sizes from them. So I restyle by changing the theme or a token, not the components' CSS."

@@ -53,4 +53,6 @@ export const refreshInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"When the access token expires, my interceptor catches the 401, gets a new token with the refresh token, and sends the original request again. If several requests fail together, they share one refresh call: I keep the refresh Observable with shareReplay until it finishes. In my demo three parallel requests made one refresh with sharing and three without. The refresh call uses an HttpClient built on HttpBackend, so it skips the interceptors and can't loop. If the refresh fails, I log the user out."
+**Q: How do you handle refresh tokens in an interceptor?**
+
+"When a request fails with 401, the interceptor gets a new access token with the refresh token and retries the original request. If several requests fail together, they share one refresh call through shareReplay. The refresh request skips the interceptors, so it can't loop, and if it fails, I log the user out."

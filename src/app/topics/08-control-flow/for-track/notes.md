@@ -32,4 +32,6 @@
 
 ## Say it like this
 
-"`@for` renders a block for each item, and `track` is mandatory. `track` gives each item a unique key, and Angular uses that key to match items with their DOM rows. So when the list changes, it only creates, moves or removes the rows that really changed. I track by a unique id. `track $index` is fine only for static lists, because the row state stays on the position. And tracking the object itself rebuilds the whole list after a refetch, since every object is new."
+**Q: Why is track required in @for?**
+
+"track gives each item a unique key, and Angular uses it to match items to their DOM rows. When the list changes, it only creates, moves or removes the rows that really changed. I track by a unique id. Tracking by $index or by the object itself can rebuild rows that didn't change."

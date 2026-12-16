@@ -62,4 +62,6 @@ form(model, (path) => {
 
 ## Say it like this
 
-"For custom rules I call validate with a function that gets the field context and returns an error object with a kind and message, or nothing. The context has valueOf for other fields, so cross-field rules are easy: in my demo, the confirm field read the password and showed a mismatch, and changing the password re-checked confirm automatically, because the rule had read that signal. validateTree validates a group and can aim the error at a child field. Rules are plain functions, so they're easy to reuse."
+**Q: How do you write custom and cross-field validation in Signal Forms?**
+
+"I call validate() with a function that returns an error with a kind and message, or nothing. The context has valueOf to read other fields, so a confirm-password rule is simple, and it re-checks automatically when the password changes. validateTree can put an error on a child field. Rules are plain reusable functions."

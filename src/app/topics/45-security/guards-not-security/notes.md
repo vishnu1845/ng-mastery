@@ -33,4 +33,6 @@ app.get('/api/payroll', requireRole('admin'), (req, res) => res.json(payroll));
 
 ## Say it like this
 
-"Route guards are UX, not security. They run in the browser, and the user controls the browser. In the demo, a guest was sent to the login page, but setting the role to admin in localStorage opened the payroll page. Importing the lazy chunk directly, with no router at all, downloaded the page with Kakashi's salary inside the code, and the API answered a guest with three users. So the server must check every request, and secret data must never be in frontend code."
+**Q: Are route guards a security feature?**
+
+"No, guards are for user experience. They run in the browser, which the user controls: they can change local storage or load lazy code directly. So the server must check permissions on every request, and secret data must never be in the frontend code."

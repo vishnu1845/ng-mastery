@@ -32,4 +32,6 @@ The demo has 4 rows and counts the real calls:
 
 ## Say it like this
 
-"A method call in a template binding runs on every change detection cycle, because Angular has no way to know whether its result changed. A pure pipe is memoized, so it runs only when its input changes. In a list, that is the difference between recalculating every row on every click and recalculating only the row that changed. So for formatting I use a pure pipe, and for derived data I use a `computed` signal."
+**Q: Why is a pipe better than a method call in a template?**
+
+"A method call in a template runs on every change detection cycle, because Angular can't know if its result changed. A pure pipe is cached and runs only when its input changes. In a long list, that's the difference between recalculating every row on each click and only the row that changed."

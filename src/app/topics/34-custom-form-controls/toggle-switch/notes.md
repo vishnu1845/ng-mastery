@@ -58,4 +58,6 @@ export class ToggleSwitch implements FormCheckboxControl {
 
 ## Say it like this
 
-"Since Angular 22, a component can be a form control without ControlValueAccessor: it only needs a value model, or a checked model for booleans. formControl, formControlName, ngModel and Signal Forms' formField write the model and listen to it. Optional members join in: a disabled input and a touch output. In my demo the formControlName directive's valueAccessor was null, yet clicking the switch set the control to true, blur marked it touched, and disable() disabled the button. It also worked with a plain two-way binding."
+**Q: Can a component work as a form control without ControlValueAccessor?**
+
+"Yes, since Angular 22. A component only needs a value model, or a checked model for booleans, and formControl, ngModel and Signal Forms' formField write and read that model. An optional disabled input and touch output join in automatically. So a toggle switch needs no accessor boilerplate."

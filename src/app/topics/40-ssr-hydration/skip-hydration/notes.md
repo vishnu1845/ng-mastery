@@ -32,4 +32,6 @@ Hydration needs the browser's [[dom|DOM]] to match what the server rendered. Whe
 
 ## Say it like this
 
-"Hydration needs the browser DOM to match the server's. A component that edits its own DOM by hand breaks that, so I can put ngSkipHydration on its host, or in its host metadata. Angular then clears and re-renders just that component and still hydrates the rest. It's a last resort; afterNextRender or Renderer2 is the real fix. In my demo the widget threw NG0500 in development, with ngSkipHydration the heading was reused and only the widget was rebuilt, and a table without tbody failed because the browser added one."
+**Q: What is ngSkipHydration, and when do you use it?**
+
+"Hydration needs the browser DOM to match the server's. A component that changes its own DOM directly breaks that and causes a hydration error. ngSkipHydration on that component makes Angular re-render just it while hydrating the rest. It's a last resort; the real fix is afterNextRender or Renderer2."

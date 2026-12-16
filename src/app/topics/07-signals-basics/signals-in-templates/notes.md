@@ -29,4 +29,6 @@ In [[template|templates]], we read a signal by **calling it**: `{{ count() }}`. 
 
 ## Say it like this
 
-"In the template, we read a signal by calling it, like `{{ count() }}`. That read registers the template as a reader, so when the signal changes, Angular marks just that component for update and patches only the DOM nodes that use it. If we forget the parentheses, the compiler warns us with NG8109. And with `@let` or `@if` with `as`, we can read a signal once and reuse the value in the template."
+**Q: How do signals work in templates?**
+
+"In the template I read a signal by calling it, like count(). That read registers the template as a reader, so when the signal changes, Angular refreshes just that component and patches only the DOM nodes that use it. With @let I can read a signal once and reuse the value."

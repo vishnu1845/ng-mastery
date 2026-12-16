@@ -51,4 +51,6 @@ export class UsersApi {
 
 ## Say it like this
 
-"HttpClient is Angular's service for HTTP calls, and every method returns an Observable. I enable it once with provideHttpClient in app.config, and add features like withInterceptors as arguments. Since Angular 22 it uses fetch by default; in my demo the browser's timing API confirmed fetch, and with withXhr it was XMLHttpRequest. I only need withXhr for upload progress. Without provideHttpClient, injecting HttpClient throws NG0201, no provider."
+**Q: How do you set up HttpClient in a standalone app?**
+
+"I call provideHttpClient in app.config and add features as arguments, like withInterceptors. Every HttpClient method returns an Observable. Since Angular 22 it uses fetch by default; I only add withXhr when I need upload progress. Without the provider, injecting HttpClient fails with NG0201."

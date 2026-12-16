@@ -35,7 +35,9 @@ export class Toggle {
 
 ## Say it like this
 
-"The host element is the component's own tag in the DOM. Using the `host` property in the metadata, we can add attributes, bind classes and listen to events directly on that tag, like making a toggle clickable and adding an active class. Older code does the same with `@HostBinding` and `@HostListener`, but the `host` property is the recommended way now."
+**Q: What are host bindings in Angular?**
+
+"The host element is the component's own tag in the DOM. With the host property in the metadata, I can add attributes, bind classes and listen to events on that tag, like making a toggle clickable with an active class. @HostBinding and @HostListener do the same, but host is the recommended way now."
 
 ## Rapid-fire (whole topic)
 

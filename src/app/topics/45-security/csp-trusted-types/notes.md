@@ -36,4 +36,6 @@ bootstrapApplication(App, {
 
 ## Say it like this
 
-"A Content Security Policy tells the browser which scripts may run, so an injected inline script is blocked even if an XSS bug exists. Angular's autoCsp option writes a hash-based policy for index.html, and CSP_NONCE puts a nonce on Angular's style tags. Trusted Types go further and reject plain strings in innerHTML. In the demo, script-src self blocked an injected script, a script matching its sha256 hash ran, innerHTML threw a TypeError under Trusted Types, and only the policy named angular was allowed."
+**Q: What are Content Security Policy and Trusted Types?**
+
+"A Content Security Policy tells the browser which scripts may run, so an injected script is blocked even if an XSS bug exists. Angular's autoCsp option generates a hash-based policy. Trusted Types go further: the browser rejects plain strings in dangerous places like innerHTML."

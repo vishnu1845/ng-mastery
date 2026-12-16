@@ -46,4 +46,6 @@ export class QtyStepper {
 
 ## Say it like this
 
-"Two-way binding keeps a value in sync both ways, from TS to the view and back, using the banana-in-a-box syntax `[(ngModel)]`. It needs FormsModule, and under the hood it's just property binding plus event binding: `[ngModel]` sends the value in, and `(ngModelChange)` sends the new value back. It works directly with signals, and we can build the same thing for our own components with `model()`, like `[(value)]` on a quantity stepper."
+**Q: How does two-way binding work in Angular?**
+
+"Two-way binding keeps a value in sync both ways with the banana-in-a-box syntax, like [(ngModel)]. Under the hood it's property binding plus event binding: [ngModel] sends the value in and (ngModelChange) sends changes back. It works with signals, and I can support it in my own components with model()."

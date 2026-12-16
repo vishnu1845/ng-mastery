@@ -41,4 +41,6 @@ outputToObservable(ref.instance.lap)
 
 ## Say it like this
 
-"outputFromObservable turns an Observable into a component output, so each value becomes an event, and it stops when the component is destroyed. outputToObservable goes the other way: it turns an output into an Observable that completes when the component is destroyed, useful with dynamic components. In my demo, a stopwatch's ticks stopped the moment I removed it, and an output turned into an Observable gave next, then complete on destroy. One catch: each listener gets its own subscription to the source."
+**Q: What are outputFromObservable and outputToObservable?**
+
+"outputFromObservable turns an Observable into a component output, so each value becomes an event, and it stops when the component is destroyed. outputToObservable does the opposite: it turns an output into an Observable that completes on destroy, which is useful with dynamically created components."

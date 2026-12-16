@@ -50,4 +50,6 @@ A **[[standalone-component|standalone component]]** manages its own dependencies
 
 ## Say it like this
 
-"The metadata is the config object we pass to `@Component`. The selector decides where the component goes, `templateUrl` and `styleUrl` point to its HTML and CSS, and `imports` lists everything the template uses, like other components and pipes. Then we have optional settings like `providers` for component-level services, `changeDetection` for performance, `encapsulation` for style scoping, and `host` for bindings on the component's own tag. And since v19, components are standalone by default, so we only write `standalone: false` when a component still lives in a module."
+**Q: What goes into the @Component decorator?**
+
+"The @Component metadata configures the component. The selector decides where it goes, templateUrl and styleUrl point to its HTML and CSS, and imports lists what the template uses. Optional settings include providers, changeDetection, encapsulation and host. Since v19 components are standalone by default, so standalone: false is only needed inside an NgModule."

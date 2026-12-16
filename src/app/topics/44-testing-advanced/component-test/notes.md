@@ -39,4 +39,6 @@ it('emits an order on click', async () => {
 
 ## Say it like this
 
-"I test a component from the outside, the way its parent uses it. I set inputs with componentRef setInput, subscribe to outputs, click real buttons and read the DOM after whenStable. For the bindings themselves I write a small host component in the spec. The demo showed two traps: leaving a required input empty fails with NG0950 when the template reads it, and setting an input that does not exist throws nothing, Angular just logs NG0303, so the test only fails if it checks the screen."
+**Q: How do you test a component's inputs, outputs and DOM?**
+
+"I test it from the outside, the way a parent uses it. I set inputs with componentRef.setInput, subscribe to outputs, click real buttons and read the DOM after whenStable. For testing bindings themselves, I write a small host component in the spec. A required input left empty fails when the template reads it."

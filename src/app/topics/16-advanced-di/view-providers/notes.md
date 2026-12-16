@@ -35,4 +35,6 @@ export class Card {}
 
 ## Say it like this
 
-"providers and viewProviders both give a component its own instances, the difference is who can see them. providers are visible to the component, its template, and any content projected into it. viewProviders are visible only to the component and its own template, so projected content doesn't get them. In my demo, a reader projected into the card got the card's value with providers, and the page's value with viewProviders. It's mostly used in reusable library components, to keep internal services private."
+**Q: What is the difference between providers and viewProviders?**
+
+"Both give a component its own instances; the difference is who can see them. providers are visible to the component, its template and the content projected into it. viewProviders are visible only to the component and its own template. Library components use viewProviders to keep internal services private."

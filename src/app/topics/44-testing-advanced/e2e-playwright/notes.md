@@ -36,4 +36,6 @@ test('a guest orders ramen', async ({ page }) => {
 
 ## Say it like this
 
-"End-to-end tests drive the real app in a real browser through the real server, so they catch routing, server and CSS problems unit tests miss. I use Playwright with role-based locators like getByRole, and assertions like toHaveText that wait by themselves, so no sleeps. They are slow, so I keep them for key journeys. In the demo, the same Order click ran as a TestBed test and as a full page load in a frame, and the component test was many times faster."
+**Q: What are end-to-end tests, and when do you use them?**
+
+"End-to-end tests drive the real app in a real browser through the real server, so they catch routing, server and CSS problems unit tests miss. I use Playwright with role-based locators like getByRole and auto-waiting assertions. They're slower, so I keep them for key user journeys."

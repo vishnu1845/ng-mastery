@@ -53,4 +53,6 @@ export class Bill {
 
 ## Say it like this
 
-"Angular changed a lot from version sixteen to twenty-two. Sixteen brought signals, seventeen the built-in control flow and defer, eighteen the let block, and nineteen made components standalone by default. Twenty made the signal APIs and zoneless stable, twenty-one made zoneless the default, and twenty-two made OnPush the default and stabilised resources and Signal Forms. In the demo I read the status tags from the installed type definitions, and a component with no changeDetection line stayed at one when only its parent refreshed."
+**Q: What are the biggest changes from Angular 16 to 22?**
+
+"16 brought signals, 17 the built-in control flow and @defer, and 19 made components standalone by default. 20 made the signal APIs and zoneless stable, and 21 made zoneless the default. 22 made OnPush the default and stabilised httpResource and Signal Forms. So modern Angular is signal-first."

@@ -55,4 +55,6 @@ export class AutoFocus {
 
 ## Say it like this
 
-"A custom attribute directive is a class with `@Directive` and an attribute selector like `[appHighlight]`. It adds reusable behavior to any element. I bind styles, classes and events through the `host` property, and I make it configurable with `input()`. If I alias the input to the selector name, the same attribute applies the directive and passes the value. When I need the real element, for example to focus it, I inject `ElementRef` and do the work inside `afterNextRender`."
+**Q: How do you create a custom attribute directive?**
+
+"I create a class with @Directive and an attribute selector, like [appHighlight]. I bind styles, classes and events through the host property, and make it configurable with input(). If I alias the input to the selector name, one attribute applies it and passes the value. For direct DOM work, I inject ElementRef inside afterNextRender."

@@ -39,4 +39,6 @@ export class LivePrices {
 
 ## Say it like this
 
-"A memory leak in Angular is work that outlives its component: a subscription, a timer, a window listener or a callback kept by a service. Destroying the component doesn't stop them. I use takeUntilDestroyed, toSignal or the async pipe for observables, and DestroyRef onDestroy for timers and listeners. In my demo I opened and closed each widget five times: every leaky version still had five copies working, and every fixed version had zero. toSignal needed no cleanup code at all."
+**Q: What causes memory leaks in Angular, and how do you prevent them?**
+
+"A leak is work that outlives its component: a subscription, a timer, a window listener or a callback kept by a service. Destroying the component doesn't stop them. I use takeUntilDestroyed, toSignal or the async pipe for Observables, and DestroyRef onDestroy for timers and listeners."

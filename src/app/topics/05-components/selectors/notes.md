@@ -33,4 +33,6 @@ export class PrimaryButton {}
 
 ## Say it like this
 
-"A selector can be an element, an attribute or a class. Most of the time we use element selectors like `app-user` with a prefix. But attribute selectors are really useful when we want to enhance a native element, like `button[appPrimary]`, because we keep all the built-in button behaviour, like keyboard support and form submit. That's exactly how Angular Material builds its buttons."
+**Q: What kinds of selectors can a component have?**
+
+"A selector can be an element, an attribute or a class. Usually I use an element selector with a prefix, like app-user. An attribute selector, like button[appPrimary], is great for enhancing a native element, because it keeps all the built-in behaviour like keyboard support and form submit. Angular Material builds its buttons this way."

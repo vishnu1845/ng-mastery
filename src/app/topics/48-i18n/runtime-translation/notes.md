@@ -57,4 +57,6 @@ start(new URLSearchParams(location.search).get('lang') ?? 'en-US');
 
 ## Say it like this
 
-"Angular can use translations at build time or at runtime. With localize in angular.json it builds one copy per language with the translations inlined, so the French build ships plain French strings. At runtime I call loadTranslations before bootstrapping. Either way a template is translated once, when its component is first created, so switching languages means a reload. In the demo, a card first rendered in French stayed French after clearing the translations, while $localize in TypeScript switched back at once, and a missing translation only logged a warning."
+**Q: What is the difference between build-time and runtime translations?**
+
+"With build-time i18n, Angular builds one copy of the app per language with the translations inlined, which is fast but means separate deployments. At runtime, I call loadTranslations before bootstrapping. Either way, switching the language needs a page reload, because templates are translated when they're created."

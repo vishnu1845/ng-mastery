@@ -40,4 +40,6 @@ Without brackets, the pipe belongs only to the last value. Prettier even rewrite
 
 ## Say it like this
 
-"We pass parameters to a pipe after a colon, like `date: 'dd/MM/yyyy'` or `number: '1.2-2'`, where the format means minimum integer digits, then minimum and maximum fraction digits. We can also chain pipes, and they run left to right, each one getting the result of the one before. One thing to watch is the ternary operator: the pipe applies only to the last value, so I wrap the whole condition in brackets."
+**Q: How do you pass parameters to a pipe and chain pipes?**
+
+"Parameters go after a colon, like date: 'dd/MM/yyyy' or number: '1.2-2'. Pipes can be chained, and they run left to right, each getting the result of the one before. One trap is the ternary operator: the pipe applies only to the last value, so I wrap the whole condition in brackets."

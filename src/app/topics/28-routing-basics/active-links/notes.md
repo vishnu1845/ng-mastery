@@ -39,4 +39,6 @@ export class Toolbar {
 
 ## Say it like this
 
-"routerLinkActive adds a class to a link while its URL is active, so the menu highlights the open page. By default it's a prefix match, so in my demo the Home link stayed active on every page; exact: true fixed that. Products stayed active on products/2 for the same reason, which is usually what you want for a section. I add ariaCurrentWhenActive for screen readers. In code I use the isActive function, which returns a signal; router.isActive is deprecated since 21.1."
+**Q: How do you highlight the active link?**
+
+"routerLinkActive adds a class to a link while its URL is active. By default it's a prefix match, so a Home link to the root stays active everywhere, and I fix that with exact: true. I add ariaCurrentWhenActive for screen readers. In code, the isActive function returns a signal."

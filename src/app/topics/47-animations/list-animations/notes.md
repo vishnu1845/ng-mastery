@@ -49,4 +49,6 @@ In a list, put [[animate-enter|`animate.enter`]] and [[animate-leave|`animate.le
 
 ## Say it like this
 
-"In a list I put animate.enter and animate.leave on the element inside @for, and the track expression decides which row animates. With track by id, removing Goku faded out exactly Goku's row while the others kept their elements. With track by $index, the last row faded out, still showing Sasuke, which is the wrong row. In the demo, reordering kept every element, a stagger based on $index made appended rows wait, and the @empty block appeared at once, while the old rows were still leaving."
+**Q: How do you animate items in a list?**
+
+"I put animate.enter and animate.leave on the element inside @for, and the track expression decides which row animates. With track by id, removing an item animates exactly that row. With track by $index, the wrong row animates. A stagger based on $index makes new rows appear one after another."

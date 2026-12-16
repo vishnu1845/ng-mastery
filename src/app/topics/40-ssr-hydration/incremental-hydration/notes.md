@@ -41,4 +41,6 @@
 
 ## Say it like this
 
-"Incremental hydration keeps parts of a server page as plain HTML until they're needed. I wrap them in a defer block with a hydrate trigger such as hydrate on interaction, on viewport, or never. The server renders the real content, but the block's JavaScript isn't downloaded until the trigger fires. In Angular 22 provideClientHydration turns it on. In my demo the chunk wasn't loaded until I clicked, the click was replayed as one like, the never block stayed static, and the viewport block hydrated when I scrolled to it."
+**Q: What is incremental hydration?**
+
+"Incremental hydration keeps parts of a server-rendered page as plain HTML until they're needed. I wrap them in @defer with a hydrate trigger, like hydrate on interaction or on viewport. The server renders the real content, but that block's JavaScript downloads only when the trigger fires, so the page becomes interactive faster."

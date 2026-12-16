@@ -35,4 +35,6 @@ Most [[signal|signal]] bugs come from five mistakes: **forgetting the `()`** whe
 
 ## Say it like this
 
-"The common signal mistakes: forgetting the parentheses, so 'if isAdmin' is always true; mutating an array in update, so nothing notices; reading a signal after await in an effect, so it isn't tracked; writing a signal inside computed, which throws NG0600; and creating an effect outside an injection context, which throws NG0203. In my demo, each one happened for real: the admin menu showed for a false signal, and count stayed one with two items. The silent ones are the dangerous ones."
+**Q: What are common mistakes with signals?**
+
+"Forgetting the parentheses, so a check on the signal itself is always true. Mutating an array, so nothing notices. Reading a signal after await in an effect, so it isn't tracked. Writing to a signal inside computed, which throws. And creating an effect outside an injection context. The silent ones are the most dangerous."

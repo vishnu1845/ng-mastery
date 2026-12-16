@@ -42,4 +42,6 @@ export const adminPageGuard: CanActivateChildFn = (childRoute) =>
 
 ## Say it like this
 
-"canActivateChild is a guard on a parent route that runs every time one of its children is opened, even when moving between children. canActivate on the same parent runs only when you enter the area. In my demo, moving from users to settings to audit ran canActivateChild each time but canActivate only once, and when I locked settings, the child guard blocked just that page. So I use canActivateChild to protect every page of a section, and per-page rules, without repeating guards on each child."
+**Q: What is the difference between canActivate and canActivateChild?**
+
+"canActivate on a parent runs only when you enter that area. canActivateChild on the parent runs every time one of its children opens, even when moving between children. So I use canActivateChild to protect every page of a section without repeating the guard on each child."

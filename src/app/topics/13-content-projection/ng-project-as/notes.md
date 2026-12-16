@@ -31,4 +31,6 @@
 
 ## Say it like this
 
-"ngProjectAs lets content match an ng-content select as if it were a different element. I use it mainly on ng-container, when I want to send several elements into one named slot, because a plain ng-container matches no selector and its children would end up in the default slot. It also fixes the case where an @if with several root nodes should go to a named slot, which Angular warns about with NG8011."
+**Q: What is ngProjectAs used for?**
+
+"ngProjectAs makes content match an ng-content select as if it were a different element. I use it mostly on ng-container, to send several elements into one named slot, because a plain ng-container matches no selector and its children would land in the default slot."

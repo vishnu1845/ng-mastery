@@ -43,4 +43,6 @@ constructor() {
 
 ## Say it like this
 
-"In reactive forms I enable and disable controls from the model with enable() and disable(), never with a disabled binding: in my demo [disabled]='true' disabled neither the control nor the input, it only warns in development. A disabled control has status DISABLED, and it's left out of value: disabling the required phone made the form valid and removed phone from value, so I use getRawValue when the server needs it. updateOn decides when typing reaches the model: with blur, the address stayed empty until I left the field."
+**Q: How do you disable a control in a reactive form?**
+
+"I call disable() and enable() on the control, never a [disabled] binding, which only gives a warning. A disabled control has status DISABLED and is left out of form.value, so the form can become valid; I use getRawValue when the server needs it. updateOn: 'blur' delays updates until the field loses focus."

@@ -49,4 +49,6 @@ it('shows the shipping estimate', async () => {
 
 ## Say it like this
 
-"TestBed treats defer blocks in two modes. Playthrough, which is the real default, runs them like the app: triggers fire and chunks load. Manual leaves every block on its placeholder; I get them with getDeferBlocks and call render with the state I want, like Loading, Complete or Error. In my spec, rendering Loading after Complete changed nothing, because states only move forward, and rendering Error with no error block threw a clear message. In the app, whenStable waited for a chunk download but not for a timer trigger."
+**Q: How do you test a component with @defer blocks?**
+
+"TestBed has two modes. Playthrough, the default, runs defer blocks like the real app. Manual keeps every block on its placeholder; I get them with getDeferBlocks and call render with the state I want, like Loading, Complete or Error. That lets me test each state on purpose."

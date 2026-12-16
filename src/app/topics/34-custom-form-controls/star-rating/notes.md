@@ -82,4 +82,6 @@ export class StarRating implements ControlValueAccessor {
 
 ## Say it like this
 
-"A star rating is the classic custom control: five buttons that edit one number. It implements ControlValueAccessor, keeps the value in a signal, calls onChange when a star is picked, onTouched when focus leaves the whole group, and disables the buttons in setDisabledState. In my demo setValue(4) showed four stars without making the form dirty, clicking a star did, and moving with the arrow keys didn't mark it touched until focus left the group. I make it a radio group with arrow keys for keyboard and screen-reader users."
+**Q: How would you build a star rating form control?**
+
+"I implement ControlValueAccessor: writeValue shows the stars, a click calls onChange with the new number, leaving the whole group calls onTouched, and setDisabledState disables the buttons. I keep the value in a signal. For accessibility, I make it a radio group that works with the arrow keys."

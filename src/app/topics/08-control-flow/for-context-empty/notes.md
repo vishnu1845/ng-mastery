@@ -47,4 +47,6 @@ Inside `@for`, Angular gives us **six ready-made variables** about the current r
 
 ## Say it like this
 
-"Inside `@for`, we get six built-in variables: `$index`, `$count`, `$first`, `$last`, `$even` and `$odd`. We use them for numbering, zebra rows and separators. In nested loops, we give them an alias with `let i = $index`, because the inner loop hides the outer one. And `@empty` is an optional block after `@for` that shows when the list has no items, so we don't need a separate condition for the empty state."
+**Q: What variables does @for give you, and what is @empty?**
+
+"Inside @for we get $index, $count, $first, $last, $even and $odd, which I use for numbering, zebra rows and separators. In nested loops I give them an alias, like let i = $index, because the inner loop hides the outer one. @empty is an optional block that shows when the list has no items."

@@ -68,4 +68,6 @@ export class NameInput implements ControlValueAccessor {
 
 ## Say it like this
 
-"ControlValueAccessor connects a component to forms with four methods: writeValue to show a value, registerOnChange and registerOnTouched to save the callbacks, and setDisabledState. The component provides itself as NG_VALUE_ACCESSOR with useExisting and multi true. In my logged demo, setup called writeValue first, then setDisabledState, then the two register methods; reset called writeValue with null; typing called onChange and blur called onTouched. The classic bug is calling onChange inside writeValue: setValue from code then made the control dirty and fired valueChanges twice."
+**Q: What methods does ControlValueAccessor have?**
+
+"Four: writeValue shows a value from the form, registerOnChange and registerOnTouched save the callbacks I call when the user changes or leaves the control, and setDisabledState disables it. The component provides itself as NG_VALUE_ACCESSOR with useExisting and multi: true. The classic bug is calling onChange inside writeValue."

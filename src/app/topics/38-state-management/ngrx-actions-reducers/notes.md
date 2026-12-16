@@ -51,4 +51,6 @@ this.store.dispatch(CartActions.addItem({ product }));
 
 ## Say it like this
 
-"NgRx Store keeps the app state in one tree. Components dispatch actions, plain objects like Cart Add Item, and pure reducers turn the old state plus an action into a new state. Nothing else may change it. I build actions with createActionGroup and reducers with createReducer and on. In my demo, dispatch updated the state synchronously, an unknown action returned the very same object, every reducer received every action, and pushing into the state threw a TypeError in development but silently worked in production."
+**Q: What are actions and reducers in NgRx?**
+
+"NgRx Store keeps app state in one tree. Components dispatch actions, plain objects describing what happened, and pure reducer functions turn the old state plus an action into a new state. Nothing else may change it. I create them with createActionGroup and createReducer."

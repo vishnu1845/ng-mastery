@@ -42,4 +42,6 @@ private readonly flags = inject(FEATURE_FLAGS, { optional: true }); // FeatureFl
 
 ## Say it like this
 
-"InjectionToken is how we inject things that aren't classes, like a config object, a URL or a function. We create it with a description and a type, InjectionToken of string for example, and we can give it a default with providedIn root and a factory, so nothing has to be registered. Any part of the app can override it with a provider, which is great for mock setups and tests. We need it because interfaces disappear at runtime, so they can't be DI keys; TypeScript even stops the build with TS2693. And inject with optional true gives null instead of the NG0201 error when nobody provides it."
+**Q: What is an InjectionToken and why do we need it?**
+
+"An InjectionToken lets us inject things that aren't classes, like a config object, a URL or a function, because interfaces disappear at runtime and can't be DI keys. A token can have a default factory with providedIn root, and any part of the app can override it with a provider, which helps in tests."

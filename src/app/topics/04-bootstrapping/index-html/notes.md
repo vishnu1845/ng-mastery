@@ -31,4 +31,6 @@
 
 ## Say it like this
 
-"Since Angular is an SPA, `index.html` is the only HTML page we have. It mainly contains the `<app-root>` tag, which matches our root component's selector, and that's where Angular renders the whole app. We don't add script tags ourselves; the CLI injects the bundles during the build. And we can even put a loading message inside `<app-root>` that shows until Angular starts."
+**Q: What is the role of index.html in an Angular app?**
+
+"Angular is a single-page app, so index.html is the only HTML page. It mainly holds the app-root tag, which matches the root component's selector, and Angular renders the whole app there. I don't add script tags myself; the CLI injects the bundles at build time. I can put a loading message inside app-root."

@@ -33,4 +33,6 @@
 
 ## Say it like this
 
-"ngModelOptions configures one ngModel. updateOn decides when the typed text reaches the control and the model, and therefore when validation runs: change on every keystroke, blur when focus leaves, or submit. In my demo after typing abc, only the change field had the value; the blur and submit fields still held an empty string and were invalid. Leaving the fields updated the blur one; submitting updated only the submit one. I use blur for expensive or async validators, and ngFormOptions to set it for a whole form."
+**Q: What does updateOn do in ngModelOptions?**
+
+"updateOn decides when the typed text reaches the model, and so when validation runs: change on every keystroke, blur when focus leaves the field, or submit. I use blur for expensive or async validators. ngFormOptions sets it for a whole form."

@@ -36,4 +36,6 @@ ng build --base-href /shop/
 
 ## Say it like this
 
-"The base href is the folder the app is served from, set by the base tag in index.html. The browser resolves every relative file URL against it, and the router adds it to links and the address bar. To deploy under a sub-folder I build with base-href /shop/ with the trailing slash. In the demo, an app with the base /shop/ rendered routerLink /cart as /shop/cart and navigated there, and a relative logo URL on a deep page resolved to the wrong folder without the base tag."
+**Q: What is base href, and when do you change it?**
+
+"The base href is the folder the app is served from, set by the base tag in index.html. The browser resolves relative URLs against it, and the router adds it to every link. To deploy under a sub-folder, I build with the base-href option, like /shop/, with the trailing slash."

@@ -55,4 +55,6 @@ order(): void {
 
 ## Say it like this
 
-"Accessibility starts with semantic HTML: a real button can be focused and clicked with Enter or Space and is announced as a button, while a div with a click handler is none of that. I use ARIA only for what HTML can't say, and the CDK for the hard parts: LiveAnnouncer to speak messages, cdkTrapFocus for dialogs, FocusMonitor for keyboard focus rings. In the demo, calling focus on the div did nothing, and the announcer's live region was empty at first and got the text a moment later."
+**Q: How do you make an Angular app accessible?**
+
+"It starts with semantic HTML: a real button is focusable, works with Enter and Space, and is announced correctly, while a clickable div is none of that. I use ARIA only for what HTML can't express, and the CDK for the hard parts, like LiveAnnouncer for messages and cdkTrapFocus for dialogs."

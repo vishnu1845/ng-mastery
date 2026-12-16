@@ -30,7 +30,9 @@ input.value; // 'Pune Camp' always current
 
 ## Say it like this
 
-"An HTML attribute is what we write in the HTML, and it only sets the initial value. The DOM property lives on the element object and holds the current value. For example, on an input, the value attribute stays 'Pune' while the user types, but the value property changes on every key. Angular's square-bracket bindings set DOM properties, which is why they keep real types, and when there's no property to bind, we fall back to `[attr.name]`."
+**Q: What is the difference between an HTML attribute and a DOM property?**
+
+"An HTML attribute is what we write in the HTML, and it only sets the starting value. The DOM property lives on the element object and holds the current value. On an input, the value attribute stays the same while the value property changes as the user types. Angular's square brackets bind DOM properties."
 
 ## Rapid-fire (whole topic)
 

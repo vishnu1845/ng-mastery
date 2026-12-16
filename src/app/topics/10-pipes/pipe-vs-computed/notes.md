@@ -43,4 +43,6 @@ matches = computed(() => filterPeople(this.people(), this.term()));
 
 ## Say it like this
 
-"Both are cached, but they solve different problems. A pure pipe is a reusable formatter for templates, like a date or currency format, and I can import it in any component. A `computed` is derived state of one component: it is calculated once, and both the template and the class can read it. So I use pipes for formatting, and `computed` for things like filtering and sorting a list, where the result is usually needed in more than one place."
+**Q: When do you use a pipe, and when a computed signal?**
+
+"Both are cached, but they solve different problems. A pure pipe is a reusable formatter for templates, like a date format, that any component can import. A computed signal is derived state of one component, readable from the template and the class. So pipes are for formatting, computed for filtering and sorting."

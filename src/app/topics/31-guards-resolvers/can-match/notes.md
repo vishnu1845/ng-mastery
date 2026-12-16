@@ -39,4 +39,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"canMatch runs while the router matches the URL. If it returns false, the route is skipped as if it weren't there, so the router tries the next route with the same path, and lazy code isn't downloaded. For feature flags: in my demo the same checkout URL showed the old page with the flag off and the new one with it on. It replaced canLoad: once the code was loaded, canLoad never ran again, so a user kept access after losing permission; canMatch blocked the third visit."
+**Q: What is canMatch, and why is canLoad deprecated?**
+
+"canMatch runs while the router matches the URL; if it returns false, the route is skipped and its lazy code isn't downloaded, which suits roles and feature flags. canLoad only ran before the first download, so a user who lost permission later could still get in. canMatch checks every time."

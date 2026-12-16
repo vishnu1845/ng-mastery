@@ -57,4 +57,6 @@
 
 ## Say it like this
 
-"angular.json is the brain of the CLI. When we run `ng build` or `ng serve`, the CLI reads this file to know the entry point, which assets and global styles to include, and which builder to use. It also holds configurations like production and development, so things like budgets, output hashing and source maps change based on the build we run."
+**Q: What is angular.json used for?**
+
+"angular.json is the CLI's configuration file. When I run ng build or ng serve, the CLI reads it to find the entry point, the assets, the global styles and the builder to use. It also holds configurations like production and development, so budgets, output hashing and source maps change with the build."

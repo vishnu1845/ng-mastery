@@ -47,4 +47,6 @@
 
 ## Say it like this
 
-"`@let` declares a read-only variable right in the template. I use it to compute a value once and reuse it, and mainly with the `async` pipe, so the template subscribes one time instead of once per usage. It is scoped to the block where it is declared, it can't be reassigned, and it can't be used before its line. It is not cached like `computed`, so it re-runs on every refresh, which means heavy logic still belongs in a `computed`."
+**Q: What is @let in Angular templates?**
+
+"@let declares a read-only variable in the template. I use it to compute a value once and reuse it, especially with the async pipe, so the template subscribes only once. It's scoped to its block and can't be reassigned. It isn't cached like computed, so heavy logic still belongs in a computed signal."

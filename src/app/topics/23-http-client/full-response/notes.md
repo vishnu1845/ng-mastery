@@ -38,4 +38,6 @@ this.http.get('report.pdf', { responseType: 'blob' }); // Observable<Blob>, for 
 
 ## Say it like this
 
-"By default HttpClient gives me just the body, parsed as JSON. With observe 'response' I get the full HttpResponse with status and headers, which I use for pagination totals; in my demo the X-Total-Count header said 8, so the pager showed 1 to 3 of 8. observe 'events' gives every step, mainly for progress. And responseType text or blob reads non-JSON, like files. From another origin, the server must expose custom headers through CORS, or I get null."
+**Q: How do you read response headers with HttpClient?**
+
+"By default HttpClient returns only the parsed JSON body. With observe: 'response' I get the full HttpResponse with the status and headers, which I use for things like a total-count header for pagination. observe: 'events' gives every step, for progress. responseType text or blob reads non-JSON data like files."

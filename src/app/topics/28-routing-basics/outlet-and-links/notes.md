@@ -49,4 +49,6 @@ export const appConfig: ApplicationConfig = {
 
 ## Say it like this
 
-"Routing lets a single-page app show different pages for different URLs without reloading. I define routes, a path plus a component, and register them with provideRouter. router-outlet marks where the page appears, and routerLink changes the URL without a reload. In my demo, three routerLink clicks kept the same page-load time, but a plain href reloaded the whole app and reset everything. Each navigation creates the new page and destroys the old one, and a URL with no matching route throws NG04002."
+**Q: How does routing work in Angular?**
+
+"Routing shows different pages for different URLs without reloading. I define routes, a path plus a component, and register them with provideRouter. router-outlet marks where the page appears, and routerLink changes the URL without a reload; a plain href would reload the whole app. Each navigation creates the new page and destroys the old one."

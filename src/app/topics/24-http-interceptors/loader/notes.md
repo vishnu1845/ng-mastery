@@ -48,4 +48,6 @@ export const loaderInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"A loader interceptor shows a global spinner while requests run. It calls show when a request starts and hide in finalize, so errors and cancels also count down. The important part is that the loader counts the running requests instead of using one boolean. In my demo I sent three requests: with a counter the spinner hid at 1.5 seconds when the last one finished, and with a true/false flag it hid at 300 milliseconds, while two were still running."
+**Q: How do you show a global loading spinner with an interceptor?**
+
+"The interceptor calls show when a request starts and hide in finalize, so errors and cancels also count. The important part is counting running requests instead of using one boolean; otherwise the first finished request hides the spinner while others are still loading."

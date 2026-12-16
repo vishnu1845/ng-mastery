@@ -40,4 +40,6 @@ this.http
 
 ## Say it like this
 
-"For progress I pass reportDownloadProgress or reportUploadProgress with observe 'events', and I get progress events with loaded and total bytes. Download progress works with the default fetch backend. Upload progress doesn't: fetch can't report it, and in my demo it threw NG02824. With provideHttpClient(withXhr()) the same upload reported its progress. The old reportProgress flag is deprecated since Angular 22. And I always check total, because it comes from Content-Length and can be missing."
+**Q: How do you show upload or download progress?**
+
+"I pass reportUploadProgress or reportDownloadProgress with observe: 'events', and I get progress events with loaded and total bytes. Download progress works with the default fetch backend, but fetch can't report upload progress, so for uploads I use provideHttpClient(withXhr()). Total can be missing, so I check it."

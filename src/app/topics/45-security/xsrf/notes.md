@@ -37,4 +37,6 @@ transfer() {
 
 ## Say it like this
 
-"XSRF is when another site makes the user's browser call my server, and the browser adds my cookies. The defense is a double-submit token: the server sets a readable XSRF-TOKEN cookie, HttpClient copies it into the X-XSRF-TOKEN header on same-origin POST, PUT and DELETE requests, and the server compares them. In the demo, GET requests and requests to another origin got no header. This site's server refused a transfer with 403 until the cookie existed, then accepted it, and a forged request without the header got 403."
+**Q: How does Angular protect against XSRF?**
+
+"XSRF is when another site makes the user's browser call my server with my cookies. Angular uses a double-submit token: the server sets an XSRF-TOKEN cookie, HttpClient copies it into the X-XSRF-TOKEN header on same-origin writes, and the server checks they match. Another site can't read the cookie, so it can't forge the header."

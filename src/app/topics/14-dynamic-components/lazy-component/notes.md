@@ -32,4 +32,6 @@ export class Report {
 
 ## Say it like this
 
-"To lazy-load a component, I use a dynamic import: await import of the file gives me the class, and I render it with NgComponentOutlet or createComponent. The build puts that file in its own chunk, so the browser downloads it only when the code asks for it, and only once. It only works if nothing else imports the file statically. When the template already knows which component it needs, @defer does the same job more simply. I use import when the code decides, like from a configuration."
+**Q: How do you lazy-load a component without the router?**
+
+"I use a dynamic import: awaiting import of the file gives me the class, and I render it with NgComponentOutlet or createComponent. The build puts that file in its own chunk, so the browser downloads it only when needed, and only once. When the template already knows the component, @defer does the same more simply."

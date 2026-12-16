@@ -52,4 +52,6 @@ business.valueChanges.subscribe((isBusiness) => {
 
 ## Say it like this
 
-"Validators holds the built-in validators: required, requiredTrue, email, minLength, maxLength, min, max and pattern. In my demo some edge cases stood out: spaces pass required but an empty array fails it, a string pattern is anchored while a RegExp pattern isn't, and all validators run together, so one value can have several errors. Validators can change at runtime with addValidators and removeValidators, but two things bite: nothing re-validates until updateValueAndValidity, and removing Validators.minLength(3) failed because each call makes a new function, so I keep a reference."
+**Q: Which built-in validators does Angular have?**
+
+"Validators has required, requiredTrue, email, minLength, maxLength, min, max and pattern, and they all run together, so one value can have several errors. I can change them at runtime with addValidators and removeValidators, but I must call updateValueAndValidity, and keep a reference to remove one."

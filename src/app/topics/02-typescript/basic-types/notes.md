@@ -26,4 +26,6 @@ function log(message: string): void {
 
 ## Say it like this
 
-"TypeScript gives us basic types like string, number and boolean, and most of the time it infers them for us. So we only write types where TypeScript can't guess, like function parameters or an empty array, and let inference handle the rest."
+**Q: What is type inference in TypeScript?**
+
+"Type inference means TypeScript works out the type from the value, so I don't have to write it. If I write let count = 0, it knows count is a number. So I only add types where it can't guess, like function parameters or an empty array, and let inference handle the rest."

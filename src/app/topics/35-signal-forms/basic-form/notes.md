@@ -50,4 +50,6 @@ profile().valid(); // the whole form
 
 ## Say it like this
 
-"Signal Forms, stable in Angular 22, build a form around my own signal. I keep the data in a signal, call form with it and a schema of rules, and get a field tree whose fields return their state as signals. In the template, formField binds an input both ways. In my demo the form's value was the very same object as the model, typing updated the model at once, and setting a field created new objects up the path, so the model stayed immutable."
+**Q: What are Signal Forms?**
+
+"Signal Forms, stable in Angular 22, build a form around my own signal. I keep the data in a signal, call form() with it and a schema of rules, and get a field tree whose state is all signals. In the template, the formField directive binds an input both ways."

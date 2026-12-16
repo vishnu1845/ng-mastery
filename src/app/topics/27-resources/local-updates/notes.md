@@ -35,4 +35,6 @@ rename(name: string): void {
 
 ## Say it like this
 
-"A resource's value is writable: set and update work like on a signal. The status becomes local and any running load is aborted; in my demo a set during a load aborted it, and the late answer never overwrote my value. I use this for optimistic updates: update the value at once, save with HttpClient, and if the save fails, call reload() to bring back the server value. A local value lasts only until the params change; then the new load wins."
+**Q: Can you change a resource's value yourself?**
+
+"Yes, a resource's value is writable with set and update. The status becomes local and any running load is aborted, so a late answer can't overwrite it. I use this for optimistic updates: change the value at once, save with HttpClient, and if the save fails, call reload() to restore the server value."

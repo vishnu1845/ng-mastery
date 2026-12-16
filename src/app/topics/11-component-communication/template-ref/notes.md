@@ -45,4 +45,6 @@ export class SignalPlayer {
 
 ## Say it like this
 
-"Besides outputs, a parent can pull from a child with a template reference variable, like `#player`. That gives the parent the child instance, so the template can call `player.play()` or read `player.position()`. The reference is what gives access, and the signal is what keeps the parent's view updated. If the child kept the value in a plain property and changed it in a timer, the parent's view would not update, because nothing tells Angular about the change. So output is push from the child, and a reference is pull by the parent."
+**Q: How can a parent access a child component from the template?**
+
+"With a template reference variable, like #player, the parent's template gets the child instance, so it can call player.play() or read its state. It's pull-based, while an output is push from the child. For the parent's view to update when the child's state changes, the child should keep that state in signals."

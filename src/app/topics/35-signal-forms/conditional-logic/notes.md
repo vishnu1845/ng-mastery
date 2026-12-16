@@ -55,4 +55,6 @@ order.giftMessage().disabledReasons(); track $index) {
 
 ## Say it like this
 
-"Signal Forms switch behaviour with logic rules that react to the model: disabled, hidden, readonly, applyWhen for a group of rules, and the when option on single rules. Each condition reads other fields, so it updates by itself, with no subscriptions. In my demo the address was hidden and not validated for pickup, then required when shipping. A disabled gift message showed its reason, and unlike reactive forms its value stayed in the form value. Readonly only sets the input's readOnly attribute, so code can still change the value."
+**Q: How do you disable or hide fields conditionally in Signal Forms?**
+
+"I use logic rules in the schema: disabled, hidden and readonly take a condition that reads other fields, so they update by themselves. applyWhen applies a group of rules conditionally. A hidden field isn't validated. Unlike reactive forms, a disabled field's value stays in the form value."

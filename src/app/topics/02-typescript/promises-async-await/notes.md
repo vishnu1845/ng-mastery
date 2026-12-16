@@ -57,4 +57,6 @@ async loadInParallel(): Promise<void> {
 
 ## Say it like this
 
-"A Promise represents a value that will arrive later, or an error. It's pending first, then it settles once, as fulfilled or rejected. async/await is cleaner syntax on top of Promises: an async function always returns a Promise, and await pauses only that function until the Promise settles, so the code reads top to bottom and errors work with normal try/catch. The common mistake is awaiting independent calls one after another. In my demo, three calls one by one took about 1200 milliseconds, and with Promise.all about 500, as long as the slowest one. Promise.all rejects as soon as one call fails, so when I want the parts that worked, I use Promise.allSettled. And for ordering: sync code runs first, then microtasks like then callbacks and the code after await, then setTimeout."
+**Q: What is the difference between Promises and async/await?**
+
+"A Promise is a value that arrives later, or an error. async/await is cleaner syntax on top of Promises: the code reads top to bottom and errors use normal try/catch. The common mistake is awaiting independent calls one by one. I run them together with Promise.all, or Promise.allSettled when some may fail."

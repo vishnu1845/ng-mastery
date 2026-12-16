@@ -29,4 +29,6 @@ export class Users {
 
 ## Say it like this
 
-"Both inject and constructor injection give the same instance from the same injector, so it's about style and what each allows. inject is the modern standard: it works in field initializers, so other fields can use the service right away, which with constructor injection fails with TS2729. It works in plain functions like functional guards and interceptors, and in reusable inject helpers, and subclasses don't need to repeat parameters and call super. The only rule is that inject must run in an injection context. The lint rules and the @Service decorator now push everyone to inject, and there's a migration schematic for old code."
+**Q: What is the difference between inject() and constructor injection?**
+
+"Both give the same instance from the same injector. inject() is the modern standard: it works in field initializers, in plain functions like guards and interceptors, and in reusable helpers, and subclasses don't need to repeat constructor parameters. The only rule is that it must run in an injection context."

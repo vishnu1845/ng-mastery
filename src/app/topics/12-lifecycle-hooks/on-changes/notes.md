@@ -39,4 +39,6 @@ export class ProfileCard implements OnChanges {
 
 ## Say it like this
 
-"ngOnChanges runs whenever a bound input gets a new value, and the first call happens even before ngOnInit. It receives SimpleChanges, with the previous value, the current value and a firstChange flag for each input that changed. It only notices a new reference, so mutating a property inside the same object does not trigger it, which is why I use immutable updates. It never runs for a component whose inputs are not bound. With signal inputs, I usually replace it with computed or effect."
+**Q: When does ngOnChanges run?**
+
+"ngOnChanges runs whenever a bound input gets a new value, and the first time even before ngOnInit. It receives SimpleChanges with the previous and current value and a firstChange flag. It only notices new references, so mutating an object inside doesn't trigger it. With signal inputs, I usually use computed or effect instead."

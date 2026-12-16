@@ -45,4 +45,6 @@ this.api.getUser().pipe(
 
 ## Say it like this
 
-"For dependent calls, like loading a user and then that user's orders, I chain them with switchMap instead of nesting subscribes. If I need both results at the end, I put a map inside the inner observable, where the user is still in scope, and return an object with both. And when two calls only depend on the first one, not on each other, I run them in parallel with a forkJoin inside the switchMap. In my demo, the user, orders and address one after another took 1.2 seconds; with orders and address in parallel it took 0.8 seconds, with the same result. The rule is: chain only what really depends on the previous result."
+**Q: How do you make dependent API calls in RxJS?**
+
+"I chain them with switchMap instead of nesting subscribes, like loading a user and then that user's orders. If I need both results, I map inside the inner Observable, where the user is still in scope. When two calls depend only on the first, I run them in parallel with forkJoin inside the switchMap."

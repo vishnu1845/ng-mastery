@@ -58,4 +58,6 @@ show(field: NgModel): boolean {
 
 ## Say it like this
 
-"I show an error when the field is invalid and the user either touched it or pressed submit. In my demo with three empty fields, 'always' showed three messages on load, 'dirty' never complained about the skipped field, 'touched' showed only one after submit, and touched-or-submitted showed one, then all three on submit. I never disable the submit button; I move focus to the first invalid field. For accessibility, aria-invalid marks the field and aria-describedby links the messages. One shared component turns the errors object into sentences."
+**Q: When should a form show error messages?**
+
+"I show an error when the field is invalid and the user has either touched it or pressed submit. Showing errors on page load is annoying, and waiting only for dirty misses skipped fields. I don't disable the submit button; instead I move focus to the first invalid field and link messages with aria-describedby."

@@ -72,4 +72,6 @@ private async save(work: () => Promise<void>) {
 
 ## Say it like this
 
-"For a CRUD machine test I put every call in a small API service: list, create, patch and delete. The component keeps the list in a signal and updates it from each server answer: append the created row with its new id, replace the patched row, filter out the deleted one. A busy flag stops double submits and errors show on screen. In the demo, adding sent one POST and no second GET, a double click still sent one POST, and tracking by id kept the same row element."
+**Q: How would you build a CRUD screen in a machine test?**
+
+"I put every call in a small API service: list, create, update and delete. The component keeps the list in a signal and updates it from each server response: add the created item, replace the updated one, remove the deleted one, without reloading. A busy flag stops double submits."

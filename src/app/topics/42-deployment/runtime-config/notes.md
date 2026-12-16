@@ -38,4 +38,6 @@ async load(): Promise<void> {
 
 ## Say it like this
 
-"Runtime config means the app downloads its settings from the server when it starts, so one build fits every environment. I load it in provideAppInitializer, because Angular waits for that promise before the first render, and if it fails the app does not start. In the demo, an initializer that waited 300 milliseconds delayed the start, and the first screen already showed the API URL. The config values were not in the bundle, but the server cached the file for a year."
+**Q: How do you use one build for several environments?**
+
+"I load the settings at runtime instead of baking them into the build. The app downloads a config file from the server in provideAppInitializer, and Angular waits for it before rendering. So the same build works on test and production servers. The config file must not be cached for long."

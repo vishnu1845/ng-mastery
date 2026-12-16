@@ -43,4 +43,6 @@ export class UserPage {
 
 ## Say it like this
 
-"A resolver is a function that loads data before a route opens. The router waits for it, then the page gets the result, which I read as an input named like the resolve key. If the data is missing, it can redirect with a RedirectCommand. In my demo the resolved page appeared after about 600 ms while the old page stayed with a loading bar, and the page that loaded with httpResource inside appeared at once. An uncaught error fails the navigation, so I always catchError in resolvers."
+**Q: What is a resolver, and when would you use one?**
+
+"A resolver loads data before a route opens. The router waits for it, and the page receives the result, for example as an input. The trade-off is that the user waits on the old page, so for most pages I load inside the component with httpResource and show a loading state instead."

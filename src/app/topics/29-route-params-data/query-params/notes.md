@@ -55,4 +55,6 @@ export class ProductList {
 
 ## Say it like this
 
-"Query params are the optional key-value pairs after the question mark, like category=audio&page=2. They don't affect route matching, so I use them for filters, sorting, paging and search. I set them with queryParams on a routerLink, and queryParamsHandling merge keeps the others; in my demo, a page-2 link without merge dropped the category filter. Every value is a string, null removes a key, and getAll reads repeated keys. The fragment is the part after the hash, for a section of the page."
+**Q: What is the difference between path params and query params?**
+
+"Path params identify the resource and are part of route matching, like users/2. Query params are optional key-value pairs after the question mark, like ?page=2, so I use them for filters, sorting and paging. With queryParamsHandling merge, a link keeps the other query params. Every value is a string."

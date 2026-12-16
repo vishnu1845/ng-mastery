@@ -46,4 +46,6 @@ class Circle extends Shape {
 
 ## Say it like this
 
-"TypeScript gives classes access modifiers. `public` is the default, `private` is only for inside the class, and `protected` is for the class and its subclasses. In Angular, I mark template-only members as `protected` and anything Angular initializes as `readonly`. Then parameter properties let us declare and assign in the constructor in one line, and abstract classes act as base templates that subclasses must complete."
+**Q: What are access modifiers in TypeScript?**
+
+"Access modifiers control who can use a class member. public is the default and visible everywhere, private is only inside the class, and protected is for the class and its subclasses. In Angular components, I mark members used only by the template as protected, and things that never change as readonly."

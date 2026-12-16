@@ -45,4 +45,6 @@ subject.complete();
 
 ## Say it like this
 
-"The four Subject types differ in what a late subscriber gets. A plain Subject gives only future values. A BehaviorSubject gives the current value right away, so it needs an initial value. A ReplaySubject replays the last N values. And an AsyncSubject gives only the final value, and only when it completes. With the classic script, where B subscribes after two values, B gets just 3 from a Subject, 2 and 3 from a BehaviorSubject, 1, 2 and 3 from a ReplaySubject of 2, and 3 from an AsyncSubject. The tricky part is after complete: a late subscriber gets no value from a BehaviorSubject, but a ReplaySubject and an AsyncSubject still give theirs."
+**Q: What does a late subscriber get from each Subject type?**
+
+"A plain Subject gives only future values. A BehaviorSubject gives the current value right away. A ReplaySubject replays the last N values. An AsyncSubject gives only the final value, once it completes. After completion, a BehaviorSubject gives a late subscriber no value, while ReplaySubject and AsyncSubject still give theirs."

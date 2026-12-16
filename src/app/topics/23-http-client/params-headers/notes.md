@@ -42,4 +42,6 @@ new HttpParams().append('tag', 'rxjs').append('tag', 'http'); // ?tag=rxjs&tag=h
 
 ## Say it like this
 
-"HttpParams builds the query string and HttpHeaders builds the headers. Both are immutable, so set and append return a new object. That's the classic bug: in my demo, calling params.set on its own line sent the URL with no params at all, and the same happened with headers. So I chain the calls or reassign. For simple cases I just pass a plain object. Angular encodes values for me: 'rock & roll' went out as rock%20%26%20roll."
+**Q: How do you send query params and headers with HttpClient?**
+
+"I use HttpParams for the query string and HttpHeaders for headers, or just pass plain objects. Both classes are immutable, so set and append return a new object. The classic bug is calling params.set on its own line, which changes nothing. Angular encodes the values for me."

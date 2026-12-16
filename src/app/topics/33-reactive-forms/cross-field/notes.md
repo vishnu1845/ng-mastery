@@ -47,4 +47,6 @@ form = this.fb.group(
 
 ## Say it like this
 
-"A cross-field validator compares controls, like matching passwords. It goes on the FormGroup that holds them, so it gets the group and can read both fields, and its error lands on the group. In my demo secret1 and secret2 gave a mismatch on the group while the confirm field had no error, and fixing either field cleared it. The old trick of calling setErrors on the confirm field failed: its own validation wiped the error on the next keystroke. So I read form.errors and show it under the second field."
+**Q: How do you validate two fields together, like matching passwords?**
+
+"I put a validator on the FormGroup that holds both fields, so it can read them and compare. The error lands on the group, not on a field, so I show it under the confirm field from the group's errors. Setting errors directly on the confirm field doesn't work, because its own validation wipes them."

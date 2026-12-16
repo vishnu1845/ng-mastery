@@ -41,4 +41,6 @@ it('paints only its hosts', async () => {
 
 ## Say it like this
 
-"A pipe is just a class with transform, so I test its edge cases with new: null, rounding, big numbers. A directive needs a home, so I write a tiny host component that puts it on real elements and find them with By.directive. In the demo, the yen pipe turned 1234.4 into ¥1,234 and null into a dash, By.directive found exactly two of three paragraphs, painted gold and yellow, and when the host changed the input to tomato the background followed after whenStable."
+**Q: How do you test pipes and directives?**
+
+"A pipe is just a class with transform, so I create it with new and test edge cases like null, rounding and large numbers. A directive needs a host, so I write a tiny host component that puts it on real elements and find them with By.directive."

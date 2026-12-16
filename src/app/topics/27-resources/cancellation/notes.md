@@ -32,4 +32,6 @@ readonly person = resource({
 
 ## Say it like this
 
-"When a resource starts a new load, it aborts the old one: the loader's abortSignal fires and the old answer is thrown away, so a slow response can never overwrite a newer one. In my demo I picked three ids quickly: with abortSignal passed on, two loads were aborted; ignoring it, all three ran to the end but the screen was still right. httpResource unsubscribes, so two of three HTTP requests were really cancelled. So I pass abortSignal on to fetch and timers."
+**Q: How does a resource handle cancellation?**
+
+"When a new load starts, the resource aborts the old one: the loader's abortSignal fires and the old answer is thrown away, so a slow response can never overwrite a newer one. httpResource really cancels the HTTP request. In my own loaders, I pass abortSignal on to fetch."

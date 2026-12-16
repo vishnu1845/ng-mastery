@@ -58,4 +58,6 @@ export const appConfig: ApplicationConfig = {
 
 ## Say it like this
 
-"The date, number, percent and currency pipes format for the locale in LOCALE_ID, which is en-US by default, or for a locale passed as their last argument. Only en-US is built in, so I register every other locale with registerLocaleData. I also set DEFAULT_CURRENCY_CODE, because it stays US dollars whatever the locale. In the demo, French prices used narrow no-break spaces, an unregistered locale threw NG0701, and en-GB silently printed US-style dates because unregistered English locales fall back to the en data."
+**Q: How do you format dates and currencies for different locales?**
+
+"The date, number, percent and currency pipes use the LOCALE_ID, which is en-US by default, or a locale I pass as the last argument. Only en-US is built in, so I register other locales with registerLocaleData. I also set DEFAULT_CURRENCY_CODE, because the currency doesn't change with the locale."

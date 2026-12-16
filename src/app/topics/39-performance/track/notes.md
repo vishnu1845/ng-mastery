@@ -30,4 +30,6 @@
 
 ## Say it like this
 
-"In a big list the track key decides how much work an update costs. With track by id Angular keeps every row and only updates its inputs. Tracking the object itself rebuilds everything after a refetch, because the objects are new. In my demo with a thousand rows, a refetch with track task.id created zero rows, and with track task it destroyed and created all thousand, was slower, and printed NG0956 in development. Removing one row with track index updated 999 rows."
+**Q: Why does the track key matter for performance?**
+
+"In a big list, track decides how much work an update costs. Tracking by id keeps every row and only updates what changed. Tracking the object itself rebuilds every row after a refetch, because the objects are new, and tracking by index updates many rows when one is removed."

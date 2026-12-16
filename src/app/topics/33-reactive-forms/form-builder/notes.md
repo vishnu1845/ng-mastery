@@ -40,4 +40,6 @@ new FormControl('Naruto', { nonNullable: true, validators: [Validators.required]
 
 ## Say it like this
 
-"FormBuilder is a service that builds the same FormGroups and FormControls with less code: a plain value becomes a control, and an array means value plus validators. The important part is nonNullable. In my demo a normal FormControl started as Naruto went to null after reset, and fb.group reset both fields to null. With fb.nonNullable, or by injecting NonNullableFormBuilder, reset went back to the start values, and the types lost the null. So I inject NonNullableFormBuilder by default, and use fb.control when I need options like updateOn."
+**Q: What is FormBuilder, and why use nonNullable?**
+
+"FormBuilder builds FormGroups and FormControls with less code. The important part is nonNullable: a normal control resets to null, but a non-nullable one resets to its start value, and its type loses the null. So I inject NonNullableFormBuilder by default."

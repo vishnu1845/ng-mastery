@@ -51,4 +51,6 @@ export class ProfileForm {
 
 ## Say it like this
 
-"In reactive forms I build the model in the class: FormControls grouped in a FormGroup, and groups can nest. The template only connects to it with formGroup, formControlName and formGroupName, or formControl for a single control. Because the model is plain TypeScript, it exists before anything renders: in my demo the value was there with no template at all. Everything is synchronous too: setValue updated the input before change detection, and typing updated the model at once. The weak spot is formControlName typos, which only fail at runtime."
+**Q: What are FormControl and FormGroup in reactive forms?**
+
+"In reactive forms I build the form model in the class: each field is a FormControl, and a FormGroup groups them, and groups can nest. The template only connects to it with formGroup and formControlName. Because the model is plain TypeScript, it exists before rendering and is synchronous, which makes it easy to test."

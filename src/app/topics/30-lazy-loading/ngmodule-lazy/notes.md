@@ -40,4 +40,6 @@ provideRouter(appRoutes); // instead of forRoot
 
 ## Say it like this
 
-"In NgModule apps, the root module called RouterModule.forRoot once, which creates the Router, and each lazy feature module called forChild, which only adds its routes. loadChildren then imported the module and picked the class with then. Both still work in Angular 22. In a test app, a lazy module with forChild worked, but one with forRoot threw NG04007, the Router was provided more than once, in dev mode only. Today I use provideRouter instead of forRoot, and a routes file instead of a feature module."
+**Q: What is the difference between forRoot and forChild?**
+
+"In NgModule apps, the root module called RouterModule.forRoot once, which creates the Router, and each lazy feature module called forChild, which only adds its routes. Calling forRoot in a lazy module creates a second router, which is an error. Today I use provideRouter and a routes file instead."

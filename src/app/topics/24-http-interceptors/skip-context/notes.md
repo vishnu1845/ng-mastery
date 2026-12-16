@@ -41,4 +41,6 @@ this.http.get('/api/notifications', {
 
 ## Say it like this
 
-"Global interceptors run for every request, so for the exceptions I use HttpContext. I create tokens like SKIP_LOADER or SKIP_ERROR_TOAST with a default of false, set them on the requests that need it, and the interceptor checks req.context.get and skips its work. In my demo, a background refresh with SKIP_LOADER showed no spinner, and a failed save with SKIP_ERROR_TOAST showed the form's own message instead of a global toast. Unlike a header, context is never sent to the server."
+**Q: How do you skip an interceptor for one request?**
+
+"I use HttpContext tokens, like SKIP_LOADER or SKIP_ERROR_TOAST, with a default of false. The request sets the token, and the interceptor checks req.context.get and skips its work. For example, a background refresh shows no spinner. Unlike a custom header, context is never sent to the server."

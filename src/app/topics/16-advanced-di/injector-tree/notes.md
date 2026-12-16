@@ -41,4 +41,6 @@ export class ThemeWidget {
 
 ## Say it like this
 
-"Angular doesn't have a single injector, it has a tree. Every component and directive can have an element injector with its own providers, and above them sit the environment injectors: the root injector, one for each lazy-loaded route, and the platform. When something calls inject, Angular starts at that element and walks up, first through the parent elements, then through the environment injectors, and the first provider it finds wins. If nothing provides it, the null injector throws NG0201. In my demo, the same widget got 'card' inside the card, 'panel' inside the panel, and the root default on the page, and when I removed the card's provider, the widget in the card fell back to 'panel'."
+**Q: How does Angular's injector hierarchy work?**
+
+"Angular has a tree of injectors. Components and directives have element injectors, and above them sit the environment injectors: one for each lazy route, the root and the platform. inject() starts at the current element and walks up, and the first provider it finds wins. If none is found, it throws NG0201."

@@ -33,4 +33,6 @@ const perms: RoleMap = { admin: ['read', 'write'], user: ['read'] };
 
 ## Say it like this
 
-"Utility types help us reuse one model instead of writing new interfaces. So from one `User` interface, we use `Omit` to drop the id for a create request, `Partial` to make everything optional for an update, and `Pick` when a card only needs the name. And `Record` is great for typed key-value maps, like roles to permissions."
+**Q: What are utility types like Partial, Pick and Omit?**
+
+"Utility types build new types from an existing one, so I reuse one model instead of writing new interfaces. From a User interface, Omit drops the id for a create request, Partial makes every field optional for an update, and Pick takes only what a card needs. Record gives a typed key-value map."

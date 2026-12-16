@@ -47,4 +47,6 @@ export class UsersPage {
 
 ## Say it like this
 
-"httpResource is a resource whose loader is an HttpClient GET, stable since Angular 22. I return a URL or a request object built from signals, and when they change it sends a new request; returning undefined sends nothing. Interceptors still run, and I get headers, statusCode and progress too. Two things I measured: the generic type checks nothing, a product loaded as a User resolved with no error, so I use parse to validate. And while the next page loads, value falls back to defaultValue."
+**Q: What is httpResource?**
+
+"httpResource is a resource whose loader is an HttpClient GET, stable since Angular 22. I return a URL or request object built from signals, and when they change it sends a new request; undefined sends nothing. Interceptors still run. The generic type checks nothing at runtime, so I use the parse option to validate."

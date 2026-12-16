@@ -34,4 +34,6 @@ The **application builder** (`@angular/build:application`) is what runs behind `
 
 ## Say it like this
 
-"Since Angular 17, ng build and ng serve both run the application builder. It uses esbuild to compile and bundle, and in production a Rolldown step merges small chunks. For ng serve, the same esbuild output is served by Vite, which pre-bundles npm packages once and pushes updates to the browser. In the demo, the development page loaded the Vite client and 18 of its 36 scripts came from Vite, with Angular core from the Vite cache. The production page loaded 26 files and no Vite at all."
+**Q: What builder does Angular use today?**
+
+"Since Angular 17, ng build and ng serve use the application builder. It compiles and bundles with esbuild, which is much faster than the old webpack builder. For ng serve, the output is served by Vite, which pre-bundles npm packages once and pushes changes to the browser without a full rebuild."

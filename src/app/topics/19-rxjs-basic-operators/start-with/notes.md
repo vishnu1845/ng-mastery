@@ -35,4 +35,6 @@ this.city.valueChanges.pipe(startWith(this.city.value));
 
 ## Say it like this
 
-"startWith emits a value first, right away, before anything from the source. I use it for two things: a loading state, where the stream starts with loading true and the HTTP result replaces it, and form valueChanges, which doesn't emit the current value until the user changes something. In my demo the plain valueChanges showed nothing, and with startWith of the current value it showed Pune immediately. endWith is the opposite, a last value when the source completes, and defaultIfEmpty gives a fallback when the source completes without emitting anything."
+**Q: When do you use startWith?**
+
+"startWith emits a value first, before anything from the source. I use it for a loading state that the HTTP result replaces, and with form valueChanges, which doesn't emit the current value until the user changes something. With startWith of the current value, the stream has a value immediately."

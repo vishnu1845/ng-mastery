@@ -38,4 +38,6 @@ export class ChatRoom {}
 
 ## Say it like this
 
-"If I put a service in a component's providers array, every instance of that component gets its own copy of the service, shared with its children and destroyed with it. That works because Angular's DI is hierarchical: when something asks for a service, Angular checks the component's own injector first and walks up to the root, and the first match wins. So a component-level provider shadows the root singleton for that subtree, while the rest of the app still uses the root instance. I use it for state that belongs to one instance, like one chat room or one form wizard."
+**Q: What happens when you provide a service in a component?**
+
+"Each instance of that component gets its own copy of the service, shared with its children and destroyed with it. Angular's DI is hierarchical: it checks the component's injector first, then walks up to the root, and the first match wins. I use it for state that belongs to one instance, like one form wizard."

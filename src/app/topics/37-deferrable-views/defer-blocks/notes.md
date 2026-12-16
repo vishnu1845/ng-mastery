@@ -42,4 +42,6 @@ export class ProductPage {}
 
 ## Say it like this
 
-"A defer block lazy-loads part of a template. The compiler puts the components used only inside the block into their own chunk, and Angular downloads it when a trigger fires; until then it shows the placeholder. With no trigger it waits for the browser to be idle. In my demo, a block on interaction downloaded nothing until the click, then one JavaScript file. A second copy of the same block needed no download and rendered at once. And the server-rendered HTML contained only the placeholder, not the reviews."
+**Q: What is @defer, and why use it?**
+
+"@defer lazy-loads part of a template. The compiler puts the components used only inside the block into their own chunk, and Angular downloads it when a trigger fires, like on viewport or on interaction, showing a placeholder until then. It keeps the initial bundle small without a separate route."

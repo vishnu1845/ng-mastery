@@ -49,4 +49,6 @@ providers: [{ provide: RouteReuseStrategy, useClass: KeepAliveStrategy }];
 
 ## Say it like this
 
-"A RouteReuseStrategy decides what happens to pages as you navigate. By default a page you leave is destroyed and recreated when you come back, so its state is lost. A custom strategy can detach and store the page, then attach the same instance on return. In my test app, with the default, coming back showed list #2 with an empty search box; with my KeepAlive strategy it showed list #1 with 'phone' still typed. Kept pages keep running and use memory, so I keep only a few."
+**Q: What is a RouteReuseStrategy?**
+
+"It decides what happens to pages as you navigate. By default, a page you leave is destroyed and recreated when you return, so its state is lost. A custom strategy can store the page and reattach the same instance, keeping things like a typed search. Kept pages use memory, so I keep few."

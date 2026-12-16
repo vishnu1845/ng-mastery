@@ -61,4 +61,6 @@ export class CartStoreRx {
 
 ## Say it like this
 
-"For siblings or unrelated components, I use a shared service. Both components inject the same instance, one writes the state and the other reads it, and they never reference each other. In modern Angular I keep that state in signals, private and writable inside the service, with read-only signals and `computed` values outside. Before signals, the same pattern used a `BehaviorSubject` with the async pipe. And the scope matters: a root service is shared by the whole app, while providing it on a component gives that subtree its own instance."
+**Q: How do sibling components share data?**
+
+"Through a shared service. Both components inject the same instance; one writes the state and the other reads it, without knowing about each other. I keep the state in a private writable signal and expose read-only signals. A root service is shared app-wide, while a component provider gives that subtree its own copy."

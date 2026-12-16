@@ -38,4 +38,6 @@ export class UserProfile {
 
 ## Say it like this
 
-"ActivatedRoute gives the current route's params two ways: a snapshot, which is the value at one moment, and Observables like paramMap that emit on every change. It matters because the router reuses the component when only the params change. In my demo, going from users/1 to users/2 to users/3 kept instance #1, so an id copied from the snapshot in the constructor stayed 1, while paramMap and the input showed 3. So I use an input, or paramMap with toSignal, for anything that can change."
+**Q: What is the difference between the route snapshot and paramMap?**
+
+"The snapshot is the params at one moment, while paramMap is an Observable that emits on every change. It matters because the router reuses the component when only the params change, so a value read once from the snapshot goes stale. I use an input or paramMap with toSignal for anything that can change."

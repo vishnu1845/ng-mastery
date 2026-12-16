@@ -55,4 +55,6 @@ export class CardPanel implements AfterContentInit, AfterViewInit {
 
 ## Say it like this
 
-"Content hooks are about the HTML projected into my component through ng-content, and ngAfterContentInit is where ContentChild becomes available. View hooks are about my own template and child components, and ngAfterViewInit is where ViewChild becomes available. Content is initialized before the view. One trap: changing a bound value in ngAfterViewInit. With the old default strategy, that throws ExpressionChangedAfterItHasBeenChecked in dev mode. With OnPush it's worse: no error, just a stale screen. If I need to change state there, I use a signal."
+**Q: What is the difference between ngAfterContentInit and ngAfterViewInit?**
+
+"Content hooks are about HTML projected into my component through ng-content, so contentChild is ready in ngAfterContentInit. View hooks are about my own template and child components, so viewChild is ready in ngAfterViewInit. Content comes first. Changing a bound value in ngAfterViewInit causes NG0100 in development, so I use a signal there."

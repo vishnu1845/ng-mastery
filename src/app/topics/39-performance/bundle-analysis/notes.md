@@ -37,4 +37,6 @@ The **[[bundle|bundle]]** is the JavaScript and CSS the browser downloads. The *
 
 ## Say it like this
 
-"I keep the initial bundle small and let the rest load lazily: lazy routes, defer blocks and dynamic imports. Budgets in angular.json make the build warn or fail when a bundle grows, and stats-json with an analyzer shows what is inside. In my demo a dynamic import downloaded two new chunks once and nothing the second time. A providedIn root service that nothing imported was not in the bundle, a class in a providers array was, and so was a root service whose file was imported for a constant."
+**Q: How do you keep the bundle size small?**
+
+"I keep the initial bundle small and load the rest lazily with lazy routes, @defer and dynamic imports. Budgets in angular.json warn or fail the build when a bundle grows, and an analyzer on the stats JSON shows what's inside. Tree-shaking drops unused root services."

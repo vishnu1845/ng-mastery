@@ -56,4 +56,6 @@ export class ProductList {
 
 ## Say it like this
 
-"I inject the Router. navigate takes an array of segments and is absolute unless I pass relativeTo; navigateByUrl takes a whole URL string and is always absolute. Both return a promise of a boolean. In my demo, navigate without relativeTo from a /shop page went to /home, with relativeTo it went to /shop/home. replaceUrl replaced the history entry instead of adding one, and skipLocationChange showed the page but left the address bar alone. Navigating to the current URL returned false."
+**Q: What is the difference between navigate and navigateByUrl?**
+
+"Both come from the Router and return a Promise of a boolean. navigate takes an array of segments and can be relative with relativeTo. navigateByUrl takes a full URL string and is always absolute. Options like replaceUrl replace the history entry instead of adding one."

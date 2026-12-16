@@ -42,4 +42,6 @@ extractValue(user, { dirty: true }); // { city: 'Suna' }
 
 ## Say it like this
 
-"Existing reactive forms can move to Signal Forms gradually, one piece at a time, with the compat package. Bottom-up, a SignalFormControl with signal rules goes inside an existing FormGroup; in my demo clearing it made the whole group invalid. Top-down, compatForm builds a signal form whose model still contains old FormControls; the form's validity followed the old control's validator. provideSignalFormsConfig with NG_STATUS_CLASSES brings the ng classes back for existing CSS, and extractValue with dirty true returned only the changed field, ready for a PATCH request."
+**Q: How do you migrate from reactive forms to Signal Forms?**
+
+"Gradually, with the compat package. Bottom-up, a SignalFormControl with signal rules can sit inside an existing FormGroup. Top-down, compatForm builds a signal form whose model still contains old FormControls. provideSignalFormsConfig can bring back the ng- CSS classes, so existing styles keep working."

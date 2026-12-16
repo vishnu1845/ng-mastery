@@ -40,4 +40,6 @@ this.http.get<User[]>('/api/users').pipe(
 
 ## Say it like this
 
-"tap is for side effects: it runs my function for each value and passes the value on unchanged, and whatever the function returns is ignored. I use it for logging, setting a loading flag, or saving a value somewhere. Two things I measured: it runs once per subscriber, so with two subscribers the side effect happens twice; and tap also accepts a full observer with subscribe, unsubscribe and finalize hooks, where finalize always runs last, whether the stream completed, failed or was unsubscribed. If I want to change the value, that's map, not tap."
+**Q: What is the tap operator used for?**
+
+"tap runs a side effect for each value and passes the value on unchanged; whatever it returns is ignored. I use it for logging, setting a loading flag or saving a value. It runs once per subscriber. If I want to change the value, I use map, not tap."

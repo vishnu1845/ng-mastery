@@ -55,4 +55,6 @@ provideHttpClient(withInterceptors([authInterceptor]));
 
 ## Say it like this
 
-"Class interceptors are the older style: a class that implements HttpInterceptor, registered on the HTTP_INTERCEPTORS token with multi true. They only run if provideHttpClient includes withInterceptorsFromDi. In my demo, without it the class interceptor silently never ran, no error at all. That's a classic trap when migrating from HttpClientModule. Today I write functional interceptors and register them with withInterceptors; they're simpler, and their order is just the array order."
+**Q: What is the difference between class and functional interceptors?**
+
+"Class interceptors implement HttpInterceptor and are registered on the HTTP_INTERCEPTORS token. They only run if provideHttpClient includes withInterceptorsFromDi; without it they silently never run, a classic migration trap. Today I write functional interceptors with withInterceptors: simpler, and they run in array order."

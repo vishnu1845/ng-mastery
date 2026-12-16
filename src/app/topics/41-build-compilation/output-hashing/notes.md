@@ -40,4 +40,6 @@ app.use(express.static(browserDistFolder, { maxAge: '1y', index: false, redirect
 
 ## Say it like this
 
-"Output hashing puts a hash of each file's content into its name, like main-VVJLYFKC.js. If the content changes, the name changes, so the server can let browsers cache those files for a year while the HTML, which is never cached for long, points to the new names. Production uses outputHashing all, development none. In the demo, the hashed main script came with a one-year cache header and the page with none. But favicon.svg from the public folder was not hashed and still got the one-year header."
+**Q: What is output hashing, and why does it matter?**
+
+"Output hashing puts a hash of each file's content into its name. If the content changes, the name changes, so the server can let browsers cache those files for a year, while index.html, which isn't cached long, points to the new names. Users get updates immediately and still benefit from caching."

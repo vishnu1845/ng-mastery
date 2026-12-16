@@ -61,4 +61,6 @@ export class ProfileEditor implements LeavesSafely {
 
 ## Say it like this
 
-"I add a canDeactivate guard that asks the page whether it has unsaved changes, usually form dirty, and if so returns a promise from a confirm dialog. One interface with hasUnsavedChanges lets one guard serve every editor. After a save I call markAsPristine. For reload or closing the tab the router doesn't run, so I listen to beforeunload and call preventDefault. In the demo, clicking Stay returned false and kept the typed name, saving first skipped the question, and typing made beforeunload's defaultPrevented flip to true."
+**Q: How do you warn users about unsaved changes?**
+
+"A canDeactivate guard asks the page if it has unsaved changes, usually if the form is dirty, and shows a confirm dialog. One interface lets one guard serve every editor, and after saving I call markAsPristine. Closing the tab doesn't go through the router, so I also listen to beforeunload."

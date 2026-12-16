@@ -43,4 +43,6 @@ export const cacheInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"The fastest request is the one I never send, so I cut requests in four ways: shareReplay to share one request between subscribers, a caching interceptor for repeated GETs, debounceTime for search boxes and switchMap to drop old answers. In my demo three components without sharing made three requests, and with shareReplay one. A cache interceptor answered three identical GETs with one request, and a POST cleared it. Typing phone with only switchMap still sent five requests, and adding debounceTime and distinctUntilChanged brought it down to just one request."
+**Q: How do you reduce unnecessary HTTP requests?**
+
+"I use shareReplay so several subscribers share one request, a caching interceptor for repeated GETs, and debounceTime with distinctUntilChanged and switchMap for search boxes, so each pause sends one request and old answers are dropped. The fastest request is the one I never send."

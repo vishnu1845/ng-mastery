@@ -38,4 +38,6 @@
 
 ## Say it like this
 
-"Budgets are size limits in angular.json that ng build checks after every production build. Each one has a type, like initial or anyComponentStyle, and a warning limit and an error limit; the error fails the build. They use raw minified size and 1 kilobyte means 1000 bytes, and a value without a unit means bytes. In the demo, the initial bundle was 571.70 kilobytes, under our 580 kilobyte warning, and a budget of 500 and 520 gave both a warning and an error."
+**Q: What are budgets in angular.json?**
+
+"Budgets are size limits that ng build checks after a production build. Each has a type, like the initial bundle or a component's styles, with a warning limit and an error limit, and the error fails the build. They catch a heavy library or a mistake before it reaches users."

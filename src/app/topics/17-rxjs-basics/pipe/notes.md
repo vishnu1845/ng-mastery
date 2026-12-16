@@ -40,4 +40,6 @@ result$.subscribe((value) => console.log(value)); // 20, 40
 
 ## Say it like this
 
-"pipe is how we chain operators onto an Observable. A pipeable operator like map or filter is just a function that takes an Observable and returns a new one, so pipe passes the stream through each operator in order, and each one only sees what the previous one let through. The source is never changed: in my demo, the piped Observable wasn't the same object as the source. And it's lazy: building the pipe ran the filter zero times, subscribing ran it eight times. We name Observables with a dollar suffix, like user$, so it's clear which variables are streams."
+**Q: What does pipe() do in RxJS?**
+
+"pipe chains operators onto an Observable. Each operator, like map or filter, takes an Observable and returns a new one, so the values flow through them in order. The source is never changed, and nothing runs until someone subscribes. We name streams with a dollar suffix, like user$, so it's clear which variables are Observables."

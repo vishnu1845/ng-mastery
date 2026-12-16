@@ -47,4 +47,6 @@ export class OrderPage {
 
 ## Say it like this
 
-"Route data is a fixed object in the route config, for what the route is, like a breadcrumb label or a required role. Navigation state is data passed with one navigation, outside the URL, like where the user came from. In my demo the order page got the checkout state and Back brought it back, but after a reload Angular no longer gave it to me, and a link or a new tab had none. So state is a nice extra; the page must work without it."
+**Q: What is the difference between route data and navigation state?**
+
+"Route data is a fixed object in the route config, like a breadcrumb label or a required role. Navigation state is data passed with one navigation, outside the URL, like where the user came from. State is lost on a reload or a shared link, so the page must work without it."

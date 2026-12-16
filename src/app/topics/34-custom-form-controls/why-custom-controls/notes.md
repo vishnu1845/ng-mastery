@@ -50,4 +50,6 @@ export class StarRating implements ControlValueAccessor { … }
 
 ## Say it like this
 
-"Forms never touch elements directly: every formControlName or ngModel talks through a value accessor. Angular ships accessors for native elements, and they even convert types: in my demo a number input gave 42 as a number, and clearing it gave null. For my own component I have to make it a form control. A component with just an input threw NG01203, no value accessor. Implementing ControlValueAccessor fixed it, and since Angular 22 a component with a value model works too, without any accessor."
+**Q: Why do you need ControlValueAccessor for a custom form control?**
+
+"Forms never touch elements directly; formControlName and ngModel talk through a value accessor. Angular ships accessors for native inputs, but my own component has none, so binding it throws NG01203. Implementing ControlValueAccessor fixes it. Since Angular 22, a component with a value model also works without one."

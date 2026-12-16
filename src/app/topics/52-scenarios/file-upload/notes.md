@@ -64,4 +64,6 @@ cancel() {
 
 ## Say it like this
 
-"I check the file in the browser first, its type and size, then post it as FormData with observe events and reportUploadProgress true, and map the UploadProgress events to a percentage for the progress bar. Cancel just unsubscribes, which aborts the request, and finalize resets the busy flag. In version twenty-two the default fetch backend can't report upload progress, so I add withXhr. In the demo, the bar went from ten to a hundred percent, cancel stopped it at fifty, and the exe file was rejected without sending any request."
+**Q: How would you build a file upload with a progress bar?**
+
+"I validate the type and size in the browser first, then post the file as FormData with reportUploadProgress and observe: 'events', mapping progress events to a percentage. Cancel just unsubscribes, which aborts the request. Since the default fetch backend can't report upload progress, I add withXhr."

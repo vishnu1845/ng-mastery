@@ -37,4 +37,6 @@ export class Users {
 
 ## Say it like this
 
-"The async pipe subscribes to an Observable or a Promise in the template and gives the latest value. I prefer it over a manual `subscribe` for three reasons: it unsubscribes automatically when the component is destroyed, so there are no memory leaks, there is no boilerplate, and it marks the view for refresh when a new value arrives, so it works with OnPush. It returns `null` until the first value, so I use it with `@if` and `as`. And in modern Angular, `toSignal` is the alternative, where the template just reads a signal."
+**Q: What does the async pipe do, and why use it?**
+
+"The async pipe subscribes to an Observable or a Promise in the template and shows the latest value. It unsubscribes automatically when the component is destroyed, so no memory leaks, and it marks the view for refresh, so it works with OnPush. In modern Angular, toSignal is the alternative."

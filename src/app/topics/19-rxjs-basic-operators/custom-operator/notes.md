@@ -73,4 +73,6 @@ term$.pipe(
 
 ## Say it like this
 
-"A custom operator is just a function that returns an operator, and an operator is a function that takes an Observable and returns a new one. Most of the time I build it from existing operators: either one operator with a better name and type, like filterNil, or several combined with the pipe function, like a searchTerm operator that trims, filters short terms and removes repeats. When nothing fits, I write it from scratch: return a function that takes the source and returns a new Observable, which subscribes to the source and passes next, error and complete on. The important detail is to return the inner subscription; in my demo, the version that didn't return it never stopped its source after unsubscribe, which is a leak."
+**Q: How do you write a custom RxJS operator?**
+
+"An operator is a function that takes an Observable and returns a new one. Usually I build it from existing operators with the pipe function, like a searchTerm operator that trims, filters short terms and removes repeats. From scratch, I return a new Observable that subscribes to the source and returns that subscription for cleanup."

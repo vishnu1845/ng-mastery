@@ -41,4 +41,6 @@ export class CleanClock implements OnInit, OnDestroy {
 
 ## Say it like this
 
-"ngOnDestroy runs just before Angular destroys the component, for example when navigating away or when an @if removes it. It's for cleanup, to prevent memory leaks: I clear intervals and timeouts, remove event listeners I added myself, unsubscribe from long-lived Observables and close sockets. Removing the component does not stop those by itself. Template listeners, the async pipe and effects are cleaned up by Angular. In modern code I usually write the cleanup with DestroyRef or takeUntilDestroyed instead."
+**Q: What is ngOnDestroy used for?**
+
+"ngOnDestroy runs just before Angular destroys the component, for example on navigation or when an @if removes it. It's for cleanup to prevent memory leaks: clearing intervals, removing my own event listeners, unsubscribing and closing sockets. Angular cleans up template listeners, the async pipe and effects itself. Today I often use DestroyRef or takeUntilDestroyed instead."

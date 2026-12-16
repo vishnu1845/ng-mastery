@@ -56,4 +56,6 @@ search(term: string) {
 
 ## Say it like this
 
-"I push each keystroke into a Subject, then debounceTime of 300 milliseconds waits for a pause, trim and distinctUntilChanged skip repeats, and a length check skips one-letter searches. switchMap sends the request and cancels the previous one, so a slow old answer can't overwrite the new results. catchError goes inside switchMap so one failure doesn't kill the box. In the demo, typing naruto sent one request, and with mergeMap the slow 'na' answer landed last and showed the wrong results, which switchMap prevented."
+**Q: How would you build a search box with an API call?**
+
+"I send each keystroke into a stream, then debounceTime waits for a pause, distinctUntilChanged skips repeats, and a length check skips very short terms. switchMap sends the request and cancels the previous one, so an old answer can't overwrite new results. catchError goes inside the switchMap, so one failure doesn't break the box."

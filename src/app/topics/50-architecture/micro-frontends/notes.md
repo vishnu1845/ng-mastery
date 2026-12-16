@@ -50,4 +50,6 @@ export function defineMenu(): Promise<void> {
 
 ## Say it like this
 
-"Micro-frontends split one app into smaller apps that teams build and deploy on their own. The host loads a remote's built bundle at run time and shows it, often as a custom element with attributes in and events out. Module or Native Federation share dependencies so Angular loads once. In the demo, the remote was a separate production build of about 122 kilobytes with its own Angular: same version, but a different ApplicationRef class, and its events never bubbled up to the document."
+**Q: What are micro-frontends?**
+
+"Micro-frontends split one large app into smaller apps that different teams build and deploy on their own. A host app loads each remote's bundle at runtime, often through Module or Native Federation, which shares dependencies like Angular. They add complexity, so I only use them when team independence really matters."

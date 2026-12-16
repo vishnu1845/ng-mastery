@@ -44,4 +44,6 @@ export class App {
 
 ## Say it like this
 
-"router.events is an Observable of every navigation step: NavigationStart, route matching, guards, resolvers, activation, and then NavigationEnd, Cancel, Error or Skipped. I filter it with instanceof, for example NavigationEnd for analytics. In my demo a guard returning false gave NavigationCancel, a guard redirect gave a cancel and then a second navigation, a slow resolver showed a 600 ms gap before NavigationEnd, and a lazy route added RouteConfigLoadStart only the first time. For a loading bar I just use the currentNavigation signal."
+**Q: What are router events used for?**
+
+"router.events is an Observable of every navigation step: NavigationStart, route matching, guards, resolvers, then NavigationEnd, NavigationCancel or NavigationError. I filter it with instanceof, for example NavigationEnd for analytics page views. For a loading bar, the currentNavigation signal is simpler."

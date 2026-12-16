@@ -33,4 +33,6 @@ Source: angular.dev → Reference → Versions.
 
 ## Say it like this
 
-"Node.js lets JavaScript run outside the browser, and that's what the Angular CLI and build tools run on. npm comes with Node and installs our packages. So Node is a development tool for us; the final build is just static JS, HTML and CSS that runs in the browser. And since every Angular version supports specific Node versions, we use nvm when we switch between old and new projects."
+**Q: Why do we need Node.js for Angular?**
+
+"Node.js runs JavaScript outside the browser, and the Angular CLI and build tools run on it. npm comes with Node and installs our packages. So Node is only a development tool: the final build is static JavaScript, HTML and CSS. Each Angular version supports certain Node versions, so I use nvm to switch."

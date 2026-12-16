@@ -42,4 +42,6 @@ That's why non-string values like `disabled` need property binding, which is the
 
 ## Say it like this
 
-"Interpolation uses double curly braces to show component data in the template. Angular evaluates the expression, converts the result to a string and puts it in the page. We can use simple expressions like math, method calls, the ternary operator and optional chaining, but not assignments, `new`, or globals like `Math`. And since the result is always a string, for non-string values like `disabled` we use property binding instead."
+**Q: What is interpolation in Angular?**
+
+"Interpolation uses double curly braces to show component data in the template. Angular evaluates the expression, turns the result into a string and puts it on the page. It allows simple expressions like math, method calls and the ternary operator, but not assignments. Booleans like disabled need property binding instead."

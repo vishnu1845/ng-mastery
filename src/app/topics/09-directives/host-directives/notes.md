@@ -42,4 +42,6 @@ export class Chip {
 
 ## Say it like this
 
-"Host directives are Angular's directive composition API. In the `hostDirectives` array of a component or directive, I list other directives, and Angular applies them to the host element automatically. So a chip component can get highlight and press behavior without repeating that code, and without the user adding extra attributes. Their inputs and outputs are hidden unless I expose them in that array, and I can rename them there. The host directives must be standalone, and they can't be components."
+**Q: What are host directives?**
+
+"Host directives are Angular's directive composition API. I list directives in the hostDirectives array of a component, and Angular applies them to its host element automatically. So a chip component gets highlight behaviour without repeating code or extra attributes. Their inputs and outputs stay hidden unless I expose them, and they must be standalone."

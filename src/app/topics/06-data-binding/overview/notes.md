@@ -42,4 +42,6 @@ In modern Angular, we keep component state in **[[signal|signals]]**. The templa
 
 ## Say it like this
 
-"Data binding is how the component class and the template talk to each other. There are four types. Interpolation and property binding send data from TS to the view, event binding sends user actions from the view back to TS, and two-way binding keeps both in sync with `[(ngModel)]`. And in modern Angular, we keep the state in signals, so when a value changes, Angular updates exactly the bindings that use it."
+**Q: What is data binding, and what types does Angular have?**
+
+"Data binding connects the component class and the template. There are four types: interpolation and property binding send data from the class to the view, event binding sends user actions back to the class, and two-way binding keeps both in sync. With signals, Angular updates exactly the bindings that use a changed value."

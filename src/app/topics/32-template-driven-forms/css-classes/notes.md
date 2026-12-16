@@ -37,4 +37,6 @@ input.ng-pending {
 
 ## Say it like this
 
-"Angular adds classes that mirror each control's state: ng-valid or ng-invalid, ng-touched or ng-untouched, ng-dirty or ng-pristine, ng-pending during async checks, and ng-submitted on the form after a submit. In my demo, states bubbled from the input to the ngModelGroup fieldset and the form, only the form got ng-submitted, and a disabled input had no validity class at all. I style input.ng-invalid.ng-touched and .ng-submitted input.ng-invalid, so fields turn red only after the user had a chance, and never on page load."
+**Q: What CSS classes does Angular add to form controls?**
+
+"Angular adds classes that mirror each control's state: ng-valid or ng-invalid, ng-touched or ng-untouched, ng-dirty or ng-pristine, ng-pending during async validation, and ng-submitted on the form. I style input.ng-invalid.ng-touched, so fields turn red only after the user had a chance, never on page load."

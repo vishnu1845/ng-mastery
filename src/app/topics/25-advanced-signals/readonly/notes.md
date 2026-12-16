@@ -39,4 +39,6 @@ export class CartStore {
 
 ## Say it like this
 
-"asReadonly returns a read-only view of a writable signal. In a service I keep the writable signal private and expose the read-only one, so only the service's own methods can change the state. In my demo the read-only view had no set at all, and it stayed live when the store added items. But it's shallow: pushing into the array it returned changed the data without telling anyone, and count went stale. So I also type it as a readonly array."
+**Q: What is asReadonly() used for?**
+
+"asReadonly returns a read-only view of a writable signal. In a service I keep the writable signal private and expose the read-only one, so only the service's methods can change the state. It's shallow, though: an array inside can still be mutated, so I also type it as a readonly array."

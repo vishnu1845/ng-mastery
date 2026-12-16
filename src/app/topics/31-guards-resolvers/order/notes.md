@@ -35,4 +35,6 @@ export class AuthGuard implements CanActivate {
 
 ## Say it like this
 
-"The router runs checks in a fixed order: canDeactivate on the routes being left, then canActivateChild and canActivate from parent to child, and resolvers last, only after every guard agreed. In my test app the log was exactly that, and two guards in one array started together, the fast one before the slow one finished. Guards used to be classes implementing CanActivate; today they're functions using inject. Old classes still work, and mapToCanActivate turns them into functions while migrating."
+**Q: In what order do guards and resolvers run?**
+
+"First canDeactivate on the routes being left, then canActivateChild and canActivate from parent to child, and resolvers last, only after every guard agrees. Guards used to be classes; today they're functions using inject(). Old class guards still work, and mapToCanActivate helps migrate them."

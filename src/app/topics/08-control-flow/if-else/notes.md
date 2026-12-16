@@ -38,4 +38,6 @@
 
 ## Say it like this
 
-"`@if` is Angular's built-in conditional block. When the condition is true, Angular creates that block in the DOM, and when it becomes false, Angular removes it and destroys any components inside. That is the difference from `[hidden]`, which keeps the element in the DOM and only hides it. We chain cases with `@else if` and `@else`, and with `as` we can save the condition's value, like `@if (user(); as user)`, so inside the block it is already non-null."
+**Q: How does @if work, and how is it different from [hidden]?**
+
+"@if creates its block in the DOM when the condition is true and removes it, destroying any components inside, when it becomes false. [hidden] only hides the element and keeps it in the DOM. I chain cases with @else if and @else, and with as I save the value, like @if (user(); as user)."

@@ -37,4 +37,6 @@ Angular compiles `disabled="{{ false }}"` into a property binding with the **str
 
 ## Say it like this
 
-"Property binding uses square brackets to set a DOM property from component data, like `[src]`, `[disabled]` or `[value]`, and the same syntax passes data into a child component's input. Unlike interpolation, it keeps the real type, so a boolean stays a boolean. That's the classic trap: `disabled=\"{{ false }}\"` passes the string 'false', which is truthy, so the button still gets disabled. So we use interpolation for text and property binding for everything else."
+**Q: What is property binding, and how is it different from interpolation?**
+
+"Property binding uses square brackets to set a DOM property or a child component's input, like [src] or [disabled]. Unlike interpolation, it keeps the real type, so a boolean stays a boolean. The classic trap is disabled with interpolated false: it passes the string 'false', which is truthy, so the button stays disabled."

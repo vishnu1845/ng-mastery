@@ -51,4 +51,6 @@ provideRouter(
 
 ## Say it like this
 
-"withViewTransitions makes the router wrap each navigation in document.startViewTransition. The browser takes a picture, Angular renders the new page, and the browser animates between them, a cross-fade by default. With the same view-transition-name on two elements, it morphs one into the other. I skip the first navigation and skip it for reduced motion. In the demo, the first navigation counted too until skipInitialTransition, the default fade took about 250 milliseconds, and a browser without the API simply navigated to the new page."
+**Q: How do you animate route changes in Angular?**
+
+"withViewTransitions makes the router use the browser's View Transitions API. The browser takes a snapshot, Angular renders the new page, and the browser animates between them, a cross-fade by default. Giving two elements the same view-transition-name morphs one into the other. I skip it for reduced motion."

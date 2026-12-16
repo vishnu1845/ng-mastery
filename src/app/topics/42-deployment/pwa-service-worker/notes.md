@@ -40,4 +40,6 @@ inject(SwUpdate)
 
 ## Say it like this
 
-"Angular's service worker caches the app so it loads offline and fast. ngsw-config.json lists asset groups, prefetched or lazy, and data groups for API calls with a performance or freshness strategy. The build turns it into ngsw.json, every file with a hash, and SwUpdate tells me when a new version is ready. In the demo, Angular's real generator hashed this page's files with SHA-1 and turned a maxAge of 1d6h into 108 million milliseconds. With enabled false, SwUpdate was off and checkForUpdate rejected."
+**Q: What does Angular's service worker do?**
+
+"The service worker caches the app so it loads fast and works offline. ngsw-config.json lists asset groups and data groups with a caching strategy, and the build creates a manifest with a hash for every file. SwUpdate tells me when a new version is ready, so I can ask the user to reload."

@@ -58,4 +58,6 @@ const ok = await this.dialogs.confirm("Delete Itachi's account?");
 
 ## Say it like this
 
-"To open a dialog from a service, I use the standalone createComponent function with an environment injector and a host element that I append to the body, so the dialog lives outside every component's view. Then I call appRef.attachView with its host view, because a component that isn't in any view is never checked otherwise: its bindings stay empty. I pass data with inputBinding, listen with outputBinding, return a Promise with the answer, and on close I destroy the component and remove the host element. For accessibility I use the native dialog element with showModal."
+**Q: How would you build a dialog service in Angular?**
+
+"I use the standalone createComponent function with a host element appended to the body, and attach its view to ApplicationRef, otherwise it's never checked. I pass data with inputBinding, return a Promise with the answer, and on close destroy it and remove the element. For accessibility, I use the native dialog element."

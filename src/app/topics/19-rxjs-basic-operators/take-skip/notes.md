@@ -51,4 +51,6 @@ ticks$.pipe(takeUntil(this.stop$)); // until another Observable emits
 
 ## Say it like this
 
-"take emits only the first n values and then completes automatically, which also unsubscribes from the source, so it's a clean way to limit a stream. skip ignores the first n values and emits the rest. Then there are the condition versions: takeWhile keeps values while a test passes, skipWhile drops them until it fails, and takeUntil stops when another Observable emits. first is like take(1), but if the stream completes without a value it throws EmptyError, while take(1) just completes. And last and takeLast only emit when the source completes, so they never emit on an endless stream."
+**Q: What do take, skip, first and takeUntil do?**
+
+"take emits the first n values and then completes, which also unsubscribes from the source. skip ignores the first n values. takeUntil stops when another Observable emits. first is like take(1), but it throws if the stream completes empty. last only emits when the source completes, so never on an endless stream."

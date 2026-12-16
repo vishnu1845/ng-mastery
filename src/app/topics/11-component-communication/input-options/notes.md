@@ -47,4 +47,6 @@ Inputs are set **after the constructor**. The demo reads them in both places:
 
 ## Say it like this
 
-"An input can be required, so the build fails if the parent forgets it, it can have a default, an alias, and a transform. Transforms matter because plain attributes always pass strings, so `numberAttribute` and `booleanAttribute` convert them, and a bare `disabled`-style attribute becomes true. One thing to remember is that inputs are not ready in the constructor: a required input throws, and an optional one gives its default. So I read inputs in a `computed`, in the template or in `ngOnInit`."
+**Q: What options can a signal input have?**
+
+"An input can be required, so the build fails if the parent forgets it, and it can have a default, an alias and a transform. Transforms like booleanAttribute and numberAttribute convert plain string attributes into real types. Inputs aren't ready in the constructor, so I read them in computed, the template or ngOnInit."

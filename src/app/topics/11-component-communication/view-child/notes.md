@@ -69,4 +69,6 @@ The demo reads every kind of query at each moment:
 
 ## Say it like this
 
-"`viewChild()` gives the parent a direct reference to one child, so it can read its state or call its methods. It's pull-based, and the child stays passive. `viewChildren()` is the plural, for working with a whole group, like counting answered questions or resetting all of them. The old `@ViewChild` decorators return a plain reference or a `QueryList` that is ready only around `ngAfterViewInit`. The new functions return signals, so they work inside `computed` and update by themselves, and `.required` removes the need for the non-null assertion."
+**Q: What are viewChild() and viewChildren()?**
+
+"viewChild() gives the parent class a reference to one child, so it can read its state or call its methods. viewChildren() returns all matching children, like a list of questions to reset. Unlike the old @ViewChild decorators, they return signals, so they work inside computed and update by themselves, and .required removes the non-null assertion."

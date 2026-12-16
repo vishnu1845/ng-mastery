@@ -48,4 +48,6 @@ export class Shop {
 
 ## Say it like this
 
-"I pick by the job. computed for a value derived from signals, read-only and lazy. linkedSignal when that derived value should also be writable, like a default selection the user can change. effect only for side effects outside signals, like localStorage or a third-party library. In my demo, a full name built with an effect was still the old name right after the change, while computed was correct immediately; and with nobody reading it, computed didn't run at all. An effect that only sets a signal should be a computed."
+**Q: When do you use computed, linkedSignal or effect?**
+
+"computed for a read-only value derived from signals. linkedSignal when that derived value should also be writable, like a default selection the user can change. effect only for side effects outside signals, like localStorage or a chart library. An effect that only sets another signal should be a computed."

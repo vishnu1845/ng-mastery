@@ -47,4 +47,6 @@ fromEvent(window, 'scroll').pipe(throttleTime(200));
 
 ## Say it like this
 
-"debounceTime waits for a pause: it only emits a value if no new value came for the given time, so in a search box it fires one request after the user stops typing. In my demo, typing 'angular' sent seven requests without it and one with it. throttleTime is the opposite idea: it emits the first value right away and then ignores everything for the window, which suits button spam or scroll events. auditTime waits for the window and then emits the latest value, and delay just shifts every value later. On the same burst of keys, debounce gave f and h, throttle gave a, e and g, and audit gave d, f and h."
+**Q: What is the difference between debounceTime and throttleTime?**
+
+"debounceTime waits for a pause and emits only the last value, so a search box sends one request after the user stops typing. throttleTime emits the first value right away, then ignores everything for the time window, which suits button spam or scroll events."

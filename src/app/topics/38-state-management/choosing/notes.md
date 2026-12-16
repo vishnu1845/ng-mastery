@@ -39,4 +39,6 @@ this.store.dispatch(CartActions.addItem({ product }));
 
 ## Say it like this
 
-"I choose state tools by who needs the state and how complex its changes are. One component means a local signal. Shared and simple means a root service with signals, enough for most apps. When it grows async logic and derived values, I use NgRx SignalStore. For large apps with many teams that need an action log and DevTools, NgRx Store. Server data goes in resources. In my demo, the same three adds gave 3 items and 123 dollars in all four approaches; only the code around it differed."
+**Q: How do you choose a state management approach?**
+
+"It depends on who needs the state and how complex it is. One component: a local signal. Shared and simple: a root service with signals, enough for most apps. Growing async logic: NgRx SignalStore. Large apps with many teams that need DevTools and an action log: NgRx Store."

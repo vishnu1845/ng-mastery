@@ -44,4 +44,6 @@ it('loads a page of the menu', async () => {
 
 ## Say it like this
 
-"In HTTP tests I add provideHttpClient and then provideHttpClientTesting, so requests go to HttpTestingController instead of the network. I find a request with expectOne, check its method, params and body, answer it with flush, and call verify after each test. In the demo, flush answered GET /api/menu with page 2, a 500 flush became an HttpErrorResponse, and verify failed with found 1 open request. An observable that nobody subscribed to never sent a request, so expectOne said it found none."
+**Q: How do you test HTTP calls?**
+
+"I add provideHttpClient and then provideHttpClientTesting, so requests go to HttpTestingController instead of the network. I find a request with expectOne, check its method, params and body, answer it with flush, and call verify after each test to make sure no request was left open."

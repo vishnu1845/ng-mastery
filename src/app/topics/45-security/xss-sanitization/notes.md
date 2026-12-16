@@ -42,4 +42,6 @@ export class CommentPreview {
 
 ## Say it like this
 
-"XSS means an attacker's script runs in my page, usually hidden in text the app shows. Angular protects me by default: interpolation always renders text, and bindings like innerHTML and href are sanitized. In the demo, an image with an onerror handler bound to innerHTML lost its handler and ran nothing, a script tag vanished, and a javascript link became unsafe colon. The same payload written with plain element.innerHTML ran at once, so the real risk is code that skips Angular."
+**Q: How does Angular protect against XSS?**
+
+"XSS means an attacker's script runs in my page, usually hidden in user content. Angular protects by default: interpolation always renders plain text, and bindings like innerHTML and href are sanitized, so script tags and javascript links are removed. The real risk is code that skips Angular, like setting element.innerHTML directly."

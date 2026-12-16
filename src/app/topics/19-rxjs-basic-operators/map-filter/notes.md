@@ -51,4 +51,6 @@ this.http.get<User[]>('/api/users').pipe(
 
 ## Say it like this
 
-"map transforms each emitted value by applying a function to it: one value in, one transformed value out, same as Array.map but for streams. filter emits only the values that pass a condition and drops the rest, same as Array.filter. The trap is a stream of arrays: an HTTP call emits one array, so RxJS map receives the whole list, and inside it I use Array.map or Array.filter. If I write filter on that stream, it keeps or drops the entire array. And filter narrows the type, so filtering out null turns an Observable of number or null into an Observable of number."
+**Q: What do map and filter do in RxJS?**
+
+"map transforms each value with a function, like Array.map but for streams. filter lets through only the values that pass a condition. The trap is an HTTP call that emits one array: RxJS map gets the whole list, so inside it I use Array.map or Array.filter on the items."

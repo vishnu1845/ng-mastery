@@ -41,4 +41,6 @@ export class Notifications {
 
 ## Say it like this
 
-"A dynamic component is one I create from TypeScript instead of writing its tag in a template, for things like toasts, modals or dashboard widgets. I get a ViewContainerRef, usually from an ng-container with a viewChild query, and call createComponent with the component class. It returns a ComponentRef, which I use to set inputs with setInput, subscribe to outputs through the instance, and destroy it. Clearing the container, or destroying its parent, destroys everything in it. The old ComponentFactoryResolver isn't needed anymore, and in Angular 22 it's gone."
+**Q: How do you create a component dynamically?**
+
+"I get a ViewContainerRef, usually from an ng-container with viewChild, and call createComponent with the component class. It returns a ComponentRef, which I use to set inputs with setInput, listen to outputs and destroy it later. I use this for toasts, modals or dashboard widgets. ComponentFactoryResolver isn't needed anymore."

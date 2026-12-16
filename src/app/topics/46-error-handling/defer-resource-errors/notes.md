@@ -51,4 +51,6 @@ A [[resource]] never throws when its loader fails: it switches to **status `erro
 
 ## Say it like this
 
-"A resource never throws when its loader fails. Its status becomes error, error() holds the reason, and hasValue() turns false. Only reading value() in that state throws, so my template checks error() and hasValue() first and offers a retry with reload(). For @defer, an @error block covers a chunk that fails to load, which usually means an old file after a deploy, so I offer a page reload. In the demo, an unguarded value() read reached ErrorHandler, while the guarded template simply showed the error message."
+**Q: How do you handle errors from resources and @defer blocks?**
+
+"A resource never throws when loading fails: its status becomes error and error() holds the reason. Only reading value() in that state throws, so the template checks error() first and offers reload(). For @defer, an @error block covers a chunk that fails to load, usually an old file after a deploy."

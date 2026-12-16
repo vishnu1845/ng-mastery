@@ -49,7 +49,9 @@ export class AppModule {}
 
 ## Say it like this
 
-"In older Angular apps, `main.ts` bootstraps a root module instead of a component, and the `AppModule` declares the components, imports other modules and lists the root component in its `bootstrap` array. But NgModules added unnecessary boilerplate code. Every component had to be declared in a module, and managing imports across multiple modules became complex in large apps. Standalone components remove this dependency on NgModule: each component directly imports what it needs using the `imports` array, making the code simpler, more tree-shakable, and easier to lazy-load individually without needing a whole module wrapper. NgModules are not removed, though. They still work, and both can be mixed, which makes migration easy."
+**Q: What is the difference between standalone components and NgModules?**
+
+"With NgModules, every component had to be declared in a module, and managing imports across modules got complex. A standalone component imports what it needs directly in its imports array. That means less boilerplate, better tree-shaking and easy lazy loading per component. NgModules still work, and both can be mixed during migration."
 
 ## Rapid-fire (whole topic)
 

@@ -36,4 +36,6 @@ send(event: string) {
 
 ## Say it like this
 
-"Multi providers let several providers contribute to one token. With multi true, the injector collects all the values into an array, so injecting the token gives the whole list. Without it, the last provider simply wins. That's how Angular builds extension points: HTTP_INTERCEPTORS, NG_VALIDATORS, NG_VALUE_ACCESSOR. Two things to watch: never mix multi and regular providers for one token, because development builds throw and production builds silently break, and remember that a child injector starts its own list, so a component that adds one provider doesn't see the parent's ones."
+**Q: What are multi providers?**
+
+"With multi: true, several providers add values to one token, and injecting it gives an array of all of them. Without it, the last provider wins. Angular uses this for extension points like HTTP_INTERCEPTORS and NG_VALIDATORS. I never mix multi and regular providers for one token, because that breaks."

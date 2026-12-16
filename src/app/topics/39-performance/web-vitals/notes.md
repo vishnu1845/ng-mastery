@@ -35,4 +35,6 @@ new PerformanceObserver((list) => {
 
 ## Say it like this
 
-"Core Web Vitals are LCP, CLS and INP: when the main content appears, how much the layout jumps, and how fast the page answers a click. Good is under two and a half seconds, under zero point one, and under two hundred milliseconds. In my demo a banner that arrived late pushed the text and added to CLS, a reserved slot gave zero shifts, and a click handler that blocked for 250 milliseconds gave an INP entry over 250. Painting first, then working, brought it under 100."
+**Q: What are Core Web Vitals?**
+
+"LCP measures when the main content appears, CLS how much the layout jumps, and INP how fast the page responds to a click. Good scores are under 2.5 seconds, under 0.1, and under 200 milliseconds. Reserving space for late content fixes CLS, and breaking up long tasks fixes INP."

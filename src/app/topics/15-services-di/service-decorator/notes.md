@@ -46,4 +46,6 @@ export class LegacyStore {}
 
 ## Say it like this
 
-"@Service is the Angular 22 way to declare a service. By default it's auto-provided in the root injector, so it's a tree-shakable singleton, the same as @Injectable with providedIn root, just shorter. With autoProvided false, I have to list it in a providers array myself, otherwise I get NG0201, no provider found. It also has a factory option for services whose value is built by a function. One rule: an @Service class can't use constructor injection, the build fails with NG2028, so I use inject. @Injectable still works and is what most existing code uses."
+**Q: What is the difference between @Service and @Injectable?**
+
+"@Service is the Angular 22 way to declare a service. By default it's provided in root, so it's a tree-shakable singleton, the same as @Injectable with providedIn root, just shorter. With autoProvided false, I must list it in providers myself. An @Service class can't use constructor injection, so I use inject()."

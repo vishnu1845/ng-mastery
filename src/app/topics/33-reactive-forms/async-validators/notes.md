@@ -44,4 +44,6 @@ readonly username = new FormControl('', {
 
 ## Say it like this
 
-"An async validator returns an Observable or Promise of errors, usually from a server call. While it runs, the control is PENDING, which is neither valid nor invalid. It only runs once every sync validator passes: in my demo 'ab' failed minLength and the server got zero requests. A new value cancels the running check, but the request was already sent: five quick values sent three requests. Adding timer(300) with switchMap inside the validator cut that to one. I inject the service in the factory function, outside the returned validator."
+**Q: How do async validators work?**
+
+"An async validator returns an Observable or Promise of errors, usually from a server call. While it runs, the control is PENDING. It only runs after all sync validators pass, which saves requests. To avoid one request per keystroke, I add a short timer with switchMap inside the validator."

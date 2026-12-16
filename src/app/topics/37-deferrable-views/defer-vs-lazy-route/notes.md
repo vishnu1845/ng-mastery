@@ -39,4 +39,6 @@ export const routes: Routes = [{ path: 'report', loadComponent: () => import('./
 
 ## Say it like this
 
-"Both download code on demand, but at different levels. A lazy route with loadComponent loads a whole page: the router keeps the old page and the old URL on screen until the chunk arrives, and shows nothing in between unless I add it. A defer block loads part of the current page, the URL never changes, and it shows its own loading block. In my demo, with a 400 millisecond chunk, the route still showed the home page at 200 milliseconds, while the defer block already showed its loading state."
+**Q: What is the difference between @defer and a lazy-loaded route?**
+
+"Both download code on demand, at different levels. A lazy route loads a whole page, and the router keeps the old page and URL until the chunk arrives. @defer loads part of the current page, the URL never changes, and it shows its own placeholder and loading states."

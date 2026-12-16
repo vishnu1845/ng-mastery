@@ -40,4 +40,6 @@ export class Counter {
 
 ## Say it like this
 
-"untracked reads a signal without making it a dependency. Inside an effect or computed, every signal I read is tracked, so changing it re-runs the code. When I only need the current value, I wrap the read in untracked. In my demo an effect that read count and user re-ran on every user change, and with user inside untracked it only re-ran for count. It also catches hidden reads: a helper that read the theme made the effect re-run until I wrapped the call."
+**Q: What does untracked() do?**
+
+"untracked reads a signal without making it a dependency. Inside an effect or computed, every signal I read is tracked, so a change re-runs the code. When I only need the current value of something, I wrap that read in untracked, so the effect re-runs only for the signals that really matter."

@@ -48,4 +48,6 @@ readonly signup = form(this.model, (path) => {
 
 ## Say it like this
 
-"In Signal Forms I add validation with rule functions inside the schema: required, email, min, max, minLength, maxLength and pattern. Each takes the field path and options like a message, or when to apply the rule conditionally. Errors come back as an array of objects with a kind and the message. My demo found some surprises: required rejects false but accepts an empty array, so I use minLength 1 for lists, and a RegExp pattern isn't anchored. The rules also set native attributes like required and minlength on the input."
+**Q: How do you add validation in Signal Forms?**
+
+"I call rule functions inside the schema: required, email, min, max, minLength, maxLength and pattern, each with the field path and options like a message or a when condition. Errors come back as an array of kind and message. The rules also set native attributes like required on the input."

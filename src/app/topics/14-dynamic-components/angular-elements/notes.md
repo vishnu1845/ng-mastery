@@ -38,4 +38,6 @@ customElements.define('mastery-like-badge', element);
 
 ## Say it like this
 
-"Angular Elements turns an Angular component into a custom element, a real HTML tag that any page can use, even without Angular. I build it with createCustomElement and register it with customElements.define. Inputs become attributes in kebab-case, and also properties, and outputs become DOM CustomEvents with the value in event.detail. When the element is removed from the page, Angular destroys the component. It's useful for widgets on non-Angular pages, micro frontends or gradual migrations, but each element carries the Angular runtime, so it's heavy for tiny widgets."
+**Q: What is Angular Elements?**
+
+"Angular Elements turns an Angular component into a custom element, a real HTML tag that any page can use, even without Angular. Inputs become attributes and properties, and outputs become DOM events. It's useful for widgets on non-Angular pages, micro frontends or gradual migrations, but each element carries the Angular runtime."

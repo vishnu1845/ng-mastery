@@ -40,4 +40,6 @@ A [[defer-block|`@defer`]] block can show three extra blocks. **`@placeholder`**
 
 ## Say it like this
 
-"A defer block has three helper blocks: placeholder before the trigger, loading during the download, and error if it fails. The minimum parameter keeps a block on screen for a set time, and after on the loading block waits before showing it at all. In my demo, loading after 500 milliseconds never appeared for a 50 millisecond chunk, and minimum one second kept the spinner up a full second. A failed chunk with an error block showed it; without one, Angular printed NG0750 and stayed on loading."
+**Q: What are @placeholder, @loading and @error in a defer block?**
+
+"@placeholder shows before the trigger fires, @loading while the chunk downloads, and @error if the download fails. minimum keeps a block on screen for a set time, and after on @loading waits before showing it, so a fast download doesn't flash a spinner."

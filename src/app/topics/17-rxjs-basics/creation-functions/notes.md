@@ -43,4 +43,6 @@ EMPTY; // completes at once, no values
 
 ## Say it like this
 
-"Creation functions build an Observable from something we already have. of sends the values I pass it and completes, from turns an array or a Promise into an Observable, interval and timer emit on a schedule, fromEvent wraps DOM events, throwError emits an error, and EMPTY just completes. A classic question is of versus from with an array: of emits the whole array as one value, from emits each item separately. And it's important to know which ones never complete, like interval and fromEvent, because those have to be unsubscribed or they leak."
+**Q: What is the difference between of and from in RxJS?**
+
+"Both create an Observable from values I already have. of emits its arguments as they are, so of an array emits the whole array as one value. from turns an array or a Promise into a stream, emitting each item separately. Both complete after the last value, unlike interval or fromEvent, which never complete."

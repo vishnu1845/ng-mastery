@@ -33,4 +33,6 @@ provideHttpClient(withInterceptors([a, b, c]));
 
 ## Say it like this
 
-"Interceptors form a chain. The request goes through them in the order I register them, and the response comes back in reverse order. In my demo with A, B and C, the trace was A, B, C, server, then C, B, A. If one interceptor returns a response itself instead of calling next, everything after it is skipped; that's how a cache works. Class interceptors from withInterceptorsFromDi run wherever that feature sits in the provideHttpClient list."
+**Q: In what order do interceptors run?**
+
+"Interceptors form a chain. The request goes through them in the order I register them, and the response comes back in reverse order. If one interceptor returns a response itself instead of calling next, the ones after it are skipped; that's how a caching interceptor works."

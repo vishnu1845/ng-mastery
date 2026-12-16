@@ -35,4 +35,6 @@ fullName = computed(() => `${this.first()} ${this.last()}`);
 
 ## Say it like this
 
-"An effect is a function that runs automatically whenever the signals it reads change, and we use it only for side effects, like logging, saving to localStorage or calling a non-Angular library. The rule of thumb is: if we need a value, we use computed, and if we need to do something, we use effect. Effects run asynchronously, so if we set a signal three times in a row, the effect runs once with the final value."
+**Q: What is an effect, and when should you use it?**
+
+"An effect runs automatically whenever the signals it reads change. I use it only for side effects, like logging, saving to localStorage or calling a non-Angular library. The rule is simple: for a value I use computed, for an action I use effect. Effects run asynchronously, so several changes run it once."

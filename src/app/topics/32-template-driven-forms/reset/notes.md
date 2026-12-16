@@ -40,4 +40,6 @@ this.ngForm().resetForm({ name: '', city: '' });
 
 ## Say it like this
 
-"A template-driven form resets two ways. f.reset() sets the values to null, or to the values I pass, and makes everything pristine and untouched. f.resetForm() does the same and also clears submitted. In my demo, after a failed submit, f.reset() left submitted true, so the form kept ng-submitted and the empty name turned red at once; resetForm() didn't. Both set the values, and my bound signal, to null, not an empty string, so I pass empty values when I want them. A reset button calls resetForm()."
+**Q: What is the difference between reset() and resetForm()?**
+
+"Both set the values to null, or to values I pass, and make every control pristine and untouched. resetForm() also clears the form's submitted state. With reset() after a failed submit, the form stays submitted, so empty fields turn red again immediately. A reset button should call resetForm()."

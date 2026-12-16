@@ -53,4 +53,6 @@ export const CartSignalStore = signalStore(
 
 ## Say it like this
 
-"SignalStore from NgRx builds a store service from features. withState turns each key into a signal, withComputed adds derived signals, withMethods holds the logic and changes state with patchState, rxMethod wraps RxJS pipelines, and withHooks runs onInit. There are no actions or reducers. In my demo, three quick search changes sent only one request, patchState kept the untouched lines array, and both protections, read-only signals and no patchState from outside, turned out to be TypeScript checks only, since the state isn't frozen at runtime."
+**Q: What is NgRx SignalStore?**
+
+"SignalStore builds a store service from features: withState turns each key into a signal, withComputed adds derived signals, and withMethods holds the logic, changing state with patchState. rxMethod wraps RxJS pipelines. There are no actions or reducers, so it's much lighter than NgRx Store."

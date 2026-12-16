@@ -35,4 +35,6 @@ export class Child {
 
 ## Say it like this
 
-"A decorator is a TypeScript feature, prefixed with @, that attaches metadata to a class, property, method or parameter, telling Angular how to treat it. For example, `@Component` turns a plain class into a component, and `@Injectable` makes it available for dependency injection. So there are four types: class, property, method and parameter decorators. And in modern Angular, most property and parameter decorators are replaced by functions like `input()`, `output()`, `viewChild()` and `inject()`, which are reactive and work better in zoneless apps."
+**Q: What types of decorators does Angular have?**
+
+"There are four types: class decorators like @Component and @Injectable, property decorators like @Input, method decorators like @HostListener, and parameter decorators like @Inject. In modern Angular, most property and parameter decorators are replaced by functions like input(), output(), viewChild() and inject(), which are reactive and work better in zoneless apps."

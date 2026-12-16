@@ -41,4 +41,6 @@ provideHttpClient(withInterceptors([authInterceptor]));
 
 ## Say it like this
 
-"An HTTP interceptor is middleware between my app and the backend: every request and response passes through it, so auth tokens, logging and errors are handled in one place. My auth interceptor reads the token and adds a Bearer header, but only for my own API, so the token never leaks to other sites. Requests are immutable, so I use req.clone with setHeaders. In my demo, calling req.headers.set without cloning sent no token, and the server answered 401."
+**Q: What is an HTTP interceptor, and how do you add an auth token with one?**
+
+"An interceptor is middleware that every request and response passes through, so tokens, logging and errors live in one place. My auth interceptor clones the request with setHeaders to add a Bearer token, because requests are immutable. I add it only for my own API, so the token never leaks to other sites."

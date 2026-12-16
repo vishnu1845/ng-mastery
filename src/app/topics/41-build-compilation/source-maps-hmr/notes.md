@@ -36,4 +36,6 @@ A **source map** connects bundled code back to your original files, so the brows
 
 ## Say it like this
 
-"Source maps link the bundled code back to my original files, so dev tools show my TypeScript and my breakpoints work. HMR is how ng serve swaps a changed template or style into the running page without a reload, so component state survives. Both are for development. In the demo, the development main script ended with an inline source map that held the full text of my files, and the component listened for HMR updates. The production build had no map at all, and the map URL returned 404."
+**Q: What are source maps and hot module replacement?**
+
+"Source maps link the bundled code back to my original files, so the browser's dev tools show my TypeScript and breakpoints work. Hot module replacement lets ng serve swap a changed template or style into the running page without a reload, so the component's state survives. Both are for development."

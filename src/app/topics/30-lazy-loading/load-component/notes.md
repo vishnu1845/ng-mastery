@@ -46,4 +46,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"loadComponent lazy-loads one standalone component for a route, with a dynamic import. The router calls it the first time the route opens, renders the component and caches it. With a default export the import alone is enough; with a named export I add then m.Name. In my demo, Reports and Settings each downloaded one small chunk the first time and nothing after, and in a test app the loader ran once across three visits. A failed download isn't cached, so the next navigation tries again."
+**Q: What is loadComponent?**
+
+"loadComponent lazy-loads one standalone component for a route with a dynamic import. The router calls it the first time the route opens, renders the component and caches it, so later visits download nothing. With a default export the import alone is enough. A failed download isn't cached, so the next visit tries again."

@@ -51,4 +51,6 @@ setVolume(value: number) {
 
 ## Say it like this
 
-"`model()` gives a component a two-way input. The parent binds it with `[( )]`, and when the child calls `set` or `update` on it, the new value goes back to the parent. Under the hood, `[(volume)]` is just `[volume]` plus `(volumeChange)`, which is exactly what we used to write by hand with `@Input()` and an `@Output()` named with the `Change` suffix. The difference from `input()` is that an input is read-only in the child, and a model is writable."
+**Q: What is model() in Angular?**
+
+"model() is a two-way input. The parent binds it with the banana-in-a-box syntax, and when the child calls set or update, the new value goes back to the parent. Under the hood it's an input plus an output with the Change suffix. The difference from input() is that a model is writable in the child."

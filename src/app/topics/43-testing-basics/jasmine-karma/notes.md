@@ -39,4 +39,6 @@ expect(vi.mocked(log).mock.calls.length).toBe(1);
 
 ## Say it like this
 
-"Apps made before version 21 test with Karma, which runs tests in a real browser, and Jasmine, which gives describe, it, expect and spies. Vitest keeps the same shape, so moving is mostly the spy API, and Angular has a schematic that rewrites the files. The trap is spies: Jasmine's spyOn replaces the method, while vi.spyOn calls the real one. In the demo, the Vitest spy returned ticket 1 because the real method ran, and the Jasmine-only matcher toBeTrue failed with Invalid Chai property."
+**Q: What is the difference between Jasmine with Karma and Vitest?**
+
+"Apps before version 21 tested with Karma, which runs tests in a real browser, and Jasmine for describe, it, expect and spies. Vitest keeps the same structure, so migrating is mostly the spy API, and Angular has a schematic for it. The trap: Jasmine's spyOn replaces the method, while vi.spyOn calls the real one."

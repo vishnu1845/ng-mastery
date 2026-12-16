@@ -35,4 +35,6 @@ it('an effect runs on TestBed.tick()', () => {
 
 ## Say it like this
 
-"Signals are easy to test: set them and read them, and a computed recalculates on read without TestBed. Effects need an injection context and they run later, so I create the class inside runInInjectionContext and call TestBed.tick before checking. In the demo, creating it with new failed with NG0203 for effect. After set three, the log still had only bowls 0 until the tick, and three sets before one tick produced a single run with the last value, bowls 3."
+**Q: How do you test signals, computed and effects?**
+
+"Signals are easy: set them and read them, and a computed recalculates on read, no TestBed needed. Effects need an injection context and run later, so I create the class with TestBed or runInInjectionContext and call TestBed.tick() before checking the result."

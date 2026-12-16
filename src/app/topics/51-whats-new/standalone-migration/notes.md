@@ -47,4 +47,6 @@ bootstrapApplication(App, {
 
 ## Say it like this
 
-"The standalone migration runs in three modes. First convert-to-standalone makes every declared component, directive and pipe standalone and adds the imports its template needs. Then prune-ng-modules deletes modules that became empty, and standalone-bootstrap switches main.ts to bootstrapApplication. I build and test after each run, and afterwards I move providers into app.config by hand. In the demo, step one skipped the bootstrapped App, step two changed nothing, and step three's main.ts used BrowserModule without importing it, so the build would fail."
+**Q: How do you migrate an NgModule app to standalone?**
+
+"Angular's standalone migration runs in three steps. First it converts every component, directive and pipe to standalone and adds the imports each template needs. Then it removes modules that became empty, and finally it switches main.ts to bootstrapApplication. I build and test after each step, then move providers into app.config."

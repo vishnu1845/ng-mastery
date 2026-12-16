@@ -51,4 +51,6 @@ provideRouter(routes, withRouterConfig({ paramsInheritanceStrategy: 'emptyOnly' 
 
 ## Say it like this
 
-"Params inheritance decides whether a child route sees its parents' params and data. Since Angular 22 the default is 'always', so a profile tab under users/:id can read id directly, even as an input. Before v22 the default was 'emptyOnly': only an empty-path child, or one under a componentless parent, inherited. In my demo the profile tab's own params contained the parent's id, and in a test app with emptyOnly the same tab got an empty object. Data is inherited the same way, and the child's own values win."
+**Q: Can a child route read its parent's params?**
+
+"Yes. Since Angular 22, paramsInheritanceStrategy defaults to always, so a child route like a profile tab under users/:id can read id directly, even as an input. Before v22, only empty-path or componentless-parent children inherited. Route data is inherited the same way, and the child's own values win."

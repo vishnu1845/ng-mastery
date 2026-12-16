@@ -42,4 +42,6 @@ readonly total = inject(Store).selectSignal(cartFeature.selectTotal);
 
 ## Say it like this
 
-"Selectors are how components read the NgRx store. I build them with createSelector, from smaller selectors plus a projector, and createFeature generates one for every key of the state. They are memoized by reference: if the inputs are the same objects, the projector doesn't run. In my demo, the total projector ran once for five reads and not at all after a coupon change, store.select emitted three times for five states, and I tested selectTotal with its projector function without any store."
+**Q: What are NgRx selectors, and why are they memoized?**
+
+"Selectors are how components read the store. I build them with createSelector from smaller selectors plus a projector function. They're memoized: if the inputs are the same objects, the projector doesn't run again, so derived data stays cheap. They're also easy to test without a store."

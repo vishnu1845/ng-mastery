@@ -79,4 +79,6 @@ export function buildForm(fields: FieldConfig[]) {
 
 ## Say it like this
 
-"A dynamic form turns a config array into a FormGroup: one FormControl per field with validators from the config, and the template loops over the fields with a switch on the type. Fields that depend on others are disabled while hidden, so they skip validation and leave the value. In the demo, choosing the team plan added the team size field, a submitted pro form sent no team size, and a bound type attribute turned 42 into a string while a static type number gave a real number."
+**Q: How would you build a form from a configuration?**
+
+"I turn the config array into a FormGroup, one control per field with validators from the config, and the template loops over the fields with @switch on the type. Fields that depend on other answers are disabled while hidden, so they skip validation and stay out of the submitted value."

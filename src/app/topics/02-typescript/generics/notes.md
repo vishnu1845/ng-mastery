@@ -33,4 +33,6 @@ function findById<T extends { id: number }>(list: T[], id: number) {
 
 ## Say it like this
 
-"Generics let us write one piece of code that works with many types without losing type safety. So instead of writing a separate function for users and products, we write it once with a type parameter `T`. And we use generics all the time in Angular, like `http.get<User[]>()` or `signal<User[]>([])`, so the response is fully typed."
+**Q: What are generics in TypeScript?**
+
+"Generics let me write one function or class that works with many types without losing type safety. Instead of separate code for users and products, I write it once with a type parameter T. Angular uses them everywhere, like http.get<User[]>() or signal<User[]>([]), so the data is fully typed."

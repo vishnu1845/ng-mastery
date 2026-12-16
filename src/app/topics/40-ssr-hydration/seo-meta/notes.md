@@ -38,4 +38,6 @@ document.head.appendChild(link); // appendChild: the server DOM has no append()
 
 ## Say it like this
 
-"Bots and link previews read the head: title, meta description, Open Graph tags and the canonical link. I set the title on the route with a resolver function, and the rest with the Meta service's updateTag, which never duplicates a tag. Meta has no link API, so the canonical link uses the injected DOCUMENT. With SSR all of it is in the HTML. In my demo the prerendered product page had its title, description and canonical link, addTag twice made two tags, and leaving the page restored the site defaults."
+**Q: How do you handle SEO in Angular?**
+
+"I set the page title on the route, and the description and Open Graph tags with the Meta service's updateTag, which never duplicates tags. The canonical link uses the injected DOCUMENT. With SSR or prerendering, all of it is in the HTML, so search engines and link previews can read it."

@@ -38,7 +38,9 @@ This project's real `tsconfig.json` is in the **Code** tab.
 
 ## Say it like this
 
-"tsconfig.json is where we configure the TypeScript compiler. The most important setting is `strict: true`, which turns on checks like strictNullChecks and noImplicitAny, so we can't accidentally use null values or untyped code. And Angular adds its own options, like `strictTemplates`, which type-checks our HTML too. New Angular projects come with strict mode on by default."
+**Q: What does strict mode do in tsconfig?**
+
+"tsconfig.json configures the TypeScript compiler, and strict: true turns on the important checks, like strictNullChecks and noImplicitAny. So I can't use a possibly null value or untyped code by accident. Angular adds strictTemplates, which type-checks the HTML too. New Angular projects have strict mode on by default."
 
 ## Rapid-fire (whole topic)
 

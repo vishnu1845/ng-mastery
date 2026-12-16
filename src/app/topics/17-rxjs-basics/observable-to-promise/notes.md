@@ -46,4 +46,6 @@ const old = await this.http.get<User>('/api/user').toPromise();
 
 ## Say it like this
 
-"firstValueFrom and lastValueFrom turn an Observable into a Promise so I can await it. firstValueFrom resolves with the first value and unsubscribes, lastValueFrom waits for complete and gives the last value. They replaced toPromise, which is deprecated because it resolved with undefined when nothing was emitted; now we get an EmptyError, or we pass a defaultValue. An error in the Observable becomes a rejected Promise, so try/catch works. The trap is lastValueFrom on a stream that never completes, like an interval: in my demo it was still waiting after two seconds, and it would wait forever. For an HTTP call I use firstValueFrom."
+**Q: What are firstValueFrom and lastValueFrom?**
+
+"They turn an Observable into a Promise so I can await it. firstValueFrom resolves with the first value and unsubscribes; lastValueFrom waits for completion and gives the last value. They replace the deprecated toPromise. The trap is lastValueFrom on a stream that never completes: it waits forever. For an HTTP call I use firstValueFrom."

@@ -54,4 +54,6 @@ ng new shop --file-name-style-guide=2016      # app.component.ts, and suffixes b
 
 ## Say it like this
 
-"The Angular style guide is the shared rulebook for names and files. Since v20 it drops the type suffixes, so a component is OrderCard in order-card.ts, while pipes and guards keep a dash suffix. The ng generate schematics follow it, and old projects can keep their names with the 2016 setting. In the demo, the real generator wrote no standalone and no changeDetection line, because both are the default now, and its new service used the Service decorator, which is provided in root."
+**Q: What does the Angular style guide say about naming?**
+
+"Since v20, the style guide drops the type suffixes, so a component is OrderCard in order-card.ts instead of OrderCardComponent. One concept per file, and folders organized by feature. The ng generate schematics follow it, and old projects can keep the old naming with a setting."

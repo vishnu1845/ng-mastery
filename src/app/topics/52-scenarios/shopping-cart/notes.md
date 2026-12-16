@@ -83,4 +83,6 @@ export class CartStore {
 
 ## Say it like this
 
-"I'd build the cart as a signal store: one signal holds the lines, and count, subtotal, discount and total are computed from it, so they always agree. The add and setQuantity methods keep the rules, like stock limits and removing a line at zero, with immutable updates. An effect saves to localStorage and the constructor restores it inside a try-catch. In the demo, three quick adds caused one storage write, a reload restored three items, and broken saved data just gave an empty cart instead of a crash."
+**Q: How would you build a shopping cart?**
+
+"As a signal store: one signal holds the cart lines, and count, subtotal, discount and total are computed from it, so they always agree. Methods like add and setQuantity hold the rules, like stock limits, with immutable updates. An effect saves the cart to localStorage, and I restore it safely on startup."

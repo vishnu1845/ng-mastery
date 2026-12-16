@@ -43,4 +43,6 @@ it('lets a signed-in user in', async () => {
 
 ## Say it like this
 
-"A functional guard calls inject, so I either run it inside TestBed runInInjectionContext and check that it returns true or a UrlTree, or I test it through the real router with provideRouter and RouterTestingHarness. In the demo, a guest who navigated to /kitchen ended on /login with the Login page on screen, a signed-in Sanji got the KitchenPage, and calling the guard as a plain function returned a UrlTree for /login. Calling it outside an injection context failed with NG0203."
+**Q: How do you test route guards?**
+
+"A functional guard calls inject(), so I run it inside TestBed.runInInjectionContext and check that it returns true or a UrlTree. Or I test it through the real router with provideRouter and RouterTestingHarness, navigating and checking which page ends up on screen."

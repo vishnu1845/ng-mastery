@@ -69,4 +69,6 @@ module.exports = defineConfig([
 
 ## Say it like this
 
-"I use three tools. Strict TypeScript catches type errors at build time; TypeScript 6 has strict on by default, and ng new adds checks like noImplicitOverride. ESLint with angular-eslint catches risky patterns, wrong names and inaccessible templates. Prettier formats everything the same way, so reviews are about logic. They run on save, in a pre-commit hook and in CI. In the demo, a parameter without a type was fine with strict false but failed with the defaults, and a clickable div broke two template rules."
+**Q: How do you keep code quality high in an Angular project?**
+
+"Strict TypeScript catches type errors at build time. ESLint with angular-eslint catches risky patterns and inaccessible templates. Prettier formats everything the same way, so reviews focus on logic. All three run on save, in a pre-commit hook and in CI."

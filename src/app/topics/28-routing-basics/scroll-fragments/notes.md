@@ -51,4 +51,6 @@ inject(ViewportScroller).setOffset([0, 72]);
 
 ## Say it like this
 
-"withInMemoryScrolling controls scrolling after navigation. scrollPositionRestoration enabled scrolls new pages to the top and restores the old position on Back. anchorScrolling enabled scrolls to the element whose id matches the URL fragment, which I set with routerLink plus fragment. In my demo, a new page started at 0, and Back returned to y 479, where I had clicked, not to the anchor. Because Angular scrolls with window.scrollTo, I set ViewportScroller.setOffset so sections stop below the sticky header."
+**Q: How do you control scrolling when the route changes?**
+
+"withInMemoryScrolling configures it. scrollPositionRestoration: enabled scrolls new pages to the top and restores the old position when going back. anchorScrolling: enabled scrolls to the element matching the URL fragment. With a sticky header, I set an offset on ViewportScroller so sections don't hide under it."

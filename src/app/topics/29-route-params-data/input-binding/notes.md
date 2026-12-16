@@ -43,4 +43,6 @@ export class ProductView {
 
 ## Say it like this
 
-"withComponentInputBinding lets the router set a routed component's inputs from path params, query params, route data and resolvers, matched by name. So the component has no ActivatedRoute, and the values update when the URL changes. Two things I measured: an input with no matching value was set to undefined, so my default 'details' was lost; I use a transform with a fallback, or undefinedIfStale. And for the same name, path params beat query params and data beats both. A numberAttribute transform turned 'abc' into NaN."
+**Q: What does withComponentInputBinding do?**
+
+"It lets the router set a routed component's inputs from path params, query params, route data and resolvers, matched by name. So the component doesn't need ActivatedRoute, and the inputs update when the URL changes. An input with no matching value becomes undefined, so I handle defaults with a transform."

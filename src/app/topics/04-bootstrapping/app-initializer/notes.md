@@ -29,4 +29,6 @@ provideAppInitializer(() => {
 
 ## Say it like this
 
-"Sometimes we need data before the app even starts, like a config file or the logged-in user. For that we use `provideAppInitializer()` in the app config. Angular runs it during bootstrap, and if it returns a Promise or Observable, Angular waits for it before rendering the root component. It's the simpler replacement for the old `APP_INITIALIZER` token, because now we can just call `inject()` inside it."
+**Q: How do you load data before the app starts?**
+
+"I use provideAppInitializer in the app config. Angular runs it during bootstrap, and if it returns a Promise or an Observable, Angular waits for it before rendering the root component. It's good for loading a config file or the logged-in user. It replaces the old APP_INITIALIZER token, and I can use inject() inside it."

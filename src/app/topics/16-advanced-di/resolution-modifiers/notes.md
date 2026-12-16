@@ -31,4 +31,6 @@ constructor(@Optional() @Self() logger: Logger) {}
 
 ## Say it like this
 
-"Resolution modifiers control where inject looks. optional returns null instead of throwing when nothing is found. self looks only in the current element's injector, skipSelf skips it and starts at the parent, which is how a nested component reaches its parent of the same type, and host stops the search at the host component. One detail I measured: from a directive in a component's template, host only found the value when the component declared it in viewProviders, not in providers. In older code these are the @Optional, @Self, @SkipSelf and @Host decorators on constructor parameters."
+**Q: What are the DI resolution modifiers?**
+
+"They control where inject() looks. optional returns null instead of throwing when nothing is found. self looks only in the current element's injector, skipSelf starts at the parent, and host stops at the host component. In older code these are the @Optional, @Self, @SkipSelf and @Host decorators."

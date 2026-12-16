@@ -41,4 +41,6 @@
 
 ## Say it like this
 
-"`ng-template` defines a chunk of template that is not rendered until we stamp it, for example with `ngTemplateOutlet`, and we can pass data to it through the outlet context. `ng-container` is a grouping element that leaves no element in the DOM, only a comment, so it is the right host for a directive when we don't want an extra `div`. With the new control flow we rarely need them for conditions and loops, but we still use them for reusable template pieces and for passing templates into components."
+**Q: What is the difference between ng-template and ng-container?**
+
+"ng-template defines a piece of template that isn't rendered until I stamp it, for example with ngTemplateOutlet, and I can pass it data. ng-container groups elements without adding any element to the DOM. With the new control flow I rarely need them for conditions, but I still use them for reusable template pieces."

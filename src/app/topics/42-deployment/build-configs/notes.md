@@ -39,4 +39,6 @@ A **build configuration** is a named set of options in [[angular-json|`angular.j
 
 ## Say it like this
 
-"A build configuration is a named set of overrides in angular.json. ng build uses production by default and ng serve uses development. Environment files hold settings per environment, and fileReplacements swaps environment.ts for another file at build time, so the app always imports the same path. In the demo, the development build had the development values and the production build had the production values, and each build's JavaScript held only its own file's marker, because the other file was swapped out before bundling."
+**Q: How do environment files and build configurations work?**
+
+"A build configuration is a named set of options in angular.json, like production and development. Environment files hold settings per environment, and fileReplacements swaps environment.ts for the right file at build time, so the code always imports the same path. Each build contains only its own values."

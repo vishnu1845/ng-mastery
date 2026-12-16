@@ -56,4 +56,6 @@ save() {
 
 ## Say it like this
 
-"For CRUD I use one reactive form to create and edit. New resets it, Edit calls reset with the record minus its id, and Save sends a POST or a PUT. In my demo, opening a second record with patchValue left the form dirty and touched from the first one, while reset cleaned it. An invalid submit sent no request, marked everything touched and focused the first field. When the server returned 500, the form kept the user's input and showed an error."
+**Q: How would you use one reactive form for create and edit?**
+
+"New resets the form; Edit calls reset with the record, which also makes it pristine and untouched again, unlike patchValue. Save sends a POST or a PUT. An invalid submit sends nothing, marks every field touched and focuses the first error. If the server fails, the form keeps the user's input."

@@ -28,4 +28,6 @@ size = input<'sm' | 'md' | 'lg'>('md');
 
 ## Say it like this
 
-"A union means the value can be one of several types, like `string | number` for an ID. An intersection combines types, so the object must have all the properties. And literal types let us allow only exact values, like `'admin' | 'user'`. In Angular, we use literal unions a lot to restrict inputs, for example a button size that can only be sm, md or lg."
+**Q: What are union, intersection and literal types?**
+
+"A union means the value can be one of several types, like string or number for an id. An intersection combines types, so the object has all their properties. Literal types allow only exact values, like 'admin' or 'user'. In Angular I use literal unions to restrict inputs, like a button size."

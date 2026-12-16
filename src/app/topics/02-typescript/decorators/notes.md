@@ -43,4 +43,6 @@ Most property & parameter decorators now have **function** versions: `input()`, 
 
 ## Say it like this
 
-"A decorator is a TypeScript feature written with the @ symbol. It's basically a function that attaches metadata to a class, property, method or parameter. So `@Component` turns a plain class into a component, and `@Injectable` makes it available for dependency injection. In modern Angular, many decorators like `@Input` and `@ViewChild` are being replaced by signal functions like `input()` and `viewChild()`, but class decorators stay."
+**Q: What is a decorator in Angular?**
+
+"A decorator is a function, written with the @ symbol, that adds metadata to a class, property or method. @Component turns a plain class into a component, and @Injectable makes it available for dependency injection. In modern Angular, signal functions like input() and viewChild() replace many property decorators, but class decorators stay."

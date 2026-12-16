@@ -39,4 +39,6 @@ forkJoin({
 
 ## Say it like this
 
-"forkJoin runs several observables in parallel, waits for all of them to complete, and then emits one result with the last value of each, like Promise.all. It's the standard way to load independent API calls together: in my demo three calls took 1.9 seconds one after another and 0.9 seconds with forkJoin, which is just the slowest one. The traps: if one call fails, the whole forkJoin fails and the others are cancelled; if a source never completes, like an interval or a Subject, it waits forever; and if a source completes without a value, forkJoin completes without emitting anything. I use the object form so the result has names."
+**Q: What is forkJoin used for?**
+
+"forkJoin runs several Observables in parallel, waits for all of them to complete, then emits one result with the last value of each, like Promise.all. It's the standard way to load independent API calls together. If one fails, the whole thing fails, and if a source never completes, it waits forever."

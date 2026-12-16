@@ -35,4 +35,6 @@ export class InfoCard {}
 
 ## Say it like this
 
-"Content projection lets a parent pass HTML into a child component, and the child decides where it appears with ng-content. It's how we build reusable wrappers like cards, dialogs and layouts. The projected content still belongs to the parent: its bindings, events and styles all come from the parent. Two things to remember: the parent creates the content even if the child hides its ng-content behind an @if, and ng-content can't repeat content. For lazy or repeated content, I pass an ng-template and stamp it with ngTemplateOutlet."
+**Q: What is content projection in Angular?**
+
+"Content projection lets a parent pass HTML into a child component, and the child decides where it appears with ng-content. It's how we build reusable wrappers like cards, dialogs and layouts. The projected content still belongs to the parent, so its bindings and styles come from the parent."

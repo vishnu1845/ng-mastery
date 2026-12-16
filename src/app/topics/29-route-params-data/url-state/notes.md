@@ -62,4 +62,6 @@ export class ProductSearch {
 
 ## Say it like this
 
-"For list pages I keep the state in the URL: search, filters and page are query params. The component reads them as inputs, writes changes back with router.navigate and queryParamsHandling merge, and loads data with httpResource from those inputs. Then reload, bookmarks and shared links show the same view, and Back undoes a filter. In my demo, typing used replaceUrl, so five keystrokes added no history entries, while a category and a page added one each, and a reload kept page 2 of laptops."
+**Q: Why keep list filters in the URL?**
+
+"If search, filters and page live in query params, a reload, a bookmark or a shared link shows the same view, and Back undoes a filter. The component reads them as inputs, writes changes with router.navigate and queryParamsHandling merge, and loads data with httpResource. For typing, I use replaceUrl to avoid flooding the history."

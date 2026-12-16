@@ -45,4 +45,6 @@ live.next(2); // A: 2, B: 2 ← B missed 1
 
 ## Say it like this
 
-"A cold observable is unicast: it creates a new producer for each subscriber, so every subscriber gets its own independent execution from scratch, like a recorded video. A hot observable is multicast: it has one shared producer, so all subscribers get the same values at the same time, and late subscribers miss what already happened, like live TV. In my demo, a late subscriber to a cold counter started again from zero and the producer ran twice, while a late subscriber to the live broadcast joined at three and the producer ran once. HttpClient is cold, so subscribing twice sends two requests. By default observables are cold, and we make them hot by sharing a single producer, with a Subject or with shareReplay."
+**Q: What is the difference between cold and hot Observables?**
+
+"A cold Observable starts a new producer for each subscriber, so everyone gets their own run from the start, like a recorded video. A hot Observable shares one producer, so late subscribers miss earlier values, like live TV. HttpClient is cold, so subscribing twice sends two requests. shareReplay or a Subject makes it shared."

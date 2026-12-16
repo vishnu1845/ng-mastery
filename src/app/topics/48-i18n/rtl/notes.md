@@ -60,4 +60,6 @@ export class App {
 
 ## Say it like this
 
-"For right-to-left languages I set lang and dir on the html element and write logical CSS, like margin-inline-start and inset-inline-start, so the layout mirrors by itself. Flexbox and grid already follow the direction; arrow icons I flip by hand. Components read the direction from the CDK's Directionality. In the demo, a logical margin moved to the right side in RTL while a physical one stayed on the left, and a plain dir attribute didn't change Directionality until the CDK's Dir directive was imported."
+**Q: How do you support right-to-left languages?**
+
+"I set lang and dir on the html element and write logical CSS, like margin-inline-start instead of margin-left, so the layout mirrors by itself. Flexbox and grid already follow the direction; I flip arrow icons by hand. Components can read the direction from the CDK's Directionality."

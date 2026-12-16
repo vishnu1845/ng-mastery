@@ -58,4 +58,6 @@ private safeReturnUrl(): string {
 
 ## Say it like this
 
-"An auth service posts the credentials and keeps the token and user in signals. An interceptor adds the Bearer header to our own API only and signs out on a 401. A canActivate guard sends signed-out users to login with a returnUrl, and after sign-in I go back there only if it's a path inside the app. In the demo, the CDN request had no Authorization header, an expired token signed the user out, and an attacker link with returnUrl slash-slash evil dot example landed safely on the account page."
+**Q: How would you implement login in an Angular app?**
+
+"An auth service posts the credentials and keeps the user in signals. An interceptor adds the token to our own API only and signs the user out on a 401. A canActivate guard sends signed-out users to login with a returnUrl, and after login I redirect there only if it's a path inside the app."

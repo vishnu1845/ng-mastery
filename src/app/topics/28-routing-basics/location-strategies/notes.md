@@ -48,4 +48,6 @@ ng build --base-href /shop/
 
 ## Say it like this
 
-"The location strategy decides how URLs look. The default, PathLocationStrategy, gives normal paths like /products/2. HashLocationStrategy, with withHashLocation, gives /#/products/2. In my demo, the same routerLink rendered those two hrefs, and with base href /shop/ it became /shop/products/2. Path URLs need the server to answer every deep link with index.html, because a reload asks the server for that path. Hash URLs don't, because the part after # never reaches the server, which I measured with fetch."
+**Q: What is the difference between PathLocationStrategy and HashLocationStrategy?**
+
+"PathLocationStrategy, the default, gives clean URLs like /products/2, but the server must answer every deep link with index.html, or a reload gives 404. HashLocationStrategy gives URLs like /#/products/2, and since the part after the hash never reaches the server, it works on any static host."

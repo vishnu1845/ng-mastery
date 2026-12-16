@@ -37,4 +37,6 @@ export class PlatformProbe {
 
 ## Say it like this
 
-"With SSR every component runs twice: on the server in Node with no window or localStorage, then in the browser. I guard browser globals with isPlatformBrowser, put DOM work in afterNextRender, which never runs on the server, and inject DOCUMENT instead of using the global. In my demo the server HTML said window is undefined and the afterNextRender width was never measured, while the browser showed both. A component reading window in its constructor was simply missing from the server HTML, and the server logged the error."
+**Q: How do you handle browser-only code with SSR?**
+
+"With SSR, every component also runs on the server, where there's no window or localStorage. I put DOM work in afterNextRender, which never runs on the server, guard other browser code with isPlatformBrowser, and inject DOCUMENT instead of using the global. Reading window in a constructor breaks server rendering."

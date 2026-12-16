@@ -27,4 +27,6 @@ export class Dashboard {
 
 ## Say it like this
 
-"NgComponentOutlet renders a component from a variable, directly in the template, with its inputs passed as an object. When the variable points to a different class, Angular destroys the old component and creates the new one. It's the simplest choice for a slot that shows one component chosen by state, like a dashboard widget. Its limit is outputs: it can't listen to them, so for that I use createComponent with outputBinding, or a shared service."
+**Q: What is NgComponentOutlet?**
+
+"NgComponentOutlet renders a component from a variable, right in the template, with its inputs passed as an object. When the variable changes to another class, Angular destroys the old component and creates the new one. It's the simplest choice for one slot chosen by state, like a dashboard widget. It can't listen to outputs, though."

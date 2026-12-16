@@ -36,4 +36,6 @@ it('waits for pending tasks: whenStable() resolves after the save', async () => 
 
 ## Say it like this
 
-"TestBed is zoneless by default, like new apps. The fixture has autoDetect on, so signal changes and events schedule a render, and I await fixture.whenStable before I read the DOM. It also waits for pending tasks like HTTP calls. In the demo, a status signal set to paid still showed new right away and showed paid after whenStable. A save that took 200 milliseconds was finished when whenStable resolved. A plain field in an OnPush component never updated, which is exactly the bug the real app would have."
+**Q: How do you test zoneless components?**
+
+"TestBed is zoneless by default, like new apps. Signal changes and events schedule a render, so I await fixture.whenStable() before reading the DOM, and it also waits for pending HTTP calls. A plain field in an OnPush component won't update in the test, which shows the same bug the real app has."

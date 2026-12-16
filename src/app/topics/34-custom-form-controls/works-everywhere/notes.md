@@ -39,4 +39,6 @@ A well-built [[custom-form-control|custom control]] works with **every forms API
 
 ## Say it like this
 
-"A good custom control works with every forms API without changes. I bound the same two components, a ControlValueAccessor star rating and an Angular 22 model-based toggle switch, with formControl, formControlName, ngModel and Signal Forms' formField. In all eight combinations the start value showed, writes from the form appeared, clicks reached the model, and disabling worked: disable() for reactive forms, a disabled binding on ngModel, and a disabled rule in Signal Forms. The only difference was timing: ngModel writes arrive a microtask later."
+**Q: How do you make a custom control work with every forms API?**
+
+"If it implements ControlValueAccessor, or has a value model since Angular 22, the same component works with formControl, formControlName, ngModel and Signal Forms' formField without changes. Start values show, user changes reach the form, and disabling works. The only difference is that ngModel writes arrive slightly later."

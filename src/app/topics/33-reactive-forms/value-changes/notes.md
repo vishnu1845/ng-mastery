@@ -47,4 +47,6 @@ this.form.events.pipe(takeUntilDestroyed()).subscribe((event) => {
 
 ## Say it like this
 
-"Every control has valueChanges and statusChanges, and since Angular 18 a single events stream with value, status, touched, pristine, submitted and reset events. They only emit changes, never the current value: in my demo toSignal of valueChanges was undefined until I typed, so I give it an initialValue. Changes bubble from the control to the group, and the parent updates last: inside the name control's valueChanges, form.value still had the old name. For search boxes I pipe valueChanges through debounceTime, distinctUntilChanged and switchMap, so each pause sends one request."
+**Q: What are valueChanges and statusChanges?**
+
+"Every control has valueChanges and statusChanges Observables, and since Angular 18 an events stream for touched, pristine, submit and reset too. They only emit changes, never the current value, so with toSignal I pass initialValue. For a search box I pipe valueChanges through debounceTime, distinctUntilChanged and switchMap."

@@ -41,4 +41,6 @@ export class PriceTicker {
 
 ## Say it like this
 
-"An effect callback gets onCleanup, which registers code that runs before the effect's next run and when the effect is destroyed. I use it to undo what the last run started, like clearing an interval. In my demo, a ticker effect without cleanup had four intervals running after three symbol changes, and they kept running after the component was gone. With onCleanup there was always one, and zero after hiding it. effect also returns an EffectRef, so I can call destroy to stop it early."
+**Q: How do you clean up inside an effect?**
+
+"The effect callback receives onCleanup, which registers code that runs before the next run and when the effect is destroyed. I use it to undo what the last run started, like clearing an interval or closing a socket; without it, every run leaves another interval running. effect also returns an EffectRef with destroy()."

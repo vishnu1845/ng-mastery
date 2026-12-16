@@ -51,4 +51,6 @@ A **trigger** decides when a [[defer-block|`@defer`]] block downloads and render
 
 ## Say it like this
 
-"A trigger decides when a defer block loads. On idle is the default and uses requestIdleCallback. Viewport uses an IntersectionObserver, interaction listens for click and keydown, hover for mouseenter and focusin, and there are immediate and timer. When takes a condition. Several triggers mean whichever fires first. In my demo, mouseenter didn't fire interaction but keydown did, focusin fired hover, a rootMargin of 400 pixels loaded a block below the fold, and setting the when signal back to false kept the content."
+**Q: What triggers can a @defer block use?**
+
+"on idle is the default and loads when the browser is idle. on viewport loads when the placeholder scrolls into view, on interaction on a click or key press, on hover on mouse over or focus, and there are on immediate and on timer. when takes a condition. With several triggers, whichever fires first wins."

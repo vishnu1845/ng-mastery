@@ -79,4 +79,6 @@ export class NinjaRoster {
 
 ## Say it like this
 
-"Most screens need four Material pieces. mat-table with MatTableDataSource handles sorting, filtering and paging, and sorts numbers as numbers. MatDialog opens a component in an overlay, traps focus, hides the rest of the page from screen readers, and returns the result through afterClosed, which is undefined for Escape or the backdrop. mat-form-field with mat-error shows messages once a field is touched. MatSnackBar shows one message at a time and announces it. In the demo, focus went back to the opening button after every close."
+**Q: Which Angular Material components do you use most?**
+
+"mat-table with MatTableDataSource handles sorting, filtering and paging. MatDialog opens a component in an overlay, traps focus and returns a result through afterClosed. mat-form-field with mat-error shows validation messages. MatSnackBar shows short messages that are announced to screen readers."

@@ -48,4 +48,6 @@ remove(i: number) {
 
 ## Say it like this
 
-"In Signal Forms an array in the model becomes an array field: it has a length, items I can index, and I loop over it with @for. applyEach attaches rules to every item, including ones added later. To add or remove, I just update the model; there's no FormArray to sync. In my demo a new member immediately had its required error, a fifth member triggered the list's max rule, and removing the first member moved the same field and the same input element to index 0."
+**Q: How do you handle arrays in Signal Forms?**
+
+"An array in the model becomes an array field that I loop over with @for. applyEach attaches rules to every item, including items added later. To add or remove, I just update the model signal; there's no FormArray to keep in sync, and each item keeps its field identity when the list changes."

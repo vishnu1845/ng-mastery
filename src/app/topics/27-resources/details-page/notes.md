@@ -65,4 +65,6 @@ export class PeoplePage {
 
 ## Say it like this
 
-"For a details page I use one httpResource per piece: the list, the selected user from a signal or route param, and the user's posts. The posts use chain(this.user) in their params, so they wait while the user loads, load when it has a value, and fail when it fails. In my demo the posts showed loading until the user arrived. For a deleted user both were in error, and reading posts.value() threw a 'Dependency error', so I check error() first. No subscribe, no effect, no flags."
+**Q: How would you load dependent data with resources?**
+
+"I use one httpResource per piece: the selected user from a route param, then that user's posts. The posts resource reads the user resource in its params, so it waits while the user loads, loads when the user arrives, and fails when the user fails. No subscribe, no effect, no loading flags."

@@ -62,4 +62,6 @@ async loadMore() {
 
 ## Say it like this
 
-"For pagination I keep a page signal and an httpResource that reads it, so changing the page fetches again and cancels the old request. The server sends the total in a header and a linkedSignal keeps the last total while the next page loads, so the buttons don't jump. Infinite scroll uses an IntersectionObserver on a marker with a loading guard. In the demo, two observer calls sent one request, and deleting product two between pages meant product five was never shown, which is why cursor paging is safer."
+**Q: How would you implement pagination or infinite scroll?**
+
+"I keep the page in a signal and load it with httpResource, so a page change fetches again and cancels the old request. The server sends the total, and I keep the last total while the next page loads. For infinite scroll, an IntersectionObserver on a marker loads more, with a guard against double requests."

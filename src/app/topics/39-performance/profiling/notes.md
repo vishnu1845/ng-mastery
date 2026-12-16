@@ -39,4 +39,6 @@ performance.measure('sort tasks', 'sort-start');
 
 ## Say it like this
 
-"I don't guess, I profile. Angular DevTools shows every change detection pass and the time of each component, and enableProfiling adds an Angular track to Chrome's Performance panel in development builds. In my demo twenty rows each called a one millisecond method, so a pass that checked the list took over twenty milliseconds, and with computed under one. The old ng profiler measured under one millisecond, because a zoneless tick skips views that nothing marked dirty. In production enableProfiling did nothing."
+**Q: How do you find performance problems in an Angular app?**
+
+"I profile instead of guessing. Angular DevTools shows each change detection run and how long every component took. enableProfiling adds an Angular track to Chrome's Performance panel in development builds. Common findings are expensive method calls in templates and components checked more often than needed."

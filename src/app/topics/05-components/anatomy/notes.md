@@ -76,4 +76,6 @@ Older projects (v19 and below) generate `user-card.component.ts` with class `Use
 
 ## Say it like this
 
-"Angular follows a component-based architecture, so we build the UI as a tree of small, reusable components. Each component has four parts: a class for the data and logic, a template for the HTML, styles for the CSS, and the `@Component` decorator whose metadata, like the selector, puts it all together. Then we use that selector as a custom HTML tag, like `<app-user-card />`, anywhere we need it. We create them with `ng g c`, and for small components we can even write the template and styles inline in the same TypeScript file."
+**Q: What is a component in Angular?**
+
+"A component is a reusable piece of UI. It has a class for the data and logic, a template for the HTML, styles for the CSS, and the @Component decorator that ties them together with a selector. We use that selector as a custom tag, and the app is a tree of components."

@@ -80,4 +80,6 @@ async submit() {
 
 ## Say it like this
 
-"I use one FormGroup with a nested group per step and a step signal for which one is shown. Next validates only the current group; Back never validates, and values stay because it's one form. The stepper opens a step only when all earlier steps are valid, and submit checks every group again and jumps to the first broken one. In the demo, Back kept the typed name, and clearing the PIN on step three made submit jump back to the address step with zero requests sent."
+**Q: How would you build a multi-step form?**
+
+"I use one FormGroup with a nested group per step and a signal for the current step. Next validates only the current group, Back never validates, and values stay because it's one form. On submit I validate everything again and jump to the first step with an error."

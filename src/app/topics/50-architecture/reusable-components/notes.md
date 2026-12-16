@@ -66,4 +66,6 @@ export class UiPanel {
 
 ## Say it like this
 
-"A reusable component gets everything from outside. Inputs with defaults and transforms like booleanAttribute carry data and options, outputs or a model report changes, ng-content slots take the parent's markup, a TemplateRef input lets the parent shape each row, and CSS variables handle theming. It never injects a feature's service or hard-codes its text. In the demo, the bare collapsible attribute became true, the empty actions slot showed its fallback text, and a CSS variable on the element changed the border color."
+**Q: How do you design a reusable component?**
+
+"A reusable component gets everything from outside: inputs with sensible defaults, outputs or a model for changes, ng-content for the parent's markup, and CSS variables for theming. It never injects a feature's service or hard-codes its text, so any feature can use it."

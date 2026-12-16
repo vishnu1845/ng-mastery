@@ -48,4 +48,6 @@ username.getError('noSpaces'); // 'Use no spaces.'
 
 ## Say it like this
 
-"A custom validator is a plain function that gets the control and returns null when the value is valid, or an errors object when it isn't. A factory takes settings and returns a validator. In my demo 'naruto p' gave a noSpaces error, ADMIN matched the forbidden list in lower case, and '9 lives' got two errors at once, one per validator. I return null for empty values so only required reports them, and I put the message in the error's value so one shared component can show it."
+**Q: How do you write a custom validator?**
+
+"A custom validator is a function that gets the control and returns null when it's valid, or an errors object when it isn't. For settings, I write a factory that takes them and returns the validator. I return null for empty values, so only required reports those."

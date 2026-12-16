@@ -43,4 +43,6 @@ export class PriceTag {
 
 ## Say it like this
 
-"A service is a reusable class for business logic, API calls or shared state, so components stay thin and only handle the UI. Dependency injection is the pattern where a class receives its dependencies from Angular's injector instead of creating them with new. That gives loose coupling: the component only says what it needs. It makes testing easy, because I can provide a fake service in place of the real one, and the injector manages instances for me, like one shared singleton. In Angular 22, ng g s generates a class with the @Service decorator, and I get it with inject."
+**Q: What is a service, and what is dependency injection?**
+
+"A service is a reusable class for business logic, API calls or shared state, so components stay focused on the UI. Dependency injection means a class receives its dependencies from Angular's injector instead of creating them with new. That keeps code loosely coupled and easy to test, because I can provide a fake service."

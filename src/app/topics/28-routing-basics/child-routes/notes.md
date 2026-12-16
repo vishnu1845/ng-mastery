@@ -51,4 +51,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"Child routes sit in a route's children array. The parent component has its own router-outlet, and the child page appears there, so the URL is the parent's path plus the child's. In my demo, the Products parent was created once and stayed while I opened products 1, 2 and 3, and even the product page was reused, so I must read the id reactively. A parent without a router-outlet gave no error; the child simply didn't show. A parent with no component just groups routes."
+**Q: What are child routes?**
+
+"Child routes sit in a route's children array. The parent component has its own router-outlet, and the child page appears inside it, so the URL is the parent path plus the child path. The parent stays alive while I move between children, and even the same child is reused, so I read route params reactively."

@@ -60,4 +60,6 @@ Narrowing works in [[template|templates]] too. Save the [[signal|signal]] value 
 
 ## Say it like this
 
-"Narrowing means TypeScript figures out the exact type inside a check. So with `typeof`, `instanceof` or the `in` operator, TypeScript knows which type we're dealing with in that block. My favourite pattern is a discriminated union for API state: loading, success or error. Once we check the status, TypeScript knows exactly which properties exist. And for complex checks, we write a custom type guard that returns `obj is User`."
+**Q: What is type narrowing in TypeScript?**
+
+"Narrowing means TypeScript works out the exact type inside a check. With typeof, instanceof or the in operator, it knows which type I have in that block. My favourite pattern is a discriminated union for API state: loading, success or error. Once I check the status, TypeScript knows exactly which properties exist."

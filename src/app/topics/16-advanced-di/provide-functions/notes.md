@@ -41,4 +41,6 @@ export class ToastModule {
 
 ## Say it like this
 
-"In modern Angular, a feature is configured with a provide function, like provideRouter or provideHttpClient. I can write my own: a function that takes a config, and returns makeEnvironmentProviders with the config token and the services, so the app adds one line in app.config. It replaces the NgModule pattern forRoot and forChild, where forRoot registered the singleton services once in the root module. The result is typed as EnvironmentProviders, so it can only go into the app or a route; putting it into a component's providers fails the build. In my demo, the same component behaved differently under two different provideToasts configs."
+**Q: How do you write a provideX function like provideRouter?**
+
+"I write a function that takes a config and returns makeEnvironmentProviders with the config token and the services, so the app adds one line in app.config. It replaces the NgModule forRoot pattern. Its type, EnvironmentProviders, means it can only go into the app or a route, never into a component."

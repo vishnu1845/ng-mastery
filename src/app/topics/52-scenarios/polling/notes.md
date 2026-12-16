@@ -46,4 +46,6 @@ start() {
 
 ## Say it like this
 
-"I poll with timer zero and an interval, then exhaustMap sends a check and ignores the timer while one is still running. retry on the inner request survives a blip, takeWhile with inclusive true stops at the answer I wanted and keeps it, and takeUntilDestroyed stops when the user leaves. In the demo, a 450 millisecond server polled every 200 milliseconds got zero answers with switchMap because each new check cancelled the last one, while exhaustMap got two, and one 503 without retry killed the polling."
+**Q: How would you poll a server until a job finishes?**
+
+"I use timer with an interval, then exhaustMap sends a check and ignores ticks while one is still running, so a slow server isn't flooded. retry on the inner request survives a temporary error, takeWhile stops when the job is done, and takeUntilDestroyed stops polling when the user leaves."

@@ -40,4 +40,6 @@ export class SalesReport {
 
 ## Say it like this
 
-"The server sends the HTML once the app is stable, meaning no pending tasks are left. Angular tracks HTTP, navigation and defer loading itself, but not a plain setTimeout, so that data misses the server HTML. PendingTasks fixes it: run wraps an async function, add returns a remove function, and pendingUntilEvent does it for observables. In my demo the report rendered on the server showed Loading for the setTimeout but Ready for the pendingTasks.run work, and a task that was never removed kept whenStable from resolving."
+**Q: What is PendingTasks used for in SSR?**
+
+"The server sends the HTML once the app is stable, with no pending tasks. Angular tracks HTTP and navigation itself, but not a plain setTimeout or custom async work, so that data would miss the server HTML. PendingTasks lets me register that work, so the server waits for it."

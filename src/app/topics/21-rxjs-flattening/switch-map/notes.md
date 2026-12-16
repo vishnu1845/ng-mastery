@@ -46,4 +46,6 @@ this.route.paramMap.pipe(switchMap((params) => this.api.getUser(params.get('id')
 
 ## Say it like this
 
-"switchMap cancels the previous inner observable when a new value arrives and switches to the new one. So only the latest request's result reaches the screen, and the older requests are actually aborted. In my demo, three quick clicks gave only the third result, and the first two requests were cancelled. It's the standard choice for search and route params, usually after debounceTime and distinctUntilChanged: in my search box, switchMap alone sent seven requests for 'angular' and cancelled six, and with debounce in front it sent just one. I avoid it for writes like save or delete, because a second click would cancel the first request."
+**Q: What does switchMap do, and when do you use it?**
+
+"switchMap cancels the previous inner Observable when a new value arrives and switches to the new one, so only the latest result reaches the screen. It's the standard choice for search boxes and route params, usually after debounceTime. I avoid it for saves or deletes, because a second click would cancel the first request."

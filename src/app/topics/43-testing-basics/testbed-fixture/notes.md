@@ -47,4 +47,6 @@ it('adds a bowl on click and uses the fake price', async () => {
 
 ## Say it like this
 
-"TestBed builds a tiny Angular app for one test. I import the standalone component, swap real services for fakes in providers, and createComponent gives me a fixture: the DOM, the instance, setInput, and debugElement queries. Then I await whenStable before I read the screen. In the demo, the text right after setInput still said Naruto, and only after whenStable did it say Goku. A fake price of 1000 yen replaced the real 980, and the next test started again from zero bowls."
+**Q: What are TestBed and ComponentFixture?**
+
+"TestBed builds a small Angular app for one test. I import the standalone component, replace real services with fakes in providers, and createComponent gives me a fixture with the DOM, the instance and setInput. Before reading the screen, I await whenStable so Angular has rendered."

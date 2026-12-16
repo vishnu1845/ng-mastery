@@ -63,4 +63,6 @@ subscription.unsubscribe(); // stop early
 
 ## Say it like this
 
-"An Observable is a lazy stream of data that can emit multiple values over time, either synchronously or asynchronously. Inside it there's a producer function, and it only runs when someone subscribes, once for each subscriber. The observer is the object with three callbacks: next for every value, error if it fails, and complete when it finishes. After error or complete the stream is over, so any later next is ignored. subscribe returns a Subscription, and calling unsubscribe on it stops the stream early and runs the teardown function, which is where the Observable clears its timers or cancels its request. That's exactly how HttpClient cancels a request when we unsubscribe."
+**Q: What are an Observable, an Observer and a Subscription?**
+
+"An Observable is a lazy stream that can emit many values over time. Its producer runs only when someone subscribes, once per subscriber. The observer has three callbacks: next, error and complete. subscribe returns a Subscription, and unsubscribe stops the stream and runs its cleanup, which is how HttpClient cancels a request."

@@ -37,4 +37,6 @@ add('5', 2); // ❌ Error: string is not assignable to number
 
 ## Say it like this
 
-"TypeScript is JavaScript with static types, created by Microsoft. Since browsers only understand JavaScript, we compile TypeScript down to JS. Angular uses it because we catch errors while coding instead of in production, we get great autocomplete, and Angular itself is built on TypeScript decorators. So for large apps and teams, TypeScript keeps the code safe and predictable."
+**Q: Why does Angular use TypeScript?**
+
+"TypeScript is JavaScript with static types, made by Microsoft, and it compiles down to plain JavaScript. Angular uses it because we catch errors while coding instead of in production, we get great autocomplete, and Angular itself is built on it. In big apps and teams, types keep the code safe and predictable."

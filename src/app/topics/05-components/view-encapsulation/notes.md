@@ -36,4 +36,6 @@ The demo reads the **real** attribute and the **real** rewritten CSS from this p
 
 ## Say it like this
 
-"By default, Angular uses Emulated encapsulation. It adds a unique attribute to the component's elements and rewrites the CSS selectors, so a `.msg` style in one component never affects `.msg` in another. With `None`, the styles become global, and with `ShadowDom`, Angular uses the browser's native Shadow DOM for full isolation."
+**Q: What is view encapsulation in Angular?**
+
+"View encapsulation keeps a component's styles inside that component. The default, Emulated, adds a unique attribute to its elements and rewrites the CSS selectors, so a .msg style in one component never touches another. None makes the styles global, and ShadowDom uses the browser's native Shadow DOM for full isolation."

@@ -41,4 +41,6 @@
 
 ## Say it like this
 
-"package.json is the heart of the project. It lists our dependencies with flexible ranges, like caret and tilde, and our scripts, like `npm start` running `ng serve`. But flexible ranges mean two machines could install different versions, so package-lock.json locks the exact versions, including nested packages. That's why we commit both, and in CI we use `npm ci` to install exactly what's in the lock file."
+**Q: What is the difference between package.json and package-lock.json?**
+
+"package.json lists our dependencies with flexible version ranges, plus our scripts. Because ranges are flexible, two machines could install different versions, so package-lock.json locks the exact version of every package, nested ones too. We commit both, and in CI we run npm ci to install exactly what the lock file says."

@@ -39,4 +39,6 @@ login() {
 
 ## Say it like this
 
-"localStorage is easy for a login token, but any script in the page can read it, so one XSS bug leaks it. An httpOnly cookie set by the server is invisible to scripts and sent by the browser itself, but then I need XSRF protection. In the demo, a script could not create an httpOnly cookie, and after login document.cookie showed only the theme while the server got the session. An injected script still used the session through fetch, so httpOnly limits damage, it does not fix XSS."
+**Q: Should you store a JWT in localStorage or a cookie?**
+
+"localStorage is easy, but any script in the page can read it, so one XSS bug leaks the token. An httpOnly cookie set by the server is invisible to scripts and sent automatically, but then I need XSRF protection. I prefer the httpOnly cookie, while knowing it limits XSS damage rather than preventing it."

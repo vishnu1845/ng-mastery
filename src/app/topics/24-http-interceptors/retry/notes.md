@@ -42,4 +42,6 @@ export const retryInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"A retry interceptor sends failed requests again for the whole app, but only when it can help: GETs that failed with status 0 or a 5xx, a couple of times with a growing delay. I use retry with a delay function that returns a timer to try again, or throwError to stop. In my demo a GET that failed twice succeeded on the third try, while a 404 and a failed POST reached the server only once, because retrying a POST could create the same order twice."
+**Q: How would you retry failed requests in an interceptor?**
+
+"A retry interceptor retries only when it can help: GET requests that failed with status 0 or a 5xx, a couple of times with a growing delay. A 404 won't fix itself, and retrying a POST could create the same order twice, so those fail straight away."

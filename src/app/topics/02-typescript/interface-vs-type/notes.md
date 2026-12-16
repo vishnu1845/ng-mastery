@@ -43,4 +43,6 @@ type AdminType = UserType & { role: string }; // type → &
 
 ## Say it like this
 
-"Both define the shape of data. I use `interface` for object and class structures, like API models, because it's clean and supports declaration merging. And I use `type` when I need unions, intersections, or to alias primitives, like `type Status = 'active' | 'inactive'`. For plain object shapes, both work almost the same, so the key is to stay consistent."
+**Q: What is the difference between interface and type?**
+
+"Both describe the shape of data. I use interface for objects and API models, because it is clean and can be extended or merged. I use type when I need unions, intersections or a name for a primitive, like a status that is 'active' or 'inactive'. For plain objects both work, so I stay consistent."

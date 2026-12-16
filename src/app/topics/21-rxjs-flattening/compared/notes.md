@@ -43,4 +43,6 @@ clicks$.pipe(exhaustMap((n) => request(n))); // the first, until it's done
 
 ## Say it like this
 
-"All four flattening operators map each value to an inner observable and subscribe to it; the only difference is what happens when a new value comes while one is still running. switchMap cancels the old one, mergeMap runs both, concatMap queues the new one, and exhaustMap ignores it. In my side-by-side demo with the same four clicks, switchMap finished two requests and cancelled two, mergeMap and concatMap finished all four but concatMap waited between them, and exhaustMap only ever started three. I pick by asking what should happen if the user does it again before the first finishes: switchMap for search and route params, concatMap for ordered saves, exhaustMap for pay or login, and mergeMap for independent parallel work."
+**Q: What is the difference between switchMap, mergeMap, concatMap and exhaustMap?**
+
+"They differ in what happens when a new value comes while a request is running. switchMap cancels the old one, mergeMap runs both, concatMap queues the new one, and exhaustMap ignores it. So: switchMap for search, concatMap for ordered saves, exhaustMap for pay or login, and mergeMap for independent parallel work."

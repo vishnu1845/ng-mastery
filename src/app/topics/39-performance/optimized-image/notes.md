@@ -40,4 +40,6 @@ export class ProductPage {}
 
 ## Say it like this
 
-"NgOptimizedImage applies image best practices for me. I write ngSrc with a width and height, or fill, so the space is reserved and nothing jumps. Images are lazy by default, and the hero image gets priority, which made it eager with fetchpriority high, and the server added a preload link. With a loader it built a srcset of one and two times the width, or sixteen widths with sizes. Leaving out the size threw NG02954 in development and a plain TypeError in production."
+**Q: What does NgOptimizedImage do?**
+
+"NgOptimizedImage applies image best practices. I use ngSrc with a width and height, so the space is reserved and the layout doesn't jump. Images are lazy-loaded by default, and the hero image gets priority, so it loads early. With a loader, it builds a responsive srcset for me."

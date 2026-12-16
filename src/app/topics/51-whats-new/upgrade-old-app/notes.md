@@ -41,4 +41,6 @@ ng update @angular/core --migrate-only --from=21 --to=22  # rerun one version's 
 
 ## Say it like this
 
-"I upgrade one major version at a time with ng update, never several at once, and the CLI actually refuses a bigger jump. Each step updates all Angular packages together and runs that version's migrations, which keep the old behaviour. Then I build, run the tests and commit before the next step, and I check update.angular.dev for manual changes like Node and TypeScript versions. In the demo, the version twenty-two update wrote ChangeDetectionStrategy Eager into an old component and added strictTemplates false to its tsconfig."
+**Q: How do you upgrade an old Angular app?**
+
+"One major version at a time with ng update, never several at once. Each step updates all Angular packages together and runs that version's migrations, which keep the old behaviour working. After each step I build, run the tests and commit, and I check update.angular.dev for manual changes like Node versions."

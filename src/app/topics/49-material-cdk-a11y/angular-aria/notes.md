@@ -65,4 +65,6 @@
 
 ## Say it like this
 
-"Angular Aria is a set of headless directives for tricky widgets like listbox, tabs, menu, combobox and tree. Headless means it adds the ARIA roles and states, keyboard navigation, selection and typeahead, but no styles, so I write my own HTML and CSS and style the aria-selected and data-active attributes. It sits between the CDK and Material. In the demo, the arrow keys moved through the broths, the selection followed focus, the sold-out option could be focused but never selected, and typing T jumped to Tonkotsu."
+**Q: What is Angular Aria?**
+
+"Angular Aria is a set of headless directives for complex widgets like listbox, tabs, menu, combobox and tree. Headless means it adds the ARIA roles, keyboard navigation, selection and typeahead, but no styles, so I write my own HTML and CSS. It sits between the CDK and Angular Material."

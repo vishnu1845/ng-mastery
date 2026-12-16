@@ -45,4 +45,6 @@ export class Dashboard {
 
 ## Say it like this
 
-"toSignal turns an Observable into a signal that holds its latest value. It subscribes right away and unsubscribes when the component is destroyed, so no manual subscribe. Until the first value it's undefined, unless I pass an initialValue, or requireSync for a BehaviorSubject. In my demo, requireSync on an async timer threw NG0601, and an error in the stream was thrown when the signal was read. It's eager: created and never read, it still subscribed, so an HTTP call would go out."
+**Q: What does toSignal() do?**
+
+"toSignal turns an Observable into a signal holding its latest value. It subscribes immediately and unsubscribes when the component is destroyed, so no manual subscription. Until the first value it's undefined, unless I pass initialValue, or requireSync for a BehaviorSubject. It's eager, so even if nobody reads it, an HTTP call goes out."

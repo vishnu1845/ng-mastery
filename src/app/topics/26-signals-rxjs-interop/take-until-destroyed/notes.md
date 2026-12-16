@@ -45,4 +45,6 @@ export class Profile implements OnInit {
 
 ## Say it like this
 
-"takeUntilDestroyed completes a stream when the component, directive or service it belongs to is destroyed. It finds that owner through the injection context, so I call it in the constructor or a field, and in ngOnInit I pass the DestroyRef. In my demo, calling it in ngOnInit without the DestroyRef threw NG0203. Also, it follows its owner: in a component-level service it ended with the component, but in a root service the subscription stayed open, because a root service lives as long as the app."
+**Q: How does takeUntilDestroyed() work?**
+
+"takeUntilDestroyed completes a stream when the component, directive or service it belongs to is destroyed. It finds that owner through the injection context, so I call it in the constructor or a field, or pass a DestroyRef elsewhere. In a root service it only ends when the app ends, so the subscription stays open."

@@ -40,4 +40,6 @@ This site is itself an Angular 22 [[ssr|SSR]] app, so it is a real case study. [
 
 ## Say it like this
 
-"My learning site is an Angular 22 SSR app with output mode server. At build time it prerenders every page: the wildcard server route is Prerender, and the glossary and error routes list their params with getPrerenderParams. Login pages are Client. Express serves the files and sends a real 404 status for unknown URLs. In my demo this lesson and the glossary page came back as SSG with the content in the HTML, the account page was an empty CSR shell, and a missing page answered 404."
+**Q: How would you choose rendering modes for a real app?**
+
+"I prerender every page whose content is the same for everyone, like docs or a glossary, so they're fast and SEO-friendly. Pages that depend on the user, like an account page, render on the client. The server sends a real 404 status for unknown URLs, which matters for search engines."

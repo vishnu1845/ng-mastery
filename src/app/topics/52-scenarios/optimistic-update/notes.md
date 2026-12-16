@@ -55,4 +55,6 @@ private patchOne(id: number, changes: Partial<Todo>) {
 
 ## Say it like this
 
-"An optimistic update changes the screen first and then calls the server, because it almost always succeeds. If the server fails, I roll back only that item, its old value or the deleted row at its old index, and show a message. I don't restore a snapshot of the whole list, because other requests may have succeeded meanwhile. In the demo, the optimistic tick showed at ten milliseconds while the pessimistic one didn't, and the whole-list rollback left todo three unticked on screen though the server had saved it."
+**Q: What is an optimistic update, and how do you roll it back?**
+
+"An optimistic update changes the screen first, then calls the server, because it almost always succeeds, so the UI feels instant. If the server fails, I roll back only that item to its old value and show a message. I don't restore a snapshot of the whole list, because other changes may have succeeded meanwhile."

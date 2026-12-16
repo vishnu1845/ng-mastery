@@ -46,4 +46,6 @@ export const appConfig: ApplicationConfig = {
 
 ## Say it like this
 
-"ErrorHandler is where Angular sends every error it catches, from click handlers, templates, effects and lifecycle hooks. The default one only prints to the console, so I provide my own class to show a message or report it. Errors in timers and loose promises need provideBrowserGlobalErrorListeners. In the demo, a click handler threw twice and the app kept working, a broken template kept its old text, and a timer error reached my handler only when the global listeners were provided."
+**Q: What is ErrorHandler in Angular?**
+
+"ErrorHandler is where Angular sends every error it catches, from event handlers, templates, effects and lifecycle hooks. The default one only logs to the console, so I provide my own class to show a message or report it. For errors in timers and unhandled promises, I add provideBrowserGlobalErrorListeners."

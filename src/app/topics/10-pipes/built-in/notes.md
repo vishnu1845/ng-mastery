@@ -34,4 +34,6 @@ A **pipe** is used to **transform data from one format to another in Angular [[t
 
 ## Say it like this
 
-"A pipe transforms data for display in the template, without changing the original value in the component. We apply it with the pipe symbol, like `{{ price | currency }}`. Angular ships pipes for the common cases: `date`, `currency`, `number` and `percent` for formatting, `uppercase`, `lowercase` and `titlecase` for text, `slice`, `json` and `keyvalue` for lists and objects, and `async` for Observables. In a standalone component, we import the pipe class we use."
+**Q: What is a pipe, and which built-in pipes do you use?**
+
+"A pipe transforms a value for display in the template without changing the original, like price | currency. Angular ships pipes like date, currency, number and percent for formatting, uppercase and titlecase for text, json and keyvalue for data, and async for Observables. In standalone components I import the pipes I use."

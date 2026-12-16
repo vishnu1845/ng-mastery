@@ -48,4 +48,6 @@ export class Checkout {
 
 ## Say it like this
 
-"linkedSignal is a writable signal that's derived from other signals. The user can set it, but when its source changes it resets to a newly computed value. In my demo, the delivery option resets to the first one when the country changes, and with the long form, using previous, it keeps the user's choice if the new country still offers it. An effect that sets a signal does the same job late: right after the change, it still showed the old country's option."
+**Q: What is linkedSignal, and when would you use it?**
+
+"linkedSignal is a writable signal derived from other signals. The user can set it, but when its source changes, it resets to a newly computed value. A classic use is a delivery option that resets when the country changes. Doing this with an effect updates too late."

@@ -38,4 +38,6 @@ CSS custom properties (variables), a child component input, or global `styles.cs
 
 ## Say it like this
 
-"`:host` lets us style the component's own tag. A classic example is `:host { display: block }`, because custom elements are inline by default, so width and padding don't behave as expected. `::ng-deep` breaks encapsulation to style child components, but it's deprecated, so instead we prefer CSS variables, inputs, or global styles."
+**Q: What are :host and ::ng-deep used for?**
+
+":host styles the component's own tag. A classic use is :host { display: block }, because custom elements are inline by default, so width and padding behave oddly. ::ng-deep breaks encapsulation to style child components, but it's deprecated, so I prefer CSS variables, inputs or global styles instead."

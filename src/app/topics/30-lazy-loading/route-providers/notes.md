@@ -54,4 +54,6 @@ provideRouter(routes, withAutoCleanupInjectors());
 
 ## Say it like this
 
-"providers on a route create an injector for that route and its children, so a store listed there has one instance shared by those pages and hidden from the rest. In my demo, the cart pages shared CartStore #1, and when I left and came back it was still #1 with my items, because route injectors live until the app closes. In Angular 22.2, withAutoCleanupInjectors destroys them when their routes close: in a test app, two visits made two stores, both destroyed."
+**Q: What are route-level providers?**
+
+"providers on a route create an injector for that route and its children, so a service listed there is shared by those pages and hidden from the rest of the app. It suits feature state, like a cart store. By default that injector lives until the app closes, so the state survives leaving."

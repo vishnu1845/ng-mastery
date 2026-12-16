@@ -35,4 +35,6 @@ this.messages$.pipe(concatMap((message) => this.showToast(message)));
 
 ## Say it like this
 
-"concatMap runs the inner observables one at a time, in order: it waits for the current one to complete before starting the next, and new values wait in a queue. In my demo, the second and third requests waited until the one before had finished, and the results came out exactly in click order. I use it when order matters, like saving changes: four quick saves were sent one after another and saved in order 1, 2, 3, 4. Two things to watch: an inner observable that never completes blocks the queue forever, and if values arrive faster than requests finish, the queue keeps growing."
+**Q: What does concatMap do?**
+
+"concatMap runs inner Observables one at a time, in order: it waits for the current one to complete before starting the next, and new values wait in a queue. I use it when order matters, like saving changes. The risk is an inner Observable that never completes, which blocks the queue forever."

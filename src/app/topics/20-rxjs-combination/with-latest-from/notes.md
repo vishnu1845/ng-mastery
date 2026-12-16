@@ -34,4 +34,6 @@ this.saveClicks$
 
 ## Say it like this
 
-"withLatestFrom combines each value of the source with the latest value of another stream, but only the source triggers an emission. The other stream is just read. So a save click with withLatestFrom on the settings gives me the settings at the moment of the click, and changing the settings alone does nothing. In my demo it emitted three times where combineLatest emitted eight. The catch is that if the source emits before the other stream has any value, that source value is simply dropped, so I make sure the other stream has a starting value."
+**Q: What is withLatestFrom used for?**
+
+"withLatestFrom combines each value of the source with the latest value of another stream, but only the source triggers an emission. So a save click with withLatestFrom on the settings gives the settings at that moment, while changing settings alone does nothing. If the other stream has no value yet, the source value is dropped."

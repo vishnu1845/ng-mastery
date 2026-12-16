@@ -42,4 +42,6 @@ export class ConfigLoader {
 
 ## Say it like this
 
-"An AsyncSubject sends nothing until it completes, and then it sends only the last value, to every subscriber, including ones that subscribe after it completed. If it errors, nobody gets a value. It works like a Promise for the final result. In my demo, three components asked for the config at different times and only one request was sent; all three got the same result. It's rarely used now, because shareReplay(1) does the same caching more simply, but it's the fourth Subject type, so it's good to know."
+**Q: What is an AsyncSubject?**
+
+"An AsyncSubject sends nothing until it completes, and then sends only its last value to every subscriber, even ones that subscribe later. If it errors, nobody gets a value. It works like a Promise for a final result. It's rarely used now, because shareReplay(1) does the same caching more simply."

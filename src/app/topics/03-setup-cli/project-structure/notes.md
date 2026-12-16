@@ -70,4 +70,6 @@ The `public/` folder holds **static files** (favicon, images, fonts, JSON) that 
 
 ## Say it like this
 
-"In a new Angular project, everything we write lives in `src/app`: the root component, `app.config.ts` for app-wide providers, and `app.routes.ts` for routing. Then `main.ts` is the entry point, and `index.html` is the single HTML page that holds `<app-root>`. At the root level, `angular.json` is the brain of the CLI, `package.json` is the heart with our dependencies, and static files go in the `public` folder, copied as-is without the `public` prefix. We also get one base `tsconfig.json`, extended by `tsconfig.app.json` for the app and `tsconfig.spec.json` for tests. And since v20, files drop the `.component` suffix, so it's just `app.ts` with a class called `App`."
+**Q: What is the structure of a new Angular project?**
+
+"Our code lives in src/app: the root component, app.config.ts for app-wide providers and app.routes.ts for routing. main.ts is the entry point, and index.html is the single page holding app-root. At the root, angular.json configures the CLI and package.json lists dependencies. Since v20, files drop the .component suffix."

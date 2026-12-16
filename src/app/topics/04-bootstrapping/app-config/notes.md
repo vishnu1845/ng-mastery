@@ -47,4 +47,6 @@ export const appConfig: ApplicationConfig = {
 
 ## Say it like this
 
-"`app.config.ts` is where we configure the whole app. It exports an `ApplicationConfig` with a `providers` array, and everything we register there is available app-wide. In standalone apps, every big feature has a provide function: `provideRouter()` sets up routing, `provideHttpClient()` configures HttpClient, for example with interceptors, and `provideClientHydration()` turns on hydration for SSR. Since v21, HttpClient itself is available by default. We tune them with `with` functions, like `withInterceptors()` or `withComponentInputBinding()`. So it does the job that `AppModule` and module imports like `RouterModule.forRoot()` used to do, but in a much simpler way."
+**Q: What is app.config.ts used for?**
+
+"app.config.ts holds the app-wide providers in an ApplicationConfig. Each big feature has a provide function: provideRouter for routing, provideHttpClient for HTTP with interceptors, provideClientHydration for SSR. I tune them with with-functions like withInterceptors. It replaces what AppModule and forRoot imports used to do, in a much simpler way."

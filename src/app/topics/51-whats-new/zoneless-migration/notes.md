@@ -52,4 +52,6 @@ setTimeout(() => { this.orders++; this.cdr.markForCheck(); }, 10);
 
 ## Say it like this
 
-"In a zoneless app Angular only re-renders when it's told: a signal the template reads, markForCheck, a template event or the async pipe. Zone.js used to re-render after every timer and promise, so the migration is finding code that changes plain fields from timers or callbacks and switching it to signals or markForCheck. Then I remove provideZoneChangeDetection and the polyfill. In the demo, a plain field changed in a setTimeout stayed at zero on screen in this zoneless app, but showed one in a Zone.js app."
+**Q: How do you migrate an app to zoneless?**
+
+"Zoneless Angular re-renders only when told: a signal the template reads, a template event, the async pipe or markForCheck. So I find code that changes plain fields from timers, promises or callbacks and switch it to signals or markForCheck. Then I remove provideZoneChangeDetection and the zone.js polyfill."

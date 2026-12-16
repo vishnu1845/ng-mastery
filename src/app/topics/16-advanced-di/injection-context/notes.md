@@ -46,4 +46,6 @@ export function injectStartTime(): string {
 
 ## Say it like this
 
-"The injection context is the window where Angular is creating something, so inject is allowed: field initializers, the constructor, factories, and functional guards or interceptors. Outside it, like in a click handler or ngOnInit, inject throws NG0203. The fix is to inject in a field and keep the result, or, when I really need it later, save the Injector in a field and use runInInjectionContext or injector.get. Functions like effect and toSignal take an injector option for the same reason. And when I write a reusable inject helper, I start it with assertInInjectionContext, so it fails immediately with a clear message."
+**Q: What is the injection context?**
+
+"The injection context is where inject() is allowed: field initializers, the constructor, factories, and functional guards or interceptors. Outside it, like in a click handler or ngOnInit, inject() throws NG0203. The fix is to inject in a field, or save the Injector and use runInInjectionContext. Functions like effect and toSignal accept an injector option."

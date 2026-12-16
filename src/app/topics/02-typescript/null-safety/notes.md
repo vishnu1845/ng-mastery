@@ -32,4 +32,6 @@ const app = document.getElementById('app')!;
 
 ## Say it like this
 
-"The question mark makes a property optional. Optional chaining `?.` safely reads deep values, so if something in the middle is null, we get undefined instead of a crash. Nullish coalescing `??` gives a default only for null or undefined, which is safer than `||` because `||` also replaces 0 and empty strings. And the `!` operator just tells TypeScript the value isn't null; it does nothing at runtime, so we use it carefully."
+**Q: What is the difference between ?., ?? and the ! operator?**
+
+"Optional chaining ?. reads a deep value safely and gives undefined instead of crashing on null. Nullish coalescing ?? gives a default only for null or undefined, so unlike ||, it keeps 0 and empty strings. The ! operator only tells TypeScript a value isn't null; it does nothing at runtime."

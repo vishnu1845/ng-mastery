@@ -30,4 +30,6 @@ this.user.update((u) => ({ ...u, address: { ...u.address, city: 'Mumbai' } }));
 
 ## Say it like this
 
-"Signals check for changes with `Object.is`, so for objects and arrays they compare the reference, not the content. If we push into the same array or change a property on the same object and set it back, the signal sees the same reference and notifies nobody. So we always update immutably, with `update()` and the spread operator, like `[...list, item]` or `{ ...user, name }`. That gives a new reference, and everything that depends on it updates."
+**Q: Why must signal updates be immutable?**
+
+"A signal compares objects and arrays by reference, not by content. If I push into the same array and set it back, the signal sees no change and notifies nobody. So I update immutably with the spread operator, which creates a new reference, and everything that depends on it updates."

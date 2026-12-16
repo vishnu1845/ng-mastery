@@ -56,4 +56,6 @@ drop(event: CdkDragDrop<string[]>): void {
 
 ## Say it like this
 
-"CDK drag and drop has two directives: cdkDrag on the item and cdkDropList on the list. While you drag, the CDK moves a preview and slides the other items, but it never changes your data. On drop it gives you the old and new index, and you update the array with moveItemInArray or transferArrayItem. The big gap is the keyboard: items aren't even focusable, so I always add buttons that do the same move. In the demo, moving 2 pixels did not start a drag, but 40 did."
+**Q: How does CDK drag and drop work?**
+
+"cdkDropList marks a list and cdkDrag marks each item. While dragging, the CDK moves a preview and slides the other items, but it never changes my data. On drop, it gives me the old and new index, and I update the array with moveItemInArray. I also add buttons for keyboard users."

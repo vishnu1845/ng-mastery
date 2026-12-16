@@ -52,4 +52,6 @@ readonly steady = resourceFromSnapshots(
 
 ## Say it like this
 
-"snapshot() gives a resource's whole state as one value: status plus value, or status error plus the error. resourceFromSnapshots turns a signal of snapshots back into a read-only resource. So I can build resources with computed or linkedSignal. In my demo, a greeting resource followed the source's status, and a linkedSignal version kept Naruto on screen while person 2 loaded, where the source showed undefined. resourceFromSnapshots is still experimental in Angular 22; snapshot() is stable."
+**Q: What are resource snapshots?**
+
+"snapshot() gives a resource's whole state as one value: the status plus the value or the error. resourceFromSnapshots turns a signal of snapshots back into a read-only resource. So I can transform resources with computed or linkedSignal, like keeping the old data on screen while the next item loads. resourceFromSnapshots is still experimental."

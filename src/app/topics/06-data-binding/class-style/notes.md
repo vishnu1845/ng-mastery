@@ -34,4 +34,6 @@
 
 ## Say it like this
 
-"For classes we use `[class.name]` with a boolean, and for styles `[style.property]`, even with a unit like `[style.width.px]`. If several classes depend on different conditions, we can bind an object to `[class]`. These bindings are built into the template, so we don't import anything, and they merge with the static classes on the element. That's why the Angular style guide prefers them over `ngClass` and `ngStyle`."
+**Q: How do you bind classes and styles in Angular?**
+
+"I use [class.name] with a boolean to toggle one class, and [style.property] for one style, even with a unit like [style.width.px]. For several classes at once I bind an object to [class]. These are built into templates and merge with static classes, so the style guide prefers them over ngClass and ngStyle."

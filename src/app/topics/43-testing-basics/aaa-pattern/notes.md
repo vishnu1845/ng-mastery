@@ -47,4 +47,6 @@ describe('TodoList', () => {
 
 ## Say it like this
 
-"I write every test in three steps: arrange the setup, act once, then assert with expect. Each test checks one behaviour and gets a fresh object from beforeEach, so tests never depend on each other. The demo showed why: when two tests shared one todo list, the second one failed in either order. It also showed that the first failing expect stops the test, so nothing after it runs, and that a throwing call must be wrapped in a function before toThrow can catch it."
+**Q: What is the Arrange, Act, Assert pattern?**
+
+"Every test has three steps: arrange the setup, act once, then assert the result. Each test checks one behaviour and gets a fresh object in beforeEach, so tests never depend on each other or their order. When a test fails, its name and its single action tell me exactly what broke."

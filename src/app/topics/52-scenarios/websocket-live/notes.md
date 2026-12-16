@@ -59,4 +59,6 @@ readonly ramen = toSignal(inject(PriceFeed).price('RAMEN'));
 
 ## Say it like this
 
-"For live prices I use RxJS webSocket in a service and multiplex one stream per item over a single connection: subscribing sends a subscribe message, unsubscribing sends unsubscribe, and the socket closes after the last one. A drop is an error, so retry with a delay reconnects and subscribes again. Components read it with toSignal, so leaving the page unsubscribes. In the demo, two dishes shared one socket, leaving the page closed it, and a dropped connection came back live with subscribe RAMEN sent again."
+**Q: How would you show live data from a WebSocket?**
+
+"I use RxJS webSocket in a service and share one connection for all items: subscribing sends a subscribe message, unsubscribing sends unsubscribe, and the socket closes after the last listener. retry with a delay reconnects after a drop. Components read it with toSignal, so leaving the page unsubscribes."

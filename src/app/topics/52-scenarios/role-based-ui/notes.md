@@ -70,4 +70,6 @@ export const permissionGuard: CanMatchFn = (route) =>
 
 ## Say it like this
 
-"I keep one table from roles to permissions and a CurrentUser service with a can method, so templates ask 'can delete', not 'is admin'. A structural directive, star appCan, creates or clears its template in an effect, so a role switch updates the screen at once. Lazy admin routes use canMatch, which runs before the code downloads. In the demo, a viewer blocked by canActivate still downloaded the admin code once, canMatch downloaded it zero times, and a hidden button's DELETE still worked, so the server must check too."
+**Q: How would you implement role-based UI in Angular?**
+
+"I keep one map from roles to permissions and a service with a can method, so templates ask 'can delete', not 'is admin'. A structural directive shows or removes elements reactively. Lazy admin routes use canMatch, so their code isn't even downloaded. The server must still check every request."

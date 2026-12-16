@@ -35,4 +35,6 @@ An enum **generates real JavaScript code**, while a literal union type is **eras
 
 ## Say it like this
 
-"An enum is a named set of constants, like order statuses, so we don't scatter magic strings or numbers around the code. Enums can be numeric or string-based. One thing to know is that enums generate extra JavaScript, so for simple cases many teams prefer literal union types, which disappear after compilation."
+**Q: What is an enum, and when would you avoid it?**
+
+"An enum is a named set of constants, like order statuses, so we don't scatter magic strings around the code. Enums can be numeric or string based. But an enum generates extra JavaScript, so for simple cases many teams prefer a union of string literals, which disappears after compilation."

@@ -44,4 +44,6 @@ export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"A logging interceptor writes one line per request: method, URL, status and duration. It doesn't change the request. I watch the response with tap to remember the status, and write the line in finalize, because finalize also runs on errors and cancels. In my demo a 404 was logged as an error, and a request I cancelled at 300 milliseconds was logged as cancelled, which tap alone would never see. In production I'd send it to monitoring, without tokens or personal data."
+**Q: How would you write a logging interceptor?**
+
+"A logging interceptor writes one line per request: method, URL, status and duration. It doesn't change the request. I read the status with tap and write the line in finalize, because finalize also runs on errors and cancels. In production I'd send it to monitoring, without tokens or personal data."

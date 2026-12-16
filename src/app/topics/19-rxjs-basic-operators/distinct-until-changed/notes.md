@@ -40,4 +40,6 @@ user$.pipe(distinctUntilKeyChanged('id')); // the same, shorter
 
 ## Say it like this
 
-"distinctUntilChanged emits a value only when it's different from the previous one, so it skips repeats in a row; a value can come back later after something else. distinct is stricter: it remembers every value ever seen, which also means it keeps growing in memory. The trap is objects: they're compared by reference, so two objects with the same data still count as different, and nothing gets skipped. For objects I pass a comparison function, or use distinctUntilKeyChanged with a key like id. It's usually paired with debounceTime in a search box."
+**Q: What does distinctUntilChanged do?**
+
+"distinctUntilChanged emits a value only when it differs from the previous one, so it skips repeats in a row. Objects are compared by reference, so two objects with the same data still count as different. For objects I pass a compare function or use distinctUntilKeyChanged. I often pair it with debounceTime in a search box."

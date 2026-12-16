@@ -37,4 +37,6 @@ const bill$ = adds$.pipe(reduce(addToCart, { count: 0, total: 0 }));
 
 ## Say it like this
 
-"scan and reduce both keep an accumulator, like Array.reduce. The difference is when they emit: scan emits the running result after every value, so it's a live total, while reduce emits only once, the final result, when the source completes. In my demo, a cart built with scan updated on every click, and the one built with reduce showed nothing until I completed the stream. So on anything that never completes, like clicks or a Subject, reduce never emits and scan is the right choice. scan is basically a little reducer: the state so far plus one event gives the new state."
+**Q: What is the difference between scan and reduce?**
+
+"Both keep an accumulator. scan emits the running result after every value, like a live total, while reduce emits only once, the final result, when the source completes. So on a stream that never completes, like clicks, reduce never emits and scan is the right choice. scan works like a small reducer for state."

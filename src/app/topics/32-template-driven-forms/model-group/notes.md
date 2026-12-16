@@ -45,4 +45,6 @@ export class AddressFields {}
 
 ## Say it like this
 
-"ngModelGroup turns the controls inside an element into a nested FormGroup, so f.value gets an address object and the group has its own validity. In my checkout demo a PIN of 4110 made both the field and the address group invalid. The trap is fields in a child component: ngModel looks for its form with @Host, which stops at the component boundary. In my test the child's required field simply disappeared from f.value and the form said valid. Adding viewProviders with ControlContainer and NgForm fixed it."
+**Q: What is ngModelGroup?**
+
+"ngModelGroup turns the controls inside an element into a nested FormGroup, so the form value gets an object like address, and the group has its own validity. A trap: fields inside a child component don't find the parent form by default. I fix that with viewProviders that provide ControlContainer from the parent NgForm."

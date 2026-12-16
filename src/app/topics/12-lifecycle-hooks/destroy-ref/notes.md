@@ -45,4 +45,6 @@ export function startTicker(onTick: () => void, ms = 1000) {
 
 ## Say it like this
 
-"DestroyRef represents the lifetime of the current component or service, and onDestroy registers cleanup for when it's destroyed. takeUntilDestroyed is the RxJS version: it completes the Observable automatically. Both need the injection context, so I use them in the constructor or in field initializers. In ngOnInit they throw NG0203, unless I pass the DestroyRef explicitly. The big advantage over ngOnDestroy is that cleanup can live inside a reusable function, right next to the setup, so components don't have to remember it."
+**Q: What are DestroyRef and takeUntilDestroyed?**
+
+"DestroyRef represents the lifetime of a component or service, and onDestroy registers cleanup for when it ends. takeUntilDestroyed is the RxJS version: it completes an Observable automatically. Both need the injection context, like the constructor. Their advantage is that cleanup can live in reusable functions right next to the setup."

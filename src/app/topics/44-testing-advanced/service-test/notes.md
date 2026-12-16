@@ -36,4 +36,6 @@ it('uses a fake PriceList', () => {
 
 ## Say it like this
 
-"For a service I use TestBed.inject, because a service that calls inject needs an injection context. TestBed builds it with its dependencies, and I replace those with fakes in the providers. Each test gets a fresh injector, so no state leaks. In the demo, new CartService outside an injector failed with NG0203. TestBed.inject gave the same instance twice inside one test, the next test started from zero, and a fake price list of 100 yen made two items cost 200."
+**Q: How do you test a service in Angular?**
+
+"I get it with TestBed.inject, because a service that uses inject() needs an injection context. TestBed builds it with its dependencies, and I replace those with fakes in providers. Each test gets a fresh injector, so no state leaks between tests."

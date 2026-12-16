@@ -44,4 +44,6 @@ export class SignupForm {
 
 ## Say it like this
 
-"A view query, viewChild or viewChildren, finds elements, directives or components in the component's own template, by a template reference name or by a class. It sees what I wrote in my template, including content I project into a child, but never what is inside a child component's template. The old decorators return a QueryList with a changes Observable, ready in ngAfterViewInit. The new functions return signals, so the result updates by itself when @for adds or removes items, and works inside computed."
+**Q: What are view queries in Angular?**
+
+"A view query, viewChild or viewChildren, finds elements, directives or components in my component's own template, by a template reference or a class. It never sees inside a child component's template. The new functions return signals, so the result updates by itself when items are added or removed, and it works inside computed."

@@ -62,4 +62,6 @@ function toProfile(user: GithubUser): Profile {
 
 ## Say it like this
 
-"A real API is called the same way, just with a full URL, but three things change. The response isn't my shape, so I type only the fields I use and map them to my own model inside the service. The API must allow CORS, like GitHub, which allows any origin. And public APIs have rate limits: GitHub allows 60 unauthenticated requests an hour and then answers 403 or 429, so I show a clear message for that, for 404 and for status 0. Secret keys never go in Angular code."
+**Q: What changes when you call a real third-party API?**
+
+"Three things. The response isn't my shape, so I type only the fields I use and map them to my own model in the service. The API must allow my origin with CORS. And public APIs have rate limits, so I handle 429 with a clear message. Secret keys never go into Angular code."

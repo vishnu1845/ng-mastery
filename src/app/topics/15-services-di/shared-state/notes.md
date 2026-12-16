@@ -45,4 +45,6 @@ export class UsersStore {
 
 ## Say it like this
 
-"Components that aren't parent and child share data through a service. I make it a singleton store that keeps the state in a private writable signal, exposes it with asReadonly, derives values with computed, and changes it only through methods. Every component injects the same store, so when one changes the state, the others update automatically. It also acts as a cache: two components asked for the users, and the store made one API call instead of two. Before signals we did the same with a BehaviorSubject and the async pipe."
+**Q: How do you share state between components with a service?**
+
+"I make a singleton store that keeps the state in a private writable signal, exposes it read-only with asReadonly, derives values with computed, and changes it only through methods. Every component injects the same store, so when one changes the state, the others update automatically. It can also cache API data."

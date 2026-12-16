@@ -45,4 +45,6 @@ export const cacheInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"A caching interceptor answers repeat GETs from memory: if a fresh copy exists, it returns of the cached response instead of calling next, so the server is skipped. Two rules keep it correct: entries expire after a TTL, and any POST, PUT or DELETE clears the cache. In my demo, three GETs reached the server once; after a POST the cache was cleared and the next GET showed the new user. With a 300 millisecond TTL, an old entry was fetched again."
+**Q: How do you cache HTTP responses with an interceptor?**
+
+"For a repeated GET, the interceptor returns the cached response instead of calling next, so the server is skipped. Two rules keep it correct: entries expire after a time limit, and any POST, PUT or DELETE clears the cache, so the next GET shows fresh data."

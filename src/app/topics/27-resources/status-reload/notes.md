@@ -47,4 +47,6 @@ refresh(): void {
 
 ## Say it like this
 
-"A resource has six statuses: idle when there are no params, loading, reloading, resolved, error, and local when I set the value myself. reload() runs the loader again with the same params. In my demo it kept the old value with status reloading, but changing the params gave status loading and an undefined value. reload() returns false when it's idle or already loading. isLoading is true for both loading and reloading, so I use status() when I need a different UI."
+**Q: What statuses does a resource have, and what does reload() do?**
+
+"A resource can be idle, loading, reloading, resolved, error, or local when I set the value myself. reload() runs the loader again with the same params and keeps the old value while it loads, with status reloading. isLoading is true for both loading and reloading, so I check status when the UI should differ."

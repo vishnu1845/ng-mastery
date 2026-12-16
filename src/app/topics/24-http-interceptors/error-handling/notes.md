@@ -42,4 +42,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
 ## Say it like this
 
-"I handle errors centrally using an HTTP interceptor so I don't repeat catchError in every service. It catches HttpErrorResponse based on status code — 401 redirects to login, 500 shows a generic error — and I always re-throw with throwError so components can still add their own local handling if needed. In my demo, an interceptor that returned EMPTY instead left the page with no value and no error, so it would wait forever."
+**Q: How do you handle HTTP errors globally?**
+
+"I use an error interceptor so I don't repeat catchError in every service. It checks the HttpErrorResponse status: 401 redirects to login, 500 shows a generic message. Then it re-throws the error, so components can still handle it locally. Returning EMPTY instead would leave the component waiting forever."

@@ -50,4 +50,6 @@ export class PeopleList {
 
 ## Say it like this
 
-"ng-content shows content the parent has already created, once. ngTemplateOutlet stamps an ng-template, and the child decides when to create it and how many times, and can pass it data through a context. So if I hide ng-content with an @if, the content is still created, while a template is created only when shown and destroyed when hidden. For lazy or repeated content, like tabs or list rows, I accept a TemplateRef as an input or with contentChild and stamp it with ngTemplateOutlet."
+**Q: What is the difference between ng-content and ngTemplateOutlet?**
+
+"ng-content shows content that the parent has already created, once. ngTemplateOutlet stamps an ng-template, so the child decides when and how many times to create it, and can pass it data. Hidden ng-content is still created, while a template is created only when shown. For tabs or list rows, I use templates."

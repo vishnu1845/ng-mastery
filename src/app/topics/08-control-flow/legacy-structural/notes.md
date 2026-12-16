@@ -52,4 +52,6 @@ One thing to fix by hand after it: an `*ngFor` that had no `trackBy` becomes `tr
 
 ## Say it like this
 
-"Before Angular 17, we used the structural directives `*ngIf`, `*ngFor` and `ngSwitch`. The star is sugar for wrapping the element in an `ng-template`. They are deprecated since version 20, and the built-in blocks `@if`, `@for` and `@switch` replace them. The new syntax needs no imports, has `@else` and `@empty` built in, and makes `track` mandatory, which was the most common performance mistake with `*ngFor`. To move an old project, we run `ng generate @angular/core:control-flow`, and then review the `track` expressions it generated."
+*_Q: What is the difference between *ngIf and @if?*_
+
+"*ngIf, *ngFor and ngSwitch are the old structural directives, deprecated since version 20. The built-in blocks @if, @for and @switch replace them. They need no imports, have @else and @empty built in, and make track mandatory, which fixes a common performance mistake. ng generate @angular/core:control-flow migrates an old project automatically."

@@ -40,4 +40,6 @@ readonly answer = resource({
 
 ## Say it like this
 
-"A streaming resource gets many values from one load. Instead of loader I pass stream, which returns a signal of value or error, and I keep setting it as data arrives, like an AI reply word by word. In my demo the status was resolved after the first chunk, not at the end, and setting an error after four chunks moved it to error with 'The connection dropped'. A new question aborts the old stream. rxResource does the same for Observables."
+**Q: What is a streaming resource?**
+
+"A streaming resource gets many values from one load. Instead of loader, I pass stream, which returns a signal that I keep updating as data arrives, like an AI reply word by word. The status becomes resolved after the first chunk. A new request aborts the old stream. rxResource does the same with Observables."

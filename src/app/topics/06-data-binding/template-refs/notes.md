@@ -41,4 +41,6 @@ A ref belongs to its own template block. A ref created inside `@if` or `@for` ca
 
 ## Say it like this
 
-"A template reference variable, written with a hash like `#emailInput`, gives the template direct access to an element or a component. With it, we can read a value on demand, like `emailInput.value` on click, without two-way binding. On a component, it gives us the instance, so we can call its methods, and with `exportAs`, like `#name=\"ngModel\"`, we get the directive itself. And if we need it in the TS class, we read it with `viewChild()`."
+**Q: What is a template reference variable?**
+
+"A template reference variable, written with a hash like #emailInput, gives the template direct access to an element or a component. I can read a value on demand, like emailInput.value on click, or call a child component's methods. With exportAs I get a directive, like ngModel. In the class, I read it with viewChild()."

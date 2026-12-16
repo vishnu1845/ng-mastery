@@ -44,4 +44,6 @@ this.api.getProfile().subscribe({
 
 ## Say it like this
 
-"finalize runs a callback when the stream ends, however it ends: complete, error or unsubscribe. It's like finally in a try/catch. I use it for cleanup that must always happen, mostly switching off a loading spinner. In my demo, I turned the loading flag off in two places: in finalize, and only in the next callback. When the request succeeded, both were fine. When it failed, or when I cancelled it at 200 milliseconds, the next-only flag stayed true forever, and the finalize one went back to false. The order was next, complete, then finalize."
+**Q: What is finalize used for?**
+
+"finalize runs a callback when the stream ends, however it ends: complete, error or unsubscribe. It's like finally in try/catch. I use it for cleanup that must always happen, mostly turning off a loading spinner, which would otherwise stay on after an error or a cancel."

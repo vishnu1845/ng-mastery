@@ -40,4 +40,6 @@ await gyoza.order();
 
 ## Say it like this
 
-"A component harness is a test API for a component: methods like getName or order instead of CSS selectors. I extend ComponentHarness from the CDK, set the host selector, and in the test I get a loader from TestbedHarnessEnvironment. Harness calls wait for Angular by themselves. In the demo, the loader found both cards, a with filter picked Gyoza and read 450 yen, and ordering Ramen updated the page with no whenStable call. Asking for a Sushi card failed with a clear message naming the filter."
+**Q: What is a component harness?**
+
+"A component harness is a test API for a component, with methods like getName or order instead of CSS selectors. I extend ComponentHarness from the CDK and load it in tests with TestbedHarnessEnvironment. Harness calls wait for Angular by themselves, and tests don't break when the HTML changes."

@@ -51,4 +51,6 @@ function label(status: Status): string {
 
 ## Say it like this
 
-"`any` switches type checking off completely, so we avoid it. `unknown` is the safe version: it can hold anything, but we must check the type before using it, which is perfect for API data we don't trust yet. And `never` means a value that never happens, like a function that always throws, or the default case of a switch that has handled every option."
+**Q: What is the difference between any, unknown and never?**
+
+"any switches type checking off completely, so I avoid it. unknown can hold anything too, but I must check the type before using it, which makes it the safe choice for API data. never means a value that can never happen, like a function that always throws, or a switch that has handled every case."

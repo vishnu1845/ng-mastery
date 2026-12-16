@@ -55,4 +55,6 @@ export const routes: Routes = [
 
 ## Say it like this
 
-"I group code by feature, not by type. Each feature folder has its pages, components, services and routes, and it loads lazily. Core holds the app-wide singletons, like auth and the error handler, and shared holds dumb reusable UI with no state. Features don't import each other. Route providers give a feature its own instances. In the demo, every route of this site was lazy, and two routes with providers Cart each kept their own cart, number one and number two."
+**Q: How do you structure folders in a large Angular app?**
+
+"I group code by feature, not by file type. Each feature folder has its pages, components, services and routes, and it loads lazily. Core holds app-wide singletons like auth and the error handler, and shared holds reusable UI with no state. Features don't import each other."

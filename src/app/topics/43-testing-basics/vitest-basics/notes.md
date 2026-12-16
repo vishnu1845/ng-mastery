@@ -44,4 +44,6 @@ describe('matchers', () => {
 
 ## Say it like this
 
-"Since version 21, ng test runs Vitest. I group tests with describe, write each one with it, and check values with expect and a matcher. The matcher choice matters: toBe uses Object.is, so two objects with the same content fail. The demo printed expected name Naruto to be name Naruto, and toEqual passed. For fakes I use vi.fn, which records every call, so the demo read both calls, Goku then Vegeta, and vi.spyOn, which can stub Math.random and restore it afterwards."
+**Q: What is Vitest, and what are describe, it and expect?**
+
+"Since version 21, ng test runs Vitest. describe groups tests, it is one test, and expect with a matcher checks a value. toBe compares by reference, so for objects I use toEqual. For fakes, vi.fn records calls, and vi.spyOn watches or replaces a real method."

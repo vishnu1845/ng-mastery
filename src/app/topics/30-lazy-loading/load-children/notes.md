@@ -39,4 +39,6 @@ export default [
 
 ## Say it like this
 
-"loadChildren lazy-loads a set of child routes, usually a whole feature area. I point it at a routes file with a dynamic import, and the router downloads it the first time any URL under that path opens, then matches the rest of the URL against those routes. In my demo, opening admin downloaded one 2.8 kB chunk with the routes and three pages, and fired RouteConfigLoadStart and End. Moving between admin pages downloaded nothing more. Inside a big area, the pages can use loadComponent to split further."
+**Q: What is the difference between loadComponent and loadChildren?**
+
+"loadComponent lazy-loads a single component. loadChildren lazy-loads a whole set of child routes from a routes file, usually a feature area like admin. The router downloads it the first time any URL under that path opens, then matches the rest of the URL against those routes."

@@ -43,4 +43,6 @@ this.api.getUser().pipe(
 
 ## Say it like this
 
-"retry(n) re-subscribes to the source up to n times if it errors, which is useful for flaky network calls. After all retries fail, the error propagates, so I usually put catchError after it. Since an HTTP Observable is cold, every retry sends a new request. In my demo, retry(2) made three tries in total, and when the server was down it just failed later with the same error. For real apps I use retry with a delay, and for an overloaded server a backoff, where the wait grows each time; mine started tries at 0, 400, 1100 and 2100 milliseconds. I only retry safe requests like GETs, because retrying a POST can create the same record twice."
+**Q: How does retry work in RxJS?**
+
+"retry(n) re-subscribes to the source up to n times when it errors, and because HTTP Observables are cold, each retry sends a new request. After the last failure the error goes on, so I add catchError after it. I use a delay or backoff, and only retry safe requests like GETs, never a POST."

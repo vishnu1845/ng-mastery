@@ -45,4 +45,6 @@ this.router.navigate([{ outlets: { panel: ['chat'] } }], { relativeTo: this.rout
 
 ## Say it like this
 
-"A named outlet is a second router-outlet with a name, so two parts of the screen show independent pages, like a main page and a side panel. Its routes have an outlet property, and I open it with a routerLink like outlets: panel: help. Its state is in the URL in brackets: in my demo, help next to Sent gave (sent//panel:help). Changing only the main page kept the panel, outlets panel null closed it, and a link back to the base URL dropped it too."
+**Q: What are named router outlets?**
+
+"A named outlet is a second router-outlet with a name, so two parts of the screen show independent pages, like a main page and a side panel. Its routes have an outlet property, and its state is part of the URL in brackets, so it survives a reload. Setting the outlet to null closes it."

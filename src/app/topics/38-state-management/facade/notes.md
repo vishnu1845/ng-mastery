@@ -47,4 +47,6 @@ readonly cart = inject(CartFacade);
 
 ## Say it like this
 
-"A facade is a service that hides the state library from components. Components inject CartFacade, call add, and read count and total signals. Only the facade dispatches actions or uses selectors. I make it an abstract class, so it is both the DI token and the type, and choose the implementation in providers. In my demo, the same widget showed three items and 123 dollars with NgRx Store and with SignalStore behind it, and a test with a fake facade needed no store at all."
+**Q: What is the facade pattern in state management?**
+
+"A facade is a service that hides the state library from components. Components call methods like add and read signals like total, and only the facade talks to the store. So I can switch from NgRx Store to SignalStore without touching components, and tests can use a fake facade."

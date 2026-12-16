@@ -54,4 +54,6 @@ providers: [provideAnimationsAsync()];
 
 ## Say it like this
 
-"Before Angular 20.2, animations used the @angular/animations package: triggers with states and transitions in TypeScript, bound with an at-sign in the template, plus provideAnimationsAsync. It is deprecated now, and new code uses animate.enter, animate.leave and CSS. When I migrate, enter and leave transitions become classes, timings move to CSS, and I drop the package. In the demo, the old toast animated only with the providers at the app's root, a route-level provider silently did nothing, and a missing provider failed in development only."
+**Q: Is @angular/animations still used?**
+
+"The @angular/animations package, with triggers, states and transitions in TypeScript, is deprecated since Angular 20.2. New code uses animate.enter and animate.leave with plain CSS classes, which need no extra package or provider. When migrating, each trigger becomes CSS classes and transitions."

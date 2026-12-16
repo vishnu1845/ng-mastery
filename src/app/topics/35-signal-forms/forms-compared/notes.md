@@ -43,4 +43,6 @@ profile = form(this.model, (path) => {
 
 ## Say it like this
 
-"Angular 22 has three forms APIs. Template-driven forms keep rules in the template and suit small forms. Reactive forms keep a FormGroup model in the class with Observables, good for big forms and existing apps. Signal Forms wrap my own signal with a schema and expose every state as a signal, my choice for new code. Measuring one form three ways, template-driven started empty for a microtask, only Signal Forms kept the disabled field in the value and added no ng classes, and their reset kept the data."
+**Q: What is the difference between template-driven, reactive and Signal Forms?**
+
+"Template-driven forms keep rules in the template and suit small forms. Reactive forms keep a FormGroup in the class with Observables, good for big forms and existing apps. Signal Forms wrap my own signal with a schema and expose every state as a signal; that's my choice for new code in Angular 22."

@@ -45,4 +45,6 @@ form.getRawValue(); // { name, email, role }
 
 ## Say it like this
 
-"setValue replaces the whole value and is strict: every control needs a value and unknown keys aren't allowed. In my demo a partial object threw NG01002, and a server object with an extra id threw NG01001. patchValue changes only the keys I give and ignores unknown ones, so it's the safe choice for partial updates and server data. On reading, value leaves out disabled controls while getRawValue includes them. And emitEvent false changes the value without firing valueChanges, which helps avoid loops in subscriptions."
+**Q: What is the difference between setValue and patchValue?**
+
+"setValue replaces the whole value and is strict: every control needs a value, and unknown keys throw an error. patchValue changes only the keys I give and ignores unknown ones, so it's the safe choice for partial updates and server data. Also, value skips disabled controls, while getRawValue includes them."

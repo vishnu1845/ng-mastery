@@ -45,4 +45,6 @@
 
 ## Say it like this
 
-"`@switch` takes one value and renders the `@case` block that matches it, with `@default` as the fallback. It compares with triple equals, so a string never matches a number, and there is no fallthrough, so we don't write `break`. We can stack several `@case` lines on one block. And for union types, `@default never` makes the compiler check that every value has a case. For that check with a signal, I first save the value with `@let`."
+**Q: How does @switch work in Angular?**
+
+"@switch takes one value and renders the @case block that matches it, with @default as the fallback. It compares with triple equals, so a string never matches a number, and there's no fallthrough, so no break is needed. For union types, @default never makes the compiler check that every value has a case."

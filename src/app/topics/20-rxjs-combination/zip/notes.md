@@ -32,4 +32,6 @@ zip([of('Naruto', 'Goku', 'Mikasa'), interval(500)]).pipe(map(([name]) => name))
 
 ## Say it like this
 
-"zip pairs values by position: the first value of each source together, then the second of each, and so on, so it waits until every source has a value at that index. It completes when one of them runs out: in my demo a$ had four values and b$ three, so the fourth value of a$ was never used. The difference from combineLatest is that zip uses each value once, while combineLatest keeps reusing the latest one. One thing to watch is that zip buffers the faster source while it waits, which can grow without limit. A nice use is spacing values out, by zipping them with an interval."
+**Q: What does zip do, and how is it different from combineLatest?**
+
+"zip pairs values by position: the first of each source together, then the second, and so on. It completes when any source runs out. Unlike combineLatest, which keeps reusing the latest values, zip uses each value only once. It buffers the faster source while waiting, which can grow memory."
