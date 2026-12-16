@@ -108,7 +108,9 @@ test('ngmodule-structure: core, shared and a lazy feature module', async ({ page
   ]);
 });
 
-test('aliases-barrels: the barrel runs more files; a cycle depends on the build', async ({ page }) => {
+test('aliases-barrels: the barrel runs more files; a cycle depends on the build', async ({
+  page,
+}) => {
   await open(page, 'aliases-barrels');
   const log = box(page, 'log');
   await expect(log).toHaveText('Files that ran: none');
