@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="generate-title">
+  <h3 id="generate-title" class="block-title">What ng generate writes today</h3>
+  <p class="line muted">
+    These files come from the real Angular CLI: this site runs its generators in memory during the
+    build and saves what they wrote. Compare the default with the old
+    <code>--type</code>
+    suffix.
+  </p>
+  <app-generate-viewer data-testid="viewer" [commands]="commands" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

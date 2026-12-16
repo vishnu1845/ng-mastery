@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-49 of 52 topics are done (381 of 405 lessons). **Next: topic 50, Project Architecture & Best Practices**: `src/app/topics/50-architecture/topic.ts` has the outline and an empty `lessons: []`. After that: 51 What's New: Angular v16 → v22 & Migrations, and so on.
+50 of 52 topics are done (390 of 412 lessons). **Next: topic 51, What's New: Angular v16 → v22 & Migrations**: `src/app/topics/51-whats-new/topic.ts` has the outline and an empty `lessons: []`. After that: 52 Scenario & Machine-Test Questions, the last one.
 
 ## "next": the definition of done for a topic
 
@@ -115,6 +115,7 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Synthetic drags for the CDK** need `view: window` on the `MouseEvent` (without it `pageY` ignores the scroll and the list never sorts), `buttons: 1` and `detail: 1` (0 looks like a screen reader), and several small moves. In Playwright, scroll the list into view before `page.mouse`.
 - **Libraries that set state in effects (Angular Aria) need `measure(..., { attach: true })`:** a detached mount never runs effects, so the first option had no `tabindex="0"` there but has it on a real page.
 - **Testing APIs stay out of the app.** Importing `@angular/core/testing`, `vitest` or `@angular/cdk/testing` into a demo pulls JIT code into the shared core chunk (over the budget). Put them in a lab entry of `scripts/build-testing-lab.mjs` (also listed in `tsconfig.lab.json`) and load it with `loadTestbedLab()`-style helpers from `43-testing-basics/_shared/lab.ts`. The lab builds before `npm start` and `npm run build`; never rebuild it while a build runs.
+- **Facts from Node tools are made at build time.** Lessons about the CLI and tooling read JSON written by the lab build (`scripts/build-testing-lab.mjs`): `schematics.json` (the real `ng generate` schematics, run in memory by `scripts/schematics-facts.mjs`) and `quality.json` (TypeScript, ESLint and Prettier on snippets, `scripts/quality-facts.mjs`). Topic 50's micro-frontend remote is a separate production esbuild of its own (one file, its own Angular). TypeScript 6 has `strict` on by default: pass `strict: false` to see the loose behaviour.
 - **Error experiments run in a hidden-iframe app** (`46-error-handling/_shared/error-lab.ts` → `startLab()`), so the site's own `ErrorHandler` and console stay clean. Two cross-realm traps: `appRef.bootstrap(Comp, el)` checks `instanceof Element` and fails for an iframe element (pass `{ hostElement: el }`), and a main-page function run by the frame's `setTimeout` reports its error to the main window (build it with the frame's `Function`: `lab.inWindow(code)`).
 - **`retry()` inside an interceptor replays the mock API's answer:** the mock API is itself an interceptor that answers when `next(req)` is called, not on subscribe. Wrap it in `defer()` for retry demos (see `error-layers-demo.ts` → `freshMock`); a real backend re-sends.
 - **On battery, local timing specs drift** (the RxJS marble lanes, `run-outside-angular`): they fail locally but pass on CI. Plug in, or let CI decide for those specs only.

@@ -32,7 +32,7 @@ export class CodeHighlighter {
 export function langFromPath(path: string): CodeLang {
   if (path.endsWith('.html')) return 'angular-html';
   if (path.endsWith('.scss') || path.endsWith('.css')) return 'scss';
-  if (path.endsWith('.json')) return 'json';
+  if (path.endsWith('.json') || path.endsWith('.prettierrc')) return 'json';
   if (path.endsWith('.sh')) return 'bash';
   if (path.endsWith('.yml') || path.endsWith('.yaml')) return 'text';
   return 'angular-ts';

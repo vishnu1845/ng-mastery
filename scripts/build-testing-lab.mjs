@@ -9,6 +9,8 @@ import { build } from 'esbuild';
 import { createCompilerPlugin } from '@angular/build/private';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { qualityFacts } from './quality-facts.mjs';
+import { schematicsFacts } from './schematics-facts.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const outdir = join(root, 'public/testing-lab');
@@ -20,6 +22,28 @@ const entries = {
 
 rmSync(outdir, { recursive: true, force: true });
 mkdirSync(outdir, { recursive: true });
+
+/** Angular's compiler plugin, for development (the labs) or production (the remote). */
+const angularPlugin = (production) =>
+  createCompilerPlugin(
+    {
+      sourcemap: false,
+      tsconfig: join(root, 'tsconfig.lab.json'),
+      advancedOptimizations: production,
+      incremental: false,
+      includeTestMetadata: !production,
+    },
+    {
+      workspaceRoot: root,
+      optimization: production,
+      inlineFonts: false,
+      sourcemap: false,
+      outputNames: { bundles: '[name]', media: '[name]' },
+      target: [],
+      inlineStyleLanguage: 'css',
+      cacheOptions: { enabled: false, basePath: join(root, '.angular/cache'), path: '' },
+    },
+  );
 
 const result = await build({
   absWorkingDir: root,
@@ -41,27 +65,28 @@ const result = await build({
   mainFields: ['es2020', 'es2015', 'browser', 'module', 'main'],
   // Node built-ins some Vitest helpers mention but never call in a browser
   external: ['node:*'],
-  plugins: [
-    createCompilerPlugin(
-      {
-        sourcemap: false,
-        tsconfig: join(root, 'tsconfig.lab.json'),
-        advancedOptimizations: false,
-        incremental: false,
-        includeTestMetadata: true,
-      },
-      {
-        workspaceRoot: root,
-        optimization: false,
-        inlineFonts: false,
-        sourcemap: false,
-        outputNames: { bundles: '[name]', media: '[name]' },
-        target: [],
-        inlineStyleLanguage: 'css',
-        cacheOptions: { enabled: false, basePath: join(root, '.angular/cache'), path: '' },
-      },
-    ),
-  ],
+  plugins: [angularPlugin(false)],
+});
+
+// SECTION THE MICRO-FRONTEND (topic 50)
+// Another team's app: one self-contained file with its own copy of Angular, built for
+// production (minified, ngDevMode off) like a real remote would be.
+const remote = await build({
+  absWorkingDir: root,
+  entryPoints: { 'remote-menu': 'src/app/topics/50-architecture/_lab/remote-menu.ts' },
+  outdir,
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  metafile: true,
+  logLevel: 'warning',
+  entryNames: '[name]-[hash]',
+  conditions: ['es2020', 'es2015', 'module'],
+  mainFields: ['es2020', 'es2015', 'browser', 'module', 'main'],
+  define: { ngDevMode: 'false', ngJitMode: 'false', ngI18nClosureMode: 'false' },
+  plugins: [angularPlugin(true)],
 });
 
 // SECTION MANIFEST
@@ -74,7 +99,14 @@ for (const [file, output] of Object.entries(result.metafile.outputs)) {
     if (name) manifest[name] = basename(file);
   }
 }
+const [remoteFile] = Object.keys(remote.metafile.outputs);
+manifest['remote-menu'] = basename(remoteFile);
 writeFileSync(join(outdir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+
+// SECTION GENERATOR AND CODE-QUALITY OUTPUT (topic 50)
+writeFileSync(join(outdir, 'schematics.json'), JSON.stringify(await schematicsFacts(root)) + '\n');
+writeFileSync(join(outdir, 'quality.json'), JSON.stringify(await qualityFacts(root)) + '\n');
+
 const bytes = Object.values(result.metafile.outputs).reduce((sum, output) => sum + output.bytes, 0);
 console.log(
   `testing lab: ${Object.keys(result.metafile.outputs).length} files, ${(bytes / 1024).toFixed(0)} kB`,

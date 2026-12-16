@@ -13,6 +13,22 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('presentational-component', '50-architecture/smart-vs-dumb', [r'\*\*presentational component\*\*', r'\bpresentational components?\b']),
+    ('smart-component', '50-architecture/smart-vs-dumb', [r'\*\*smart component\*\*', r'\bsmart components?\b']),
+    ('style-guide', '50-architecture/style-guide', [r'\*\*Angular style guide\*\*', r'\bAngular style guide\b']),
+    ('schematic', '50-architecture/style-guide', [r'\*\*schematics\*\*', r'\bschematics\b']),
+    ('feature-module', '50-architecture/ngmodule-structure', [r'\*\*feature module\*\*', r'\bfeature modules?\b']),
+    ('for-root', '50-architecture/ngmodule-structure', [r'\`forRoot\(\)\`']),
+    ('path-alias', '50-architecture/aliases-barrels', [r'\*\*path alias\*\*', r'\bpath alias(?:es)?\b']),
+    ('barrel-file', '50-architecture/aliases-barrels', [r'\*\*barrel file\*\*', r'\bbarrel files?\b']),
+    ('circular-import', '50-architecture/aliases-barrels', [r'\*\*circular imports\*\*', r'\bcircular imports?\b']),
+    ('public-api', '50-architecture/libraries-monorepo', [r'\*\*public API\*\*', r'\bpublic API\b']),
+    ('peer-dependency', '50-architecture/libraries-monorepo', [r'\bpeer dependency\b', r'\`peerDependency\`']),
+    ('monorepo', '50-architecture/libraries-monorepo', [r'\*\*monorepo\*\*', r'\bmonorepos?\b']),
+    ('module-federation', '50-architecture/micro-frontends', [r'\*\*Module Federation\*\*', r'\bModule Federation\b']),
+    ('micro-frontend', '50-architecture/micro-frontends', [r'\*\*Micro-frontends\*\*', r'\bmicro-frontends?\b']),
+    ('eslint', '50-architecture/code-quality', [r'\*\*ESLint\*\*', r'\bESLint\b']),
+    ('prettier', '50-architecture/code-quality', [r'\*\*Prettier\*\*', r'\bPrettier\b']),
     ('angular-material', '49-material-cdk-a11y/material-setup', [r'\*\*Angular Material\*\*', r'\bAngular Material\b']),
     ('design-token', '49-material-cdk-a11y/material-setup', [r'\*\*design tokens\*\*', r'\bdesign tokens?\b']),
     ('cdk', '49-material-cdk-a11y/cdk-overlay', [r'\*\*Component Dev Kit \(CDK\)\*\*', r'\bComponent Dev Kit\b']),

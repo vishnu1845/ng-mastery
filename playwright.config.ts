@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
 const TIMING = [
   '**/facts/animations.spec.ts',
   '**/facts/material-cdk-a11y.spec.ts',
+  '**/facts/architecture.spec.ts',
   '**/facts/error-handling.spec.ts',
   '**/facts/typescript.spec.ts',
   '**/facts/rxjs-*.spec.ts',

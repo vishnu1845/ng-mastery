@@ -1,0 +1,21 @@
+<section class="panel block" aria-labelledby="reuse-title">
+  <h3 id="reuse-title" class="block-title">Two reusable parts, used for ramen orders</h3>
+  <p class="line muted">
+    <code>UiPanel</code>
+    and
+    <code>UiList</code>
+    know nothing about ramen: the page passes the content, the row template and the accent color.
+  </p>
+  <app-ui-panel collapsible tone="warn" [(open)]="open" data-testid="panel">
+    <strong panel-title>Kitchen queue</strong>
+    <app-ui-list [items]="orders" [row]="numbered" />
+    <span panel-actions>{{ orders.length }} orders waiting</span>
+  </app-ui-panel>
+  <ng-template #numbered let-order let-i="index">{{ i + 1 }}. {{ order }}</ng-template>
+  <p class="line muted" data-testid="open">The page's open(): {{ open() }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

@@ -1,0 +1,15 @@
+<section class="panel block" aria-labelledby="map-title">
+  <h3 id="map-title" class="block-title">The map of this app</h3>
+  <p class="line muted">
+    Pick a folder of
+    <code>src/app</code>
+    to see what lives there and the rule it follows. The line below is counted from the router that
+    is running this page.
+  </p>
+  <app-map data-testid="map" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

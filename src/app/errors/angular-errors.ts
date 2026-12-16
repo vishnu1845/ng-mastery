@@ -207,6 +207,8 @@ export class Cart {
       '/advanced-di/injector-tree',
       '/advanced-di/injection-token',
       '/state-management/ngrx-effects',
+      '/architecture/this-repo-structure',
+      '/architecture/style-guide',
     ],
     related: ['NG0204', 'NG2028'],
     docs: `${OFFICIAL}NG0201`,
@@ -869,7 +871,11 @@ export class Greeting {
 }`,
       },
     ],
-    lessons: ['/component-communication/input-options', '/testing-advanced/component-test'],
+    lessons: [
+      '/component-communication/input-options',
+      '/testing-advanced/component-test',
+      '/architecture/reusable-components',
+    ],
     related: ['NG8118', 'NG8008'],
     docs: `${OFFICIAL}NG0950`,
   },
@@ -2080,7 +2086,7 @@ export class Greeting {
 export class Home {}`,
       },
     ],
-    lessons: ['/component-communication/input-options'],
+    lessons: ['/component-communication/input-options', '/architecture/reusable-components'],
     related: ['NG8118', 'NG0950'],
   },
   {
@@ -2734,8 +2740,21 @@ export const appConfig: ApplicationConfig = {
   providers: [provideHttpClient()],
 };`,
       },
+      {
+        label: 'Map.get() can return undefined',
+        message:
+          "Type 'number | undefined' is not assignable to type 'number'.\n  Type 'undefined' is not assignable to type 'number'.",
+        broken: `const bowls = new Map<string, number>([['Naruto', 3]]);
+export const count: number = bowls.get('Naruto');`,
+        fixed: `const bowls = new Map<string, number>([['Naruto', 3]]);
+export const count: number = bowls.get('Naruto') ?? 0;`,
+      },
     ],
-    lessons: ['/control-flow/switch', '/advanced-di/provide-functions'],
+    lessons: [
+      '/control-flow/switch',
+      '/advanced-di/provide-functions',
+      '/architecture/code-quality',
+    ],
   },
   {
     code: 'TS2339',
@@ -3200,6 +3219,123 @@ export class Header {
     ],
     lessons: ['/control-flow/if-else'],
     related: ['NG8109'],
+  },
+  {
+    code: 'TS4111',
+    title: 'Property comes from an index signature',
+    kind: 'build',
+    summary:
+      'Dot access to a key of an index-signature type (`Record<string, number>`) while `noPropertyAccessFromIndexSignature` is on, as in every `ng new` project.',
+    cause:
+      "With an index signature, any key type-checks, so `prices.miso` looks like a known property even when it isn't. The flag makes such reads use brackets, which show that the key may be missing.",
+    fix: "Write `prices['miso']`, or give the object a real type with named properties.",
+    cases: [
+      {
+        label: 'Dot access on a Record',
+        message:
+          "Property 'miso' comes from an index signature, so it must be accessed with ['miso'].",
+        broken: `const prices: Record<string, number> = { miso: 980 };
+export const miso = prices.miso;`,
+        fixed: `const prices: Record<string, number> = { miso: 980 };
+export const miso = prices['miso'];`,
+      },
+    ],
+    lessons: ['/architecture/code-quality'],
+  },
+  {
+    code: 'TS4114',
+    title: "Member must have an 'override' modifier",
+    kind: 'build',
+    summary:
+      'A subclass method replaces a base class method without the `override` keyword, while `noImplicitOverride` is on (an `ng new` default).',
+    cause:
+      'The flag makes overriding explicit, so renaming or removing the base method turns a silent new method into a build error.',
+    fix: 'Add `override` before the method.',
+    cases: [
+      {
+        label: 'A method without override',
+        message:
+          "This member must have an 'override' modifier because it overrides a member in the base class 'Ramen'.",
+        broken: `class Ramen {
+  price() {
+    return 900;
+  }
+}
+
+export class Miso extends Ramen {
+  price() {
+    return 980;
+  }
+}`,
+        fixed: `class Ramen {
+  price() {
+    return 900;
+  }
+}
+
+export class Miso extends Ramen {
+  override price() {
+    return 980;
+  }
+}`,
+      },
+    ],
+    lessons: ['/architecture/code-quality'],
+  },
+  {
+    code: 'TS7006',
+    title: "Parameter implicitly has an 'any' type",
+    kind: 'build',
+    summary:
+      'A function parameter has no type and TypeScript cannot infer one, while `noImplicitAny` is on (part of `strict`, the default since TypeScript 6).',
+    cause:
+      'Without a type the parameter would silently be `any`, and nothing it is used for would be checked.',
+    fix: 'Give the parameter a type (an interface for objects).',
+    cases: [
+      {
+        label: 'A parameter with no type',
+        message: "Parameter 'order' implicitly has an 'any' type.",
+        broken: `export function total(order) {
+  return order.price * order.count;
+}`,
+        fixed: `interface Order {
+  price: number;
+  count: number;
+}
+
+export function total(order: Order) {
+  return order.price * order.count;
+}`,
+      },
+    ],
+    lessons: ['/architecture/code-quality'],
+  },
+  {
+    code: 'TS7030',
+    title: 'Not all code paths return a value',
+    kind: 'build',
+    summary:
+      'A function returns a value on some paths and falls off the end on others, while `noImplicitReturns` is on (an `ng new` default).',
+    cause: 'Falling off the end returns `undefined`, which the callers usually do not expect.',
+    fix: 'Return a value on every path, or say `undefined` is a possible result on purpose.',
+    cases: [
+      {
+        label: 'An if without an else return',
+        message: 'Not all code paths return a value.',
+        broken: `export function size(bowls: number) {
+  if (bowls > 2) {
+    return 'large';
+  }
+}`,
+        fixed: `export function size(bowls: number) {
+  if (bowls > 2) {
+    return 'large';
+  }
+  return 'regular';
+}`,
+      },
+    ],
+    lessons: ['/architecture/code-quality'],
   },
 ];
 

@@ -1,0 +1,17 @@
+<section class="panel block" aria-labelledby="library-title">
+  <h3 id="library-title" class="block-title">The files of a new library</h3>
+  <p class="line muted">
+    The real
+    <code>ng g library ninja-ui</code>
+    , run in a new workspace during this site's build. Click a file to read it. Files of the library
+    live in
+    <code>projects/ninja-ui/</code>
+    ; the rest are root files the command changed.
+  </p>
+  <app-generate-viewer data-testid="viewer" [commands]="['library']" start="public-api.ts" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

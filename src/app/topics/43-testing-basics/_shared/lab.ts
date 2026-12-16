@@ -25,3 +25,7 @@ export const loadTestbedLab = () => load<typeof TestbedLab>('testbed-lab');
 /** Topic 44's lab: components, services, HTTP, router and harness tests. */
 export const loadAdvancedLab = () =>
   load<typeof import('../../44-testing-advanced/_lab/advanced-lab')>('advanced-lab');
+
+/** Topic 50's micro-frontend: a remote built on its own, with its own Angular. */
+export const loadRemoteMenu = () =>
+  load<typeof import('../../50-architecture/_lab/remote-menu')>('remote-menu');

@@ -110,7 +110,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'ng new my-app\nng serve\nng g c features/user-card\nng build',
     },
     related: ['angular-json', 'node-js', 'npm'],
-    lessons: ['/setup-cli/cli-commands'],
+    lessons: ['/setup-cli/cli-commands', '/architecture/style-guide'],
   },
   {
     slug: 'angular-json',
@@ -283,6 +283,19 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/directives/custom-attribute',
       '/testing-advanced/pipe-directive-test',
     ],
+  },
+  {
+    slug: 'barrel-file',
+    term: 'Barrel file',
+    short:
+      "An `index.ts` that re-exports the files of a folder, so one import path serves the whole folder: `import { misoPrice } from './menu'`.",
+    body: "Barrels shorten imports, but importing one name runs the top-level code of every file behind the barrel, and a file that imports its own folder's barrel creates a circular import. Keep them small, one per public API, and import inside a feature by direct path.",
+    example: {
+      lang: 'angular-ts',
+      code: "// menu/index.ts\nexport * from './price';\nexport * from './kitchen';",
+    },
+    related: ['path-alias', 'tree-shaking', 'circular-import', 'public-api'],
+    lessons: ['/architecture/aliases-barrels'],
   },
   {
     slug: 'base-href',
@@ -466,6 +479,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/deployment/ci-cd', '/testing-basics/why-test', '/security/no-secrets'],
   },
   {
+    slug: 'circular-import',
+    term: 'Circular import',
+    short:
+      'Two or more files that import each other, directly or through a barrel. One of them runs before the values it needs exist.',
+    body: 'Depending on the bundler you get `undefined`, a silent `NaN`, or "Cannot access … before initialization". Break the cycle by moving the shared value into its own file, and never import your own folder\'s barrel.',
+    related: ['barrel-file'],
+    lessons: ['/architecture/aliases-barrels'],
+  },
+  {
     slug: 'cls',
     term: 'CLS (Cumulative Layout Shift)',
     short:
@@ -583,7 +605,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '<!-- parent -->\n<app-card>\n  <p>Projected into the card</p>\n</app-card>\n\n<!-- card template -->\n<div class="card"><ng-content /></div>',
     },
     related: ['component', 'lifecycle-hook', 'template'],
-    lessons: ['/lifecycle-hooks/content-vs-view'],
+    lessons: ['/lifecycle-hooks/content-vs-view', '/architecture/reusable-components'],
   },
   {
     slug: 'content-query',
@@ -683,7 +705,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: "customElements.define('mastery-like-badge', createCustomElement(LikeBadge, { injector }));",
     },
     related: ['component', 'dynamic-component'],
-    lessons: ['/dynamic-components/angular-elements'],
+    lessons: ['/dynamic-components/angular-elements', '/architecture/micro-frontends'],
   },
   {
     slug: 'custom-form-control',
@@ -964,7 +986,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       'An injector for a whole app or route: the root injector, one per lazy-loaded route, and the platform injector above them.',
     body: '`provideRouter()`, `provideHttpClient()` and other `provideX()` functions return `EnvironmentProviders`, which only environment injectors accept.',
     related: ['injector', 'element-injector', 'lazy-loading'],
-    lessons: ['/advanced-di/injector-tree', '/advanced-di/provide-functions'],
+    lessons: [
+      '/advanced-di/injector-tree',
+      '/advanced-di/provide-functions',
+      '/architecture/this-repo-structure',
+    ],
   },
   {
     slug: 'error-handler',
@@ -997,6 +1023,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: 'esbuild does the bundling, tree shaking and minifying; the Angular compiler plugin inside it compiles the templates. It is why builds got several times faster than with webpack.',
     related: ['application-builder', 'vite', 'bundle'],
     lessons: ['/build-compilation/esbuild-vite'],
+  },
+  {
+    slug: 'eslint',
+    term: 'ESLint',
+    short:
+      'The linter: it reads code and reports risky or non-standard patterns, like `any`, unused variables or a `<div (click)>` with no keyboard support.',
+    body: '`ng add angular-eslint` sets it up with typescript-eslint and angular-eslint rules for `.ts` files and templates; `ng lint` runs it. Rules can be errors or warnings, and many have an automatic `--fix`.',
+    related: ['prettier', 'strict-mode', 'style-guide'],
+    lessons: ['/architecture/code-quality'],
   },
   {
     slug: 'event-binding',
@@ -1057,6 +1092,19 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/testing-advanced/fake-timers'],
   },
   {
+    slug: 'feature-module',
+    term: 'Feature module',
+    short:
+      'An NgModule for one part of the app (its declarations and routes), usually loaded lazily with `loadChildren`. A lazy feature module gets its own injector.',
+    body: 'Classic NgModule apps pair it with a `CoreModule` (singletons, imported once) and a `SharedModule` (reusable declarations, exported). In standalone apps a feature is a folder with a `Routes` file instead.',
+    example: {
+      lang: 'angular-ts',
+      code: "{ path: 'orders', loadChildren: () => import('./orders/orders.module').then((m) => m.OrdersModule) }",
+    },
+    related: ['ngmodule', 'lazy-loading', 'for-root'],
+    lessons: ['/architecture/ngmodule-structure'],
+  },
+  {
     slug: 'field-tree',
     term: 'Field tree',
     short:
@@ -1097,6 +1145,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "The CDK's `cdkTrapFocus` adds an invisible anchor before and after the box that sends focus back in. `MatDialog` traps focus, then returns it to the opener when it closes.",
     related: ['accessibility', 'cdk'],
     lessons: ['/material-cdk-a11y/accessibility', '/material-cdk-a11y/material-components'],
+  },
+  {
+    slug: 'for-root',
+    term: 'forRoot / forChild',
+    short:
+      'Static methods on an NgModule that return a `ModuleWithProviders`: `forRoot()` with the providers (for the root, once), `forChild()` without them (for features).',
+    body: 'This keeps one set of singletons when a lazy feature module imports the same module. `RouterModule.forRoot(routes)` and `RouterModule.forChild(routes)` are the best-known pair.',
+    related: ['ngmodule', 'feature-module', 'provider'],
+    lessons: ['/architecture/ngmodule-structure'],
   },
   {
     slug: 'fork-join',
@@ -1427,6 +1484,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/change-detection/immutability',
       '/state-management/signal-service-store',
       '/state-management/ngrx-actions-reducers',
+      '/architecture/smart-vs-dumb',
     ],
   },
   {
@@ -1518,7 +1576,12 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: 'readonly product = input.required<Product>();\nreadonly size = input(14, { transform: numberAttribute });',
     },
     related: ['output', 'model', 'property-binding', 'signal'],
-    lessons: ['/component-communication/input-output', '/component-communication/input-options'],
+    lessons: [
+      '/component-communication/input-output',
+      '/component-communication/input-options',
+      '/architecture/smart-vs-dumb',
+      '/architecture/reusable-components',
+    ],
   },
   {
     slug: 'interceptor',
@@ -1629,6 +1692,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/bootstrapping/standalone-vs-ngmodule',
       '/deferrable-views/defer-blocks',
       '/performance/bundle-analysis',
+      '/architecture/this-repo-structure',
+      '/architecture/ngmodule-structure',
     ],
   },
   {
@@ -1657,8 +1722,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Library',
     short:
       "Code we call for a specific task, like Chart.js for charts. We stay in control of the app's structure.",
-    related: ['framework'],
-    lessons: ['/introduction/framework-vs-library'],
+    body: 'In an Angular workspace, a library is also a project of its own: `ng g library` creates one, and ng-packagr builds it into a package that several apps can install.',
+    related: ['framework', 'public-api', 'peer-dependency'],
+    lessons: ['/introduction/framework-vs-library', '/architecture/libraries-monorepo'],
   },
   {
     slug: 'lifecycle-hook',
@@ -1801,6 +1867,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/components/metadata'],
   },
   {
+    slug: 'micro-frontend',
+    term: 'Micro-frontend',
+    short:
+      'A part of a web app built, tested and deployed by its own team as a separate app, and loaded by a host app at run time.',
+    body: "The host downloads the remote's built bundle (`import(url)`) and shows it, often as a custom element. Without shared dependencies each remote brings its own copy of Angular; Module Federation or Native Federation share it.",
+    related: ['module-federation', 'custom-element', 'lazy-loading', 'monorepo'],
+    lessons: ['/architecture/micro-frontends'],
+  },
+  {
     slug: 'minification',
     term: 'Minification',
     short:
@@ -1819,7 +1894,23 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '// child\nreadonly volume = model(50);\n\n<!-- parent -->\n<app-volume-knob [(volume)]="volume" />',
     },
     related: ['input', 'output', 'two-way-binding'],
-    lessons: ['/component-communication/model-two-way'],
+    lessons: ['/component-communication/model-two-way', '/architecture/reusable-components'],
+  },
+  {
+    slug: 'module-federation',
+    term: 'Module Federation',
+    short:
+      "A build feature (webpack, Rspack) that lets separately built apps load each other's modules at run time and share libraries like Angular. Native Federation does the same with import maps for esbuild builds.",
+    related: ['micro-frontend'],
+    lessons: ['/architecture/micro-frontends'],
+  },
+  {
+    slug: 'monorepo',
+    term: 'Monorepo',
+    short:
+      'One repository holding several apps and libraries that change together. An Angular CLI workspace is a small one; tools like Nx add caching and "affected" builds.',
+    related: ['library', 'public-api', 'micro-frontend'],
+    lessons: ['/architecture/libraries-monorepo'],
   },
   {
     slug: 'mpa',
@@ -1922,7 +2013,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '<ng-container\n  [ngTemplateOutlet]="row()"\n  [ngTemplateOutletContext]="{ $implicit: person, index: i }"\n/>',
     },
     related: ['ng-template', 'template-ref', 'content-projection'],
-    lessons: ['/content-projection/template-outlet'],
+    lessons: ['/content-projection/template-outlet', '/architecture/reusable-components'],
   },
   {
     slug: 'ng-zone',
@@ -1943,7 +2034,11 @@ export const GLOSSARY: GlossaryTerm[] = [
     short:
       'A class marked with `@NgModule` that groups components, directives, pipes and providers. Required before standalone components, legacy today.',
     related: ['standalone-component', 'bootstrapping'],
-    lessons: ['/bootstrapping/standalone-vs-ngmodule', '/deferrable-views/what-gets-deferred'],
+    lessons: [
+      '/bootstrapping/standalone-vs-ngmodule',
+      '/deferrable-views/what-gets-deferred',
+      '/architecture/ngmodule-structure',
+    ],
   },
   {
     slug: 'ngrx',
@@ -2043,6 +2138,8 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/change-detection/immutability',
       '/performance/template-calls',
       '/testing-basics/zoneless-tests',
+      '/architecture/smart-vs-dumb',
+      '/architecture/style-guide',
     ],
   },
   {
@@ -2080,7 +2177,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '// child\nreadonly added = output<number>();\nthis.added.emit(2);\n\n<!-- parent -->\n<app-product-card (added)="addToCart($event)" />',
     },
     related: ['input', 'event-emitter', 'event-binding'],
-    lessons: ['/component-communication/input-output'],
+    lessons: ['/component-communication/input-output', '/architecture/smart-vs-dumb'],
   },
   {
     slug: 'output-hashing',
@@ -2111,6 +2208,27 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['signal-store', 'immutability'],
     lessons: ['/state-management/ngrx-signal-store'],
+  },
+  {
+    slug: 'path-alias',
+    term: 'Path alias',
+    short:
+      'A short import name for a folder, set in `tsconfig.json` → `paths`: `@core/theme/theme-store` instead of `../../../core/theme/theme-store`.',
+    body: 'An alias is only a name: both paths load the same module. TypeScript and the Angular CLI read `paths` directly; test runners may need the same mapping.',
+    example: {
+      lang: 'json',
+      code: '"paths": {\n  "@core/*": ["./src/app/core/*"]\n}',
+    },
+    related: ['barrel-file', 'typescript'],
+    lessons: ['/architecture/aliases-barrels'],
+  },
+  {
+    slug: 'peer-dependency',
+    term: 'Peer dependency',
+    short:
+      "A package a library needs but doesn't install itself (`peerDependencies` in its `package.json`): the app provides it, so there is one shared copy. Angular libraries list `@angular/core` this way.",
+    related: ['library', 'semver'],
+    lessons: ['/architecture/libraries-monorepo'],
   },
   {
     slug: 'pending-tasks',
@@ -2201,6 +2319,22 @@ export const GLOSSARY: GlossaryTerm[] = [
     ],
   },
   {
+    slug: 'presentational-component',
+    term: 'Presentational component',
+    short:
+      'A "dumb" component that only shows its inputs and emits outputs. It injects no app services, so it is easy to reuse and test.',
+    related: ['smart-component', 'input', 'output', 'onpush'],
+    lessons: ['/architecture/smart-vs-dumb', '/architecture/reusable-components'],
+  },
+  {
+    slug: 'prettier',
+    term: 'Prettier',
+    short:
+      "A code formatter: it rewrites spacing, line breaks and quotes the same way for everyone, so code reviews are about logic. `prettier --check` fails in CI when a file isn't formatted.",
+    related: ['eslint'],
+    lessons: ['/architecture/code-quality'],
+  },
+  {
     slug: 'promise',
     term: 'Promise',
     short:
@@ -2241,6 +2375,14 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/components/metadata',
       '/testing-basics/testbed-fixture',
     ],
+  },
+  {
+    slug: 'public-api',
+    term: 'Public API',
+    short:
+      "What a library or feature lets others import. For an Angular library it is the `public-api.ts` entry file: anything it doesn't export stays private.",
+    related: ['library', 'barrel-file'],
+    lessons: ['/architecture/libraries-monorepo'],
   },
   {
     slug: 'pure-pipe',
@@ -2583,6 +2725,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/directives/renderer2', '/security/xss-sanitization', '/security/dom-sanitizer'],
   },
   {
+    slug: 'schematic',
+    term: 'Schematic',
+    short:
+      'A code generator the Angular CLI runs: `ng generate component`, `ng new`, `ng add` and `ng update` migrations are all schematics that create or change files.',
+    related: ['angular-cli', 'style-guide'],
+    lessons: ['/architecture/style-guide', '/architecture/libraries-monorepo'],
+  },
+  {
     slug: 'screen-reader',
     term: 'Screen reader',
     short:
@@ -2651,7 +2801,11 @@ export const GLOSSARY: GlossaryTerm[] = [
       code: '@Service()\nexport class Cart {\n  readonly items = signal<Item[]>([]);\n}',
     },
     related: ['dependency-injection', 'provider'],
-    lessons: ['/components/metadata'],
+    lessons: [
+      '/components/metadata',
+      '/architecture/style-guide',
+      '/architecture/this-repo-structure',
+    ],
   },
   {
     slug: 'service-worker',
@@ -2748,6 +2902,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     lessons: ['/ssr-hydration/skip-hydration', '/i18n/runtime-translation'],
   },
   {
+    slug: 'smart-component',
+    term: 'Smart component',
+    short:
+      'A container component that owns data: it injects services, keeps state and decides what user actions mean, then passes data down to presentational components.',
+    related: ['presentational-component', 'service', 'state-management'],
+    lessons: ['/architecture/smart-vs-dumb'],
+  },
+  {
     slug: 'source-map',
     term: 'Source map',
     short:
@@ -2814,9 +2976,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'strict-mode',
     term: 'Strict mode',
     short:
-      'The `"strict": true` TypeScript setting that turns on all strong type checks. New Angular projects use it, plus `strictTemplates` for HTML.',
-    related: ['typescript', 'type-narrowing'],
-    lessons: ['/typescript/tsconfig-strict'],
+      'The `"strict"` TypeScript setting that turns on all strong type checks. Since TypeScript 6 it is on by default, and Angular\'s `strictTemplates` (on by default too) checks templates the same way.',
+    related: ['typescript', 'type-narrowing', 'eslint'],
+    lessons: ['/typescript/tsconfig-strict', '/architecture/code-quality'],
   },
   {
     slug: 'structural-directive',
@@ -2835,6 +2997,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     body: "A copy costs time for big data. An `ArrayBuffer` can be transferred instead of copied: it moves at once and the sender can't use it anymore.",
     related: ['web-worker'],
     lessons: ['/performance/web-worker'],
+  },
+  {
+    slug: 'style-guide',
+    term: 'Angular style guide',
+    short:
+      'The official naming and coding rules on angular.dev. Since v20: no type suffixes (`OrderCard` in `order-card.ts`), `inject()` over constructor parameters, `protected` for template-only members.',
+    related: ['schematic', 'eslint'],
+    lessons: ['/architecture/style-guide'],
   },
   {
     slug: 'subject',
@@ -3066,6 +3236,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       '/performance/bundle-analysis',
       '/build-compilation/build-pipeline',
       '/material-cdk-a11y/cdk-overlay',
+      '/architecture/aliases-barrels',
     ],
   },
   {

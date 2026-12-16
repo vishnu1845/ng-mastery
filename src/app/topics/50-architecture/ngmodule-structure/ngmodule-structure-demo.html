@@ -1,0 +1,19 @@
+<section class="panel block" aria-labelledby="modules-title">
+  <h3 id="modules-title" class="block-title">Shared and feature modules, running</h3>
+  <p class="line muted">
+    These price tags are declared in
+    <code>SharedModule</code>
+    , used here by a standalone component that imports the module. The button starts a small app
+    built the pre-standalone way and opens its lazy
+    <code>OrdersModule</code>
+    .
+  </p>
+  <app-module-menu data-testid="menu" />
+  <button type="button" (click)="openOrders()">Open the lazy OrdersModule</button>
+  <p class="line" data-testid="feature">{{ feature() }}</p>
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

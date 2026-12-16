@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="mfe-title">
+  <h3 id="mfe-title" class="block-title">A host and a remote, built apart</h3>
+  <p class="line muted">
+    The dashed box is a separate Angular app, built by its own script with its own copy of Angular,
+    like another team's micro-frontend. This page downloads it only when you click, then passes the
+    guest in as an attribute and hears back about orders through a DOM event.
+  </p>
+  <app-menu-host data-testid="host" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>

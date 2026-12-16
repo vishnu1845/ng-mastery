@@ -1,0 +1,14 @@
+<section class="panel block" aria-labelledby="page-title">
+  <h3 id="page-title" class="block-title">A smart page with three dumb rows</h3>
+  <p class="line muted">
+    The page owns the orders and decides what "Serve" means. Each row only shows an order and
+    reports the click. Watch the render counts: serving one order re-renders one row, and typing a
+    note re-renders only the page.
+  </p>
+  <app-orders-page data-testid="page" />
+</section>
+
+<section class="panel block" aria-labelledby="measure-title">
+  <h3 id="measure-title" class="block-title">Measured</h3>
+  <app-case-list [cases]="cases" />
+</section>
