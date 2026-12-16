@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100dvh;
+  overflow-x: hidden; // only the footer links scroll sideways, never the whole sidebar
   overflow-y: auto;
   border-right: 1px solid var(--border);
   background: var(--sidebar-bg);
@@ -136,12 +137,23 @@
 }
 
 .foot-count {
+  flex-shrink: 0;
   white-space: nowrap;
 }
 
+// FOOTER LINKS: one row that scrolls sideways on its own when it doesn't fit, faded at the right edge
 .foot-links {
   display: flex;
+  min-width: 0;
   gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+
+  // Scrolled to the end: no fade over the last link
+  &.at-end {
+    mask-image: none;
+  }
 }
 
 .foot-link {
@@ -150,8 +162,10 @@
   gap: 0.35rem;
   padding: 0.3rem var(--space-2);
   border-radius: var(--radius-sm);
+  flex-shrink: 0;
   color: var(--text-muted);
   text-decoration: none;
+  white-space: nowrap;
 
   &:hover,
   &.is-active {

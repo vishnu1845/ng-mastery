@@ -41,7 +41,13 @@
 <!-- Quiet on purpose: most people reach these from a dotted word or code in the notes -->
 <div class="sidebar-foot">
   <span class="foot-count">{{ liveTopicCount }}/{{ catalog.topics.length }} topics</span>
-  <span class="foot-links">
+  <span
+    #footLinks
+    class="foot-links"
+    [class.at-end]="linksAtEnd()"
+    (scroll)="updateLinksEnd(footLinks)"
+    (wheel)="scrollLinks($event, footLinks)"
+  >
     <a
       class="foot-link"
       routerLink="/interview"

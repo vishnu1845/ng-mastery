@@ -28,7 +28,7 @@ The **[[bundle|bundle]]** is the JavaScript and CSS the browser downloads. The *
   | `PdfExporter`: in `providers: [PdfExporter]`, never injected                                        | in the downloaded code: **true**                                       |
   | `XlsxExporter`: `providedIn: 'root'`, never injected, but its file is imported for `EXPORT_FORMATS` | in the downloaded code: **true**                                       |
 
-- **This site's own build** reports an initial total of about **571 kB raw** (about 163 kB after compression), just under its 580 kB warning.
+- **This site's own build** reports an initial total of about **572 kB raw** (about 163 kB after compression), just under its 580 kB warning.
 - **What `providedIn: 'root'` really buys** (measured): a [[service|service]] that only its users import disappears when nobody uses it. A class listed in a `providers` array always ships, because the array imports it. But a never-injected `providedIn: 'root'` class still ships when its file is imported for something else: the bundler keeps the class because of its static Angular fields. Keep services in their own files.
 - **Make the initial bundle smaller:** [[lazy-loading|lazy load]] routes (`loadComponent`, `loadChildren`), wrap heavy parts of a page in [[defer-block|`@defer`]], import big libraries with `import()` where they are used, and prefer small libraries (`date-fns` over `moment`, one `lodash-es` function over all of `lodash`).
 - **Read a build:** the `ng build` table lists initial and lazy files with raw and transfer (compressed) sizes. Budgets measure the **raw** size.
