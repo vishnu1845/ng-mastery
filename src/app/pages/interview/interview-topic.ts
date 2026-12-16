@@ -13,6 +13,7 @@ import { Answer, loadAnswers } from '@core/interview/answers';
 import { InterviewStore, Mark } from '@core/interview/interview-store';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { Catalog, topicNumber } from '@topics/catalog';
+import { AnswerRecorder } from './answer-recorder';
 
 type Filter = 'all' | 'revise' | 'new';
 
@@ -21,7 +22,7 @@ type Filter = 'all' | 'revise' | 'new';
  * is the model answer, hidden until opened. "Practice" shows one card at a time, shuffled.
  */
 @Component({
-  imports: [RouterLink, Markdown],
+  imports: [RouterLink, Markdown, AnswerRecorder],
   selector: 'app-interview-topic',
   styleUrl: './interview.scss',
   templateUrl: './interview-topic.html',

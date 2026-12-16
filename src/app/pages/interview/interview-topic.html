@@ -7,7 +7,8 @@
     </h1>
     <p class="lead">
       {{ topic.lessons.length }} questions, one per lesson. Say your answer out loud first, then
-      open the model answer: about 20 seconds each, short enough to learn by heart.
+      open the model answer: about 20 seconds each. Record yourself to hear how you sound; the
+      recordings stay in this browser.
     </p>
     <p class="tally" data-testid="tally">
       Knew it: {{ tally().knew }} · To revise: {{ tally().revise }} · Not tried:
@@ -35,6 +36,7 @@
               Revise
             </button>
           </div>
+          <app-answer-recorder [key]="answer.key" />
         </article>
       }
       <button type="button" class="btn-ghost" (click)="stopPractice()">Stop practice</button>
@@ -102,6 +104,7 @@
               Revise
             </button>
           </div>
+          <app-answer-recorder [key]="answer.key" />
         </li>
       } @empty {
         @if (!loading()) {
