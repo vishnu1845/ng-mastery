@@ -114,3 +114,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full structure, convent
 ## Author
 
 Built by **Vishnu Bandgar**: [GitHub](https://github.com/vishnu1845) · [LinkedIn](https://www.linkedin.com/in/vishnu-bandgar)
+
+## License
+
+[MIT](LICENSE): free to use, copy and change, as long as the copyright notice stays.

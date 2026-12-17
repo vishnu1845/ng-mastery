@@ -1,6 +1,7 @@
 {
   "name": "ng-mastery",
   "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "prestart": "node scripts/build-testing-lab.mjs",
