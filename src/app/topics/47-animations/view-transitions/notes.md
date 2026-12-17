@@ -47,7 +47,7 @@ provideRouter(
 - **`view-transition-name` must be unique on the page** at the moment of the picture, so names like `dish-2` come from the data.
 - **Skip it for reduced motion** in `onViewTransitionCreated`, as in the example. In development builds a skipped transition logs an `AbortError` to the console; it is harmless.
 - **`skipInitialTransition: true`** avoids a fade when the app first loads.
-- `withViewTransitions()` is still marked developer preview in Angular 22.
+- **Stable since v22.3:** `withViewTransitions()` was a developer preview from v17 and became stable in Angular 22.3, now that all major browsers support the View Transitions API.
 
 ## Say it like this
 

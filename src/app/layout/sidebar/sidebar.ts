@@ -1,4 +1,4 @@
-import { afterNextRender, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { ProgressStore } from '@core/progress/progress-store';
@@ -20,24 +20,4 @@ export class Sidebar {
     (sum, part) => sum + part.topics.length,
     0,
   );
-
-  // FOOTER LINKS: a row that scrolls sideways when the sidebar is narrow
-  private readonly footLinks = viewChild.required<ElementRef<HTMLElement>>('footLinks');
-  /** Scrolled to the end, or everything fits: no fade over the last link. */
-  protected readonly linksAtEnd = signal(false);
-
-  constructor() {
-    afterNextRender(() => this.updateLinksEnd(this.footLinks().nativeElement));
-  }
-
-  protected updateLinksEnd(row: HTMLElement): void {
-    this.linksAtEnd.set(row.scrollLeft + row.clientWidth >= row.scrollWidth - 1);
-  }
-
-  /** A mouse wheel scrolls the row sideways (it has no scrollbar). */
-  protected scrollLinks(event: WheelEvent, row: HTMLElement): void {
-    if (row.scrollWidth <= row.clientWidth || !event.deltaY) return;
-    event.preventDefault();
-    row.scrollLeft += event.deltaY;
-  }
 }

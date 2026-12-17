@@ -7,6 +7,7 @@ import { Markdown } from '@shared/ui/markdown/markdown';
 import { Catalog, topicNumber } from '@topics/catalog';
 import { findTerm, GlossaryTerm } from '@glossary/glossary-terms';
 import { inlineCode } from '@glossary/inline-code';
+import { notFoundStatus } from '@core/seo/not-found-status';
 
 /** One glossary entry: definition, example, related terms, and the lessons that teach it. */
 @Component({
@@ -25,6 +26,10 @@ export default class GlossaryTermPage {
 
   protected readonly entry = computed(() => findTerm(this.slug()));
   protected readonly short = computed(() => inlineCode(this.entry()?.short ?? ''));
+
+  constructor() {
+    notFoundStatus(() => !this.entry());
+  }
 
   protected readonly related = computed(() =>
     (this.entry()?.related ?? []).map(findTerm).filter((term): term is GlossaryTerm => !!term),

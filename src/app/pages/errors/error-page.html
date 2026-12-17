@@ -14,6 +14,9 @@
         @if (entry.devOnly) {
           <span class="tag">Development builds only</span>
         }
+        @if (entry.retiredIn) {
+          <span class="tag">No longer reported since Angular {{ entry.retiredIn }}</span>
+        }
       </p>
       <h1>{{ entry.title }}</h1>
       <app-markdown class="summary" [content]="entry.summary" />

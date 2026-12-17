@@ -47,8 +47,8 @@ interface Product {
           <button type="button" class="btn-ghost" (click)="sortBy('price')">Sort by price</button>
         </div>
         <p class="line">
-          Sorted by <strong data-testid="sort">{{ sort() ?? 'name' }}</strong
-          >. Reload the page or share the link: it stays.
+          Sorted by <strong data-testid="sort">{{ sort() ?? 'name' }}</strong>. Reload the page or
+          share the link: it stays.
         </p>
       </div>
 

@@ -110,7 +110,7 @@ test('ai-tooling: ng new --ai-config files and the ng mcp tools', async ({ page 
 // THE MEASURED TEXTS (the same in development and production)
 
 const VERSION_TIMELINE = [
-  '→ Angular 22.2.3 · CLI 22.2.3',
+  '→ Angular 22.3.3 · CLI 22.3.2',
   '→ 10',
   '→ Miso ramen, Gyoza → Sold out',
   '→ 3 bowls = 2940 yen',
@@ -122,6 +122,7 @@ const VERSION_TIMELINE = [
   '→ OnPush 0, Eager 1, Default 1 (Default === Eager: true)',
   '→ resource: stable since 22.0 · rxResource: stable since 22.0 · httpResource: stable since 22.0 · form: stable since 22.0',
   '→ withIncrementalHydration: stable since 20.0, deprecated (Since v22.0.0, incremental hydration is enabled by default with `provideClientHydration`.)',
+  '→ withViewTransitions: stable since 22.3 · withErrorBoundaries: developerPreview since 22.3',
 ];
 
 const MIGRATIONS = [
@@ -143,7 +144,7 @@ const UPGRADE = [
   "→ + import { Component, ContentChildren, EventEmitter, Input, Output, QueryList, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core'; ⏎ changeDetection: ChangeDetectionStrategy.Eager,",
   '→ + "angularCompilerOptions": { "strictTemplates": false',
   '→ TypeScript >=6.0 <6.1 · Node ^22.22.3 || ^24.15.0 || >=26.0.0 · rxjs ^6.5.3 || ^7.4.0 · zone.js ~0.15.0 || ~0.16.0 (optional: true)',
-  '→ "22.2.3" (core is 22.2.3): every @angular package moves together',
+  '→ "22.3.3" (core is 22.3.3): every @angular package moves together',
 ];
 
 const STANDALONE = [
@@ -171,7 +172,7 @@ const ZONELESS = [
 
 const AI_TOOLING = [
   '→ claude-code: CLAUDE.md + .mcp.json · cursor: AGENTS.md + .cursor/mcp.json · gemini-cli: .gemini/GEMINI.md + .gemini/settings.json · open-ai-codex: AGENTS.md + .codex/config.toml · vscode: AGENTS.md + .vscode/mcp.json',
-  '→ same: true · 37 rules under: TypeScript Best Practices, Angular Best Practices, Accessibility Requirements, Components, State Management, Templates, Services',
+  '→ same: true · 36 rules under: TypeScript Best Practices, Angular Best Practices, Accessibility Requirements, Components, State Management, Templates, Services',
   "→ Must NOT set `standalone: true` inside Angular decorators · Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly · Prefer Signal Forms (`@angular/forms/signals`) for new forms · Do NOT use `ngClass`, use `class` bindings instead · Use native control flow (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch` · Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)",
   '→ angular-cli: npx -y @angular/cli mcp',
   '→ 9: ai_tutor, devserver_start, devserver_stop, devserver_wait_for_build, get_best_practices, list_projects, onpush_zoneless_migration, run_target, search_documentation · experimental tools: none',

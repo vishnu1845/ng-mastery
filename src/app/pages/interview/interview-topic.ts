@@ -14,6 +14,7 @@ import { InterviewStore, Mark } from '@core/interview/interview-store';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { Catalog, topicNumber } from '@topics/catalog';
 import { AnswerRecorder } from './answer-recorder';
+import { notFoundStatus } from '@core/seo/not-found-status';
 
 type Filter = 'all' | 'revise' | 'new';
 
@@ -38,6 +39,10 @@ export default class InterviewTopic {
   protected readonly entry = computed(() =>
     this.catalog.topics.find((item) => item.slug === this.topic() && item.lessons.length),
   );
+  constructor() {
+    notFoundStatus(() => !this.entry());
+  }
+
   protected readonly number = computed(() => {
     const topic = this.entry();
     return topic ? topicNumber(topic) : '';

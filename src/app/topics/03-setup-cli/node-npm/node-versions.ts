@@ -6,7 +6,7 @@ export interface AngularRelease {
 }
 
 export const ANGULAR_RELEASES: AngularRelease[] = [
-  { angular: 22, node: '^22.22.3 || ^24.15.0 || ^26.0.0' },
+  { angular: 22, node: '^22.22.3 || ^24.15.0 || >=26.0.0' },
   { angular: 21, node: '^20.19.0 || ^22.12.0 || ^24.0.0' },
   { angular: 20, node: '^20.19.0 || ^22.12.0 || ^24.0.0' },
   { angular: 19, node: '^18.19.1 || ^20.11.1 || ^22.0.0' },
@@ -28,7 +28,7 @@ export interface NodeSupport {
 /** '^22.22.3 || ^24.15.0' → [{ major: 22, minimum: '22.22.3' }, { major: 24, minimum: '24.15.0' }] */
 export function supportedNodes(range: string): NodeSupport[] {
   return range.split('||').map((part) => {
-    const minimum = part.trim().replace('^', '');
+    const minimum = part.trim().replace(/^[\^~>=]+/, '');
     return { major: Number(minimum.split('.')[0]), minimum };
   });
 }

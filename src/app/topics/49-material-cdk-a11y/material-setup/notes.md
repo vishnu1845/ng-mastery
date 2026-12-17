@@ -50,7 +50,7 @@ body {
 
   | Measured                                                    | Result                                                                                                    |
   | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-  | `VERSION.full` of Material and the CDK                      | `22.2.7` and `22.2.7` (always install the same version)                                                   |
+  | `VERSION.full` of Material and the CDK                      | `22.3.4` and `22.3.4` (always install the same version)                                                   |
   | `--mat-sys-primary` as `mat.theme()` wrote it               | `light-dark(#005cbb, #abc7ff)`                                                                            |
   | The filled button with `color-scheme: light`, then `dark`   | `rgb(0, 92, 187)` · `rgb(171, 199, 255)`                                                                  |
   | How many `--mat-sys-*` variables one theme defines          | 165, of which 49 colors are `light-dark()` pairs                                                          |

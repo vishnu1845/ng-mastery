@@ -98,7 +98,7 @@ export async function schematicsFacts(root) {
     paths: parseJsonc(tree.readContent('/tsconfig.json')).compilerOptions.paths ?? null,
   };
 
-  // A real published library, built with ng-packagr: the Angular Package Format
+  // A real published library in the Angular Package Format
   const cdk = require(join(root, 'node_modules/@angular/cdk/package.json'));
   const entryPoints = Object.keys(cdk.exports).filter(
     (key) => !/\.css$|-prebuilt|schematics|package\.json/.test(key),

@@ -23,6 +23,7 @@
 - Bound classes **merge** with the static `class` attribute. They never wipe it out.
 - Units go after a dot: `.px`, `.%`, `.rem`, `.em`.
 - CSS variables work too: `[style.--accent]`.
+- **Lengths need a unit.** `[style.height]="200"` does nothing in the browser, because CSS ignores `height: 200`. Since v22.3 the compiler warns about it (NG8119); write `[style.height.px]="200"`.
 - `[class]="{ ... }"` handles **many** conditional classes natively, so we don't need `[ngClass]` for that anymore. Same for `[style]="{ ... }"` vs `[ngStyle]`.
 - `NgClass` and `NgStyle` still work in Angular 22 (not deprecated), but they need an import, and the Angular style guide prefers the plain bindings.
 

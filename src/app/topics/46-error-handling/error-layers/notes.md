@@ -49,7 +49,7 @@ provideRouter(routes, withNavigationErrorHandler(() => new RedirectCommand(injec
 
 - **Retry only what can work next time,** like server errors (5xx). Never retry a 4xx, and never retry a `POST` (it could pay twice).
 - **`HttpErrorResponse.status` tells you the layer:** 0 means no answer at all (offline, [[cors|CORS]], blocked), 4xx means the request was wrong, 5xx means the server failed.
-- **The router does not call `ErrorHandler`** for a failed navigation: `navigateByUrl()` rejects. Without `withNavigationErrorHandler()` the user just stays on the old page.
+- **The router does not call `ErrorHandler`** for a failed navigation: `navigateByUrl()` rejects. Without `withNavigationErrorHandler()` the user just stays on the old page. A page that fails _after_ the navigation, while it renders, is a different case: since v22.3 `withErrorBoundaries()` can show an error component in its outlet (see the next lesson).
 - **Don't catch and forget.** A `catchError` that returns `EMPTY` with no message leaves a blank screen. Return a value the page can show, and tell the user.
 - Each layer catches only what it understands and passes the rest on with `throwError(() => error)`.
 

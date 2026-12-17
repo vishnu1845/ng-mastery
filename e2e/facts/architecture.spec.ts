@@ -158,17 +158,17 @@ test('libraries-monorepo: the files of ng g library and a published package', as
   await open(page, 'libraries-monorepo');
   const viewer = box(page, 'viewer');
   await expect(viewer.getByTestId('file')).toContainText("export * from './lib/ninja-ui';");
-  await viewer.getByRole('button', { name: 'ninja-ui/ng-package.json' }).click();
-  await expect(viewer.getByTestId('file')).toContainText('"dest": "../../dist/ninja-ui"');
+  await viewer.getByRole('button', { name: 'ninja-ui/package.json' }).click();
+  await expect(viewer.getByTestId('file')).toContainText('"./src/public-api.ts"');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ projects/ninja-ui/: README.md, ng-package.json, package.json, src/lib/ninja-ui.spec.ts, src/lib/ninja-ui.ts, src/public-api.ts, tsconfig.lib.json, tsconfig.lib.prod.json, tsconfig.spec.json · changed at the root: angular.json, package.json, tsconfig.json',
-    '→ projectType "library", prefix "lib", build builder "@angular/build:ng-packagr"',
-    '→ dest "../../dist/ninja-ui", entryFile "src/public-api.ts" · public-api.ts: export * from \'./lib/ninja-ui\';',
-    '→ peerDependencies {"@angular/common":"^22.2.0","@angular/core":"^22.2.0"} · dependencies {"tslib":"^2.3.0"} · sideEffects false',
-    '→ paths: {"ninja-ui":["./dist/ninja-ui"]} · ng-packagr in devDependencies: ^22.2.0',
-    '→ class NinjaUi, selector lib-ninja-ui · tsconfig.lib.prod.json compilationMode "partial"',
-    '→ @angular/cdk 22.2.7: type "module", sideEffects false, 28 entry points · "./overlay" → {"types":"./types/overlay.d.ts","default":"./fesm2022/overlay.mjs"} · peers: @angular/core, @angular/common, @angular/forms, @angular/platform-browser, rxjs',
+    '→ projects/ninja-ui/: README.md, package.json, src/lib/ninja-ui.spec.ts, src/lib/ninja-ui.ts, src/public-api.ts, tsconfig.lib.json, tsconfig.spec.json · changed at the root: angular.json, tsconfig.json',
+    '→ projectType "library", prefix "lib", build builder "@angular/build:library"',
+    '→ exports {".":"./src/public-api.ts"} · public-api.ts: export * from \'./lib/ninja-ui\';',
+    '→ peerDependencies {"@angular/common":"^22.3.0","@angular/core":"^22.3.0"} · dependencies none · sideEffects false',
+    '→ paths: {"ninja-ui":["./dist/ninja-ui"]} · root package.json changed: no',
+    '→ class NinjaUi, selector lib-ninja-ui · production: not set (the builder uses "partial") · development: full',
+    '→ @angular/cdk 22.3.4: type "module", sideEffects false, 28 entry points · "./overlay" → {"types":"./types/overlay.d.ts","default":"./fesm2022/overlay.mjs"} · peers: @angular/core, @angular/common, @angular/forms, @angular/platform-browser, rxjs',
   ]);
 });
 
@@ -180,7 +180,7 @@ test('micro-frontends: a remote with its own Angular, attributes in and events o
   await host.getByRole('button', { name: "Load the menu team's micro-frontend" }).click();
   const remote = host.getByTestId('remote');
   await expect(remote.locator('.welcome')).toHaveText(
-    'Welcome, Naruto! (menu team, Angular 22.2.3)',
+    'Welcome, Naruto! (menu team, Angular 22.3.3)',
   );
   await host.getByRole('button', { name: 'Sakura' }).click();
   await expect(remote.locator('.welcome')).toContainText('Welcome, Sakura!');
@@ -190,11 +190,11 @@ test('micro-frontends: a remote with its own Angular, attributes in and events o
   await open(page, 'micro-frontends');
   expect(await runCases(cases(page))).toEqual([
     expect.stringMatching(
-      /^→ files downloaded: 1 \(1[0-4]\d kB of JavaScript\) · <ichiraku-menu> defined: true · remote Angular 22\.2\.3$/,
+      /^→ files downloaded: 1 \(1[0-4]\d kB of JavaScript\) · <ichiraku-menu> defined: true · remote Angular 22\.3\.3$/,
     ),
-    '→ versions: host 22.2.3, remote 22.2.3 · the same ApplicationRef class: false · the same platform: false',
+    '→ versions: host 22.3.3, remote 22.3.3 · the same ApplicationRef class: false · the same platform: false',
     '→ production build: host false · remote false',
-    '→ "Welcome, Goku! (menu team, Angular 22.2.3)" · then "Welcome, Sasuke! (menu team, Angular 22.2.3)"',
+    '→ "Welcome, Goku! (menu team, Angular 22.3.3)" · then "Welcome, Sasuke! (menu team, Angular 22.3.3)"',
     "→ on the element: [Gyoza] · on document: [] (bubbles: false) · the remote's own count: Orders from this menu: 1",
     '→ first: Orders from this menu: 2 · second: Orders from this menu: 0 (each element is its own component)',
   ]);
@@ -217,6 +217,6 @@ test('code-quality: strict TypeScript, ESLint and Prettier on small snippets', a
     '→ 1: @typescript-eslint/no-explicit-any (error) · 2: @typescript-eslint/no-unused-vars (error)',
     '→ 3: @angular-eslint/component-selector (error) · 3: @angular-eslint/prefer-standalone (error) · 5: @angular-eslint/no-output-on-prefix (error) · 7: @angular-eslint/use-lifecycle-interface (warning) · 7: @angular-eslint/no-empty-lifecycle-method (error) · 7: @typescript-eslint/no-empty-function (error)',
     '→ 1: @angular-eslint/template/alt-text (error) · 2: @angular-eslint/template/click-events-have-key-events (error) · 2: @angular-eslint/template/interactive-supports-focus (error)',
-    '→ Prettier 3.9.10 · object: 1 line → 6, quotes single · template: 1 line → 5 · a second run changes nothing: true',
+    '→ Prettier 3.10.3 · object: 1 line → 6, quotes single · template: 1 line → 5 · a second run changes nothing: true',
   ]);
 });

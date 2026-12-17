@@ -48,6 +48,7 @@
 - **`onViewError`** is an optional method on `ErrorHandler` for view errors, with details about where it happened. Without it, Angular calls `handleError`.
 - `ErrorDetails` is marked developer preview in Angular 22.2: the API may still change.
 - Before boundaries, the only option was a global handler plus a "something went wrong" page. Boundaries keep the rest of the page useful.
+- **Whole pages: router error boundaries** (v22.3, developer preview). `provideRouter(routes, withErrorBoundaries({ defaultErrorComponent: PageError }))` turns every `<router-outlet>` into a boundary: when a routed component fails while it is created or rendered, the outlet shows the route's `errorComponent` (or the default one), which gets the error through an `error` input. Failed guards and resolvers are still navigation errors, not boundary errors.
 
 ## Say it like this
 

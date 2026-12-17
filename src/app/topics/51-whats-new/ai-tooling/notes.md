@@ -23,12 +23,12 @@ ng generate ai-config                 # add it to an existing workspace
 
 ## Key points
 
-- **Measured in the demo** (the real `ai-config` schematic and `ng mcp` of `@angular/cli` 22.2.3):
+- **Measured in the demo** (the real `ai-config` schematic and `ng mcp` of `@angular/cli` 22.3.2):
 
 | Measured                                   | Result                                                                                                                                                                                                                                       |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Files per tool                             | claude-code: `CLAUDE.md` + `.mcp.json` · cursor: `AGENTS.md` + `.cursor/mcp.json` · gemini-cli: `.gemini/GEMINI.md` + `.gemini/settings.json` · open-ai-codex: `AGENTS.md` + `.codex/config.toml` · vscode: `AGENTS.md` + `.vscode/mcp.json` |
-| `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`      | the same text: 37 rules under TypeScript Best Practices, Angular Best Practices, Accessibility Requirements, Components, State Management, Templates, Services                                                                               |
+| `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`      | the same text: 36 rules under TypeScript Best Practices, Angular Best Practices, Accessibility Requirements, Components, State Management, Templates, Services                                                                               |
 | Some of its rules                          | don't write `standalone: true` or `OnPush` (both default), Signal Forms for new forms, `class` bindings instead of `ngClass`, `@if` instead of `*ngIf`, `@Service()` for new services                                                        |
 | The server entry                           | `npx -y @angular/cli mcp`                                                                                                                                                                                                                    |
 | `ng mcp` tools                             | 9: ai_tutor, devserver_start, devserver_stop, devserver_wait_for_build, get_best_practices, list_projects, onpush_zoneless_migration, run_target, search_documentation                                                                       |

@@ -28,6 +28,7 @@ export const REPROS: Record<string, LazyDefault<ReproPair[]>> = {
   NG01001: () => import('./ng01001'),
   NG01002: () => import('./ng01002'),
   NG01050: () => import('./ng01050'),
+  NG01055: () => import('./ng01055'),
   NG01101: () => import('./ng01101'),
   NG01203: () => import('./ng01203'),
   NG01352: () => import('./ng01352'),

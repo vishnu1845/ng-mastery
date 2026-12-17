@@ -48,7 +48,7 @@ test('material-setup: one theme, palettes, density and a token override', async 
   await expect.poll(() => background(order)).toBe('rgb(230, 81, 0)');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ Material 22.2.7 · CDK 22.2.7',
+    '→ Material 22.3.4 · CDK 22.3.4',
     '→ light-dark(#005cbb, #abc7ff)',
     '→ light: rgb(0, 92, 187) · dark: rgb(171, 199, 255)',
     '→ 165 variables · 49 colors as light-dark() pairs',

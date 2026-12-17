@@ -33,20 +33,20 @@ export class ProfileForm {
 
 - **Measured in the demo** (production build):
 
-  | What                                                       | Result                                                                           |
-  | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
-  | `profile.value` with **no template rendered**              | `{"name":"Naruto","email":"","address":{"city":"Pune"}}`                         |
-  | `setValue('Goku')`, read the input before change detection | the input already shows "Goku"                                                   |
-  | Type "x@y.in" in Email, read the model at once             | email "x@y.in", valid true                                                       |
-  | `get('address.city')` and `controls.address.controls.city` | both "Pune"; `get('address.town')` is `null`                                     |
-  | A `FormGroup` used with no template at all                 | works: value, `dirty`, `touched`                                                 |
-  | `formControlName="emial"` (the group has `email`)          | development: "Cannot find control with name: 'emial'"; production: a `TypeError` |
-  | `formControlName` with no `[formGroup]` around it          | development: **NG01050**; production: a `TypeError` about `addControl`           |
+  | What                                                       | Result                                                                                                                          |
+  | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+  | `profile.value` with **no template rendered**              | `{"name":"Naruto","email":"","address":{"city":"Pune"}}`                                                                        |
+  | `setValue('Goku')`, read the input before change detection | the input already shows "Goku"                                                                                                  |
+  | Type "x@y.in" in Email, read the model at once             | email "x@y.in", valid true                                                                                                      |
+  | `get('address.city')` and `controls.address.controls.city` | both "Pune"; `get('address.town')` is `null`                                                                                    |
+  | A `FormGroup` used with no template at all                 | works: value, `dirty`, `touched`                                                                                                |
+  | `formControlName="emial"` (the group has `email`)          | NG01055 in every build; development adds "Cannot find control with path: 'emial'. Controls that do exist at this level: email." |
+  | `formControlName` with no `[formGroup]` around it          | development: **NG01050**; production: a `TypeError` about `addControl`                                                          |
 
 - **Synchronous both ways:** typing updates the model at once, and `setValue()` writes to the input at once. [[template-driven-form|Template-driven forms]] wait a microtask for both (topic 32).
 - **The model is plain [[typescript|TypeScript]]:** you can test it without rendering anything, build it from data, and share it between [[component|components]].
 - **Prefer `controls.address.controls.city`** over `get('address.city')`: it is typed and a typo fails at compile time. `get()` takes a string and returns `null` for a wrong path.
-- **Typos in `formControlName` fail only at runtime**, with a plain error in development and a cryptic `TypeError` in production. Test every form at least once.
+- **Typos in `formControlName` fail only at runtime.** Since v22.3 every build throws NG01055, and development builds name the controls that do exist (before, production threw a cryptic `TypeError`). Test every form at least once.
 - **`[formControl]`** binds one control directly: search boxes, filters, a single setting.
 
 ## Say it like this

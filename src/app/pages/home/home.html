@@ -10,8 +10,10 @@
       <a class="btn" routerLink="/about">How this app is built</a>
     </div>
     <p class="hero-status">
-      {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live. You have
-      finished {{ progress.doneCount() }}.
+      {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live.
+      @if (progress.doneCount()) {
+        You have finished {{ progress.doneCount() }}.
+      }
     </p>
   </div>
 

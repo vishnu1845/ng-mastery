@@ -33,6 +33,11 @@ export interface AngularError {
    * later and with a plain JavaScript error (a TypeError) instead of this code.
    */
   crashesInProduction?: boolean;
+  /**
+   * The Angular version whose compiler stopped reporting this warning ('22.3'). The page stays for
+   * apps on older versions; the snippet check then expects the compiler to stay silent.
+   */
+  retiredIn?: string;
   /** One sentence, in plain words: what the error means. */
   summary: string;
   /** Markdown: why it happens. */
@@ -1127,6 +1132,41 @@ export class Signup {
     lessons: ['/reactive-forms/controls-groups'],
   },
   {
+    code: 'NG01055',
+    title: 'formControlName names a control the group does not have',
+    kind: 'runtime',
+    summary:
+      '`formControlName` (or `formGroupName`) uses a name the parent `FormGroup` has no control for, often a typo.',
+    cause:
+      'The directive looks its control up by name in the parent group. A wrong name finds nothing. Since Angular 22.3 this throws NG01055 in every build; development builds add the path and the names that do exist at that level. Before 22.3, production builds failed later with a `TypeError` about `_rawValidators`.',
+    fix: 'Use the exact name from the `FormGroup`, or add the missing control to the group. Binding the control itself, `[formControl]="form.controls.email"`, lets TypeScript catch the typo at build time.',
+    cases: [
+      {
+        message:
+          "Cannot find control with path: 'emial'. Controls that do exist at this level: name, email.",
+        broken: `@Component({
+  selector: 'app-profile',
+  imports: [ReactiveFormsModule],
+  template: '<form [formGroup]="form"><input formControlName="emial" /></form>',
+})
+export class Profile {
+  readonly form = new FormGroup({ name: new FormControl('Naruto'), email: new FormControl('') });
+}`,
+        fixed: `@Component({
+  selector: 'app-profile',
+  imports: [ReactiveFormsModule],
+  template: '<form [formGroup]="form"><input formControlName="email" /></form>',
+})
+export class Profile {
+  readonly form = new FormGroup({ name: new FormControl('Naruto'), email: new FormControl('') });
+}`,
+        setup: `import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';`,
+      },
+    ],
+    lessons: ['/reactive-forms/controls-groups'],
+    related: ['NG01050'],
+  },
+  {
     code: 'NG01101',
     title: 'An async validator did not return a Promise or an Observable',
     kind: 'runtime',
@@ -2105,7 +2145,7 @@ export class Home {}`,
     cases: [
       {
         message:
-          'Node matches the "[panel-title]" slot of the "Panel" component, but will not be projected into the specific slot because the surrounding @if has more than one node at its root. To project the node in the right slot, you can:\n\n1. Wrap the content of the @if block in an <ng-container/> that matches the "[panel-title]" selector.\n2. Split the content of the @if block across multiple @if blocks such that each one only has a single projectable node at its root.\n3. Remove all content from the @if block, except for the node being projected.\n\nThis check can be disabled using the `extendedDiagnostics.checks.controlFlowPreventingContentProjection = "suppress" compiler option.`.',
+          'Node matches the "[panel-title]" slot of the "Panel" component, but will not be projected into the specific slot because the surrounding @if has more than one node at its root. To project the node in the right slot, you can:\n\n1. Wrap the content of the @if block in an <ng-container ngProjectAs="[panel-title]"> to explicitly target the "[panel-title]" slot. Use this when all nodes in the block should be projected into the same slot.\n2. Split the content of the @if block across multiple @if blocks such that each one only has a single projectable node at its root. Use this when nodes in the block target different slots.\n3. Remove all content from the @if block, except for the node being projected.\n\nThis check can be disabled using the `extendedDiagnostics.checks.controlFlowPreventingContentProjection = "suppress" compiler option.`.',
         broken: `@Component({
   selector: 'app-panel',
   template: '<header><ng-content select="[panel-title]" /></header><ng-content />',
@@ -2582,8 +2622,10 @@ export class Toolbar {
     code: 'NG8117',
     title: 'Function in interpolation not called',
     kind: 'warning',
+    retiredIn: '22.3',
     summary: 'A method or signal is used in `{{ }}` without `()`.',
-    cause: 'Without the call, the interpolation shows the function itself instead of its result.',
+    cause:
+      'Without the call, the interpolation shows the function itself instead of its result.\n\nAngular 22.3 retired this check (with its faster compiler, it no longer reports NG8117), so the mistake now shows up only on the screen. A signal read without `()` is still reported as NG8109.',
     fix: 'Call it: `{{ fullName() }}`.',
     cases: [
       {
@@ -2644,6 +2686,33 @@ export class Greeting {
     ],
     lessons: ['/component-communication/input-options'],
     related: ['NG0950', 'NG0951', 'NG8008'],
+  },
+  {
+    code: 'NG8119',
+    title: 'Number bound to a CSS length without a unit',
+    kind: 'warning',
+    summary: 'A plain number is bound to a CSS length like `[style.height]`, with no unit.',
+    cause:
+      'CSS lengths need a unit, so the browser ignores `height: 200`. Since Angular 22.3 the compiler warns about it when `strictTemplates` is on. It only checks number literals: `0` and properties without units, like `opacity`, are fine, and a value from a field is not checked.',
+    fix: 'Put the unit in the binding, `[style.height.px]="200"`, or in the value, `[style.height]="\'200px\'"`.',
+    cases: [
+      {
+        message:
+          'Binding a number to the CSS property \'height\' will have no effect. CSS requires units for length values. For example, use [style.height.px]="200" or [style.height]="\'200px\'" instead.',
+        broken: `@Component({
+  selector: 'app-banner',
+  template: '<div [style.height]="200">Ichiraku Ramen</div>',
+})
+export class Banner {}`,
+        fixed: `@Component({
+  selector: 'app-banner',
+  template: '<div [style.height.px]="200">Ichiraku Ramen</div>',
+})
+export class Banner {}`,
+      },
+    ],
+    lessons: ['/data-binding/class-style'],
+    related: ['NG8117'],
   },
   {
     code: 'TS2305',

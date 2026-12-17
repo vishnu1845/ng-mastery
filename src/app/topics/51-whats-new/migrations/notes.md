@@ -18,7 +18,7 @@ ng generate @angular/core:ngclass-to-class        # [ngClass] → [class.x]
 
 ## Key points
 
-- **Measured in the demo** (the real migrations from `@angular/core` 22.2.3, each run on a fresh copy of the same old-style [[component|component]] during the build):
+- **Measured in the demo** (the real migrations from `@angular/core` 22.3.3, each run on a fresh copy of the same old-style [[component|component]] during the build):
 
 | Migration                     | What it changed                                                                                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

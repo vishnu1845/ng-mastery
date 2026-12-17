@@ -130,6 +130,13 @@ for (const entry of ANGULAR_ERRORS) {
 
     if (entry.kind === 'runtime') {
       if (broken.length) problems.push(`broken code should compile cleanly:\n${describe(broken)}`);
+    } else if (entry.retiredIn) {
+      // A retired warning: the installed compiler must no longer report it
+      if (broken.some((d) => d.code === entry.code)) {
+        problems.push(
+          `${entry.code} is marked retired in ${entry.retiredIn}, but it is still reported`,
+        );
+      }
     } else {
       const severity = entry.kind === 'build' ? 'error' : 'warning';
       const match = broken.find((d) => d.code === entry.code && d.severity === severity);

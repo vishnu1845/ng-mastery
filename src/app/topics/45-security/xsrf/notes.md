@@ -31,7 +31,7 @@ transfer() {
 
 - **Angular only does the client half.** The server must set the cookie (readable, not httpOnly) and reject requests whose header does not match. Without the server check, the header means nothing.
 - **Only same-origin, state-changing requests** get the header, so the token never leaks to other sites. A separate API domain needs its own setup (and [[cors|CORS]] with credentials).
-- Keep `GET` requests free of side effects: they are never protected.
+- Keep `GET` requests free of side effects: they are never protected. The same goes for `HEAD` and, since v22.3, `QUERY`: Angular adds no token to them.
 - `SameSite=Lax` or `Strict` cookies block most cross-site requests too; use both layers.
 - `HttpClientXsrfModule` is deprecated: use `withXsrfConfiguration()` and `withNoXsrfProtection()`.
 

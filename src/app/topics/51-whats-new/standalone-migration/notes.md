@@ -27,7 +27,7 @@ bootstrapApplication(App, {
 
 ## Key points
 
-- **Measured in the demo** (the real migration from `@angular/core` 22.2.3 on a small app: `AppModule` declares `App` and `MenuList`, bootstraps `App`):
+- **Measured in the demo** (the real migration from `@angular/core` 22.3.3 on a small app: `AppModule` declares `App` and `MenuList`, bootstraps `App`):
 
 | Step                       | Files it changed                                       | Result                                                                                                                 |
 | -------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |

@@ -22,7 +22,7 @@ In [[template|templates]], we read a signal by **calling it**: `{{ count() }}`. 
 
 ## Key points
 
-- Forgot the `()`? Angular 22 warns twice at build time: **NG8109** (_followers is a function and should be invoked: followers()_) and **NG8117** (_Function in text [[interpolation|interpolation]] should be invoked: followers()_). In dev mode, the screen would show `[Signal: 12]` instead of `12`.
+- Forgot the `()`? Angular warns at build time with **NG8109** (_followers is a function and should be invoked: followers()_). Up to v22.2 it also warned with NG8117 (_Function in text [[interpolation|interpolation]] should be invoked_); Angular 22.3 retired that second check. In dev mode, the screen would show `[Signal: 12]` instead of `12`.
 - Reading a signal in the template is what tells Angular to refresh that component. With signals, we never call `markForCheck()` by hand, even with [[onpush|OnPush]] (the default in v22).
 - Angular patches only the text and attributes that actually changed. The demo flashes every DOM node that really changed.
 - `@let` (v18.1+) keeps a template value in a local variable. It's still recalculated on every refresh, so heavy logic belongs in a `computed()`.

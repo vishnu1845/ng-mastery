@@ -19,7 +19,7 @@ ng update @angular/core --migrate-only --from=21 --to=22  # rerun one version's 
 
 ## Key points
 
-- **Measured in the demo** (the installed `@angular/cli` and `@angular/core` 22.2.3, and their real migrations run on an app written for v21):
+- **Measured in the demo** (the installed `@angular/cli` 22.3.2 and `@angular/core` 22.3.3, and their real migrations run on an app written for v21):
 
 | Measured                                                 | Result                                                                                                                                                                                         |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ ng update @angular/core --migrate-only --from=21 --to=22  # rerun one version's 
 | `change-detection-eager` on a component with no line     | adds `changeDetection: ChangeDetectionStrategy.Eager` and its import                                                                                                                           |
 | `strict-templates-default` on a tsconfig with no setting | adds `"strictTemplates": false` to `tsconfig.app.json`                                                                                                                                         |
 | What v22 needs                                           | TypeScript `>=6.0 <6.1`, Node `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`, rxjs `^6.5.3 \|\| ^7.4.0`, zone.js optional                                                                              |
-| `@angular/core` peer `@angular/compiler`                 | exactly `22.2.3`: every `@angular/*` package moves together                                                                                                                                    |
+| `@angular/core` peer `@angular/compiler`                 | exactly `22.3.3`: every `@angular/*` package moves together                                                                                                                                    |
 
 - **Why one major at a time:** each version's migrations expect the code of the version before. The CLI checks it: a jump of more than one major stops with the error above.
 - **Update migrations keep behaviour, they don't modernise.** v22 made [[onpush|OnPush]] the default, so `ng update` writes [[eager-change-detection|`ChangeDetectionStrategy.Eager`]] into every [[component|component]] that had no line: the app behaves exactly as before. Moving to OnPush, [[signal|signals]] or the new [[control-flow|control flow]] is a separate, optional step (the code migrations).

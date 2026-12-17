@@ -151,6 +151,11 @@
   font-size: var(--fs-sm);
 }
 
+// A light outline, so "Knew it" and "Revise" read as buttons before anything is marked
+.marks .btn-ghost:not([aria-pressed='true']) {
+  border-color: var(--border);
+}
+
 .marks .knew[aria-pressed='true'] {
   color: var(--success);
 }

@@ -28,7 +28,7 @@ export class Bill {
 
 ## Key points
 
-- **Measured in the demo** (this Angular 22.2.3 app, and the tags in the installed type definitions):
+- **Measured in the demo** (this Angular 22.3.3 app, and the tags in the installed type definitions):
 
 | Version | Tried here                                                         | Result                                                                                              |
 | ------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -44,8 +44,10 @@ export class Bill {
 | v22     | `ChangeDetectionStrategy` values                                   | OnPush 0, Eager 1, Default 1 (Default is the deprecated name of Eager)                              |
 | v22     | `resource`, `rxResource`, `httpResource`, `form` docs              | stable since 22.0                                                                                   |
 | v22     | `withIncrementalHydration` docs                                    | stable since 20.0, deprecated: incremental hydration is on by default with `provideClientHydration` |
+| v22.3   | `withViewTransitions`, `withErrorBoundaries` docs                  | stable since 22.3 · developer preview since 22.3                                                    |
 
 - **The release cycle changed in v22:** one major a year (it was two), each supported for 24 months. Today (December 2026) v16 to v20 are out of support; v21 has [[lts|LTS]] until June 2027.
+- **Minors add features too.** Angular 22.3 made `withViewTransitions()` stable and added router error boundaries (developer preview), `http.query()` for the HTTP `QUERY` method, `++`/`--` in event bindings and a new library builder that replaces ng-packagr.
 - **Feature stages:** experimental → [[developer-preview|developer preview]] → stable. Only stable APIs follow the [[deprecation]] rules (deprecated for at least two majors before removal).
 - **Defaults moved, the old ways still compile:** `standalone: false`, [[eager-change-detection|`ChangeDetectionStrategy.Eager`]], `*ngIf` and `provideZoneChangeDetection()` all still work in v22. That is why old apps can upgrade step by step.
 - **Interview favourites:** "What changed in v17?" (control flow, `@defer`, the [[esbuild|esbuild]] builder), "Why signals?" (fine-grained updates without [[zone-js|Zone.js]]), "What is the default [[change-detection|change detection]] in v22?" (OnPush).

@@ -44,20 +44,17 @@ export function tile<T>(request: Observable<T>): Observable<Tile<T>> {
     @if (data(); as tiles) {
       <div class="tiles">
         <div class="tile">
-          <strong>{{ tiles.users.data?.length ?? '–' }}</strong
-          ><span>users</span>
+          <strong>{{ tiles.users.data?.length ?? '–' }}</strong><span>users</span>
         </div>
         <div class="tile">
-          <strong>{{ tiles.products.data?.length ?? '–' }}</strong
-          ><span>products</span>
+          <strong>{{ tiles.products.data?.length ?? '–' }}</strong><span>products</span>
         </div>
         <div class="tile" [class.failed]="tiles.posts.error">
           <strong>{{ tiles.posts.data?.length ?? '–' }}</strong>
           <span>{{ tiles.posts.error || 'posts' }}</span>
         </div>
         <div class="tile">
-          <strong>{{ openTodos(tiles) }}</strong
-          ><span>open todos</span>
+          <strong>{{ openTodos(tiles) }}</strong><span>open todos</span>
         </div>
       </div>
       <p class="muted took">All four answered in {{ took() }} ms</p>

@@ -69,7 +69,7 @@ The site needs its Node server (SSR and the small demo API in `src/server.ts`), 
 2. **New → Blueprint** → pick `ng-mastery` → **Apply**. The first build takes about 5 minutes.
 3. The site goes live at `https://ng-mastery.onrender.com` (or the name Render shows), and every push to `main` deploys again.
 
-The free plan sleeps after 15 minutes without visits, so the first visit after that waits about a minute. To use your own domain, add it in Render and to `NG_ALLOWED_HOSTS` in `render.yaml`, and change `site` in `src/app/core/app-links.ts`, the `og:image` URL in `src/index.html` and `public/robots.txt`.
+The free plan sleeps after 15 minutes without visits, so the first visit after that waits about a minute. A free uptime monitor (for example UptimeRobot) that opens the site every 10 minutes keeps it awake; one service running all month fits in Render's free hours. To use your own domain, add it in Render and to `NG_ALLOWED_HOSTS` in `render.yaml`, and change `site` in `src/app/core/app-links.ts`, the `og:image` URL in `src/index.html` and `public/robots.txt`.
 
 ### Search engines
 

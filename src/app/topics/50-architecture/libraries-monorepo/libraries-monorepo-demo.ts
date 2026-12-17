@@ -41,14 +41,12 @@ export default class LibrariesMonorepoDemo {
       },
     },
     {
-      code: 'ng-package.json and src/public-api.ts',
+      code: 'The library package.json "exports" and src/public-api.ts',
       run: async () => {
-        const ngPackage = await json<{ dest: string; lib: { entryFile: string } }>(
-          'ng-package.json',
-        );
+        const pkg = await json<{ exports: Record<string, string> }>('ninja-ui/package.json');
         const api = fileEnding((await loadSchematics()).commands['library'], 'public-api.ts');
         const lines = api.split('\n').filter((line) => line.startsWith('export'));
-        return `dest "${ngPackage.dest}", entryFile "${ngPackage.lib.entryFile}" · public-api.ts: ${lines.join(' ')}`;
+        return `exports ${JSON.stringify(pkg.exports)} · public-api.ts: ${lines.join(' ')}`;
       },
     },
     {
@@ -56,35 +54,33 @@ export default class LibrariesMonorepoDemo {
       run: async () => {
         const pkg = await json<{
           peerDependencies: Record<string, string>;
-          dependencies: Record<string, string>;
+          dependencies?: Record<string, string>;
           sideEffects: boolean;
         }>('ninja-ui/package.json');
-        return `peerDependencies ${JSON.stringify(pkg.peerDependencies)} · dependencies ${JSON.stringify(pkg.dependencies)} · sideEffects ${pkg.sideEffects}`;
+        return `peerDependencies ${JSON.stringify(pkg.peerDependencies)} · dependencies ${pkg.dependencies ? JSON.stringify(pkg.dependencies) : 'none'} · sideEffects ${pkg.sideEffects}`;
       },
     },
     {
-      code: 'The root tsconfig.json paths and package.json devDependencies after ng g library',
+      code: 'The root tsconfig.json paths, and whether the root package.json changed',
       run: async () => {
         const facts = await loadSchematics();
-        const root = JSON.parse(facts.commands['library'].files['/package.json']!) as {
-          devDependencies: Record<string, string>;
-        };
-        return `paths: ${JSON.stringify(facts.library.paths)} · ng-packagr in devDependencies: ${root.devDependencies['ng-packagr'] ?? 'no'}`;
+        const changed = '/package.json' in facts.commands['library'].files;
+        return `paths: ${JSON.stringify(facts.library.paths)} · root package.json changed: ${changed ? 'yes' : 'no'}`;
       },
     },
     {
-      code: 'The generated component and the production tsconfig',
+      code: 'The generated component, and the compilation mode of each build configuration',
       run: async () => {
         const library = (await loadSchematics()).commands['library'];
         const code = fileEnding(library, 'lib/ninja-ui.ts');
-        const prod = await json<{ angularCompilerOptions: { compilationMode: string } }>(
-          'tsconfig.lib.prod.json',
-        );
-        return `${exported(code)}, selector ${code.match(/selector: '([^']+)'/)![1]} · tsconfig.lib.prod.json compilationMode "${prod.angularCompilerOptions.compilationMode}"`;
+        const { configurations } = (await loadSchematics()).library.project.architect.build;
+        const mode = (name: string) =>
+          configurations?.[name]?.['compilationMode'] ?? 'not set (the builder uses "partial")';
+        return `${exported(code)}, selector ${code.match(/selector: '([^']+)'/)![1]} · production: ${mode('production')} · development: ${mode('development')}`;
       },
     },
     {
-      code: 'A published library built the same way: node_modules/@angular/cdk/package.json',
+      code: 'A published library in the Angular Package Format: node_modules/@angular/cdk/package.json',
       run: async () => {
         const { apf } = await loadSchematics();
         return `${apf.name} ${apf.version}: type "${apf.type}", sideEffects ${apf.sideEffects}, ${apf.entryPoints} entry points · "./overlay" → ${JSON.stringify(apf.overlay)} · peers: ${Object.keys(apf.peerDependencies).join(', ')}`;

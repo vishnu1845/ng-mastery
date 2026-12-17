@@ -42,7 +42,7 @@ A **trigger** decides when a [[defer-block|`@defer`]] block downloads and render
   | `on interaction; on timer(800ms)`: nobody clicks              | placeholder → content at ≥ 800 ms                          |
   | `on interaction(opener)`: click a button outside the block    | placeholder → content                                      |
 
-- **Which events?** (from the Angular source) `interaction` listens for `click` and `keydown`; `hover` for `mouseenter`, `mouseover` and `focusin`, so keyboard users get it too. `idle` uses `requestIdleCallback()`, with a `setTimeout` fallback. `viewport` uses an `IntersectionObserver` and takes options such as `rootMargin` to start early.
+- **Which events?** (from the Angular source) `interaction` listens for `click` and `keydown`; `hover` for `mouseenter`, `mouseover` and `focusin`, so keyboard users get it too. `idle` uses `requestIdleCallback()`, with a `setTimeout` fallback. `viewport` uses an `IntersectionObserver` and takes its options: `rootMargin` to start early, `threshold`, and since v22.3 `scrollMargin`, which starts early for a block inside its own scrolling container (a side panel or a carousel).
 - **No target means "watch the placeholder".** Then the `@placeholder` must exist (NG8019) and have exactly one root element (NG8020). Give a target with a [[template-reference-variable|template reference variable]]: `on viewport(footer)`.
 - **`when` fires once:** setting the [[signal|signal]] back to false does not remove the content (measured). For show/hide, put an `@if` inside the block.
 - **Timers take units:** `timer(500ms)` or `timer(5s)`.

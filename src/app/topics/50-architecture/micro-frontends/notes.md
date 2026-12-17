@@ -36,7 +36,7 @@ export function defineMenu(): Promise<void> {
   | Measured                                                                   | Result                                                                           |
   | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
   | Loading the remote: `import(manifest["remote-menu"])`, then `defineMenu()` | 1 file, about 122 kB of JavaScript (its own Angular) · `<ichiraku-menu>` defined |
-  | Host and remote: `VERSION`, `ApplicationRef`, the platform                 | both 22.2.3 · the same `ApplicationRef` class: false · the same platform: false  |
+  | Host and remote: `VERSION`, `ApplicationRef`, the platform                 | both 22.3.3 · the same `ApplicationRef` class: false · the same platform: false  |
   | `isDevMode()` in the host and in the remote                                | dev build: host true, remote false · production: both false                      |
   | Data in: `guest="Goku"`, then `setAttribute("guest", "Sasuke")`            | "Welcome, Goku!" · then "Welcome, Sasuke!"                                       |
   | Data out: click Gyoza; listeners on the element and on `document`          | element: `[Gyoza]` · document: `[]` (Angular elements' events don't bubble)      |

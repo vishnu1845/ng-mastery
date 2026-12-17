@@ -56,6 +56,11 @@ const clock = (seconds: number) =>
       height: 2.25rem;
     }
 
+    /* A light outline, so the record button reads as a button */
+    .btn-ghost {
+      border-color: var(--border);
+    }
+
     .is-live {
       border-color: var(--danger);
       color: var(--danger);

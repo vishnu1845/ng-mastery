@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  overflow-x: hidden; // only the footer links scroll sideways, never the whole sidebar
+  overflow-x: hidden; // the sidebar never scrolls sideways
   overflow-y: auto;
   border-right: 1px solid var(--border);
   background: var(--sidebar-bg);
@@ -125,9 +125,9 @@
   position: sticky;
   bottom: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
   margin-top: auto;
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
   border-top: 1px solid var(--border);
@@ -141,19 +141,12 @@
   white-space: nowrap;
 }
 
-// FOOTER LINKS: one row that scrolls sideways on its own when it doesn't fit, faded at the right edge
+// FOOTER LINKS: one row under the count, every link visible (it wraps only if it must)
 .foot-links {
   display: flex;
-  min-width: 0;
+  flex-wrap: wrap;
   gap: var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
-
-  // Scrolled to the end: no fade over the last link
-  &.at-end {
-    mask-image: none;
-  }
+  margin-left: calc(-1 * var(--space-2)); // the link text lines up with the count above
 }
 
 .foot-link {

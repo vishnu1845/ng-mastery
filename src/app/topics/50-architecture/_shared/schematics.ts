@@ -29,7 +29,13 @@ export interface SchematicsFacts {
     peerDependencies: Record<string, string>;
   };
   library: {
-    project: { projectType: string; prefix: string; architect: { build: { builder: string } } };
+    project: {
+      projectType: string;
+      prefix: string;
+      architect: {
+        build: { builder: string; configurations?: Record<string, Record<string, string>> };
+      };
+    };
     paths: Record<string, string[]> | null;
   };
 }

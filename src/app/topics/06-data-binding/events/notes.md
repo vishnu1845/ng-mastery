@@ -39,7 +39,7 @@ On elements with children, like `<select>` or `<textarea>`, `$event.target` stay
 ## Key points
 
 - An event binding can hold several statements: `(click)="count.set(0); log('reset')"`.
-- Event binding is the only binding where assignments are allowed.
+- Event binding is the only binding where assignments are allowed. Since v22.3 that includes `++` and `--`: `(click)="quantity++"` works on a plain field. A [[signal|signal]] still needs `count.update(n => n + 1)`, and `{{ count++ }}` in a property binding or interpolation fails with "Bindings cannot contain assignments".
 - For a DOM event, `$event` is the real browser event. For a component `output()`, it's the plain value, so it has no `target`.
 
 ## Say it like this

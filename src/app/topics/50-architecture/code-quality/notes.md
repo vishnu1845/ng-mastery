@@ -48,7 +48,7 @@ module.exports = defineConfig([
 
 ## Key points
 
-- **Measured in the demo** (TypeScript 6.0.3, ESLint 10 and Prettier 3.9, run on small snippets during this site's build):
+- **Measured in the demo** (TypeScript 6.0.3, ESLint 10 and Prettier 3.10, run on small snippets during this site's build):
 
   | Measured                                                                                      | Result                                                                                                                                                       |
   | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |

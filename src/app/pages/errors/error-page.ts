@@ -8,6 +8,7 @@ import { CodeBlock } from '@shared/ui/code-block/code-block';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { Catalog, topicNumber } from '@topics/catalog';
 import { ErrorRunner } from './error-runner';
+import { notFoundStatus } from '@core/seo/not-found-status';
 
 /** One error: the message, why it happens, broken vs fixed code, and a live run for runtime errors. */
 @Component({
@@ -26,6 +27,10 @@ export default class ErrorPage {
 
   protected readonly version = VERSION.full;
   protected readonly entry = computed(() => findError(this.code()));
+
+  constructor() {
+    notFoundStatus(() => !this.entry());
+  }
   protected readonly kind = computed(() => {
     const entry = this.entry();
     return entry ? ERROR_KINDS[entry.kind] : undefined;

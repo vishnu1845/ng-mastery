@@ -1866,7 +1866,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'Library',
     short:
       "Code we call for a specific task, like Chart.js for charts. We stay in control of the app's structure.",
-    body: 'In an Angular workspace, a library is also a project of its own: `ng g library` creates one, and ng-packagr builds it into a package that several apps can install.',
+    body: 'In an Angular workspace, a library is also a project of its own: `ng g library` creates one, and the `@angular/build:library` builder (ng-packagr before v22.3) builds it into a package that several apps can install.',
     related: ['framework', 'public-api', 'peer-dependency'],
     lessons: ['/introduction/framework-vs-library', '/architecture/libraries-monorepo'],
   },

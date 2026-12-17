@@ -159,5 +159,9 @@ export default class VersionTimelineDemo {
       code: 'v22: withIncrementalHydration()',
       run: () => this.tags('withIncrementalHydration'),
     },
+    {
+      code: 'v22.3: the router features of this minor',
+      run: () => this.tags('withViewTransitions', 'withErrorBoundaries'),
+    },
   ];
 }

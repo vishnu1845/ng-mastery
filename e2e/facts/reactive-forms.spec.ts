@@ -34,8 +34,9 @@ test('controls-groups: a model in the class, synchronous both ways', async ({ pa
     '→ right away: email "x@y.in", valid true',
     `→ "Pune" and "Pune" · get('address.town') is null`,
     '→ value {"email":"naruto@example.dev"} · dirty false · touched true',
-    // production: the development checks are gone, so these fail with TypeErrors
-    "✗ throws TypeError: Cannot read properties of null (reading '_rawValidators')",
+    // production: a wrong name throws NG01055 (since 22.3); a missing [formGroup] is a dev-only check,
+    // so production fails later with a TypeError
+    '✗ throws Error: NG01055',
     "✗ throws TypeError: Cannot read properties of null (reading 'addControl')",
   ]);
 });

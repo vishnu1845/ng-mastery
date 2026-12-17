@@ -39,6 +39,7 @@ const APIS = [
   ['@angular/common', ['NgIf', 'NgForOf', 'NgSwitch']],
   ['@angular/forms/signals', ['form']],
   ['@angular/platform-browser', ['withIncrementalHydration']],
+  ['@angular/router', ['withViewTransitions', 'withErrorBoundaries']],
 ];
 
 /** Every .d.ts file of a package's types/ folder. */
@@ -113,11 +114,21 @@ function versions(root) {
 
 // NG UPDATE: its flags, and the error it prints when asked to skip a major version
 
+// Since 22.3 the CLI ships as bundled chunks with hashed names: find the one holding a marker
+function cliSource(root, marker) {
+  const dir = join(root, 'node_modules/@angular/cli/lib');
+  for (const name of readdirSync(dir).filter((file) => file.endsWith('.js'))) {
+    const source = readFileSync(join(dir, name), 'utf8');
+    if (source.includes(marker)) return source;
+  }
+  throw new Error(`No @angular/cli chunk contains "${marker}"`);
+}
+
+// `.option('name'` or `.option("name"`
+const OPTION = /\.option\(['"]([\w-]+)['"]/g;
+
 function updateCommand(root) {
-  const source = readFileSync(
-    join(root, 'node_modules/@angular/cli/src/commands/update/cli.js'),
-    'utf8',
-  );
+  const source = cliSource(root, 'nextMajorVersionFromCurrent');
   const start = source.indexOf('const nextMajorVersionFromCurrent');
   const block = source.slice(start, source.indexOf('return 1;', start));
   // the message, filled in the way the CLI fills it for an app on v18 that asks for v22
@@ -129,7 +140,7 @@ function updateCommand(root) {
     .replaceAll('${currentMajorVersion}', '18')
     .replaceAll('\\n', '\n');
   return {
-    options: [...source.matchAll(/\.option\('([\w-]+)'/g)].map((match) => match[1]),
+    options: [...source.matchAll(OPTION)].map((match) => match[1]),
     oneMajorAtATime: source.includes('toBeInstalledMajorVersion - currentMajorVersion > 1'),
     message,
   };
@@ -138,45 +149,23 @@ function updateCommand(root) {
 // THE CLI'S AI HELPERS: `ng mcp` tools and `ng new --ai-config`
 
 function mcpTools(root) {
-  const dir = join(root, 'node_modules/@angular/cli/src/commands/mcp/tools');
-  const files = typeFiles(dir).map((file) => file.replace(/\.d\.ts$/, '.js'));
-  const tools = [];
-  for (const file of files) {
-    let mod;
-    try {
-      mod = require(file);
-    } catch {
-      continue;
-    }
-    for (const value of Object.values(mod)) {
-      if (
-        value &&
-        typeof value === 'object' &&
-        typeof value.name === 'string' &&
-        'factory' in value
-      ) {
-        tools.push({
-          name: value.name,
-          readOnly: !!value.isReadOnly,
-          localOnly: !!value.isLocalOnly,
-        });
-      }
-    }
-  }
-  const server = readFileSync(
-    join(root, 'node_modules/@angular/cli/src/commands/mcp/mcp-server.js'),
-    'utf8',
-  );
-  const experimental = server.match(/EXPERIMENTAL_TOOLS = \[([^\]]*)\]/)?.[1].trim() ?? '';
-  const command = readFileSync(
-    join(root, 'node_modules/@angular/cli/src/commands/mcp/cli.js'),
-    'utf8',
-  );
+  const source = cliSource(root, 'EXPERIMENTAL_TOOLS');
+  // Each tool is `declareTool({ name: "…", …, isReadOnly: …, isLocalOnly: …, factory`
+  const tools = [
+    ...source.matchAll(
+      /= declareTool\(\{\s*name: "([\w-]+)"[\s\S]*?isReadOnly: (true|false),\s*isLocalOnly: (true|false)/g,
+    ),
+  ].map(([, name, readOnly, localOnly]) => ({
+    name,
+    readOnly: readOnly === 'true',
+    localOnly: localOnly === 'true',
+  }));
+  const experimental = source.match(/EXPERIMENTAL_TOOLS = \[([^\]]*)\]/)?.[1].trim() ?? '';
   return {
     tools: tools.sort((a, b) => a.name.localeCompare(b.name)),
     experimentalEmpty: experimental === '',
     /** The flags of `ng mcp` */
-    options: [...command.matchAll(/\.option\('([\w-]+)'/g)].map((match) => match[1]),
+    options: [...source.matchAll(OPTION)].map((match) => match[1]),
   };
 }
 

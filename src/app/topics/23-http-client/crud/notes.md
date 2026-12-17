@@ -46,6 +46,7 @@ this.api.create(user).subscribe((saved) => this.users.update((list) => [...list,
 - **Cold:** `http.post('api/users', user)` without `subscribe()` sent **nothing**. Measured: 8 users before, 8 after. Each `subscribe()` sends a **new** request, so two subscribers make two POSTs ([[share-replay|`shareReplay`]] in topic 22 shares one).
 - **No unsubscribe needed** for a normal request: it completes after the response. Unsubscribing early **cancels** it.
 - `delete` and `get` take no body. `post`, `put` and `patch` take the body as the second argument; objects are sent as JSON.
+- **New in v22.3: `http.query(url, body)`** sends the HTTP `QUERY` method: a safe, repeatable read like `GET`, but with a body, for searches too big or too structured for a URL. The server must support `QUERY`.
 
 ## Say it like this
 
