@@ -28,7 +28,7 @@ npm start          # http://localhost:4200
 | A coding challenge            | `src/app/practice/challenges/<slug>/` |
 | Tests for measured facts      | `e2e/facts/`                          |
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the app works, how to add a lesson and how to add a challenge.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the app works, how to add a lesson and how to add a challenge. [docs/AUTHORING.md](docs/AUTHORING.md) is the checklist for writing one.
 
 ## Writing style
 

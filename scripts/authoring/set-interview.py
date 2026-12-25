@@ -13,7 +13,7 @@ The section becomes:
 
   "Angular is ..."
 
-Rules for the answer (see CLAUDE.md, "Interview answers"): 35-55 words, 3-4 short spoken
+Rules for the answer (see docs/AUTHORING.md, "Interview answers"): 35-55 words, 3-4 short spoken
 sentences, no "in my demo", nothing to look up. It prints the word count of each one it writes.
 """
 

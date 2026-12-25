@@ -1,20 +1,12 @@
-# NgMastery: guide for Claude
+# Writing lessons
 
-NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mastery). It is built one topic at a time. Every lesson has a live demo that **measures** real Angular behaviour, notes in simple English, and an interview answer. Read this file first, then `docs/ARCHITECTURE.md` (how the code works, how to add a lesson) and `docs/ROADMAP.md` (status and plan).
+How a lesson or a topic is written, measured and checked. Read [ARCHITECTURE.md](./ARCHITECTURE.md) first: it shows how the code works, and how to add a lesson or a challenge.
 
-## Working with Vishnu
+- Notes and lessons are in **simple English**: short sentences, one idea each.
+- Code is the simplest version that works. Section comments look like `// SECTION NAME`.
+- **Names in examples** come from anime (Naruto, Goku, Mikasa, Sasuke, Kakashi, Shikamaru…) or are common modern names (Alex, Alice, Sarah).
 
-- Replies are casual and brief. He often writes "bro", "dude", Hinglish. Notes and lessons themselves are always in **simple English**.
-- **"next"** means: build the next unfinished topic end to end (the checklist below), commit, push to `main`, wait for CI, then reply with a short summary.
-- Refer to his teammates by role, never by name.
-- Code: the simplest, cleanest approach; section comments as `// SECTION NAME` (no `// ===== =====` banners).
-- **Names in examples:** classic anime names (Naruto, Goku, Mikasa, Sasuke, Itachi, Kakashi, Rock Lee, Shikamaru…) or classic modern names (Alex, Alice, Sarah). Never old-style names like Asha, Ravi, Meera, and not his own name.
-
-## Status
-
-All 52 topics are done (412 lessons, 324 glossary terms, 77 error codes; on Angular 22.3). `/practice` has 54 coding challenges that run the real compiler in the browser; how it works and how to add one is in `docs/ARCHITECTURE.md` → "Practice". The syllabus is complete: new work is site features (see `docs/ROADMAP.md`) and keeping lessons in step with new Angular releases.
-
-## "next": the definition of done for a topic
+## When a topic is done
 
 1. **Read the outline** in the topic's `topic.ts`. Keep its slugs and order. Check the Angular source in `node_modules/@angular/*` (types in `types/*.d.ts`, code in `fesm2022/*.mjs`) for every API and default you teach. Never trust memory or blog posts for Angular 22 facts; the outlines were already checked against v22, but behaviour must be measured.
 2. **Build each lesson** in `src/app/topics/NN-topic/<slug>/` (see "How to add a lesson" in `docs/ARCHITECTURE.md`):
@@ -26,11 +18,8 @@ All 52 topics are done (412 lessons, 324 glossary terms, 77 error codes; on Angu
 4. **Glossary:** add new terms to `src/app/glossary/glossary-terms.ts` (A–Z by slug; `short`, optional `body`, `example`, `related`, `lessons`), add lesson URLs to existing related terms, add the patterns to the top of `TERMS` in `scripts/authoring/link-terms.py`, then run it to link first mentions in the notes.
 5. **Error index:** every NG code the notes mention needs an entry in `src/app/errors/angular-errors.ts` (sorted by code) with exact messages and broken/fixed snippets, and runtime codes need a repro in `src/app/errors/repros/ngXXXX.ts` registered in `repros/index.ts`. Add the new lesson URLs to the `lessons` of codes that already exist. Only add `docs:` when angular.dev really has that error page.
 6. **e2e facts spec:** `e2e/facts/<topic-slug>.spec.ts` runs every case in production and compares the exact text, plus checks of the live demos. Add the spec to the `TIMING` list in `playwright.config.ts` when it uses timers, Zone.js or real waits.
-7. **Docs:** update the counters in `docs/ROADMAP.md` ("Where we are": topics, lessons, glossary terms, error codes) and the "Status" section of this file.
+7. **Docs:** update the counters in `docs/ROADMAP.md` ("Where we are": topics, lessons, glossary terms, error codes).
 8. **All checks green**, in this order: `npm run format`, `npm run lint`, `npm run test:ci`, `npm run check:errors`, `npm run build`, then the full `npm run e2e` against the fresh build (every page must fit a 360px phone with no console errors).
-9. **Commit and push to `main`**: message `Topic NN: Name (N lessons)`. Wait for CI (`gh run list -b main -L1`) to pass. If CI fails, fix it and push again.
-10. **Notion** (only if the Notion connector is available): update the topic's page (see "Notion page format").
-11. Reply in 4–6 short lines: what's live, the surprising measured facts, what's next.
 
 ## notes.md format
 
@@ -140,18 +129,3 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **An empty `Injector.create()` is not "an app without the provider".** `providedIn: 'root'` services (since v21 also `HttpClient`) exist in every real app. To show what happens without a provider, start a real one: `createApplication({ providers: [] })`.
 - **Practice bugs must be real in this Angular version.** Two planned "find the bug" challenges were wrong when measured: a click refreshes the view anyway, and an effect that writes a signal runs before the template is rendered. Run the starter first, then explain it.
 - **`_word_` around text with `*ngIf`:** Prettier turns `**Q: … *ngIf …**` into broken emphasis. Write "ngIf" without the star in question lines.
-
-## Notion page format
-
-Each topic has a Notion page in Vishnu's "Angular" page named like `36 · Change Detection (Zone.js, Zoneless, OnPush)`. Replace its content with:
-
-1. The checklist with every item ticked (`- [x]`), plus any lessons added beyond it.
-2. `---`, then one section per lesson: `## 1️⃣ Title`, a blue callout `<callout icon="📌" color="blue_bg">` with the definition, a short code block, a "Measured | Result" table, and a green callout `<callout icon="🗣️" color="green_bg">` with **Say it like this:** and the same text as the notes.
-3. `## ⚡ Rapid-fire`: 12–16 bullets, `- <b>question?</b> → short answer`.
-
-Topic 35 (`35 · Signal Forms (stable in v22)`) and 36 are good examples to copy from.
-
-## Git rules
-
-- In this repo, commit and push to `main` directly (no PRs) once every check passes. Never commit secrets, `.env` files or local settings.
-- One commit per topic, plus small follow-up fix commits if CI finds something.

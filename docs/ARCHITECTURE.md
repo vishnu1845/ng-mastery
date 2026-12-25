@@ -222,7 +222,7 @@ CI (`.github/workflows/ci.yml`) runs all of them on every push. Locally, `npm ru
 - `probe-cases.mjs <topic> <lesson,...> [base-url]` clicks every "Measured" case and prints the results, to copy into notes tables and e2e specs.
 - `link-terms.py '<NN>-*' [--apply]` links the first mention of glossary terms in a topic's notes.
 
-`CLAUDE.md` at the repo root is the full checklist for building a topic.
+[AUTHORING.md](./AUTHORING.md) is the full checklist for building a topic.
 
 ## Packages added later, when their topics arrive
 
