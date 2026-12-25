@@ -1,0 +1,25 @@
+name: Mistake in a lesson
+description: Something on a page is wrong, broken or hard to understand
+title: 'Mistake: '
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The link to the lesson, error page or glossary word
+      placeholder: https://ng-mastery.onrender.com/signals-basics/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: For a broken demo, say what you clicked and what you saw
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Only for a broken page or demo
+      placeholder: Chrome 140 on Android
