@@ -129,6 +129,10 @@ src/app/
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full structure, conventions and how to add a lesson. The build order and planned features are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Contribute
+
+Found a mistake? Every lesson has a link at the end that opens its notes on GitHub. For anything bigger, [CONTRIBUTING.md](CONTRIBUTING.md) shows how the project is built and checked.
+
 ## Also by the author
 
 - [JSProof](https://github.com/vishnu1845/js-proof): JavaScript, proven in your browser. Every example runs, every lesson ends with practice.

@@ -1,0 +1,10 @@
+name: Idea
+description: A lesson, demo or feature you miss
+title: 'Idea: '
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help you learn Angular better?
+    validations:
+      required: true
