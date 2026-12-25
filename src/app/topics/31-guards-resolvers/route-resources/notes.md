@@ -44,6 +44,6 @@ export class UserPage {
 
 ## Say it like this
 
-**Q: What are route resources in Angular 22.2?**
+**Q: What are route resources in Angular?**
 
-"Route resources, a developer preview in Angular 22.2, let a route create resources from its params. By default they're blocking, so the navigation waits like a resolver and the page gets the value. With nonBlocking, the page opens at once and gets the resource, which fills in later. It's still a preview."
+"Route resources let a route load data with resources built from its params. By default they are blocking: the navigation waits, like with a resolver, and the page gets the value. With nonBlocking, the page opens at once and the data fills in later. Unlike a resolver, the data also follows later param changes."

@@ -9,6 +9,7 @@
     "src/app/topics/43-testing-basics/_lab/testbed-lab.ts",
     "src/app/topics/43-testing-basics/_lab/vitest-lab.ts",
     "src/app/topics/44-testing-advanced/_lab/advanced-lab.ts",
-    "src/app/topics/50-architecture/_lab/remote-menu.ts"
+    "src/app/topics/50-architecture/_lab/remote-menu.ts",
+    "src/app/practice/_lab/frame.ts"
   ]
 }

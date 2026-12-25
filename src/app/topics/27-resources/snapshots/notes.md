@@ -54,4 +54,4 @@ readonly steady = resourceFromSnapshots(
 
 **Q: What are resource snapshots?**
 
-"snapshot() gives a resource's whole state as one value: the status plus the value or the error. resourceFromSnapshots turns a signal of snapshots back into a read-only resource. So I can transform resources with computed or linkedSignal, like keeping the old data on screen while the next item loads. resourceFromSnapshots is still experimental."
+"A snapshot gives a resource's whole state as one value: the status, plus the value or the error. resourceFromSnapshots does the reverse and turns a signal of snapshots into a read-only resource. So I can transform a resource with computed or linkedSignal, for example to keep the old data on screen while the next item loads."

@@ -148,6 +148,11 @@
     </div>
   </section>
 
+  <!-- PRACTICE: read it, then write it -->
+  @if (lesson(); as current) {
+    <app-try-it [topic]="topic()" [lesson]="current" />
+  }
+
   <!-- FINISH: where the reader actually finishes, not only at the top -->
   @if (lesson() && !isDone()) {
     <div class="finish">

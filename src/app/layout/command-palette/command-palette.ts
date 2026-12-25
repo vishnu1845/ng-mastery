@@ -4,6 +4,7 @@ import { NgIcon } from '@ng-icons/core';
 import { Catalog, SearchResult, topicNumber } from '@topics/catalog';
 import type { GlossaryTerm } from '@glossary/glossary-terms';
 import type { AngularError } from '@errors/angular-errors';
+import type { ChallengeInfo } from '@practice/challenge.model';
 
 /**
  * Quick search (Ctrl/Cmd + K or "/"), built on the native <dialog> element:
@@ -23,9 +24,10 @@ export class CommandPalette {
   protected readonly query = signal('');
   protected readonly activeIndex = signal(0);
 
-  /** Glossary terms and error codes, loaded the first time the palette opens. */
+  /** Glossary terms, error codes and challenges, loaded the first time the palette opens. */
   private readonly terms = signal<readonly GlossaryTerm[]>([]);
   private readonly errors = signal<readonly AngularError[]>([]);
+  private readonly challenges = signal<readonly ChallengeInfo[]>([]);
 
   /** Search results, or the first lessons as suggestions when the box is empty. */
   protected readonly results = computed<SearchResult[]>(() => {
@@ -33,7 +35,8 @@ export class CommandPalette {
     if (query.trim())
       return [
         ...this.searchErrors(query),
-        ...this.catalog.search(query, 8),
+        ...this.catalog.search(query, 7),
+        ...this.searchChallenges(query),
         ...this.searchTerms(query),
       ].slice(0, 10);
     return this.catalog.lessonPath.slice(0, 6).map(({ topic, lesson, url }) => ({
@@ -51,6 +54,7 @@ export class CommandPalette {
       import('@errors/angular-errors').then(({ ANGULAR_ERRORS }) =>
         this.errors.set(ANGULAR_ERRORS),
       );
+      import('@practice/challenge-list').then(({ CHALLENGES }) => this.challenges.set(CHALLENGES));
     }
   }
 
@@ -98,6 +102,14 @@ export class CommandPalette {
           },
         ]
       : [];
+  }
+
+  private searchChallenges(query: string): SearchResult[] {
+    const term = query.trim().toLowerCase();
+    return this.challenges()
+      .filter(({ title, summary }) => `${title} ${summary}`.toLowerCase().includes(term))
+      .slice(0, 3)
+      .map(({ title, slug }) => ({ label: title, context: 'Practice', url: `/practice/${slug}` }));
   }
 
   private searchTerms(query: string): SearchResult[] {

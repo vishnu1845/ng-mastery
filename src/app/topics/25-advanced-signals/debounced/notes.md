@@ -47,4 +47,4 @@ export class PackageSearch {
 
 **Q: How do you debounce a signal?**
 
-"Angular 22 added an experimental debounced function: it follows a signal but only takes its value once it stops changing for a given time, like debounceTime for signals. It returns a resource, so status shows loading while it waits. Because it's experimental, in production I'd still use toObservable with debounceTime."
+"The classic way is a bridge to RxJS: toObservable, then debounceTime, then toSignal to come back. Angular also has a debounced function, which follows a signal and takes its value only after it stops changing for a given time. It returns a resource, so I can show a loading state while it waits."

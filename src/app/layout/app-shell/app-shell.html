@@ -14,7 +14,7 @@
 <div class="main-column">
   <app-topbar (menuClick)="navOpen.set(true)" (searchClick)="openSearch()" />
 
-  <main id="main-content" class="content" tabindex="-1">
+  <main id="main-content" class="content" [class.is-wide]="wide()" tabindex="-1">
     <router-outlet />
   </main>
 </div>

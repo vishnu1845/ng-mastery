@@ -1,6 +1,6 @@
 ## Definition
 
-**Angular** is an **open-source framework** developed and maintained by **Google**, based on **[[typescript|TypeScript]]**, used to build static as well as dynamic **Single Page Applications (SPA)**.
+**Angular** is an **open-source framework** developed and maintained by **Google**, based on **[[typescript|TypeScript]]**, used to build web applications, mostly **Single Page Applications (SPA)**. Routing, forms, HTTP and dependency injection are built in.
 
 ## 2026 update
 
@@ -17,4 +17,4 @@ Modern Angular (v22) is built with **[[standalone-component|standalone component
 
 **Q: What is Angular?**
 
-"Angular is an open-source framework by Google, built on TypeScript, for building single-page applications. It loads the app once and then updates only the parts of the page that change. Modern Angular uses standalone components and signals, which keeps the code simple and the app fast."
+"Angular is an open-source framework by Google for building web applications with TypeScript. It gives me everything in one place: components, routing, forms, HTTP and dependency injection. The app loads once and then updates only the parts of the page that change. Modern Angular is built on standalone components and signals."

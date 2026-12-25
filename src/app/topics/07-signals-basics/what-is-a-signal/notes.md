@@ -40,4 +40,4 @@ export class Cart {
 
 **Q: What is a signal in Angular?**
 
-"A signal is a reactive value. I read it by calling it like a function and change it with set or update. When it changes, Angular knows exactly which parts of the UI use it and updates only those. Signals made zoneless apps possible and are the base of modern Angular."
+"A signal is a wrapper around a value that tells Angular when the value changes. I read it by calling it like a function, and change it with set or update. Angular knows exactly which parts of the UI read it, and updates only those. That is what made zoneless apps possible."

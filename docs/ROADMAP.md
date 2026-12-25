@@ -13,7 +13,9 @@ angular.dev stays the official reference, and MDN-style docs are complete but he
 3. **Interview ready.** Every lesson ends with "Say it like this", an answer to say out loud.
 4. **Verified.** Every Angular 22 fact is checked against the installed source and compiler, not copied from blog posts.
 
-Every feature and lesson below is judged against these four.
+Since December 2026 there is a fifth: **you write it yourself.** `/practice` compiles the reader's code with the real Angular compiler and checks the running app.
+
+Every feature and lesson below is judged against these five.
 
 ## Where we are
 
@@ -22,8 +24,9 @@ Every feature and lesson below is judged against these four.
 | Topics         | 52   | 52                    |
 | Lessons        | 412  | 412                   |
 | Glossary terms | 324  | grows with each topic |
+| Challenges     | 54   | grows with new ideas  |
 
-Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 77 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, interview practice (`/interview`: one question per lesson with the "Say it like this" answer hidden, "knew it" / "revise" marks saved in the browser, and a one-card-at-a-time practice mode), `#` links on every notes section, an "Edit these notes on GitHub" link, `←` / `→` between lessons, site pages in search, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
+Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 77 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, interview practice (`/interview`: one question per lesson with the "Say it like this" answer hidden, "knew it" / "revise" marks saved in the browser, and a one-card-at-a-time practice mode), `#` links on every notes section, an "Edit these notes on GitHub" link, `←` / `→` between lessons, coding practice (`/practice`: 54 challenges in 9 groups, and `/playground`), site pages in search, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
 ## Syllabus check
 
@@ -117,7 +120,7 @@ A lesson is done only when all of this is true:
 - [ ] **Definition** is the exact short one from the Notion notes.
 - [ ] **Live demo** shows real, measured behaviour (DOM changes, timings, counts), never a fake animation.
 - [ ] **Notes** follow: Definition → code → Key points → Say it like this. Simple English, one idea per sentence.
-- [ ] **Say it like this** is 80–90 words at most (about 40 seconds out loud): the definition, one measured result from the demo, one catch. Applies from topic 23 on.
+- [ ] **Say it like this** is a real question and a 35–55 word answer (about 20 seconds out loud) that stays true next year. See "Interview answers" in `CLAUDE.md`.
 - [ ] **Facts are verified** against the installed Angular source or compiler output.
 - [ ] **Old vs new** is shown where interviewers still ask about the old way (`*ngIf`, `@Input()`, NgModules).
 - [ ] **Glossary:** new words are added, and the first mention of each known word is linked.
@@ -163,7 +166,7 @@ The questions are built from the notes that already exist ("Say it like this" an
 
 ### 4. Later
 
-- "Open in StackBlitz" on demos, to edit the code live.
+- More challenges. These topics have none and would suit one: RxJS basics and subjects (17, 18), lazy loading and `@defer` (30, 37), testing (43, 44), error handling (46), animations (47) and accessibility (49).
 - A true-black theme next to the current gray dark theme.
 - Old vs new syntax switch on code samples.
 - A "what changed" page listing new and updated lessons.

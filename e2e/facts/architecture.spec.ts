@@ -38,7 +38,7 @@ test('this-repo-structure: the folders, lazy routes and route providers', async 
 
   expect(await runCases(cases(page))).toEqual([
     expect.stringMatching(
-      /^→ \d+ routes: 10 pages with loadComponent, \d+ topics with loadComponent \+ loadChildren, 0 with an eager component$/,
+      /^→ \d+ routes: 13 pages with loadComponent, \d+ topics with loadComponent \+ loadChildren, 0 with an eager component$/,
     ),
     expect.stringMatching(
       /^→ 52 topics, \d+ lessons outlined, \d+ built · lessons\.ts loaders: \d+ \(functions, not code\)$/,

@@ -21,6 +21,9 @@ export class AppShell {
   /** Mobile: is the sidebar drawer open? */
   protected readonly navOpen = signal(false);
 
+  /** Pages with an editor use the full width. */
+  protected readonly wide = signal(false);
+
   constructor() {
     // CLOSE THE DRAWER AFTER EVERY NAVIGATION
     inject(Router)
@@ -28,7 +31,10 @@ export class AppShell {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.navOpen.set(false));
+      .subscribe(({ urlAfterRedirects }) => {
+        this.navOpen.set(false);
+        this.wide.set(/^\/(practice\/.|playground)/.test(urlAfterRedirects));
+      });
   }
 
   protected openSearch(): void {

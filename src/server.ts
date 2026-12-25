@@ -119,6 +119,29 @@ app.use(
 );
 
 /**
+ * The practice lab: the Angular compiler for the browser. The build stores a Brotli copy of each
+ * file (1.1 MB instead of 4.8 MB). The manifest names the current files, so it is never cached long
+ */
+const labFiles = express.static(join(browserDistFolder, 'practice-lab'), {
+  maxAge: '1y',
+  index: false,
+  redirect: false,
+  setHeaders: (res, path) => {
+    if (path.endsWith('manifest.json')) res.setHeader('Cache-Control', 'no-cache');
+    if (!path.endsWith('.br')) return;
+    res.setHeader('Content-Encoding', 'br');
+    res.type(path.endsWith('.json.br') ? 'json' : 'js');
+  },
+});
+app.use('/practice-lab', (req, res, next) => {
+  if (/\.(js|json)$/.test(req.path) && req.path !== '/manifest.json') {
+    res.vary('Accept-Encoding');
+    if (req.acceptsEncodings('br')) req.url = `${req.path}.br`;
+  }
+  labFiles(req, res, next);
+});
+
+/**
  * Serve static files from /browser
  */
 app.use(
@@ -126,6 +149,10 @@ app.use(
     maxAge: '1y',
     index: false,
     redirect: false,
+    // DATA FILES keep their name when a new build changes them
+    setHeaders: (res, path) => {
+      if (path.endsWith('.json')) res.setHeader('Cache-Control', 'no-cache');
+    },
   }),
 );
 

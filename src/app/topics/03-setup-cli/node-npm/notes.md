@@ -35,4 +35,4 @@ Source: angular.dev → Reference → Versions.
 
 **Q: Why do we need Node.js for Angular?**
 
-"Node.js runs JavaScript outside the browser, and the Angular CLI and build tools run on it. npm comes with Node and installs our packages. So Node is only a development tool: the final build is static JavaScript, HTML and CSS. Each Angular version supports certain Node versions, so I use nvm to switch."
+"Node.js runs JavaScript outside the browser, and the Angular CLI and build tools run on it. npm comes with Node and installs our packages. Users don't need Node: the build gives plain JavaScript, HTML and CSS. In production I need it only for server-side rendering. Each Angular version supports certain Node versions."

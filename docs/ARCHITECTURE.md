@@ -42,7 +42,8 @@ src/
     │   └── term-preview/ # hover card for glossary words (loaded when the browser is idle)
     ├── shared/           # reusable UI (markdown, code-block, code-viewer, and later demo helpers)
     ├── glossary/         # glossary-terms.ts (every term, A–Z) + its tests
-    ├── pages/            # home, about, not-found, glossary, errors, interview (index + one page per topic)
+    ├── practice/         # coding challenges: editor, compiler worker, preview frame, checks (see "Practice")
+    ├── pages/            # home, about, not-found, glossary, errors, interview, practice, playground
     └── topics/
         ├── parts.ts          # the 17 parts
         ├── topic-registry.ts # TOPICS: 01 → 52
@@ -124,11 +125,42 @@ Like MDN, a word in the notes can link to a short definition, so a beginner can 
 - **Runtime errors:** `src/app/errors/repros/ngXXXX.ts` runs the same scenario for real, one broken and fixed pair per case, registered in `repros/index.ts`. The unit tests (development mode) check the full message, and the "Run it here" button runs the same code in the production build, where Angular prints only the bare code. Set `devOnly: true` when production stays silent; `npm run e2e` checks that claim.
 - Messages are stored as Angular prints them, including the leading underscore that development builds add to class names (`_CartStore`). The page explains it.
 
+## Practice
+
+`/practice` is where readers write code. The real Angular compiler runs in their browser, the app runs next to the editor, and checks use it like a person does. `/playground` is the same editor without a task.
+
+```
+editor (CodeMirror) ──code──► Web Worker: Angular compiler + TypeScript ──► errors, or JavaScript
+                                                                               │
+checks click, type and read  ◄── app in an iframe (Angular, development mode) ◄┘
+```
+
+| Folder                  | What it holds                                                                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `_lab/`                 | Code that runs outside the app: the compiler worker, autocomplete, the loop guard, the preview frame                    |
+| `engine/`               | The app's side: `PracticeEngine` (talks to the worker), `LabPage` (what a check can do), `fake-api.ts`, `run-checks.ts` |
+| `editor/`, `workbench/` | The code editor, and the editor + Run + feedback + Preview / Console around it                                          |
+| `challenge-list.ts`     | Every challenge: title, group, level, minutes, and the lessons it practises                                             |
+| `challenges/<slug>/`    | `challenge.md` (Task, Starter, Solution, Hints, Why it works) and `checks.ts`                                           |
+
+- `scripts/build-practice-lab.mjs` bundles the compiler, the types and Angular for the frame into `public/practice-lab/` (git-ignored) before `npm start` and `npm run build`. Restart `ng serve` after running it by hand.
+- The compiler is 4.8 MB, so it loads only on practice pages, and `src/server.ts` sends the Brotli copy (1.1 MB). It must never reach the first download: import `challenge-list.ts` only from lazy pages, or with `import()`.
+- Reader code runs in the frame, never in the site's page. `guard-loops.ts` stops endless loops. Drafts and progress stay in the browser (`PracticeStore`).
+
+**How to add a challenge**
+
+1. Create `src/app/practice/challenges/<slug>/challenge.md` with the five sections. The main component is always `export class App`. The starter must compile, and must fail the checks.
+2. Write `checks.ts`: 2 to 5 checks. Each name says what the app must do, in words the reader can follow. Prefer behaviour (`page.click('Add')`, `page.sees('1 task left')`) over reading the source; use `page.source` only when the point is _how_ it is written.
+3. Add it to `CHALLENGES` in `challenge-list.ts`. The first lesson in `lessons` gives the interview question shown after solving.
+4. `npx playwright test e2e/practice.spec.ts -g "/<slug>:"` proves that the starter fails and the solution passes.
+
+A "fix the bug" challenge needs a bug that is real in the installed Angular version. Run it and watch it fail before you write the explanation.
+
 ## Coding conventions
 
 - **Modern Angular only:** standalone components, signals for state, `inject()`, `@if` / `@for` / `@switch`, `@Service()` for services, functional guards / interceptors / resolvers. OnPush and zoneless are the Angular 22 defaults.
 - **Naming:** kebab-case files with v20+ naming (`theme-store.ts` → `ThemeStore`). Demo components end in `Demo`.
-- **Imports:** use the path aliases `@core/*`, `@layout/*`, `@shared/*`, `@topics/*`, `@glossary/*`, `@errors/*`.
+- **Imports:** use the path aliases `@core/*`, `@layout/*`, `@shared/*`, `@topics/*`, `@glossary/*`, `@errors/*`, `@practice/*`.
 - **Comments:** English, with section headers written as `// SECTION NAME`.
 - **No `any`.** Strict TypeScript and strict templates are on.
 - **Legacy syntax** (`*ngIf`, `@Input()`, class guards) appears only in lessons that compare old and new, because interviewers still ask about it.
@@ -172,14 +204,14 @@ For demos that need a **real** network request (fetch vs XHR, progress, 404s, CO
 
 ## Quality gates
 
-| Command                | Checks                                                                                                                                                                                                                                                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`         | angular-eslint (TypeScript + template accessibility)                                                                                                                                                                                                                                                                    |
-| `npm run format:check` | Prettier formatting                                                                                                                                                                                                                                                                                                     |
-| `npm run test:ci`      | Vitest unit tests: registry, glossary, error index, runtime error messages                                                                                                                                                                                                                                              |
-| `npm run check:errors` | Every error-index snippet against the real compiler                                                                                                                                                                                                                                                                     |
-| `npm run build`        | Production build, budgets and prerendering                                                                                                                                                                                                                                                                              |
-| `npm run e2e`          | Playwright on the production build: every prerendered page at 360px with no console errors, the error-page buttons, and `e2e/facts` (the numbers each tested demo measures). Facts measured with real timers (RxJS, async/await) run in a second project, one at a time, after the rest, so a busy CPU can't shift them |
+| Command                | Checks                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`         | angular-eslint (TypeScript + template accessibility)                                                                                                                                                                                                                                                                                                                               |
+| `npm run format:check` | Prettier formatting                                                                                                                                                                                                                                                                                                                                                                |
+| `npm run test:ci`      | Vitest unit tests: registry, glossary, error index, runtime error messages, interview answers, challenges                                                                                                                                                                                                                                                                          |
+| `npm run check:errors` | Every error-index snippet against the real compiler                                                                                                                                                                                                                                                                                                                                |
+| `npm run build`        | Production build, budgets and prerendering                                                                                                                                                                                                                                                                                                                                         |
+| `npm run e2e`          | Playwright on the production build: every prerendered page at 360px with no console errors, the error-page buttons, every practice challenge (starter fails, solution passes), and `e2e/facts` (the numbers each tested demo measures). Facts measured with real timers (RxJS, async/await) run in a second project, one at a time, after the rest, so a busy CPU can't shift them |
 
 CI (`.github/workflows/ci.yml`) runs all of them on every push. Locally, `npm run e2e` reuses a server already running on port 4000, so restart it after a new build.
 

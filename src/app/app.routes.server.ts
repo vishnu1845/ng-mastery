@@ -21,6 +21,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'practice/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { CHALLENGES } = await import('@practice/challenge-list');
+      return CHALLENGES.map(({ slug }) => ({ slug }));
+    },
+  },
+  {
     path: 'errors/:code',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {

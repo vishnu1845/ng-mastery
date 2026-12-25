@@ -1,8 +1,6 @@
 ## Definition
 
-**Directives** are responsible for **adding or removing elements from the [[dom|DOM]]** as well as **changing the behavior of the DOM**.
-
-A directive is a class with the `@Directive` [[decorator|decorator]]. Angular attaches it to an element in a [[template|template]].
+A **directive** is a class with the `@Directive` [[decorator|decorator]] that Angular attaches to an element in a [[template|template]]. It **changes how that element looks or behaves**, or **adds and removes elements** in the [[dom|DOM]].
 
 ## The three types
 

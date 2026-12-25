@@ -25,7 +25,7 @@ async function runCases(scope: Locator): Promise<string[]> {
   return results;
 }
 
-test('provide-http-client: fetch by default, XHR with withXhr(), NG0201 without it', async ({
+test('provide-http-client: fetch by default, XHR with withXhr(), optional since v21', async ({
   page,
 }) => {
   await open(page, 'provide-http-client');
@@ -33,7 +33,7 @@ test('provide-http-client: fetch by default, XHR with withXhr(), NG0201 without 
     "→ 3 users, sent by the browser's fetch API",
     "→ 3 users, sent by the browser's xmlhttprequest API",
   ]);
-  expect(await runCases(section(page, 1))).toEqual([expect.stringMatching(/NG0201/)]);
+  expect(await runCases(section(page, 1))).toEqual(["→ 3 users, sent by the browser's fetch API"]);
 });
 
 test('crud: five methods, their statuses, PUT vs PATCH', async ({ page }) => {

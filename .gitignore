@@ -49,3 +49,6 @@ Thumbs.db
 
 # Testing lab bundle (built by scripts/build-testing-lab.mjs before start and build)
 /public/testing-lab
+
+# Practice lab bundle (built by scripts/build-practice-lab.mjs before start and build)
+/public/practice-lab

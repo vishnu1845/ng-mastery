@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, Injector } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { createApplication } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 import { Case, CaseList } from '../../18-rxjs-subjects/_shared/case-list';
 import { absolute, localHttpClient } from '../_shared/http-tools';
@@ -37,11 +38,15 @@ export default class ProvideHttpClientDemo {
 
   protected readonly missing: Case[] = [
     {
-      code: 'inject(HttpClient)   // in an app without provideHttpClient()',
-      run: () => {
-        // AN INJECTOR WITH NO PROVIDERS stands in for an app that never called provideHttpClient()
-        Injector.create({ providers: [] }).get(HttpClient);
-        return 'got a client';
+      code: "// an app with no provideHttpClient()\ncreateApplication({ providers: [] })\n→ http.get<User[]>('demo-data/users.json')",
+      run: async () => {
+        // A SECOND, EMPTY APP, so nothing from this site's app.config.ts is in it
+        const app = await createApplication({ providers: [] });
+        try {
+          return await this.sentBy(app.injector.get(HttpClient));
+        } finally {
+          app.destroy();
+        }
       },
     },
   ];

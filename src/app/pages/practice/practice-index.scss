@@ -1,0 +1,150 @@
+:host {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 56rem;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+
+  .btn {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--fs-base);
+    line-height: var(--lh-snug);
+    white-space: normal;
+  }
+}
+
+.lead {
+  max-width: 44rem;
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+
+.progress,
+.count {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+
+  [aria-pressed='true'] {
+    border-color: var(--border-strong);
+    background: var(--raised);
+  }
+}
+
+.group {
+  scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+
+  ul {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+// ONE CHALLENGE PER ROW: mark, title and what you make, then the facts
+.challenge {
+  display: grid;
+  grid-template-columns: 1.375rem minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .name {
+    color: var(--accent);
+  }
+}
+
+.mark {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  align-self: start;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.8rem;
+
+  &.is-solved {
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  // Started, not solved yet: half a ring
+  &.is-tried {
+    border-color: var(--warning);
+    border-right-color: var(--border-strong);
+    border-bottom-color: var(--border-strong);
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.summary {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.facts {
+  display: flex;
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  gap: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+
+  > :last-child {
+    min-width: 3rem;
+    text-align: right;
+  }
+}
+
+.kind {
+  color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .facts {
+    grid-row: 3;
+    grid-column: 2;
+    margin-top: var(--space-1);
+
+    > :last-child {
+      min-width: 0;
+    }
+  }
+
+  .mark {
+    grid-row: span 3;
+  }
+}

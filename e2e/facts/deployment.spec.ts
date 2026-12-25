@@ -53,7 +53,7 @@ test('runtime-config: the initializer holds the first render; a missing file sto
   await expect(box(page, 'config')).toContainText('https://api.ramen-shop.example');
 
   expect(await runCases(cases(page))).toEqual([
-    '→ production build: 200 · apiUrl https://api.ramen-shop.example · Cache-Control: public, max-age=31536000',
+    '→ production build: 200 · apiUrl https://api.ramen-shop.example · Cache-Control: no-cache',
     '→ false: the build does not know these values',
     '→ the app started after at least 300 ms · first screen: "API: https://api.ramen-shop.example"',
     '→ production build: the app never started: Config /deployment/no-such-config.json failed: 404 Not Found',

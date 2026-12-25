@@ -1,0 +1,69 @@
+<header class="intro">
+  <h1>Practice</h1>
+  <p class="lead">
+    Write real Angular in your browser. The real compiler checks your code, your app runs next to
+    it, and every task has checks that turn green when it works. Nothing to install, no account.
+  </p>
+  <div class="row">
+    <a class="btn btn-primary" [routerLink]="['/practice', nextUp().slug]">
+      {{ store.solvedCount() ? 'Continue' : 'Start' }}: {{ nextUp().title }}
+    </a>
+    <a class="btn" routerLink="/playground">Open the playground</a>
+  </div>
+  <p class="progress" data-testid="practice-progress">
+    {{ store.solvedCount() }} of {{ total }} solved
+  </p>
+</header>
+
+<div class="filters" role="group" aria-label="Show">
+  @for (item of filters; track item.id) {
+    <button
+      type="button"
+      class="btn-ghost"
+      [attr.aria-pressed]="filter() === item.id"
+      (click)="filter.set(item.id)"
+    >
+      {{ item.label }}
+    </button>
+  }
+</div>
+
+@for (group of groups(); track group.id) {
+  <section class="group" [id]="group.id" [attr.aria-labelledby]="group.id + '-title'">
+    <div class="group-head">
+      <h2 [id]="group.id + '-title'">{{ group.title }}</h2>
+      <span class="count">{{ group.solved }}/{{ group.total }}</span>
+    </div>
+    <p class="muted">{{ group.intro }}</p>
+    <ul>
+      @for (item of group.challenges; track item.slug) {
+        <li>
+          <a class="challenge" [routerLink]="['/practice', item.slug]">
+            <span
+              class="mark"
+              [class.is-solved]="store.isSolved(item.slug)"
+              [class.is-tried]="store.statusOf(item.slug) === 'tried'"
+            >
+              @if (store.isSolved(item.slug)) {
+                <ng-icon name="lucideCheck" aria-label="Solved" />
+              } @else if (store.statusOf(item.slug) === 'tried') {
+                <span class="visually-hidden">Started</span>
+              }
+            </span>
+            <span class="name">{{ item.title }}</span>
+            <span class="summary">{{ item.summary }}</span>
+            <span class="facts">
+              @if (item.kind !== 'build') {
+                <span class="kind">{{ kinds[item.kind] }}</span>
+              }
+              <span>{{ levels[item.level] }}</span>
+              <span>{{ item.minutes }} min</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+} @empty {
+  <p class="muted">You solved every challenge here. Time for a mock interview.</p>
+}

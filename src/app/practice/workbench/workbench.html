@@ -1,0 +1,120 @@
+<section class="editor" aria-label="Code editor">
+  <header class="bar">
+    <span class="file">app.ts</span>
+    <button type="button" class="btn-ghost" (click)="resetRequested.emit()">
+      <ng-icon name="lucideRotateCcw" aria-hidden="true" />
+      Reset
+    </button>
+    <button type="button" class="btn-primary run" [disabled]="state.running()" (click)="run()">
+      <ng-icon name="lucidePlay" aria-hidden="true" />
+      {{ state.running() ? 'Running…' : 'Run' }}
+      <kbd aria-hidden="true">Ctrl ↵</kbd>
+    </button>
+  </header>
+
+  <div class="editor-body" [style.--lines]="codeLines()">
+    @defer (on immediate) {
+      <app-code-editor
+        [(value)]="state.code"
+        [label]="label()"
+        [problems]="state.problems()"
+        (runRequested)="run()"
+      />
+    } @placeholder {
+      <pre class="plain"><code>{{ state.code() }}</code></pre>
+    }
+  </div>
+</section>
+
+<div class="feedback" aria-live="polite">
+  @if (loadingCompiler()) {
+    <p class="note">Getting the Angular compiler ready. This only happens on your first run.</p>
+  }
+
+  <!-- COMPILER ERRORS: the same ones ng serve prints -->
+  @if (state.problems().length) {
+    <ul class="problems" aria-label="Compiler messages">
+      @for (problem of state.problems(); track $index) {
+        <li [class.is-warning]="problem.severity === 'warning'">
+          <button type="button" class="btn-ghost where" (click)="goTo(problem.from)">
+            Line {{ problem.line }}
+          </button>
+          <span class="message">
+            @if (errorPage(problem.code); as url) {
+              <a class="code" [routerLink]="url" target="_blank">{{ problem.code }}</a>
+            } @else {
+              <span class="code">{{ problem.code }}</span>
+            }
+            {{ problem.message }}
+          </span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (state.crash(); as crash) {
+    <p class="crash">
+      <strong>Your app stopped:</strong>
+      {{ crash }}
+    </p>
+  }
+
+  <!-- THE CHECKS, IN ONE LINE -->
+  @if (state.solved()) {
+    <p class="summary is-solved">
+      <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+      Solved. All {{ state.passed() }} checks pass.
+    </p>
+  } @else if (state.nextUp(); as next) {
+    <div class="summary">
+      <p>
+        <strong>{{ state.passed() }} of {{ state.checks()?.checks?.length }} checks pass.</strong>
+        Next: {{ next.name }}
+      </p>
+      <p class="why">{{ next.message }}</p>
+    </div>
+  }
+</div>
+
+<section class="output" aria-label="Output">
+  <div class="tabs" role="tablist" aria-label="Output">
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [attr.aria-selected]="tab() === 'preview'"
+      (click)="tab.set('preview')"
+    >
+      Preview
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [attr.aria-selected]="tab() === 'console'"
+      (click)="tab.set('console')"
+    >
+      Console
+      @if (state.logs().length) {
+        <span class="tab-count">{{ state.logs().length }}</span>
+      }
+    </button>
+  </div>
+
+  <div class="stage" [hidden]="tab() !== 'preview'">
+    <div #stage class="frame" [class.is-stale]="state.errors().length"></div>
+    @if (!state.hasRun() && !state.running()) {
+      <p class="hint">Press Run to see your app here.</p>
+    }
+  </div>
+
+  @if (tab() === 'console') {
+    <ol class="console">
+      @for (line of state.logs(); track $index) {
+        <li [class]="line.level">{{ line.text }}</li>
+      } @empty {
+        <li class="muted">Nothing logged. Try console.log() in your code.</li>
+      }
+    </ol>
+  }
+</section>

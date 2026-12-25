@@ -1,6 +1,6 @@
 ## Definition
 
-`effect()` must run inside an **injection context**. That means it has to be created either in the **constructor** or as a **field initializer** (class property). Both run within the injection context automatically.
+An **injection context** is the moment when Angular is creating something and `inject()` works: a **field initializer** or the **constructor**. `effect()` needs one, so we create effects in those two places, or pass an `Injector` anywhere else.
 
 ## Example
 

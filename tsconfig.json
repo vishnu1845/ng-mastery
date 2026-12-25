@@ -27,6 +27,9 @@
       "@layout/*": [
         "./src/app/layout/*"
       ],
+      "@practice/*": [
+        "./src/app/practice/*"
+      ],
       "@shared/*": [
         "./src/app/shared/*"
       ],

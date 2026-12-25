@@ -24,13 +24,13 @@ async load(): Promise<void> {
 
   | Measured                                    | Development                                                                     | Production                            |
   | ------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------- |
-  | The config file                             | 200, `Cache-Control: no-cache`                                                  | 200, `public, max-age=31536000` (!)   |
+  | The config file                             | 200, `Cache-Control: no-cache`                                                  | 200, `Cache-Control: no-cache`        |
   | Its values in the downloaded JavaScript     | no                                                                              | no                                    |
   | Initializer that waits 300 ms, then loads   | the app starts after 300 ms or more, the first screen already shows the API URL | the same                              |
   | Initializer whose config URL does not exist | the app never starts: the dev server sent HTML, so `JSON.parse` failed          | the app never starts: `404 Not Found` |
 
 - **Build-time vs runtime:** environment files need a new build for every change; runtime config needs only a new file on the server. Use runtime config for URLs and feature flags that differ per server.
-- **The gotcha we measured:** this site's server caches every static file for a year, and the config file is a static file. A browser could keep an old config. Fetch it with `cache: 'no-store'` and serve it with a short cache header.
+- **The trap: caching.** Many servers cache every static file for a year, and the config file is a static file whose name never changes, so a browser could keep an old config. This site's server had that bug once. The fix: send `Cache-Control: no-cache` for it (the browser asks before it reuses the file), and fetch it with `cache: 'no-store'`.
 - **Initializers block the first render.** Keep them fast; a slow config file makes a blank page. A failing initializer leaves the page empty and logs the error to the console.
 - **Missing files on a dev server or an [[spa|SPA]] host** often come back as `index.html` with status 200. Check `response.ok` and the content type before `response.json()`.
 - `provideAppInitializer()` replaced the `APP_INITIALIZER` token (deprecated since Angular 19). Initializers run in an [[injection-context|injection context]], so `inject()` works inside.

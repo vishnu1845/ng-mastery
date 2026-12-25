@@ -59,6 +59,30 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/interview/interview-topic'),
       },
       {
+        path: 'practice',
+        title: 'Practice Angular in your browser',
+        data: {
+          description:
+            'Angular coding challenges with the real compiler in your browser: build it, run it, and watch the checks turn green. From a first signal to machine-test tasks.',
+        },
+        loadComponent: () => import('./pages/practice/practice-index'),
+      },
+      {
+        path: 'practice/:slug',
+        title: challengeTitle,
+        data: { describe: describeChallenge },
+        loadComponent: () => import('./pages/practice/challenge-page'),
+      },
+      {
+        path: 'playground',
+        title: 'Angular playground',
+        data: {
+          description:
+            'Write an Angular component and run it in your browser with the real Angular compiler. Nothing to install.',
+        },
+        loadComponent: () => import('./pages/practice/playground'),
+      },
+      {
         path: 'about',
         title: 'About this project',
         data: {
@@ -93,6 +117,13 @@ function interviewTitle(route: ActivatedRouteSnapshot): string {
   return `${topic?.title ?? 'Unknown topic'} | Interview practice`;
 }
 
+/** "Star rating | Practice". */
+async function challengeTitle(route: ActivatedRouteSnapshot): Promise<string> {
+  const { findChallenge } = await import('@practice/challenge-list');
+  const challenge = findChallenge(route.paramMap.get('slug') ?? '');
+  return `${challenge?.title ?? 'Unknown challenge'} | Practice`;
+}
+
 // DESCRIPTIONS: for search results and share cards (see PageTitle)
 
 function describeTerm(route: ActivatedRouteSnapshot): Promise<string> {
@@ -106,6 +137,14 @@ function describeError(route: ActivatedRouteSnapshot): Promise<string> {
     const entry = findError(route.paramMap.get('code') ?? '');
     return entry ? `${entry.code} ${entry.title}: ${entry.summary}` : '';
   });
+}
+
+async function describeChallenge(route: ActivatedRouteSnapshot): Promise<string> {
+  const { findChallenge } = await import('@practice/challenge-list');
+  const challenge = findChallenge(route.paramMap.get('slug') ?? '');
+  return challenge
+    ? `Angular coding challenge: ${challenge.title}. ${challenge.summary} Write it in your browser, run it with the real Angular compiler, and check it.`
+    : '';
 }
 
 async function describeInterview(route: ActivatedRouteSnapshot): Promise<string> {

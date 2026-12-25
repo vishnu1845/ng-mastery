@@ -12,16 +12,16 @@ describe('Interview answers', () => {
         const words = answer.split(/\s+/).length;
         expect(answer, `${key} answer`).not.toMatch(/^[“"]|[”"]$/);
         expect(url).toBe(`/${key}`);
-        if (question === title) {
-          // not rewritten yet: the old long answer
-          expect(words, `${key} answer`).toBeGreaterThan(30);
-        } else {
-          // the interview format: a real question, and an answer short enough to learn by heart
-          expect(question, `${key} question`).toMatch(/\?$/);
-          expect(words, `${key} answer: ${words} words`).toBeGreaterThanOrEqual(30);
-          expect(words, `${key} answer: ${words} words`).toBeLessThanOrEqual(60);
-          expect(answer, `${key} answer`).not.toMatch(/\b(my|the) demo\b/i);
-        }
+        // the interview format: a real question, and an answer short enough to learn by heart
+        expect(question, `${key} has a "**Q: …?**" line`).not.toBe(title);
+        expect(question, `${key} question`).toMatch(/\?$/);
+        expect(words, `${key} answer: ${words} words`).toBeGreaterThanOrEqual(30);
+        expect(words, `${key} answer: ${words} words`).toBeLessThanOrEqual(60);
+        expect(answer, `${key} answer`).not.toMatch(/\b(my|the) demo\b/i);
+        // learnt once, true next year: words that go out of date stay in "Key points"
+        expect(answer, `${key} answer`).not.toMatch(
+          /\b(currently|recently|newest|latest version|as of|experimental|not yet)\b/i,
+        );
       }
     }
   }, 20_000); // reads the notes of every lesson

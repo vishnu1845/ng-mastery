@@ -1,0 +1,137 @@
+@if (info(); as challenge) {
+  <header class="intro">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a routerLink="/practice">Practice</a>
+      <ng-icon name="lucideChevronRight" aria-hidden="true" />
+      <span>{{ kinds[challenge.kind] }}</span>
+    </nav>
+    <h1>{{ challenge.title }}</h1>
+    <p class="meta">
+      <span>{{ levels[challenge.level] }}</span>
+      <span>About {{ challenge.minutes }} minutes</span>
+      @if (solved()) {
+        <span class="solved">
+          <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+          Solved
+        </span>
+      }
+    </p>
+  </header>
+
+  <div class="workspace">
+    <section class="brief" aria-label="The task">
+      @if (content(); as text) {
+        <app-markdown [content]="text.task" />
+      }
+
+      @if (state.checks(); as checks) {
+        <h2 class="small-title" id="checks-title">What it must do</h2>
+        <ol class="checks" aria-labelledby="checks-title">
+          @for (check of checks.checks; track check.name; let i = $index) {
+            @let result = state.results()[i];
+            <li [class.is-passed]="result?.passed" [class.is-failed]="result && !result.passed">
+              <span class="mark" aria-hidden="true">
+                @if (result?.passed) {
+                  <ng-icon name="lucideCheck" />
+                } @else if (result) {
+                  <ng-icon name="lucideX" />
+                }
+              </span>
+              <span>
+                {{ check.name }}
+                @if (result) {
+                  <span class="visually-hidden">{{ result.passed ? '(passed)' : '(failed)' }}</span>
+                }
+                @if (result?.message; as message) {
+                  <span class="reason">{{ message }}</span>
+                }
+              </span>
+            </li>
+          }
+        </ol>
+      }
+
+      @if (content(); as text) {
+        <!-- AFTER IT WORKS: why, then say it, then the next one -->
+        @if (state.solved()) {
+          <section class="after" aria-labelledby="why-title">
+            <h2 class="small-title" id="why-title">Why it works</h2>
+            <app-markdown [content]="text.why" />
+            @if (next(); as following) {
+              <a class="btn btn-primary" [routerLink]="['/practice', following.slug]">
+                Next: {{ following.title }}
+              </a>
+            }
+          </section>
+        }
+
+        @if (solved() && question.value(); as answer) {
+          <section class="after" aria-labelledby="say-title">
+            <h2 class="small-title" id="say-title">You built it. Now say it.</h2>
+            <p class="prompt">{{ answer.question }}</p>
+            <details class="answer">
+              <summary>Show the answer</summary>
+              <app-markdown [content]="answer.answer" />
+            </details>
+          </section>
+        }
+
+        <!-- HELP: a hint at a time, then the solution -->
+        <div class="help">
+          @if (hintsShown() < text.hints.length) {
+            <button type="button" (click)="hintsShown.set(hintsShown() + 1)">
+              <ng-icon name="lucideLightbulb" aria-hidden="true" />
+              {{ hintsShown() ? 'Another hint' : 'Give me a hint' }}
+              ({{ text.hints.length - hintsShown() }} left)
+            </button>
+          }
+          <button
+            type="button"
+            class="btn-ghost"
+            [attr.aria-expanded]="solutionOpen()"
+            (click)="solutionOpen.set(!solutionOpen())"
+          >
+            {{ solutionOpen() ? 'Hide the solution' : 'Show the solution' }}
+          </button>
+        </div>
+
+        @if (hintsShown()) {
+          <ol class="hints" aria-label="Hints" aria-live="polite">
+            @for (hint of text.hints.slice(0, hintsShown()); track hint) {
+              <li><app-markdown [content]="hint" /></li>
+            }
+          </ol>
+        }
+
+        @if (solutionOpen()) {
+          <section class="solution" aria-label="Solution">
+            <app-code-block [code]="text.solution" lang="angular-ts" label="One good solution" />
+            <button type="button" (click)="useSolution()">Put it in the editor</button>
+          </section>
+        }
+      }
+
+      @if (lessons().length) {
+        <h2 class="small-title">The lessons behind it</h2>
+        <ul class="lessons">
+          @for (lesson of lessons(); track lesson.url) {
+            <li>
+              <a [routerLink]="lesson.url">{{ lesson.title }}</a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <app-workbench
+      [label]="challenge.title + ', your code'"
+      (resetRequested)="reset()"
+      (ran)="afterRun()"
+    />
+  </div>
+} @else {
+  <header class="intro">
+    <h1>No such challenge</h1>
+    <p><a routerLink="/practice">See every challenge</a></p>
+  </header>
+}

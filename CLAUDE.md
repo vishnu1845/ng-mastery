@@ -12,7 +12,7 @@ NgMastery is an Angular 22 learning site by Vishnu (github.com/vishnu1845/ng-mas
 
 ## Status
 
-All 52 topics are done (412 lessons, 324 glossary terms, 77 error codes; on Angular 22.3). The syllabus is complete: new work is site features (see `docs/ROADMAP.md`) and keeping lessons in step with new Angular releases.
+All 52 topics are done (412 lessons, 324 glossary terms, 77 error codes; on Angular 22.3). `/practice` has 54 coding challenges that run the real compiler in the browser; how it works and how to add one is in `docs/ARCHITECTURE.md` → "Practice". The syllabus is complete: new work is site features (see `docs/ROADMAP.md`) and keeping lessons in step with new Angular releases.
 
 ## "next": the definition of done for a topic
 
@@ -62,6 +62,7 @@ This section is the lesson's interview answer and the `/interview` practice page
 - **The question** is how an interviewer really asks it ("What is…?", "What is the difference between X and Y?", "When would you use…?", "How do you…?"), on its own line as `**Q: …?**`.
 - **The answer** is 35–55 words (the unit test fails outside 30–60): 3–4 short sentences. First sentence answers the question directly (the definition). Then how or why it works. Then one point that shows real experience: when to use it, the main trap, or what changed in modern Angular.
 - Simple spoken English: "I", "we", short words, no lists, no code, at most 2–3 API names. No "in my demo", no measured numbers (those stay in Key points), no glossary links.
+- **Learnt once, true next year:** no "currently", "recently", "experimental" or "not yet" (a unit test checks this). Put version news in Key points; name a version in the answer only when interviewers ask about it ("deprecated since version 20").
 - Write them with `scripts/authoring/set-interview.py` (a JSON of `"topic-folder/lesson": [question, answer]`); it prints each word count. Topics 01 and 36 are the reference.
 
 - Escape pipes inside table cells (`\|`), **glossary links too**: `[[ngmodule\|NgModule]]` (an unescaped one splits the row).
@@ -135,6 +136,10 @@ The full `npm run e2e` takes about 20 minutes; run it in the background. `npm ru
 - **Components that load data in `afterNextRender()` load twice in an attached `measure()`** when the case also calls `load()`, so the request log shows an extra GET. Topic 52's `START_ON_RENDER` token (false inside `scenarioProviders()`) lets cases make every request themselves.
 - **Run a facts spec against the dev server** with a throwaway config that spreads `playwright.config.ts` and sets `use.baseURL` to the dev port and `webServer: undefined`; delete it afterwards.
 - **i18n:** the site runs `@angular/localize` (polyfill in `angular.json`, source texts in `src/locale/messages.json`). Prettier wrapping a `<p i18n>` onto new lines adds spaces to the message and changes its id, so translations stop matching: keep `// prettier-ignore` above i18n templates and rerun `npx ng extract-i18n --format=json --output-path=src/locale` after changing marked text. `ng build --localize` needs the default `outputMode: server`. A bare `href="?lang=fr"` resolves against `<base href="/">` (the home page): build links from the full path.
+
+- **An empty `Injector.create()` is not "an app without the provider".** `providedIn: 'root'` services (since v21 also `HttpClient`) exist in every real app. To show what happens without a provider, start a real one: `createApplication({ providers: [] })`.
+- **Practice bugs must be real in this Angular version.** Two planned "find the bug" challenges were wrong when measured: a click refreshes the view anyway, and an effect that writes a signal runs before the template is rendered. Run the starter first, then explain it.
+- **`_word_` around text with `*ngIf`:** Prettier turns `**Q: … *ngIf …**` into broken emphasis. Write "ngIf" without the star in question lines.
 
 ## Notion page format
 

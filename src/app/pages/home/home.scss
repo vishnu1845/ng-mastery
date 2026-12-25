@@ -49,16 +49,17 @@
   font-size: var(--fs-sm);
 }
 
-// REFERENCE: two quiet links for people who arrive with something to look up
+// REFERENCE: practice, and quiet links for people who arrive with something to look up
 .reference {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
   gap: var(--space-3);
   margin-top: calc(var(--space-6) * -1);
 }
 
 .ref {
   display: grid;
+  align-content: start;
   gap: var(--space-1);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border);

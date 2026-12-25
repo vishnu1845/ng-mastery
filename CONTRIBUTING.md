@@ -19,22 +19,23 @@ npm start          # http://localhost:4200
 
 ## Where things are
 
-| What                          | Where                                |
-| ----------------------------- | ------------------------------------ |
-| A lesson: demo and `notes.md` | `src/app/topics/NN-topic/lesson/`    |
-| The lesson list of a topic    | `src/app/topics/NN-topic/lessons.ts` |
-| A glossary word               | `src/app/glossary/glossary-terms.ts` |
-| An error page like NG0100     | `src/app/errors/angular-errors.ts`   |
-| Tests for measured facts      | `e2e/facts/`                         |
+| What                          | Where                                 |
+| ----------------------------- | ------------------------------------- |
+| A lesson: demo and `notes.md` | `src/app/topics/NN-topic/lesson/`     |
+| The lesson list of a topic    | `src/app/topics/NN-topic/lessons.ts`  |
+| A glossary word               | `src/app/glossary/glossary-terms.ts`  |
+| An error page like NG0100     | `src/app/errors/angular-errors.ts`    |
+| A coding challenge            | `src/app/practice/challenges/<slug>/` |
+| Tests for measured facts      | `e2e/facts/`                          |
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the app works and how to add a lesson.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the app works, how to add a lesson and how to add a challenge.
 
 ## Writing style
 
 - Simple English and short sentences.
 - Modern Angular first: standalone components, signals, `inject()`, `@if` and `@for`.
 - Check every Angular fact in the demo or in the Angular source, not in a blog post.
-- The interview answer ("Say it like this") is 35 to 55 words, easy to say out loud.
+- The interview answer ("Say it like this") is 35 to 55 words, easy to say out loud, and still true next year.
 
 ## Before you open a pull request
 

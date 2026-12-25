@@ -1,0 +1,240 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.editor,
+.output {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+}
+
+.editor:focus-within {
+  border-color: var(--border-strong);
+}
+
+// TOOLBAR
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.file {
+  flex: 1;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.run kbd {
+  height: 1.2rem;
+  border-color: transparent;
+  background: color-mix(in oklab, var(--bg) 18%, transparent);
+  color: inherit;
+}
+
+// As tall as the code, within limits, so nothing jumps when the editor replaces the placeholder
+.editor-body {
+  height: clamp(16rem, calc(var(--lines) * 1.65 * var(--fs-sm) + 2.5rem), 34rem);
+
+  app-code-editor {
+    height: 100%;
+  }
+}
+
+.plain {
+  height: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-3) 2.6rem;
+  overflow: auto;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+// WHAT THE RUN SAID
+.feedback {
+  display: grid;
+  gap: var(--space-3);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.problems {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid color-mix(in oklab, var(--danger) 45%, var(--border));
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--danger) 6%, var(--bg));
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+  }
+
+  .where {
+    flex: none;
+    min-height: 1.75rem;
+    padding: 0 var(--space-2);
+    border-color: var(--border);
+  }
+
+  .message {
+    min-width: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .code {
+    color: var(--danger);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .is-warning .code {
+    color: var(--warning);
+  }
+}
+
+.crash,
+.summary {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.crash {
+  border-color: color-mix(in oklab, var(--danger) 45%, var(--border));
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-1);
+
+  .why {
+    color: var(--text-muted);
+    white-space: pre-line;
+  }
+
+  &.is-solved {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-color: color-mix(in oklab, var(--success) 50%, var(--border));
+    color: var(--success);
+    font-weight: 600;
+  }
+}
+
+// PREVIEW AND CONSOLE
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  min-height: 2.5rem;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+
+  &[aria-selected='true'] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+  }
+}
+
+.tab-count {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  position: relative;
+  min-height: 16rem;
+  background: var(--stage-bg);
+}
+
+.frame {
+  height: 20rem;
+  resize: vertical;
+  overflow: hidden;
+
+  // The last good version stays visible while there is an error to fix
+  &.is-stale {
+    opacity: 0.35;
+  }
+
+  // The frame is added by the engine, not by this template
+  ::ng-deep iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+
+.console {
+  min-height: 16rem;
+  max-height: 20rem;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  list-style: none;
+
+  li {
+    padding: 0.15rem 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .error {
+    color: var(--danger);
+  }
+
+  .warn {
+    color: var(--warning);
+  }
+}
+
+@media (max-width: 40rem) {
+  .run kbd {
+    display: none;
+  }
+}

@@ -34,4 +34,4 @@
 
 **Q: Why is track required in @for?**
 
-"track gives each item a unique key, and Angular uses it to match items to their DOM rows. When the list changes, it only creates, moves or removes the rows that really changed. I track by a unique id. Tracking by $index or by the object itself can rebuild rows that didn't change."
+"track gives each item a key, and Angular uses it to match items to their DOM rows. When the list changes, it creates, moves or removes only the rows that really changed. I track by a unique id. With $index, a row belongs to a position, so after a delete, typed text can stay on the wrong item."

@@ -91,6 +91,12 @@ export class Catalog {
 
 // SITE PAGES: found by search too, so "interview" or "flashcards" leads somewhere
 const SITE_PAGES = [
+  {
+    label: 'Practice',
+    url: '/practice',
+    keywords: 'challenges exercises code editor machine test coding round',
+  },
+  { label: 'Playground', url: '/playground', keywords: 'editor run code online stackblitz' },
   { label: 'Interview practice', url: '/interview', keywords: 'questions answers flashcards quiz' },
   { label: 'Glossary', url: '/glossary', keywords: 'terms dictionary' },
   { label: 'Angular errors', url: '/errors', keywords: 'messages' },

@@ -1,0 +1,20 @@
+@if (challenges().length) {
+  <section class="try-it" aria-labelledby="try-title">
+    <h2 id="try-title">Now write it yourself</h2>
+    <ul>
+      @for (item of challenges(); track item.slug) {
+        <li>
+          <a [routerLink]="['/practice', item.slug]">
+            <span class="try-name">
+              {{ item.title }}
+              @if (practice.isSolved(item.slug)) {
+                <ng-icon name="lucideCircleCheck" aria-label="Solved" />
+              }
+            </span>
+            <span class="try-text">{{ item.summary }} About {{ item.minutes }} minutes.</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

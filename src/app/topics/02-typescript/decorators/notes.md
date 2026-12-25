@@ -1,6 +1,6 @@
 ## Definition
 
-A **Decorator** is a **TypeScript feature** (defined with the **@ symbol**) that tells Angular **how to process a class**. It adds [[metadata|metadata]] to modify or enhance the behavior of a class, property, method, or parameter — without changing its actual code.
+A **Decorator** is a **TypeScript feature**: a function, written with the **@ symbol**, that adds [[metadata|metadata]] to a class, property, method or parameter. Angular reads that metadata to know **what the class is** and how to use it, for example `@Component` or `@Pipe`.
 
 ## Under the hood
 

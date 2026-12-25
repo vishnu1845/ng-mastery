@@ -7,16 +7,36 @@
 </div>
 
 <nav class="nav" aria-label="Topics">
-  <a
-    class="nav-link"
-    routerLink="/"
-    routerLinkActive="is-active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    ariaCurrentWhenActive="page"
-  >
-    <ng-icon name="lucideBookOpen" aria-hidden="true" />
-    Roadmap
-  </a>
+  <div class="main-links">
+    <a
+      class="nav-link"
+      routerLink="/"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideBookOpen" aria-hidden="true" />
+      Roadmap
+    </a>
+    <a
+      class="nav-link"
+      routerLink="/practice"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideCode" aria-hidden="true" />
+      Practice
+    </a>
+    <a
+      class="nav-link"
+      routerLink="/interview"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideMic" aria-hidden="true" />
+      Interview
+    </a>
+  </div>
 
   @for (part of catalog.liveParts; track part.id) {
     <section class="part" [attr.aria-labelledby]="'part-' + part.id">
@@ -44,12 +64,12 @@
   <span class="foot-links">
     <a
       class="foot-link"
-      routerLink="/interview"
+      routerLink="/playground"
       routerLinkActive="is-active"
       ariaCurrentWhenActive="page"
     >
-      <ng-icon name="lucideMic" aria-hidden="true" />
-      Interview
+      <ng-icon name="lucideSquareTerminal" aria-hidden="true" />
+      Playground
     </a>
     <a
       class="foot-link"

@@ -52,6 +52,6 @@ One thing to fix by hand after it: an `*ngFor` that had no `trackBy` becomes `tr
 
 ## Say it like this
 
-*_Q: What is the difference between *ngIf and @if?*_
+**Q: What is the difference between ngIf and the @if block?**
 
-"*ngIf, *ngFor and ngSwitch are the old structural directives, deprecated since version 20. The built-in blocks @if, @for and @switch replace them. They need no imports, have @else and @empty built in, and make track mandatory, which fixes a common performance mistake. ng generate @angular/core:control-flow migrates an old project automatically."
+"ngIf, ngFor and ngSwitch are the old structural directives, deprecated since version 20. The built-in blocks @if, @for and @switch replace them. They need no imports, have @else and @empty built in, and make track mandatory, which fixes a common performance mistake. One CLI migration, control-flow, converts an old project automatically."

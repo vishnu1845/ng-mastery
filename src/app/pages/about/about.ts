@@ -26,6 +26,10 @@ export default class About {
       text: 'Angular 22 defaults: standalone components, signals, zoneless change detection and OnPush. Services use the new @Service() decorator.',
     },
     {
+      title: 'The real Angular compiler in your browser',
+      text: 'Practice pages compile your code with the same compiler as ng serve, in a Web Worker, against Angular’s own types. You get the real error messages, autocomplete with imports, and checks that use your app like a person does.',
+    },
+    {
       title: 'Prerendered and hydrated',
       text: 'Every lesson page is rendered to static HTML at build time, then hydrated in the browser. It loads fast and can be hosted anywhere.',
     },

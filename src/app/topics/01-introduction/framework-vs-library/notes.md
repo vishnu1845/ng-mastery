@@ -1,7 +1,7 @@
 ## Definition
 
-- **Library**: a collection of modules/classes used to achieve a **specific task** (e.g., Chart.js, PrimeNG).
-- **Framework**: a collection of libraries/packages at a single point, with **its own rules and structure** to build complete web apps.
+- **Library**: ready-made code for a **specific task**. **We call it** when we need it (e.g., Chart.js, PrimeNG).
+- **Framework**: a complete base for building apps, with **its own rules and structure**. **It calls our code** (e.g., Angular).
 
 ## Key distinction: who is in control?
 

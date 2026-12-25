@@ -46,4 +46,4 @@ On elements with children, like `<select>` or `<textarea>`, `$event.target` stay
 
 **Q: What is event binding, and what is $event?**
 
-"Event binding uses parentheses to listen to an action, like (click) or (input), and call a method in the component. $event carries the event data: for DOM events it's the browser event, and for a component's output it's the emitted value. With strict templates, Angular types it, so no casting is needed."
+"Event binding uses parentheses to listen to an action, like (click) or (input), and call a method in the component. $event carries the data: for a DOM event it's the browser event, and for a component's output it's the emitted value. It is fully typed, so on an input I can read $event.target.value without a cast."

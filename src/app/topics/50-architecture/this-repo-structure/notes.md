@@ -36,7 +36,7 @@ export const routes: Routes = [
 
   | Measured                                                            | Result                                                                                            |
   | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-  | `router.config`: this site's routes inside the shell                | 10 pages plus one route per topic (52), all lazy (`loadComponent`), 0 eager components            |
+  | `router.config`: this site's routes inside the shell                | 13 pages plus one route per topic (52), all lazy (`loadComponent`), 0 eager components            |
   | `TOPICS`: what the first download knows                             | 52 topics and every lesson title, but `lessons.ts` only as loader functions                       |
   | `import('../../48-i18n/lessons')` twice                             | first: new files, 4 lessons · second: no new files, the very same module object                   |
   | `ThemeStore` (`core/`, `@Service()`) here, in a child injector      | the same instance · listed again in `providers: [ThemeStore]`: a second instance                  |

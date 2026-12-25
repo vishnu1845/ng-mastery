@@ -96,6 +96,15 @@
   --warning: #fbbf24;
   --danger: #fb7185;
   --code-bg: #141414;
+  // editor colors, close to the ones of the code blocks
+  --syn-keyword: #f0a0b8;
+  --syn-string: #9fd6a4;
+  --syn-number: #f2b880;
+  --syn-comment: #7f7d76;
+  --syn-fn: #8fc7ff;
+  --syn-type: #7fd8d0;
+  --syn-attr: #cdb4f5;
+  --syn-punct: #a9a79f;
   --stage-bg: #1d1d1c;
   --stage-dot: rgb(255 255 255 / 0.06);
   --shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 0.75);
@@ -121,6 +130,14 @@
   --warning: #b45309;
   --danger: #be123c;
   --code-bg: #f5f4ed;
+  --syn-keyword: #b3265e;
+  --syn-string: #22703a;
+  --syn-number: #a34a00;
+  --syn-comment: #7a786f;
+  --syn-fn: #1a5fb4;
+  --syn-type: #0b6b66;
+  --syn-attr: #7138b8;
+  --syn-punct: #5f5d56;
   --stage-bg: #fdfcf9;
   --stage-dot: rgb(20 20 19 / 0.09);
   --shadow-lg: 0 24px 64px -28px rgb(20 20 19 / 0.25);

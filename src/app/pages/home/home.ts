@@ -2,6 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { ProgressStore } from '@core/progress/progress-store';
+import { CHALLENGES } from '@practice/challenge-list';
+import { PracticeStore } from '@practice/practice-store';
 import { Catalog, isLive, topicNumber } from '@topics/catalog';
 import { SignalCard } from './signal-card/signal-card';
 
@@ -15,6 +17,8 @@ import { SignalCard } from './signal-card/signal-card';
 export default class Home {
   protected readonly catalog = inject(Catalog);
   protected readonly progress = inject(ProgressStore);
+  protected readonly practice = inject(PracticeStore);
+  protected readonly challengeCount = CHALLENGES.length;
 
   protected readonly topicNumber = topicNumber;
   protected readonly isLive = isLive;

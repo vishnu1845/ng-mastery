@@ -1,6 +1,6 @@
 // SITEMAP: written after every build (npm "postbuild"), from the pages the build prerendered.
-// Lists the pages people search for: home, about, the lessons, glossary terms, error pages and
-// interview pages. Leaves out /404, the topic redirects (/rxjs-basics) and demo child routes.
+// Lists the pages people search for: home, about, the lessons, glossary terms, error pages,
+// interview pages and practice challenges. Leaves out /404, the topic redirects (/rxjs-basics) and demo child routes.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const DIST = 'dist/ng-mastery';
@@ -8,7 +8,7 @@ const site = /site: '([^']+)'/.exec(readFileSync('src/app/core/app-links.ts', 'u
 if (!site) throw new Error('No site URL in src/app/core/app-links.ts');
 
 const { routes } = JSON.parse(readFileSync(`${DIST}/prerendered-routes.json`, 'utf8'));
-const TOP_PAGES = ['/', '/about', '/glossary', '/errors', '/interview'];
+const TOP_PAGES = ['/', '/about', '/glossary', '/errors', '/interview', '/practice', '/playground'];
 
 const urls = Object.keys(routes)
   .filter((path) => TOP_PAGES.includes(path) || path.split('/').length === 3)

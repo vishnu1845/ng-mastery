@@ -20,6 +20,7 @@ import { parseNotes } from '@core/content/notes';
 import { Lesson, Topic } from '@core/models/topic.model';
 import { ProgressStore } from '@core/progress/progress-store';
 import { CodeBlock } from '@shared/ui/code-block/code-block';
+import { TryIt } from '@practice/try-it/try-it';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { CodeViewer } from '@shared/ui/code-viewer/code-viewer';
 import { APP_LINKS } from '@core/app-links';
@@ -34,7 +35,16 @@ type LessonTab = 'notes' | 'code';
  * The demo itself is the routed child component, rendered in the <router-outlet>.
  */
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, Markdown, CodeBlock, CodeViewer],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    NgIcon,
+    Markdown,
+    CodeBlock,
+    CodeViewer,
+    TryIt,
+  ],
   selector: 'app-topic-shell',
   host: { '(document:keydown)': 'onKeydown($event)' },
   styleUrl: './topic-shell.scss',

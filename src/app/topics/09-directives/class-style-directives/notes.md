@@ -47,4 +47,4 @@
 
 **Q: Should you use ngClass or the [class] binding?**
 
-"ngClass and ngStyle set classes and styles from an object, and ngModel gives two-way binding with state classes like ng-invalid. Today I use the plain [class] and [style] bindings, because they need no import. One difference: the plain bindings react only to a new object, while ngClass also notices changes inside the same object."
+"I use the plain [class] and [style] bindings, because they are part of the template and need no import. ngClass and ngStyle do the same job with an object, and I still meet them in older code. One difference: ngClass notices a change inside the same object, while the plain binding needs a new object."

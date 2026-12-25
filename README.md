@@ -15,7 +15,7 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 
 ![A live demo: the same four clicks go through switchMap, mergeMap, concatMap and exhaustMap, and each one answers differently](docs/images/rxjs-operators.gif)
 
-52 topics · 412 lessons · 412 interview questions · 324 glossary terms · 77 Angular error codes
+52 topics · 412 lessons · 54 coding challenges · 412 interview questions · 324 glossary terms · 77 Angular error codes
 
 ## Start here
 
@@ -24,8 +24,17 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 | Learn Angular from the first component         | [Topic 01](https://ng-mastery.onrender.com/introduction/spa-vs-mpa)                 |
 | Finally understand `switchMap` and its friends | [All four, side by side](https://ng-mastery.onrender.com/rxjs-flattening/compared)  |
 | See when Angular really re-renders             | [OnPush vs Eager](https://ng-mastery.onrender.com/change-detection/onpush-vs-eager) |
+| Write real Angular in the browser              | [Practice](https://ng-mastery.onrender.com/practice)                                |
 | Get ready for an interview                     | [Interview practice](https://ng-mastery.onrender.com/interview)                     |
 | Fix an error like NG0100                       | [Angular errors](https://ng-mastery.onrender.com/errors)                            |
+
+## Practice in the browser
+
+![A practice challenge: the task and its checks on the left, the editor and the running app on the right](docs/images/practice.png)
+
+Build it, fix it, or modernise old code: 54 challenges, from a first signal to the tasks companies give in a machine round. Your code is compiled by the **real Angular compiler**, running in a Web Worker, so you get the same errors and autocomplete as in your editor. Checks then click and type in your app like a person would. When it works, you see why, and then you practise saying it: the interview question for what you just built.
+
+There is nothing to install and no account. Your code never leaves the browser.
 
 ## What makes it different
 
@@ -97,13 +106,14 @@ Every prerendered page carries its own description (a lesson's is its definition
 
 Every push to `main` runs all of this in CI, so when Angular changes, a test fails instead of a page quietly going wrong:
 
-| Check                  | What it proves                                                                                                                                                   |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check:errors` | Each build error's broken snippet makes the real compiler print **exactly** the message on its page, and each fixed snippet compiles with no errors or warnings  |
-| Unit tests             | Each runtime error's broken code throws **exactly** the message on its page, the fixed code reports nothing, and every error code in the lesson notes has a page |
-| `npm run e2e`: pages   | Every prerendered page opens with no console errors and no sideways scroll on a 360px phone                                                                      |
-| `npm run e2e`: errors  | The "Run it here" buttons behave as the pages say in a production build (bare codes, silent development-only checks)                                             |
-| `npm run e2e`: facts   | The numbers a demo measures (instances, API calls, destroyed stores) still match its notes                                                                       |
+| Check                   | What it proves                                                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check:errors`  | Each build error's broken snippet makes the real compiler print **exactly** the message on its page, and each fixed snippet compiles with no errors or warnings  |
+| Unit tests              | Each runtime error's broken code throws **exactly** the message on its page, the fixed code reports nothing, and every error code in the lesson notes has a page |
+| `npm run e2e`: pages    | Every prerendered page opens with no console errors and no sideways scroll on a 360px phone                                                                      |
+| `npm run e2e`: errors   | The "Run it here" buttons behave as the pages say in a production build (bare codes, silent development-only checks)                                             |
+| `npm run e2e`: practice | Every challenge's starter fails its checks, and its solution passes them, in the real editor                                                                     |
+| `npm run e2e`: facts    | The numbers a demo measures (instances, API calls, destroyed stores) still match its notes                                                                       |
 
 These checks have already caught mistakes: a TS2729 claim in a lesson that the compiler disproved, and NG0315 turning out to be a development-only check.
 
@@ -117,7 +127,8 @@ src/app/
 ├── layout/     # app shell, sidebar, top bar, search palette, topic shell
 ├── shared/     # reusable UI
 ├── errors/     # the error index data and the runnable scenarios for runtime errors
-├── pages/      # home, about, glossary, errors, not found
+├── practice/   # coding challenges, the editor and the in-browser compiler
+├── pages/      # home, about, glossary, errors, practice, not found
 └── topics/     # 01-introduction … 52-scenarios (one folder per topic)
     └── 01-introduction/
         ├── topic.ts      # titles (sidebar, search)

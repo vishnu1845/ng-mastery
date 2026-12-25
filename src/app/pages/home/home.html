@@ -2,12 +2,12 @@
   <div class="hero-copy">
     <h1 class="hero-title">Angular that finally clicks.</h1>
     <p class="hero-text">
-      Angular 22 in 52 topics, from your first component to SSR. Every lesson is a live demo, the
-      code behind it, and an answer you can say out loud in an interview.
+      Angular 22 in 52 topics, from your first component to SSR. See it in a live demo, write it
+      yourself in the browser, and learn the answer you can say out loud in an interview.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" [routerLink]="startUrl()">{{ startLabel() }}</a>
-      <a class="btn" routerLink="/about">How this app is built</a>
+      <a class="btn" routerLink="/practice">Practice with real code</a>
     </div>
     <p class="hero-status">
       {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live.
@@ -22,6 +22,16 @@
 
 <!-- REFERENCE: for people who arrive with a word or an error to look up -->
 <nav class="reference" aria-label="Reference">
+  <a class="ref" routerLink="/practice">
+    <span class="ref-title">Practice</span>
+    <span class="ref-text">
+      {{ challengeCount }} coding challenges with the real Angular compiler: build it, fix it, or
+      modernise old code.
+      @if (practice.solvedCount()) {
+        You solved {{ practice.solvedCount() }}.
+      }
+    </span>
+  </a>
   <a class="ref" routerLink="/interview">
     <span class="ref-title">Interview practice</span>
     <span class="ref-text">

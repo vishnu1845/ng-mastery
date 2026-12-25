@@ -1,0 +1,180 @@
+:host {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+
+  h1 {
+    font-size: var(--fs-xl);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.solved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--success);
+}
+
+// THE TASK NEXT TO THE EDITOR, stacked on phones
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(18rem, 5fr) minmax(0, 8fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.brief {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+
+  app-markdown {
+    font-size: var(--fs-base);
+  }
+}
+
+.small-title {
+  margin-top: var(--space-2);
+  font-size: var(--fs-md);
+}
+
+// THE CHECKS: the task list, and the proof
+.checks {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.8rem;
+
+  .is-passed & {
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  .is-failed & {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+}
+
+.reason {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+// AFTER SOLVING
+.after {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--success);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface);
+
+  .small-title {
+    margin-top: 0;
+  }
+
+  .btn {
+    min-height: 2.25rem;
+    padding-block: var(--space-2);
+    line-height: var(--lh-snug);
+    white-space: normal;
+  }
+}
+
+.prompt {
+  font-weight: 600;
+}
+
+.answer summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.answer[open] summary {
+  margin-bottom: var(--space-2);
+}
+
+// HELP
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hints {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: 1.25rem;
+
+  li::marker {
+    color: var(--text-faint);
+  }
+}
+
+.solution {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  min-width: 0;
+
+  app-code-block {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.lessons {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.25rem;
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 80rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
