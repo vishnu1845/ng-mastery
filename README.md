@@ -4,10 +4,28 @@
 
 An open-source Angular 22 playground that covers the framework in 52 topics, from your first component to SSR. Every lesson pairs a working demo with the exact code behind it and a short answer you can say in an interview.
 
+**[Open NgMastery →](https://ng-mastery.onrender.com)**
+
 ![Angular](https://img.shields.io/badge/Angular-22-dd0031?logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6%20strict-3178c6?logo=typescript&logoColor=white)
 ![Zoneless](https://img.shields.io/badge/Zoneless-signals-7702ff)
 ![SSR](https://img.shields.io/badge/SSR-prerendered-111)
+[![CI](https://github.com/vishnu1845/ng-mastery/actions/workflows/ci.yml/badge.svg)](https://github.com/vishnu1845/ng-mastery/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-MIT-4ade80)
+
+![A live demo: the same four clicks go through switchMap, mergeMap, concatMap and exhaustMap, and each one answers differently](docs/images/rxjs-operators.gif)
+
+52 topics · 412 lessons · 412 interview questions · 324 glossary terms · 77 Angular error codes
+
+## Start here
+
+| You want to…                                   | Open                                                                                |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Learn Angular from the first component         | [Topic 01](https://ng-mastery.onrender.com/introduction/spa-vs-mpa)                 |
+| Finally understand `switchMap` and its friends | [All four, side by side](https://ng-mastery.onrender.com/rxjs-flattening/compared)  |
+| See when Angular really re-renders             | [OnPush vs Eager](https://ng-mastery.onrender.com/change-detection/onpush-vs-eager) |
+| Get ready for an interview                     | [Interview practice](https://ng-mastery.onrender.com/interview)                     |
+| Fix an error like NG0100                       | [Angular errors](https://ng-mastery.onrender.com/errors)                            |
 
 ## What makes it different
 
@@ -110,6 +128,11 @@ src/app/
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full structure, conventions and how to add a lesson. The build order and planned features are in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Also by the author
+
+- [JSProof](https://github.com/vishnu1845/js-proof): JavaScript, proven in your browser. Every example runs, every lesson ends with practice.
+- [KOMA](https://github.com/vishnu1845/koma-css): the CSS manga you play. 60 broken pages, and your CSS inks them.
 
 ## Author
 
