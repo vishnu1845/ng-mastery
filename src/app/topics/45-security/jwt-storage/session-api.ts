@@ -9,7 +9,7 @@ export const localToken = {
 };
 
 /**
- * Way 2: the server keeps the session in an httpOnly cookie (src/server.ts). The browser sends it
+ * Way 2: the server keeps the session in an httpOnly cookie (src/demo-session.ts). The browser sends it
  * with every request to this site, and no script on the page can read it.
  */
 @Injectable({ providedIn: 'root' })

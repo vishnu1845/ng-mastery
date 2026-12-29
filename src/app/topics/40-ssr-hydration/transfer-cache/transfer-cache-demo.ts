@@ -101,6 +101,7 @@ export default class TransferCacheDemo {
           const shown = await frame.waitFor(
             (doc) =>
               doc.querySelector('app-transfer-cache-demo app-case-list') &&
+              doc.querySelector('script#ng-state') &&
               doc.querySelector('[data-testid=lucky]')?.textContent,
           );
           const doc = frame.doc()!;

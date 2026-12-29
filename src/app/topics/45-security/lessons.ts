@@ -19,7 +19,7 @@ export default {
   xsrf: {
     component: () => import('./xsrf/xsrf-demo'),
     notes: () => import('./xsrf/notes.md'),
-    files: [`${FOLDER}/xsrf/bank-api.ts`, 'src/server.ts'],
+    files: [`${FOLDER}/xsrf/bank-api.ts`, 'src/demo-session.ts'],
     factsTested: true,
   },
   'jwt-storage': {
@@ -28,7 +28,7 @@ export default {
     files: [
       `${FOLDER}/jwt-storage/session-api.ts`,
       `${FOLDER}/jwt-storage/jwt.ts`,
-      'src/server.ts',
+      'src/demo-session.ts',
     ],
     factsTested: true,
   },
@@ -54,7 +54,7 @@ export default {
       `${FOLDER}/no-secrets/maps-config.ts`,
       `${FOLDER}/no-secrets/forecast-api.ts`,
       `${FOLDER}/no-secrets/search-js.ts`,
-      'src/server.ts',
+      'src/demo-session.ts',
     ],
     factsTested: true,
   },

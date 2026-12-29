@@ -28,7 +28,7 @@ app.use(express.static(browserDistFolder, { maxAge: '1y', index: false, redirect
   | Fonts                                             | `media/geist-….woff2`   | `media/…-[hash].woff2`                |
   | `favicon.svg` (from `public/`)                    | not hashed, `no-cache`  | not hashed, `max-age=31536000` (!)    |
   | Cache-Control of the main script                  | `no-cache`              | `public, max-age=31536000`            |
-  | Cache-Control of the HTML page                    | none                    | none (only an ETag)                   |
+  | Cache-Control of the HTML page                    | none                    | `public, max-age=0, must-revalidate`  |
   | `import()` calls with a hashed chunk name in main | 16                      | 15                                    |
 
 - **Hash in the name, cache forever:** the safe rule is "hashed files: one year; HTML: always check". Never cache `index.html` for long, or users keep old file names after a deploy.

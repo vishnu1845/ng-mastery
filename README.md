@@ -25,7 +25,7 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 | Finally understand `switchMap` and its friends | [All four, side by side](https://ng-mastery.onrender.com/rxjs-flattening/compared)  |
 | See when Angular really re-renders             | [OnPush vs Eager](https://ng-mastery.onrender.com/change-detection/onpush-vs-eager) |
 | Write real Angular in the browser              | [Practice](https://ng-mastery.onrender.com/practice)                                |
-| Get ready for an interview                     | [Interview practice](https://ng-mastery.onrender.com/interview)                     |
+| Get ready for an interview                     | [Interview practice](https://ng-mastery.onrender.com/interview) · [Study plan](https://ng-mastery.onrender.com/plan) |
 | Fix an error like NG0100                       | [Angular errors](https://ng-mastery.onrender.com/errors)                            |
 
 ## Practice in the browser
@@ -45,7 +45,10 @@ There is nothing to install and no account. Your code never leaves the browser.
 - **No backend needed.** A mock API runs as an HTTP interceptor with real latency and errors you can force on purpose.
 - **Dark by default.** Light and system modes plus three accent colors, with no theme flash on load.
 - **An Angular error index.** Every error code the lessons run into has a page at `/errors`: the exact message, why it happens, the broken code next to the fixed one, and for runtime errors a button that runs both in the page. Paste a whole error into the search box and it finds the page.
-- **Interview practice.** `/interview` turns every lesson into a question with its spoken answer hidden until you open it. Record yourself answering and play it back, mark each one "knew it" or "revise", filter to what needs work, or practise one shuffled card at a time. Marks and recordings stay in your browser.
+- **Exercises inside the lessons.** "Your turn" at the end of a lesson: two minutes to write, fix or predict real Angular. CI proves every one of them: the starter fails, the solution passes.
+- **Interview practice.** `/interview` turns every lesson into a question with its spoken answer hidden until you open it. The [mock interview](https://ng-mastery.onrender.com/interview/mock) asks three questions against the clock and ends with a task to code. Record yourself and play it back. What you miss comes back after 1, 3 and 7 days.
+- **A plan until your interview.** `/plan` turns "my interview is in a week" into a list for every day, the 100 most important questions first. A challenge of the day keeps the streak going.
+- **No account.** Progress, code and recordings stay in your browser.
 - **Checked on every push.** The facts on the site are tested, not just written down (see below).
 
 ## Syllabus
@@ -88,15 +91,19 @@ npm start          # http://localhost:4200
 | `npm run check:errors` | Compile every error-index snippet with the real Angular compiler           |
 | `npm run e2e`          | Playwright checks against the production build (run `npm run build` first) |
 
-## Deploy (free, on Render)
+## Deploy (free, on Cloudflare Pages)
 
-The site needs its Node server (SSR and the small demo API in `src/server.ts`), so it runs as a Render **web service**. `render.yaml` holds the whole setup.
+Almost every page is a prerendered file, so [Cloudflare Pages](https://pages.cloudflare.com) serves the site: fast everywhere, and it never sleeps. The small demo API runs there as a function (`functions/`).
 
-1. Sign in at [render.com](https://render.com) with GitHub and allow it to read this repo.
-2. **New → Blueprint** → pick `ng-mastery` → **Apply**. The first build takes about 5 minutes.
-3. The site goes live at `https://ng-mastery.onrender.com` (or the name Render shows), and every push to `main` deploys again.
+1. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git** → pick `ng-mastery`.
+2. Build command `npm run build:cloudflare`, output folder `dist/cloudflare`. The Node version comes from `.nvmrc`.
+3. Every push to `main` deploys again.
 
-The free plan sleeps after 15 minutes without visits, so the first visit after that waits about a minute. A free uptime monitor (for example UptimeRobot) that opens the site every 10 minutes keeps it awake; one service running all month fits in Render's free hours. To use your own domain, add it in Render and to `NG_ALLOWED_HOSTS` in `render.yaml`, and change `site` in `src/app/core/app-links.ts`, the `og:image` URL in `src/index.html` and `public/robots.txt`.
+Four pages of topic 40 show real server-side rendering, so they need the Node server (`npm run serve:ssr`). It runs on Render's free plan (`render.yaml`: **New → Blueprint** → pick this repo), and the Cloudflare function asks it for those pages only. That server sleeps when nobody uses it, so the first visit to one of the four can take a minute. To use another server, set `SSR_ORIGIN` in the Pages project.
+
+The site's address is `site` in `src/app/core/app-links.ts`; also change it in `src/index.html` (`og:image`) and `public/robots.txt`.
+
+To try the Cloudflare version locally: `npm run build:cloudflare`, then `PORT=4000 npm run serve:ssr` and `npm run serve:cloudflare` in two terminals, and open http://localhost:4100. `BASE_URL=http://localhost:4100 npm run e2e` runs the browser tests against it.
 
 ### Search engines
 
@@ -112,7 +119,7 @@ Every push to `main` runs all of this in CI, so when Angular changes, a test fai
 | Unit tests              | Each runtime error's broken code throws **exactly** the message on its page, the fixed code reports nothing, and every error code in the lesson notes has a page |
 | `npm run e2e`: pages    | Every prerendered page opens with no console errors and no sideways scroll on a 360px phone                                                                      |
 | `npm run e2e`: errors   | The "Run it here" buttons behave as the pages say in a production build (bare codes, silent development-only checks)                                             |
-| `npm run e2e`: practice | Every challenge's starter fails its checks, and its solution passes them, in the real editor                                                                     |
+| `npm run e2e`: practice | Every challenge's starter fails its checks, and its solution passes them, in the real editor; every lesson exercise too                                                                     |
 | `npm run e2e`: facts    | The numbers a demo measures (instances, API calls, destroyed stores) still match its notes                                                                       |
 
 These checks have already caught mistakes: a TS2729 claim in a lesson that the compiler disproved, and NG0315 turning out to be a development-only check.

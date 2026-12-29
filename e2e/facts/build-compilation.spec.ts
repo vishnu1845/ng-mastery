@@ -108,7 +108,7 @@ test('output-hashing: hashed names, a one-year cache, and an unhashed favicon ca
     '→ production build: main-[hash].js · styles-[hash].css',
     '→ production build: chunks hashed: true · fonts: media/…-[hash].woff2',
     '→ favicon.svg: never hashed (public files are copied as they are) · Cache-Control: public, max-age=31536000',
-    '→ production build: script: public, max-age=31536000 · page: (none)',
+    '→ production build: script: public, max-age=31536000 · page: public, max-age=0, must-revalidate',
     expect.stringMatching(
       /^→ production build: \d+ import\(\) calls with a hashed chunk name: a changed chunk gets a new name, so main changes too$/,
     ),

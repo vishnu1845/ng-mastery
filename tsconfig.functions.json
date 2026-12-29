@@ -1,0 +1,10 @@
+/* The Cloudflare functions (functions/): web standard code, no Angular and no DOM. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2023", "WebWorker"],
+    "types": []
+  },
+  "include": ["functions/**/*.ts"]
+}

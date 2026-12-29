@@ -44,6 +44,6 @@ export default {
     component: () => import('./error-reporting/error-reporting-demo'),
     notes: () => import('./error-reporting/notes.md'),
     factsTested: true,
-    files: [`${FOLDER}/error-reporting/error-reporter.ts`, 'src/server.ts'],
+    files: [`${FOLDER}/error-reporting/error-reporter.ts`, 'src/demo-session.ts'],
   },
 } satisfies TopicContent;

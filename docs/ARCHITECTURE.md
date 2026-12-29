@@ -18,6 +18,7 @@ How NgMastery is organised, and the rules that keep it clean as it grows to 52 t
 src/
 ├── index.html            # inline script applies the saved theme before Angular starts
 ├── main.ts · main.server.ts · server.ts
+├── demo-session.ts       # the demo API of topics 45 and 46, for the Node server and Cloudflare
 ├── styles.scss           # imports the design system below
 ├── styles/               # _tokens (colors, type, spacing), _reset, _typography, _components, _code, _utilities
 ├── types/markdown.d.ts   # lets us import notes.md as text
@@ -28,7 +29,9 @@ src/
     │   ├── theme/        # ThemeStore (dark / light / system + accent)
     │   ├── progress/     # ProgressStore ("mark as done", last lesson)
     │   ├── content/      # notes parser, markdown renderer, Shiki highlighter
-    │   ├── interview/    # "Say it like this" answers per topic + practice marks (localStorage)
+    │   ├── interview/    # "Say it like this" answers, the first 100 questions, marks and spaced review (localStorage)
+    │   ├── plan/         # the study plan: a list for every day until the interview
+    │   ├── streak/       # days on which the reader practised
     │   ├── mock-api/     # fake backend (interceptor + in-memory tables)
     │   ├── platform/     # SSR-safe localStorage
     │   ├── seo/          # page titles, description, canonical URL and share tags per page
@@ -140,6 +143,7 @@ checks click, type and read  ◄── app in an iframe (Angular, development mo
 | `_lab/`                 | Code that runs outside the app: the compiler worker, autocomplete, the loop guard, the preview frame                    |
 | `engine/`               | The app's side: `PracticeEngine` (talks to the worker), `LabPage` (what a check can do), `fake-api.ts`, `run-checks.ts` |
 | `editor/`, `workbench/` | The code editor, and the editor + Run + feedback + Preview / Console around it                                          |
+| `exercises/`            | The short exercises at the end of a lesson: reads `exercises.md`, runs its checks written in words                     |
 | `challenge-list.ts`     | Every challenge: title, group, level, minutes, and the lessons it practises                                             |
 | `challenges/<slug>/`    | `challenge.md` (Task, Starter, Solution, Hints, Why it works) and `checks.ts`                                           |
 
@@ -199,8 +203,8 @@ For demos that need a **real** network request (fetch vs XHR, progress, 404s, CO
 - Every route is prerendered at build time (`app.routes.server.ts`).
 - Browser-only code (localStorage, matchMedia, the clipboard) is guarded. `ProgressStore` loads after the first render, so server and browser HTML match during hydration.
 - **Deploying the SSR server:** add your domain to `security.allowedHosts` in `angular.json` (or set the `NG_ALLOWED_HOSTS` env var). Angular rejects unknown hosts to prevent SSRF.
-- **Static hosting:** `dist/ng-mastery/browser` contains a prerendered HTML file per route.
-- **Unknown URLs:** the `/404` route is prerendered, and `server.ts` answers any URL it can't match with that page and a real 404 status. On a static host, point its 404 page at `404/index.html`.
+- **Cloudflare Pages:** `scripts/cloudflare.mjs` turns the build into `dist/cloudflare`: pages as `path.html`, plus `_routes.json`, `_redirects` and `_headers` made from Angular's own route manifest. `functions/[[path]].ts` handles the few pages that are not files, `functions/demo-session/` the demo API. New routes need no extra step.
+- **Unknown URLs:** the `/404` route is prerendered, and `server.ts` answers any URL it can't match with that page and a real 404 status. On Cloudflare `404.html` does the same.
 
 ## Quality gates
 

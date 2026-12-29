@@ -1,108 +1,52 @@
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
+  createWebRequestFromNodeRequest,
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { APP_LINKS } from './app/core/app-links';
+import { demoSession, ErrorReport, ReportStore } from './demo-session';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+const PAGE_CACHE = 'public, max-age=0, must-revalidate';
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Visitors of this server's own address go to the site (Cloudflare, see functions/). Only the
+ * function itself gets an answer here: it asks with this header
  */
-
-/**
- * Security lessons: a real httpOnly session cookie, a real XSRF check, and a key that stays on the
- * server. Demo data only; every cookie expires after 10 minutes
- */
-const COOKIE = 'Path=/; SameSite=Strict; Max-Age=600';
-const DEMO_COOKIES = ['demo_session', 'demo_theme', 'XSRF-TOKEN'];
-const cookiesOf = (header = '') =>
-  Object.fromEntries(
-    header
-      .split(';')
-      .map((part) => part.trim().split('='))
-      .filter(([name]) => DEMO_COOKIES.includes(name)),
-  ) as Record<string, string>;
-const FORECAST_KEY = process.env['FORECAST_KEY'] ?? 'server-only-forecast-key';
-
-app.get('/demo-session/login', (req, res) => {
-  res.setHeader('Set-Cookie', [
-    `demo_session=sasuke-${Date.now().toString(36)}; HttpOnly; ${COOKIE}`,
-    `demo_theme=dark; ${COOKIE}`,
-  ]);
-  res.json({ user: 'Sasuke' });
-});
-
-app.get('/demo-session/me', (req, res) => {
-  res.json({ cookies: Object.keys(cookiesOf(req.headers.cookie)).sort() });
-});
-
-app.get('/demo-session/xsrf', (req, res) => {
-  res.setHeader('Set-Cookie', `XSRF-TOKEN=xsrf-${Date.now().toString(36)}; ${COOKIE}`);
-  res.json({ issued: true });
-});
-
-app.post('/demo-session/transfer', (req, res) => {
-  const cookie = cookiesOf(req.headers.cookie)['XSRF-TOKEN'];
-  const header = req.headers['x-xsrf-token'];
-  if (!cookie || header !== cookie) {
-    res.status(403).json({ error: header ? 'XSRF token does not match' : 'XSRF token missing' });
-    return;
-  }
-  res.json({ done: 'Sent 500 coins to Zoro' });
-});
-
-app.get('/demo-session/forecast', (req, res) => {
-  // the key is used here, on the server; the browser only gets the answer
-  res.json({ city: 'Konoha', forecast: 'Sunny, 24 °C', keyLength: FORECAST_KEY.length });
-});
-
-app.get('/demo-session/clear', (req, res) => {
-  res.setHeader(
-    'Set-Cookie',
-    DEMO_COOKIES.map((name) => `${name}=; Path=/; Max-Age=0`),
-  );
-  res.json({ cleared: DEMO_COOKIES });
+app.use((req, res, next) => {
+  const isSite = !req.hostname.endsWith('.onrender.com') || APP_LINKS.site.includes(req.hostname);
+  if (isSite || req.get('X-Render-Page')) return next();
+  res.redirect(301, APP_LINKS.site + req.originalUrl);
 });
 
 /**
- * Error handling lessons: the app sends its error reports here. They are kept in memory (the last
- * 100) and grouped by the session id the page sends, so every visitor only reads their own
+ * The demo API of the security and error handling lessons (see demo-session.ts). The reports stay in
+ * memory: the last 100
  */
-interface ErrorReport {
-  session: string;
-  [field: string]: unknown;
-}
 const errorReports: ErrorReport[] = [];
+const reports: ReportStore = {
+  of: (session) => errorReports.filter((report) => report.session === session),
+  add: (batch) => {
+    errorReports.push(...batch);
+    errorReports.splice(0, Math.max(0, errorReports.length - 100));
+  },
+};
 
-app.post('/demo-session/errors', express.json({ limit: '16kb' }), (req, res) => {
-  if (req.query['down']) {
-    res.status(503).json({ error: 'The report server is down' });
-    return;
-  }
-  const batch = (Array.isArray(req.body) ? req.body : []) as ErrorReport[];
-  errorReports.push(...batch.filter((report) => typeof report?.session === 'string'));
-  errorReports.splice(0, Math.max(0, errorReports.length - 100));
-  res.json({ stored: batch.length });
-});
-
-app.get('/demo-session/errors', (req, res) => {
-  const session = String(req.query['session'] ?? '');
-  res.json(errorReports.filter((report) => report.session === session));
+app.use('/demo-session', (req, res, next) => {
+  req.url = req.originalUrl;
+  demoSession(createWebRequestFromNodeRequest(req), {
+    reports,
+    forecastKey: process.env['FORECAST_KEY'],
+  })
+    .then((response) => writeResponseToNodeResponse(response, res))
+    .catch(next);
 });
 
 /**
@@ -157,9 +101,11 @@ app.use(
 );
 
 /**
- * Handle all other requests by rendering the Angular application.
+ * Handle all other requests by rendering the Angular application. Browsers ask for a new version of
+ * a page on every visit, like on Cloudflare
  */
 app.use((req, res, next) => {
+  res.setHeader('Cache-Control', PAGE_CACHE);
   angularApp
     .handle(req)
     .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))

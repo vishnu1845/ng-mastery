@@ -9,7 +9,7 @@ export interface Forecast {
 
 /**
  * DO THIS: the browser calls this site's own server, and the server calls the paid API with the
- * key it keeps (src/server.ts reads it from process.env). The key never reaches the browser.
+ * key it keeps (an environment variable, used in src/demo-session.ts). The key never reaches the browser.
  */
 @Injectable({ providedIn: 'root' })
 export class ForecastApi {

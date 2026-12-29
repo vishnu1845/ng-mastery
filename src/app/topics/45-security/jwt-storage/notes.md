@@ -5,7 +5,7 @@ After login, the app needs to prove who the user is on every request. Two common
 ## Example
 
 ```ts
-// src/server.ts: the server sets the session; scripts in the page can never read it
+// An Express server sets the session; scripts in the page can never read it
 app.get('/demo-session/login', (req, res) => {
   res.setHeader('Set-Cookie', 'demo_session=…; HttpOnly; Secure; SameSite=Strict; Path=/');
   res.json({ user: 'Sasuke' });

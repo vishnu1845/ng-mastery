@@ -252,11 +252,11 @@ test('cors-proxy: another origin is blocked by CORS, a dead server looks the sam
     if (message.type() === 'error') consoleErrors.push(message.text());
   });
   await open(page, 'cors-proxy');
-  await expect(demo(page).locator('.origin')).toHaveText('http://localhost:4000');
+  await expect(demo(page).locator('.origin')).toHaveText(new URL(page.url()).origin);
   const results = await runCases(section(page, 0));
   expect(results[0]).toBe('→ 200, 3 users');
   expect(results[1]).toMatch(
-    /^→ status 0, "Http failure response for http:\/\/127\.0\.0\.1:4000\//,
+    /^→ status 0, "Http failure response for http:\/\/127\.0\.0\.1:4[01]00\//,
   );
   expect(results[2]).toMatch(/^→ status 0, "Http failure response for http:\/\/localhost:59321\//);
   expect(consoleErrors.some((text) => text.includes('blocked by CORS policy'))).toBe(true);

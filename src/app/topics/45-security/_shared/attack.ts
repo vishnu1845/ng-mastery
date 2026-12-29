@@ -25,7 +25,7 @@ export async function waitFor(check: () => boolean, ms = 1500): Promise<boolean>
   return check();
 }
 
-/** Calls one of the server's /demo-session endpoints (see src/server.ts). */
+/** Calls one of the server's /demo-session endpoints (see src/demo-session.ts). */
 export async function server<T>(
   path: string,
   init?: RequestInit,

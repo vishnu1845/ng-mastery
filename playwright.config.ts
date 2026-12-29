@@ -40,7 +40,7 @@ export default defineConfig({
   retries: process.env['CI'] ? 1 : 0,
   reporter: process.env['CI'] ? [['github'], ['line']] : 'line',
   use: {
-    baseURL: 'http://localhost:4000',
+    baseURL: process.env['BASE_URL'] ?? 'http://localhost:4000',
     trace: 'retain-on-failure',
   },
   projects: [

@@ -29,7 +29,8 @@ jobs:
       # Every snippet in the error index, compiled with the real Angular compiler
       - run: npm run check:errors
 
-      - run: npm run build
+      # The production build, plus the folder Cloudflare Pages serves
+      - run: npm run build:cloudflare
 
       # Every prerendered page in a real browser, the error-page buttons, and measured lesson facts
       - run: npx playwright install --with-deps chromium

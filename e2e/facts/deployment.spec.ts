@@ -103,7 +103,7 @@ test('ci-cd: the real workflow, and a failing step stops the deploy', async ({ p
 
   expect(await runCases(cases(page))).toEqual([
     '→ on push to: main · on every pull request: true · runs on: ubuntu-latest',
-    '→ npm ci → npm run lint → npm run format:check → npm run test:ci → npm run check:errors → npm run build → npx playwright install --with-deps chromium → npm run e2e',
+    '→ npm ci → npm run lint → npm run format:check → npm run test:ci → npm run check:errors → npm run build:cloudflare → npx playwright install --with-deps chromium → npm run e2e',
     '→ actions/checkout@v4 · actions/setup-node@v4 · actions/upload-artifact@v4',
     '→ Node 24.15.0 · read from .nvmrc: CI and every laptop use the same version',
     '→ build: ng build · lint: ng lint · test:ci: ng test --watch=false',
