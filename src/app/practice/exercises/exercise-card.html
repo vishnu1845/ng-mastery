@@ -1,0 +1,121 @@
+@let item = exercise();
+<article class="card" [attr.aria-label]="item.title">
+  <header class="head">
+    <h3>{{ item.title }}</h3>
+    <p class="kind">
+      @if (solved()) {
+        <span class="solved">
+          <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+          Solved
+        </span>
+      }
+      {{ kinds[item.kind] }}
+    </p>
+  </header>
+
+  <app-markdown [content]="item.task" />
+
+  @if (item.kind === 'predict') {
+    @if (!started()) {
+      <app-code-block [code]="item.code" lang="angular-ts" label="app.ts" />
+    }
+
+    <!-- THE ANSWERS -->
+    <div class="answers" role="group" aria-label="Answers">
+      @for (answer of answers(); track $index) {
+        @let isPicked = picked().includes($index);
+        <button
+          type="button"
+          [class.is-right]="isPicked && answer.right"
+          [class.is-wrong]="isPicked && !answer.right"
+          [disabled]="isPicked || foundIt()"
+          (click)="pick($index)"
+        >
+          <span class="mark" aria-hidden="true">
+            @if (isPicked) {
+              <ng-icon [name]="answer.right ? 'lucideCheck' : 'lucideX'" />
+            }
+          </span>
+          <app-inline-code [text]="answer.text" />
+        </button>
+      }
+    </div>
+
+    <div class="verdict" aria-live="polite">
+      @if (foundIt()) {
+        <p class="right">Right.</p>
+        <app-markdown [content]="item.why" />
+      } @else if (picked().length) {
+        <p>Not that one. Read it again, or run it and see.</p>
+      }
+    </div>
+
+    @if (started()) {
+      <app-workbench
+        [label]="item.title + ', the code'"
+        [runAtOnce]="true"
+        (resetRequested)="reset()"
+      />
+    } @else {
+      <div class="actions">
+        <button type="button" class="btn-ghost" (click)="start()">
+          <ng-icon name="lucidePlay" aria-hidden="true" />
+          Run it and see
+        </button>
+      </div>
+    }
+  } @else {
+    <app-check-list [checks]="item.checks" [results]="state.results()" />
+
+    @if (started()) {
+      <app-workbench
+        [label]="item.title + ', your code'"
+        (resetRequested)="reset()"
+        (ran)="afterRun()"
+      />
+    }
+
+    @if (state.solved()) {
+      <div class="verdict">
+        <app-markdown [content]="item.why" />
+      </div>
+    }
+
+    <div class="actions">
+      @if (!started()) {
+        <button type="button" class="btn-primary" (click)="start()">
+          <ng-icon name="lucideCode" aria-hidden="true" />
+          {{ item.kind === 'fix' ? 'Fix it here' : 'Write it here' }}
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="btn-ghost"
+          [attr.aria-expanded]="hintOpen()"
+          (click)="hintOpen.set(!hintOpen())"
+        >
+          <ng-icon name="lucideLightbulb" aria-hidden="true" />
+          Hint
+        </button>
+        <button
+          type="button"
+          class="btn-ghost"
+          [attr.aria-expanded]="solutionOpen()"
+          (click)="solutionOpen.set(!solutionOpen())"
+        >
+          {{ solutionOpen() ? 'Hide the solution' : 'Show the solution' }}
+        </button>
+      }
+    </div>
+
+    @if (hintOpen()) {
+      <app-markdown class="hint" [content]="item.hint!" />
+    }
+    @if (solutionOpen()) {
+      <div class="solution">
+        <app-code-block [code]="item.solution!" lang="angular-ts" label="One good solution" />
+        <button type="button" (click)="state.code.set(item.solution!)">Put it in the editor</button>
+      </div>
+    }
+  }
+</article>

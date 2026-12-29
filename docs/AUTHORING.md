@@ -13,6 +13,7 @@ How a lesson or a topic is written, measured and checked. Read [ARCHITECTURE.md]
    - `<slug>-demo.ts/.html` (`export default class …Demo`): a small **live** demo the reader can click, plus a **"Measured" case list** (`CaseList` from `18-rxjs-subjects/_shared/case-list.ts`; each `Case` is `{ code, run }` and `run()` returns the measured text).
    - Real components live next to the demo (for example `timer-counters.ts`) and are listed in `lessons.ts` → `files` so the Code tab shows them.
    - `notes.md` (format below).
+   - `exercises.md` (format below), when a two-minute exercise makes sense for the lesson.
    - Set `factsTested: true` in `lessons.ts` when an e2e facts spec checks the lesson.
 3. **Probe the real numbers** (dev server, then production; see Commands) and write them into the notes tables and the spec. Dev and production must agree, except for dev-only checks, where the case text names the build (`isDevMode()`).
 4. **Glossary:** add new terms to `src/app/glossary/glossary-terms.ts` (A–Z by slug; `short`, optional `body`, `example`, `related`, `lessons`), add lesson URLs to existing related terms, add the patterns to the top of `TERMS` in `scripts/authoring/link-terms.py`, then run it to link first mentions in the notes.
@@ -57,6 +58,49 @@ This section is the lesson's interview answer and the `/interview` practice page
 - Escape pipes inside table cells (`\|`), **glossary links too**: `[[ngmodule\|NgModule]]` (an unescaped one splits the row).
 - **HTML examples with `@if`/`@for`/`@defer` blocks:** put `<!-- prettier-ignore -->` on the line before the fence, or Prettier strips the indentation inside the blocks.
 - Write NG codes as plain text (`NG0100`): they link to `/errors` by themselves. No glossary links in headings, code or "Say it like this".
+
+## exercises.md format
+
+"Your turn" at the end of a lesson: one to three exercises of about **two minutes** each. Every one is built around the lesson's real trap. A weak exercise is worse than none, so lessons about tools or theory may have none.
+
+````md
+# Fix: The total never changes
+
+One to three sentences: what is wrong, or what to write.
+
+## Code
+
+```ts
+the code with the bug (for Write: the unfinished code; it must compile)
+```
+
+## Solution
+
+```ts
+the smallest good change
+```
+
+## Checks
+
+- The total follows the quantity | click "Add" 2 times | see "Total: 3"
+- The total is a computed signal | code has "computed("
+
+## Hint
+
+One nudge, not the answer.
+
+## Why
+
+Two or three sentences the reader sees after solving it.
+````
+
+- **`# Write:`**, **`# Fix:`** or **`# Predict:`**, then the title. The title is also the key of the reader's progress, so don't change it later.
+- **Predict** has `## Answers` instead of a solution and a hint: `- [ ] wrong` and `- [x] right` lines, three or four, and the wrong ones are mistakes people really make. Its `## Checks` has no names: the steps prove the right answer.
+- With a component, the file exports `class App`. Without one it is a script, and the console is the output.
+- `## API` (a `http` code block) gives the exercise a backend, one address per line: `GET /api/heroes 200 100ms [{ "name": "Naruto" }]`.
+- Steps: `click "Add"` (`3 times`), `type "x" in "Name"`, `choose "x" in "List"`, `tick "Done"`, `leave "Name"`, `press "Escape"`, `press Enter in "Name"`, `hover "css"`, `wait 300`, `wait for "text"`, `see "text"`, `don't see "text"`, `"Save" is disabled`, `"Name" holds "x"`, `3 of "li"`, `"h1" says "x"`, `title is "x"`, `open "/url"` (first), `address is "/url"`, `log "a, b"` (the whole console), `log has "a"`, `error "NG0203"`, `no errors`, `sent "GET /api/x"`, `code has "x"`, `code has no "x"`, `compiler says "TS2322"`. They live in `src/app/practice/exercises/steps.ts`.
+- Register the file in `lessons.ts`: `exercises: () => import('./<slug>/exercises.md')`.
+- **Prove it** (no build needed, only `npm run lab` once): `npx playwright test e2e/exercises.spec.ts -g signals-basics --no-deps`. The starter must fail, the solution must pass, and a prediction's answer must be what the code really does.
 
 ## Demo helpers you can reuse
 

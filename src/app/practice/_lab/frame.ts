@@ -14,16 +14,16 @@ interface AppModule {
 }
 
 let app: ApplicationRef | undefined;
+let code = '';
 let module: AppModule | undefined;
 
 const practice: FrameApi = {
   async load(js) {
-    const url = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
-    try {
-      module = (await import(url)) as AppModule;
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    code = js;
+    module = undefined;
+    // A file without a component is a script: it runs from the top on every mount
+    if (!js.includes('defineComponent')) return;
+    module = await importCode(js);
     if (typeof module.App !== 'function') {
       throw new Error('Export the main component from the file: export class App { … }');
     }
@@ -31,8 +31,13 @@ const practice: FrameApi = {
 
   async mount(startUrl = '/') {
     practice.unmount();
-    document.body.replaceChildren(document.createElement(selectorOf(module!.App!)));
-    app = await bootstrapApplication(module!.App!, {
+    document.body.replaceChildren();
+    if (!module) {
+      await importCode(code);
+      return;
+    }
+    document.body.append(document.createElement(selectorOf(module.App!)));
+    app = await bootstrapApplication(module.App!, {
       providers: [
         provideHttpClient(),
         // The frame has no real address, so routes live in memory
@@ -41,7 +46,7 @@ const practice: FrameApi = {
           provide: MOCK_PLATFORM_LOCATION_CONFIG,
           useValue: { startUrl: `http://localhost${startUrl}` },
         },
-        ...(module!.appConfig?.providers ?? []),
+        ...(module.appConfig?.providers ?? []),
       ],
     });
   },
@@ -60,6 +65,16 @@ const practice: FrameApi = {
     return location ? location.pathname + location.search : '';
   },
 };
+
+/** A new URL each time, so the file's top-level code runs again. */
+async function importCode(js: string): Promise<AppModule> {
+  const url = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+  try {
+    return (await import(url)) as AppModule;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 /** 'app-root' from the component's metadata; Angular needs that element on the page. */
 function selectorOf(component: Type<unknown>): string {

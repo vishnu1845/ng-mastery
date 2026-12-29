@@ -1,6 +1,6 @@
 @if (challenges().length) {
   <section class="try-it" aria-labelledby="try-title">
-    <h2 id="try-title">Now write it yourself</h2>
+    <h2 id="try-title">{{ isExtra() ? 'Ready for a bigger one?' : 'Now write it yourself' }}</h2>
     <ul>
       @for (item of challenges(); track item.slug) {
         <li>

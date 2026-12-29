@@ -148,9 +148,16 @@
     </div>
   </section>
 
-  <!-- PRACTICE: read it, then write it -->
+  <!-- PRACTICE: read it, then write it. Loaded when the reader gets there -->
   @if (lesson(); as current) {
-    <app-try-it [topic]="topic()" [lesson]="current" />
+    @if (current.exercises; as exercises) {
+      @defer (on viewport; prefetch on idle) {
+        <app-exercise-box [content]="exercises" [lesson]="topic().slug + '/' + current.slug" />
+      } @placeholder {
+        <p class="exercises-soon">Exercises for this lesson…</p>
+      }
+    }
+    <app-try-it [topic]="topic()" [lesson]="current" [isExtra]="!!current.exercises" />
   }
 
   <!-- FINISH: where the reader actually finishes, not only at the top -->

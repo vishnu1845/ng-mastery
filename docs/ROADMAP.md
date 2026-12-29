@@ -13,7 +13,7 @@ angular.dev stays the official reference, and MDN-style docs are complete but he
 3. **Interview ready.** Every lesson ends with "Say it like this", an answer to say out loud.
 4. **Verified.** Every Angular 22 fact is checked against the installed source and compiler, not copied from blog posts.
 
-Since December 2026 there is a fifth: **you write it yourself.** `/practice` compiles the reader's code with the real Angular compiler and checks the running app.
+Since December 2026 there is a fifth: **you write it yourself.** `/practice` compiles the reader's code with the real Angular compiler and checks the running app, and lessons end with two-minute exercises ("Your turn").
 
 Every feature and lesson below is judged against these five.
 
@@ -25,6 +25,7 @@ Every feature and lesson below is judged against these five.
 | Lessons        | 412  | 412                   |
 | Glossary terms | 324  | grows with each topic |
 | Challenges     | 54   | grows with new ideas  |
+| Exercises      | 16   | grows topic by topic  |
 
 Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 77 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, interview practice (`/interview`: one question per lesson with the "Say it like this" answer hidden, "knew it" / "revise" marks saved in the browser, and a one-card-at-a-time practice mode), `#` links on every notes section, an "Edit these notes on GitHub" link, `←` / `→` between lessons, coding practice (`/practice`: 54 challenges in 9 groups, and `/playground`), site pages in search, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 
@@ -154,18 +155,21 @@ This is what no official documentation has, so it is our strongest feature.
 | Flashcards          | Question on the front, "Say it like this" on the back, with "knew it" / "revise" tracking (shipped as "Practice one at a time") |
 | Cheat sheet         | One printable page per topic                                                                                                    |
 
+Shipped in December 2026: the mock interview (`/interview/mock`: three questions, a clock, one task to code), missed questions that come back after 1, 3 and 7 days (`/interview/review`), the study plan (`/plan`), the challenge of the day with a streak, and a share card for a solved challenge. The 100 questions to know first are in `src/app/core/interview/first-questions.ts`.
+
 The questions are built from the notes that already exist ("Say it like this" and the rapid-fire lists), so nothing is written twice.
 
 ### 3. Going public
 
 | Feature | Notes                                                                                                                                    |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Deploy  | Shipped: `render.yaml` runs the SSR server on Render's free plan (see the README)                                                        |
+| Deploy  | Shipped: Cloudflare Pages serves the site; `render.yaml` runs the SSR server for four pages (see the README)                             |
 | SEO     | Shipped: a description per page (a lesson's definition), canonical URLs, share cards, `sitemap.xml` (written by the build), `robots.txt` |
 | README  | Screenshots and a short clip of a demo, since the README is the first thing people see                                                   |
 
 ### 4. Later
 
+- Exercises for the other topics, in the format of [AUTHORING.md](./AUTHORING.md). A topic without good two-minute exercises gets none.
 - More challenges. These topics have none and would suit one: RxJS basics and subjects (17, 18), lazy loading and `@defer` (30, 37), testing (43, 44), error handling (46), animations (47) and accessibility (49).
 - A true-black theme next to the current gray dark theme.
 - Old vs new syntax switch on code samples.

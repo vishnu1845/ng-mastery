@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+
+  > * {
+    min-width: 0;
+  }
+}
+
+// Small apps: a small editor and a small preview
+app-workbench {
+  --editor-min: 8rem;
+  --output-min: 9rem;
+  --output-height: 11rem;
+}
+
+// TITLE, AND WHAT TO DO WITH IT
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+
+  h3 {
+    font-size: var(--fs-md);
+  }
+}
+
+.kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.solved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--success);
+}
+
+// ANSWERS: one tap each, easy to hit on a phone
+.answers {
+  display: grid;
+  gap: var(--space-2);
+
+  button {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    min-height: 2.75rem;
+    height: auto;
+    padding: var(--space-2) var(--space-3);
+    border-color: var(--border);
+    background: var(--bg);
+    color: inherit;
+    font-weight: 400;
+    line-height: var(--lh-snug);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    &:hover:enabled {
+      border-color: var(--accent);
+    }
+  }
+
+  .is-right {
+    border-color: var(--success);
+    opacity: 1;
+  }
+
+  .is-wrong app-inline-code {
+    text-decoration: line-through;
+  }
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.8rem;
+
+  .is-right & {
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  .is-wrong & {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+}
+
+.verdict {
+  display: grid;
+  gap: var(--space-1);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.right {
+  color: var(--success);
+  font-weight: 600;
+}
+
+// HELP
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hint {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--border-strong);
+}
+
+.solution {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+
+  app-code-block {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .card {
+    padding: var(--space-4);
+  }
+}

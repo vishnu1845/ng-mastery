@@ -20,6 +20,7 @@ import { parseNotes } from '@core/content/notes';
 import { Lesson, Topic } from '@core/models/topic.model';
 import { ProgressStore } from '@core/progress/progress-store';
 import { CodeBlock } from '@shared/ui/code-block/code-block';
+import { ExerciseBox } from '@practice/exercises/exercise-box';
 import { TryIt } from '@practice/try-it/try-it';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { CodeViewer } from '@shared/ui/code-viewer/code-viewer';
@@ -43,6 +44,7 @@ type LessonTab = 'notes' | 'code';
     Markdown,
     CodeBlock,
     CodeViewer,
+    ExerciseBox,
     TryIt,
   ],
   selector: 'app-topic-shell',

@@ -17,6 +17,8 @@ export class TryIt {
 
   readonly topic = input.required<Topic>();
   readonly lesson = input.required<LessonInfo>();
+  /** The lesson has short exercises too, so this is the next step up. */
+  readonly isExtra = input(false);
 
   /** The last lesson of a topic can show the topic's other challenges. */
   protected readonly challenges = computed(() => {

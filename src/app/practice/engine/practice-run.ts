@@ -32,6 +32,9 @@ export class PracticeRun {
   readonly crash = signal('');
   readonly results = signal<(CheckResult | undefined)[]>([]);
 
+  /** Without a component there is nothing to see: the console is the output. */
+  readonly isScript = computed(() => !this.code().includes('@Component'));
+
   readonly errors = computed(() => this.problems().filter((item) => item.severity === 'error'));
   readonly passed = computed(() => this.results().filter((result) => result?.passed).length);
   readonly solved = computed(() => {

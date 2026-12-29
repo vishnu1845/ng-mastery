@@ -44,6 +44,8 @@ export interface LessonContent {
   component?: LazyDefault<Type<unknown>>;
   /** Lesson notes in markdown, imported as text. */
   notes: LazyDefault<string>;
+  /** exercises.md: one to three two-minute exercises, shown after the notes as "Your turn". */
+  exercises?: LazyDefault<string>;
   /**
    * Extra files for the Code tab, as project paths (e.g. 'src/app/app.config.ts', 'angular.json').
    * The demo's own .ts and .html files are added automatically.

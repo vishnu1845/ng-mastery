@@ -1,0 +1,23 @@
+<ol class="checks" aria-label="What it must do">
+  @for (check of checks(); track check.name; let i = $index) {
+    @let result = results()[i];
+    <li [class.is-passed]="result?.passed" [class.is-failed]="result && !result.passed">
+      <span class="mark" aria-hidden="true">
+        @if (result?.passed) {
+          <ng-icon name="lucideCheck" />
+        } @else if (result) {
+          <ng-icon name="lucideX" />
+        }
+      </span>
+      <span>
+        <app-inline-code [text]="check.name" />
+        @if (result) {
+          <span class="visually-hidden">{{ result.passed ? '(passed)' : '(failed)' }}</span>
+        }
+        @if (result?.message; as message) {
+          <span class="reason">{{ message }}</span>
+        }
+      </span>
+    </li>
+  }
+</ol>

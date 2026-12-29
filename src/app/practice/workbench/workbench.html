@@ -113,7 +113,9 @@
       @for (line of state.logs(); track $index) {
         <li [class]="line.level">{{ line.text }}</li>
       } @empty {
-        <li class="muted">Nothing logged. Try console.log() in your code.</li>
+        <li class="muted">
+          {{ state.hasRun() ? 'Nothing logged. Try console.log() in your code.' : 'Press Run.' }}
+        </li>
       }
     </ol>
   }

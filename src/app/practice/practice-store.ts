@@ -1,5 +1,6 @@
 import { afterNextRender, computed, inject, Service, signal } from '@angular/core';
 import { BrowserStorage } from '@core/platform/browser-storage';
+import { StreakStore } from '@core/streak/streak-store';
 
 const KEY = 'ngm-practice';
 const DRAFT = 'ngm-practice:';
@@ -8,16 +9,24 @@ const DRAFT = 'ngm-practice:';
 export type PracticeStatus = 'tried' | 'solved' | 'helped';
 
 /**
- * Practice progress, kept in this browser: the status of each challenge and the reader's latest
- * code. Loaded after the first render, so the server HTML and the first browser render match.
+ * Practice progress, kept in this browser: the status of each challenge and exercise, and the
+ * reader's latest code. Loaded after the first render, so the server HTML and the first browser render match.
  */
 @Service()
 export class PracticeStore {
   private readonly storage = inject(BrowserStorage);
+  private readonly streak = inject(StreakStore);
   private readonly statuses = signal<Readonly<Record<string, PracticeStatus>>>({});
 
-  readonly solvedCount = computed(
-    () => Object.values(this.statuses()).filter((status) => status !== 'tried').length,
+  /** Solved keys: a challenge is "counter", an exercise "topic/lesson/exercise". */
+  private readonly solved = computed(() =>
+    Object.entries(this.statuses())
+      .filter(([, status]) => status !== 'tried')
+      .map(([slug]) => slug),
+  );
+  readonly solvedCount = computed(() => this.solved().filter((slug) => !slug.includes('/')).length);
+  readonly solvedExercises = computed(
+    () => this.solved().filter((slug) => slug.includes('/')).length,
   );
 
   constructor() {
@@ -29,6 +38,7 @@ export class PracticeStore {
 
   /** Saves a status. A solved challenge stays solved. */
   mark(slug: string, status: PracticeStatus): void {
+    if (status !== 'tried') this.streak.practised();
     if (this.isSolved(slug)) return;
     this.statuses.update((all) => ({ ...all, [slug]: status }));
     this.storage.set(KEY, JSON.stringify(this.statuses()));

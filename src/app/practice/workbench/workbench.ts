@@ -5,9 +5,9 @@ import {
   ElementRef,
   inject,
   input,
+  linkedSignal,
   output,
   resource,
-  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -33,6 +33,8 @@ export class Workbench {
   protected readonly engine = inject(PracticeEngine);
 
   readonly label = input.required<string>();
+  /** Run as soon as it is on the page, for "Run it and see". */
+  readonly runAtOnce = input(false);
   readonly resetRequested = output<void>();
   /** After every run, with the result. */
   readonly ran = output<void>();
@@ -40,7 +42,7 @@ export class Workbench {
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly editor = viewChild(CodeEditor);
 
-  protected readonly tab = signal<Tab>('preview');
+  protected readonly tab = linkedSignal<Tab>(() => (this.state.isScript() ? 'console' : 'preview'));
   protected readonly loadingCompiler = computed(
     () => this.state.running() && this.engine.state() === 'loading',
   );
@@ -49,13 +51,14 @@ export class Workbench {
   constructor() {
     // Opening the page means the reader is about to code: fetch the compiler while they read
     afterNextRender(() => {
+      if (this.runAtOnce()) return void this.run();
       const { connection } = navigator as { connection?: { saveData?: boolean } };
       if (!connection?.saveData) void this.engine.start().catch(() => undefined);
     });
   }
 
   protected async run(): Promise<void> {
-    this.tab.set('preview');
+    this.tab.set(this.state.isScript() ? 'console' : 'preview');
     await this.state.run(this.stage().nativeElement);
     this.ran.emit();
   }
