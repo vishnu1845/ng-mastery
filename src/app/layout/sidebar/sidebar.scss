@@ -147,19 +147,19 @@
   white-space: nowrap;
 }
 
-// FOOTER LINKS: one row under the count, every link visible (it wraps only if it must)
+// FOOTER LINKS: one row under the count, also next to the 15px scrollbar of Windows
 .foot-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin-left: calc(-1 * var(--space-2)); // the link text lines up with the count above
+  align-self: stretch;
+  justify-content: space-between;
+  margin-inline: calc(-1 * var(--space-1)); // the link icon lines up with the count above
 }
 
 .foot-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem var(--space-2);
+  padding: 0.3rem var(--space-1);
   border-radius: var(--radius-sm);
   flex-shrink: 0;
   color: var(--text-muted);
