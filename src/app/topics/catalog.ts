@@ -98,6 +98,8 @@ const SITE_PAGES = [
   },
   { label: 'Playground', url: '/playground', keywords: 'editor run code online stackblitz' },
   { label: 'Interview practice', url: '/interview', keywords: 'questions answers flashcards quiz' },
+  { label: 'Mock interview', url: '/interview/mock', keywords: 'timed interview practice round' },
+  { label: 'Study plan', url: '/plan', keywords: 'schedule interview date week month' },
   { label: 'Glossary', url: '/glossary', keywords: 'terms dictionary' },
   { label: 'Angular errors', url: '/errors', keywords: 'messages' },
   { label: 'About this project', url: '/about', keywords: 'github' },

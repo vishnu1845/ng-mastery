@@ -1,0 +1,27 @@
+<section class="today" aria-labelledby="today-title">
+  <h2 id="today-title">Challenge of the day</h2>
+  @if (challenge(); as item) {
+    <a class="challenge" [routerLink]="['/practice', item.slug]">
+      <span class="name">
+        {{ item.title }}
+        @if (practice.isSolved(item.slug)) {
+          <ng-icon name="lucideCircleCheck" aria-label="Solved" />
+        }
+      </span>
+      <span class="summary">{{ item.summary }} {{ item.minutes }} minutes.</span>
+    </a>
+    <div class="streak">
+      <ol class="week" aria-label="The last seven days">
+        @for (item of week(); track item.day) {
+          <li [class.is-done]="item.done" [class.is-today]="$last">
+            <span aria-hidden="true">{{ item.letter }}</span>
+            <span class="visually-hidden">
+              {{ item.day }}: {{ item.done ? 'practised' : 'no practice' }}
+            </span>
+          </li>
+        }
+      </ol>
+      <p data-testid="streak">{{ message() }}</p>
+    </div>
+  }
+</section>

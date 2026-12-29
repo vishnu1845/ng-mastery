@@ -15,6 +15,8 @@
   </p>
 </header>
 
+<app-today />
+
 <div class="filters" role="group" aria-label="Show">
   @for (item of filters; track item.id) {
     <button
@@ -65,5 +67,9 @@
     </ul>
   </section>
 } @empty {
-  <p class="muted">You solved every challenge here. Time for a mock interview.</p>
+  <p class="muted">
+    You solved every challenge here. Time for a
+    <a routerLink="/interview/mock">mock interview</a>
+    .
+  </p>
 }

@@ -1,0 +1,80 @@
+.step {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock {
+  font-size: var(--fs-lg);
+
+  &.is-long {
+    color: var(--warning);
+  }
+}
+
+// THE QUESTION is all there is to look at
+.asked {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.model {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+}
+
+.scope {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 24rem;
+
+  select {
+    width: 100%;
+  }
+}
+
+.tips {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+}
+
+// THE RESULT
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.task {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5);
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--border));
+  border-radius: var(--radius-md);
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+}

@@ -1,4 +1,4 @@
-import { Topic } from '../models/topic.model';
+import { LessonInfo, Topic } from '../models/topic.model';
 import { lessonUrl } from '@topics/catalog';
 import { parseNotes } from '../content/notes';
 
@@ -18,21 +18,22 @@ export interface Answer {
 /** The "Say it like this" answers of a topic's lessons, in lesson order. */
 export async function loadAnswers(topic: Topic): Promise<Answer[]> {
   if (!topic.content) return [];
-  const content = (await topic.content()).default;
-  return Promise.all(
-    topic.lessons.map(async (lesson) => {
-      const notes = parseNotes((await content[lesson.slug].notes()).default);
-      const { question, answer } = sayIt(notes.sections);
-      return {
-        key: `${topic.slug}/${lesson.slug}`,
-        slug: lesson.slug,
-        title: lesson.title,
-        url: lessonUrl(topic, lesson),
-        question: question ?? lesson.title,
-        answer,
-      };
-    }),
-  );
+  return Promise.all(topic.lessons.map((lesson) => loadAnswer(topic, lesson)));
+}
+
+/** One lesson's answer. */
+export async function loadAnswer(topic: Topic, lesson: LessonInfo): Promise<Answer> {
+  const content = (await topic.content!()).default;
+  const notes = parseNotes((await content[lesson.slug].notes()).default);
+  const { question, answer } = sayIt(notes.sections);
+  return {
+    key: `${topic.slug}/${lesson.slug}`,
+    slug: lesson.slug,
+    title: lesson.title,
+    url: lessonUrl(topic, lesson),
+    question: question ?? lesson.title,
+    answer,
+  };
 }
 
 /** The question line ("**Q: What is …?**") and the answer under it. */

@@ -1,0 +1,27 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+canvas {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  aspect-ratio: 1200 / 627;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.post {
+  max-width: 34rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

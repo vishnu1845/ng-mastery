@@ -1,0 +1,144 @@
+<a class="back" routerLink="/interview">← Interview practice</a>
+
+@if (finished()) {
+  <!-- HOW IT WENT -->
+  <section class="step" aria-labelledby="result-title">
+    <h1 id="result-title">You knew {{ known() }} of {{ round().length }}</h1>
+    <ul class="results">
+      @for (answer of round(); track answer.key; let i = $index) {
+        <li>
+          <a [routerLink]="answer.url">{{ answer.question }}</a>
+          <span class="muted">
+            {{ results()[i].mark === 'knew' ? 'Knew it' : 'Not yet' }},
+            {{ clock(results()[i].seconds) }}
+          </span>
+        </li>
+      }
+    </ul>
+    @if (known() < round().length) {
+      <p class="muted">
+        The missed ones come back tomorrow, then after 3 and 7 days. By then you know them.
+      </p>
+    }
+
+    @if (mode() === 'mock') {
+      @if (task.value(); as challenge) {
+        <div class="task">
+          <h2>Now write code</h2>
+          <p>
+            <strong>{{ challenge.title }}.</strong>
+            {{ challenge.summary }} You get {{ challenge.minutes }} minutes. Talk while you type:
+            interviewers want to hear how you think.
+          </p>
+          <a
+            class="btn btn-primary"
+            [routerLink]="['/practice', challenge.slug]"
+            [queryParams]="{ minutes: challenge.minutes }"
+          >
+            Start the task
+          </a>
+        </div>
+      }
+    }
+    <div class="row">
+      @if (mode() === 'mock') {
+        <button type="button" [disabled]="starting()" (click)="start()">Another round</button>
+      } @else {
+        <a class="btn" routerLink="/interview/mock">Mock interview</a>
+      }
+    </div>
+  </section>
+} @else if (current(); as answer) {
+  <!-- ONE QUESTION -->
+  <section class="step" aria-labelledby="question-title">
+    <p class="status">
+      <span>Question {{ results().length + 1 }} of {{ round().length }}</span>
+      <span class="clock" role="timer" aria-live="off" [class.is-long]="isLong()">
+        {{ clock(seconds()) }}
+      </span>
+    </p>
+    <h1 id="question-title" class="asked">{{ answer.question }}</h1>
+
+    @if (open()) {
+      <div class="model">
+        <app-markdown [content]="answer.answer" />
+        <a class="lesson-link" [routerLink]="answer.url">Lesson: {{ answer.title }}</a>
+      </div>
+      <div class="row" role="group" aria-label="How did it go?">
+        <button type="button" (click)="mark(answer, 'knew')">Knew it</button>
+        <button type="button" (click)="mark(answer, 'revise')">Not yet</button>
+      </div>
+    } @else {
+      <p class="muted">Say your answer out loud, as if somebody sits in front of you.</p>
+      <div class="row">
+        <button type="button" class="btn-primary" (click)="reveal()">
+          I'm done, show the answer
+        </button>
+      </div>
+    }
+    @for (item of [answer]; track item.key) {
+      <app-answer-recorder [key]="item.key" />
+    }
+  </section>
+} @else if (mode() === 'mock') {
+  <!-- START A MOCK INTERVIEW -->
+  <section class="step">
+    <h1>Mock interview</h1>
+    <p class="lead">
+      {{ perRound }} questions to answer out loud, then one small task to code. About 15 minutes,
+      like the first round of a real interview.
+    </p>
+    <label class="scope">
+      Ask me about
+      <select (change)="scope.set(box.value)" #box>
+        <option value="first">the 100 questions to know first</option>
+        @if (progress.doneCount()) {
+          <option value="done">the lessons I marked as done</option>
+        }
+        <option value="all">everything</option>
+        @for (part of parts; track part.id) {
+          <option [value]="part.id">{{ part.title }}</option>
+        }
+      </select>
+    </label>
+    @if (store.due().length; as count) {
+      <p class="muted">
+        {{ count === 1 ? 'One question you missed is' : count + ' questions you missed are' }} due
+        today. You get those first.
+      </p>
+    }
+    <div class="row">
+      <button type="button" class="btn-primary" [disabled]="starting()" (click)="start()">
+        Start
+      </button>
+    </div>
+    <ul class="tips">
+      <li>A good answer takes 20 to 60 seconds: what it is, how it works, when you use it.</li>
+      <li>Open the model answer only after you said yours. Reading is not knowing.</li>
+      <li>Say "Not yet" when you had to guess. The question comes back until you know it.</li>
+    </ul>
+  </section>
+} @else {
+  <!-- START A REVIEW -->
+  <section class="step">
+    <h1>Due today</h1>
+    @if (store.due().length; as count) {
+      <p class="lead">
+        {{ count === 1 ? 'One question you missed is' : count + ' questions you missed are' }} back.
+        Answer out loud, then check yourself.
+      </p>
+      <div class="row">
+        <button type="button" class="btn-primary" [disabled]="starting()" (click)="start()">
+          Start
+        </button>
+      </div>
+    } @else {
+      <p class="lead">
+        Nothing is due today. When you miss a question, it comes back here after 1, 3 and 7 days.
+      </p>
+      <div class="row">
+        <a class="btn btn-primary" routerLink="/interview/mock">Start a mock interview</a>
+      </div>
+    }
+  </section>
+}

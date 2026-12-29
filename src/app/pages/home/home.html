@@ -14,6 +14,11 @@
       @if (progress.doneCount()) {
         You have finished {{ progress.doneCount() }}.
       }
+      @if (plan.daysLeft(); as days) {
+        @if (days > 0) {
+          <a routerLink="/plan">Your interview is in {{ days === 1 ? '1 day' : days + ' days' }}</a>
+        }
+      }
     </p>
   </div>
 
@@ -35,7 +40,14 @@
   <a class="ref" routerLink="/interview">
     <span class="ref-title">Interview practice</span>
     <span class="ref-text">
-      One question per lesson. Say your answer, then check it against the model answer.
+      One question per lesson, said out loud, and mock interviews against the clock. What you miss
+      comes back until you know it.
+    </span>
+  </a>
+  <a class="ref" routerLink="/plan">
+    <span class="ref-title">Study plan</span>
+    <span class="ref-text">
+      Interview in a week or a month? Get a list for every day, the most important questions first.
     </span>
   </a>
   <a class="ref" routerLink="/errors">

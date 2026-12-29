@@ -5,12 +5,13 @@ import { KIND_LABELS, LEVEL_LABELS } from '@practice/challenge-labels';
 import { CHALLENGE_GROUPS, CHALLENGES } from '@practice/challenge-list';
 import type { ChallengeInfo } from '@practice/challenge.model';
 import { PracticeStore } from '@practice/practice-store';
+import { Today } from '@practice/today/today';
 
 type Filter = 'all' | 'new' | ChallengeInfo['kind'];
 
 /** Every challenge by section, with what is solved and one button to go on. */
 @Component({
-  imports: [RouterLink, NgIcon],
+  imports: [RouterLink, NgIcon, Today],
   selector: 'app-practice-index',
   styleUrl: './practice-index.scss',
   templateUrl: './practice-index.html',

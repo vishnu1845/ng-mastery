@@ -1,0 +1,80 @@
+.today {
+  display: grid;
+  gap: var(--space-3);
+  // The date is only known in the browser: keep the place, so nothing jumps
+  min-height: 11.5rem;
+  align-content: start;
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+}
+
+.challenge {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  ng-icon {
+    color: var(--success);
+    vertical-align: -0.15em;
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.summary {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+// THE LAST SEVEN DAYS
+.streak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.week {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-faint);
+    font-size: 0.75rem;
+  }
+
+  .is-today {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .is-done {
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--bg);
+  }
+}

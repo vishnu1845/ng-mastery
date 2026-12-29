@@ -114,3 +114,41 @@ test('search finds the site pages', async ({ page }) => {
   await page.keyboard.type('flashcards');
   await expect(page.getByRole('option', { name: /Interview practice/ })).toBeVisible();
 });
+
+test('a mock interview: three questions, one task, and the missed one is back tomorrow', async ({
+  page,
+}) => {
+  await page.goto('/interview');
+  await page.getByRole('link', { name: 'Start a mock interview' }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+
+  const question = page.getByRole('heading', { level: 1 });
+  const showAnswer = page.getByRole('button', { name: /show the answer/ });
+  await expect(page.getByText('Question 1 of 3')).toBeVisible();
+  const missed = await question.innerText();
+  await expect(page.locator('app-markdown')).toHaveCount(0);
+  await expect(page.getByRole('timer')).toHaveText('0:02');
+  await showAnswer.click();
+  await expect(page.locator('app-markdown')).toBeVisible();
+  await page.getByRole('button', { name: 'Not yet' }).click();
+  for (const number of [2, 3]) {
+    await expect(page.getByText(`Question ${number} of 3`)).toBeVisible();
+    await showAnswer.click();
+    await page.getByRole('button', { name: 'Knew it' }).click();
+  }
+  await expect(question).toHaveText('You knew 2 of 3');
+
+  // THE TASK, with its own clock
+  await page.getByRole('link', { name: 'Start the task' }).click();
+  await expect(page).toHaveURL(/\/practice\/[\w-]+\?minutes=\d+$/);
+  await expect(page.locator('app-countdown')).toHaveText(/^\s*\d+:\d\d left\s*$/);
+
+  // TODAY nothing is due, TOMORROW the missed one is
+  await page.goto('/interview/review');
+  await expect(page.getByText('Nothing is due today.')).toBeVisible();
+  await page.clock.setSystemTime(Date.now() + 24 * 60 * 60 * 1000);
+  await page.goto('/interview');
+  await page.getByRole('link', { name: '1 question due today' }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(question).toHaveText(missed);
+});

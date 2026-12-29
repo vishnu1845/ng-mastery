@@ -16,11 +16,14 @@ import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { loadAnswers } from '@core/interview/answers';
 import { notFoundStatus } from '@core/seo/not-found-status';
+import { CheckList } from '@practice/check-list/check-list';
 import { parseChallenge } from '@practice/challenge-content';
 import { CHALLENGES, findChallenge } from '@practice/challenge-list';
 import { KIND_LABELS, LEVEL_LABELS } from '@practice/challenge-labels';
+import { Countdown } from '@practice/countdown';
 import { PracticeRun } from '@practice/engine/practice-run';
 import { PracticeStore } from '@practice/practice-store';
+import { ShareSolved } from '@practice/share/share-solved';
 import { Workbench } from '@practice/workbench/workbench';
 import { CodeBlock } from '@shared/ui/code-block/code-block';
 import { Markdown } from '@shared/ui/markdown/markdown';
@@ -28,7 +31,7 @@ import { Catalog } from '@topics/catalog';
 
 /** One challenge: the task and its checks on the left, the editor and the running app on the right. */
 @Component({
-  imports: [RouterLink, NgIcon, Markdown, CodeBlock, Workbench],
+  imports: [RouterLink, NgIcon, Markdown, CodeBlock, CheckList, Countdown, ShareSolved, Workbench],
   providers: [PracticeRun],
   selector: 'app-challenge-page',
   styleUrl: './challenge-page.scss',
@@ -44,6 +47,8 @@ export default class ChallengePage {
 
   /** From the URL, /practice/:slug. */
   readonly slug = input.required<string>();
+  /** ?minutes=10, from the mock interview: shows a countdown. */
+  readonly minutes = input(0, { transform: (value: unknown) => Math.min(60, Number(value) || 0) });
 
   protected readonly info = computed(() => findChallenge(this.slug()));
   protected readonly solved = computed(() => this.store.isSolved(this.slug()));
@@ -74,6 +79,13 @@ export default class ChallengePage {
     return markdown ? parseChallenge(markdown) : null;
   });
 
+  /** The picture for a post about it. */
+  protected readonly shareCard = computed(() => {
+    const info = this.info();
+    const checks = this.state.checks()?.checks.map(({ name }) => name) ?? [];
+    return info && { title: info.title, level: LEVEL_LABELS[info.level], checks };
+  });
+
   // HINTS AND SOLUTION: closed again for every challenge
   protected readonly hintsShown = linkedSignal({ source: this.slug, computation: () => 0 });
   protected readonly solutionOpen = linkedSignal({ source: this.slug, computation: () => false });
@@ -89,7 +101,7 @@ export default class ChallengePage {
     },
   });
 
-  private readonly inBrowser = signal(false);
+  protected readonly inBrowser = signal(false);
 
   constructor() {
     notFoundStatus(() => !this.info());

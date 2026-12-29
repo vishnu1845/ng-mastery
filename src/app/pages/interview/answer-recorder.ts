@@ -1,12 +1,9 @@
 import { afterNextRender, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { Recordings } from '@core/interview/recordings';
+import { clockOf } from '@shared/utils/clock';
 
 /** Long enough for any answer; stops a forgotten recording. */
 const MAX_SECONDS = 120;
-
-/** "0:07", "1:30". */
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 /**
  * Record yourself answering, then listen back. The audio stays in this browser (IndexedDB).
@@ -98,7 +95,7 @@ export class AnswerRecorder {
   readonly key = input.required<string>();
 
   private readonly recordings = inject(Recordings);
-  protected readonly clock = clock;
+  protected readonly clock = clockOf;
   protected readonly state = signal<'off' | 'ready' | 'recording'>('off');
   protected readonly url = signal<string | null>(null);
   protected readonly seconds = signal(0);

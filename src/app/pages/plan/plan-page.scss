@@ -1,0 +1,177 @@
+:host {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 48rem;
+}
+
+h2 {
+  font-size: var(--fs-lg);
+}
+
+h3 {
+  font-size: var(--fs-base);
+
+  .muted {
+    font-weight: 400;
+  }
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+
+  progress {
+    flex: 1 1 12rem;
+    height: 0.5rem;
+    accent-color: var(--accent);
+  }
+}
+
+// WHEN IS IT?
+.choose {
+  display: grid;
+  gap: var(--space-4);
+
+  label {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 14rem;
+  }
+}
+
+.keep {
+  justify-self: start;
+}
+
+// TODAY: the one part to look at every morning
+.today {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+
+  h3 {
+    margin-top: var(--space-2);
+  }
+
+  summary {
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+}
+
+.lessons {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-1) 0;
+    overflow-wrap: anywhere;
+  }
+
+  .is-done a {
+    color: var(--text-muted);
+    text-decoration-color: var(--border-strong);
+  }
+
+  input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    translate: 0 0.2rem;
+  }
+}
+
+.solved {
+  color: var(--success);
+  vertical-align: -0.15em;
+}
+
+// EVERY DAY
+.all {
+  display: grid;
+
+  h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    cursor: pointer;
+    list-style: none;
+
+    &:hover .topics {
+      color: var(--text);
+    }
+  }
+
+  .lessons {
+    padding: 0 0 var(--space-4) calc(6.5rem + var(--space-3));
+  }
+
+  .is-today .date {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.topics {
+  color: var(--text-muted);
+}
+
+.count {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .all summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    .topics {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      font-size: var(--fs-sm);
+    }
+  }
+
+  .all .lessons {
+    padding-left: 0;
+  }
+}

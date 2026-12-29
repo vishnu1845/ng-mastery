@@ -13,6 +13,7 @@ import { Answer, loadAnswers } from '@core/interview/answers';
 import { InterviewStore, Mark } from '@core/interview/interview-store';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { Catalog, topicNumber } from '@topics/catalog';
+import { shuffle } from '@shared/utils/shuffle';
 import { AnswerRecorder } from './answer-recorder';
 import { notFoundStatus } from '@core/seo/not-found-status';
 
@@ -98,7 +99,7 @@ export default class InterviewTopic {
 
   /** Marks the card and moves on to the next one. */
   protected answerCard(answer: Answer, mark: Mark): void {
-    if (this.store.markOf(answer.key) !== mark) this.store.toggle(answer.key, mark);
+    this.store.answer(answer.key, mark);
     this.position.update((index) => index + 1);
   }
 
@@ -110,14 +111,4 @@ export default class InterviewTopic {
 
 function stateKey(topicSlug: string) {
   return makeStateKey<Answer[]>(`interview-${topicSlug}`);
-}
-
-/** A shuffled copy (Fisher–Yates). */
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
-  }
-  return copy;
 }

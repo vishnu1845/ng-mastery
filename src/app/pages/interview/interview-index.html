@@ -4,6 +4,19 @@
     {{ total }} questions, one for every lesson. Pick a topic, say your answer out loud, then open
     the model answer and mark how it went. Your marks stay in this browser.
   </p>
+  <div class="row">
+    <a class="btn btn-primary" routerLink="/interview/mock">Start a mock interview</a>
+    @if (due(); as count) {
+      <a class="btn" routerLink="/interview/review">
+        {{ count === 1 ? '1 question' : count + ' questions' }} due today
+      </a>
+    }
+  </div>
+  <p>
+    Interview soon? Make a
+    <a routerLink="/plan">study plan</a>
+    for every day until then.
+  </p>
   <p class="tally" data-testid="practised">Answers marked so far: {{ practised() }}</p>
 </header>
 

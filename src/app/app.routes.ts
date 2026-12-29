@@ -53,10 +53,39 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/interview/interview-index'),
       },
       {
+        path: 'interview/mock',
+        title: 'Mock Angular interview',
+        data: {
+          mode: 'mock',
+          description:
+            'A mock Angular interview in your browser: three questions to answer out loud against the clock, then one small task to code. Missed questions come back.',
+        },
+        loadComponent: () => import('./pages/interview/interview-round'),
+      },
+      {
+        path: 'interview/review',
+        title: 'Questions due today | Interview practice',
+        data: {
+          mode: 'review',
+          description:
+            'The Angular interview questions you missed, back after 1, 3 and 7 days until you know them.',
+        },
+        loadComponent: () => import('./pages/interview/interview-round'),
+      },
+      {
         path: 'interview/:topic',
         title: interviewTitle,
         data: { describe: describeInterview },
         loadComponent: () => import('./pages/interview/interview-topic'),
+      },
+      {
+        path: 'plan',
+        title: 'Angular interview study plan',
+        data: {
+          description:
+            'Your Angular interview is in a week or a month? Get a plan for every day: lessons to read, questions to say out loud and one task to code.',
+        },
+        loadComponent: () => import('./pages/plan/plan-page'),
       },
       {
         path: 'practice',

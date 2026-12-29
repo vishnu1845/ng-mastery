@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
+import { PlanStore } from '@core/plan/plan-store';
 import { ProgressStore } from '@core/progress/progress-store';
 import { CHALLENGES } from '@practice/challenge-list';
 import { PracticeStore } from '@practice/practice-store';
@@ -18,6 +19,7 @@ export default class Home {
   protected readonly catalog = inject(Catalog);
   protected readonly progress = inject(ProgressStore);
   protected readonly practice = inject(PracticeStore);
+  protected readonly plan = inject(PlanStore);
   protected readonly challengeCount = CHALLENGES.length;
 
   protected readonly topicNumber = topicNumber;

@@ -31,5 +31,6 @@ export default class InterviewIndex {
     })),
   );
 
+  protected readonly due = computed(() => this.store.due().length);
   protected readonly practised = computed(() => Object.keys(this.store.all()).length);
 }

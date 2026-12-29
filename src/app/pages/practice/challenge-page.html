@@ -15,6 +15,9 @@
           Solved
         </span>
       }
+      @if (minutes() && inBrowser()) {
+        <app-countdown [minutes]="minutes()" [solved]="state.solved()" />
+      }
     </p>
   </header>
 
@@ -25,30 +28,8 @@
       }
 
       @if (state.checks(); as checks) {
-        <h2 class="small-title" id="checks-title">What it must do</h2>
-        <ol class="checks" aria-labelledby="checks-title">
-          @for (check of checks.checks; track check.name; let i = $index) {
-            @let result = state.results()[i];
-            <li [class.is-passed]="result?.passed" [class.is-failed]="result && !result.passed">
-              <span class="mark" aria-hidden="true">
-                @if (result?.passed) {
-                  <ng-icon name="lucideCheck" />
-                } @else if (result) {
-                  <ng-icon name="lucideX" />
-                }
-              </span>
-              <span>
-                {{ check.name }}
-                @if (result) {
-                  <span class="visually-hidden">{{ result.passed ? '(passed)' : '(failed)' }}</span>
-                }
-                @if (result?.message; as message) {
-                  <span class="reason">{{ message }}</span>
-                }
-              </span>
-            </li>
-          }
-        </ol>
+        <h2 class="small-title">What it must do</h2>
+        <app-check-list [checks]="checks.checks" [results]="state.results()" />
       }
 
       @if (content(); as text) {
@@ -62,6 +43,14 @@
                 Next: {{ following.title }}
               </a>
             }
+            <details class="share">
+              <summary>Show others what you solved</summary>
+              @defer (on viewport) {
+                <app-share-solved [card]="shareCard()!" [path]="'/practice/' + challenge.slug" />
+              } @placeholder {
+                <span></span>
+              }
+            </details>
           </section>
         }
 

@@ -1,0 +1,165 @@
+<header class="intro">
+  @if (plan.dates() && !choosing()) {
+    @let left = plan.daysLeft()!;
+    <h1>
+      @if (left > 1) {
+        {{ left }} days to go
+      } @else if (left === 1) {
+        Your interview is tomorrow
+      } @else if (left === 0) {
+        Today is the day
+      } @else {
+        How did it go?
+      }
+    </h1>
+    <p class="lead">
+      @if (left > 0) {
+        Interview on {{ interviewDate() }}.
+      } @else if (left === 0) {
+        Read nothing new now. Say three answers out loud, and go. Good luck!
+      } @else {
+        Your interview was on {{ interviewDate() }}. Write down the questions they asked while you
+        remember them, then plan the next one.
+      }
+    </p>
+    <div class="total">
+      <progress [value]="doneCount()" [max]="total()" aria-label="Lessons done"></progress>
+      <span data-testid="plan-progress">{{ doneCount() }} of {{ total() }} lessons done</span>
+    </div>
+  } @else {
+    <h1>Study plan</h1>
+    <p class="lead">
+      Tell it when your interview is. You get a list for every day: lessons to read, one task to
+      code, and the questions you missed. The 100 questions to know first always come first.
+    </p>
+  }
+</header>
+
+@if (choosing() && plan.today()) {
+  <!-- WHEN IS IT? -->
+  <section class="choose" aria-labelledby="when-title">
+    <h2 id="when-title">When is your interview?</h2>
+    <div class="row">
+      @for (choice of choices; track choice.days) {
+        <button type="button" (click)="startIn(choice.days)">{{ choice.label }}</button>
+      }
+    </div>
+    <label>
+      Or pick the date
+      <input type="date" [min]="plan.today()" (change)="startOn(date.value)" #date />
+    </label>
+    @if (plan.dates()) {
+      <button type="button" class="btn-ghost keep" (click)="choosing.set(false)">
+        Keep my plan
+      </button>
+    }
+  </section>
+}
+
+@if (!choosing()) {
+  <!-- TODAY -->
+  @if (today(); as day) {
+    <section class="today" aria-labelledby="today-title">
+      <h2 id="today-title">Today, day {{ day.number }} of {{ days().length }}</h2>
+
+      @if (day.entries.length) {
+        <h3>
+          Read
+          <span class="muted">about {{ day.minutes }} minutes, demo and exercise included</span>
+        </h3>
+        <ul class="lessons">
+          @for (entry of day.entries; track entry.url) {
+            <li [class.is-done]="isDone(entry)">
+              <input
+                type="checkbox"
+                [checked]="isDone(entry)"
+                [attr.aria-label]="'Done: ' + entry.lesson.title"
+                (change)="toggle(entry)"
+              />
+              <a [routerLink]="entry.url">{{ entry.lesson.title }}</a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>Nothing new today. Repeat what you missed, do a mock interview, and go to bed early.</p>
+      }
+
+      <h3>Say</h3>
+      @if (interview.due().length; as count) {
+        <p>
+          <a routerLink="/interview/review">
+            {{ count === 1 ? '1 question' : count + ' questions' }} you missed
+          </a>
+        </p>
+      } @else {
+        <p>
+          <a routerLink="/interview/mock">A mock interview</a>
+          : three questions out loud
+        </p>
+      }
+
+      @if (day.challenge; as challenge) {
+        <h3>Code</h3>
+        <p>
+          <a [routerLink]="['/practice', challenge.slug]">{{ challenge.title }}</a>
+          <span class="muted">, {{ challenge.minutes }} minutes</span>
+          @if (practice.isSolved(challenge.slug)) {
+            <ng-icon class="solved" name="lucideCircleCheck" aria-label="Solved" />
+          }
+        </p>
+      }
+
+      @if (leftOver().length; as count) {
+        <details>
+          <summary>{{ count }} left from the days before</summary>
+          <ul class="lessons">
+            @for (entry of leftOver(); track entry.url) {
+              <li>
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Done: ' + entry.lesson.title"
+                  (change)="toggle(entry)"
+                />
+                <a [routerLink]="entry.url">{{ entry.lesson.title }}</a>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+    </section>
+  }
+
+  <!-- EVERY DAY -->
+  <section class="all" aria-labelledby="all-title">
+    <h2 id="all-title">Every day</h2>
+    @for (day of days(); track day.day) {
+      <details [class.is-today]="day === today()">
+        <summary>
+          <span class="date">{{ day.date }}</span>
+          <span class="topics">{{ day.topics || 'Repeat, and a mock interview' }}</span>
+          @if (day.entries.length) {
+            <span class="count">{{ countDone(day.entries) }}/{{ day.entries.length }}</span>
+          }
+        </summary>
+        <ul class="lessons">
+          @for (entry of day.entries; track entry.url) {
+            <li [class.is-done]="isDone(entry)">
+              <a [routerLink]="entry.url">{{ entry.lesson.title }}</a>
+            </li>
+          }
+          @if (day.challenge; as challenge) {
+            <li>
+              Code:
+              <a [routerLink]="['/practice', challenge.slug]">{{ challenge.title }}</a>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  </section>
+
+  <div class="row">
+    <button type="button" class="btn-ghost" (click)="choosing.set(true)">Change the date</button>
+    <button type="button" class="btn-ghost" (click)="plan.clear()">Delete the plan</button>
+  </div>
+}
