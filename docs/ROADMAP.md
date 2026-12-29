@@ -155,7 +155,7 @@ This is what no official documentation has, so it is our strongest feature.
 | Flashcards          | Question on the front, "Say it like this" on the back, with "knew it" / "revise" tracking (shipped as "Practice one at a time") |
 | Cheat sheet         | One printable page per topic                                                                                                    |
 
-Shipped in December 2026: the mock interview (`/interview/mock`: three questions, a clock, one task to code), missed questions that come back after 1, 3 and 7 days (`/interview/review`), the study plan (`/plan`), the challenge of the day with a streak, and a share card for a solved challenge. The 100 questions to know first are in `src/app/core/interview/first-questions.ts`.
+Shipped in December 2026: the mock interview (`/interview/mock`: three questions, a clock, one task to code), missed questions that come back after 1, 3 and 7 days (`/interview/review`), the study plan (`/plan`), the challenge of the day with a streak, a share card for a solved challenge, and the live signals view in every editor. The 100 questions to know first are in `src/app/core/interview/first-questions.ts`.
 
 The questions are built from the notes that already exist ("Say it like this" and the rapid-fire lists), so nothing is written twice.
 

@@ -77,28 +77,39 @@
 </div>
 
 <section class="output" aria-label="Output">
-  <div class="tabs" role="tablist" aria-label="Output">
-    <button
-      type="button"
-      role="tab"
-      class="tab"
-      [attr.aria-selected]="tab() === 'preview'"
-      (click)="tab.set('preview')"
-    >
-      Preview
-    </button>
-    <button
-      type="button"
-      role="tab"
-      class="tab"
-      [attr.aria-selected]="tab() === 'console'"
-      (click)="tab.set('console')"
-    >
-      Console
-      @if (state.logs().length) {
-        <span class="tab-count">{{ state.logs().length }}</span>
-      }
-    </button>
+  <div class="tabs">
+    <div class="tab-list" role="tablist" aria-label="Output">
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [attr.aria-selected]="tab() === 'preview'"
+        (click)="tab.set('preview')"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [attr.aria-selected]="tab() === 'console'"
+        (click)="tab.set('console')"
+      >
+        Console
+        @if (state.logs().length) {
+          <span class="tab-count">{{ state.logs().length }}</span>
+        }
+      </button>
+    </div>
+    @if (!state.isScript()) {
+      <button
+        type="button"
+        class="tab signals-toggle"
+        (click)="tab.set('preview'); signalsOpen.set(!signalsOpen())"
+      >
+        {{ signalsOpen() ? 'Hide signals' : 'Show signals' }}
+      </button>
+    }
   </div>
 
   <div class="stage" [hidden]="tab() !== 'preview'">
@@ -107,6 +118,12 @@
       <p class="hint">Press Run to see your app here.</p>
     }
   </div>
+
+  @if (signalsOpen() && tab() === 'preview' && !state.isScript()) {
+    @defer (on immediate) {
+      <app-signals-view [app]="state.app()" />
+    }
+  }
 
   @if (tab() === 'console') {
     <ol class="console">

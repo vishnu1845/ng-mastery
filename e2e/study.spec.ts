@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// THE STUDY PLAN, THE CHALLENGE OF THE DAY AND THE SHARE CARD, on a phone
+// THE STUDY PLAN, THE CHALLENGE OF THE DAY, THE SHARE CARD AND THE SIGNALS VIEW, on a phone
 test.use({ viewport: { width: 360, height: 800 } });
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -70,4 +70,27 @@ test('solving the challenge of the day starts a streak and makes a share card', 
   await page.clock.setSystemTime(Date.now() + DAY);
   await page.reload();
   await expect(page.getByTestId('streak')).toHaveText('1 day. Solve one today to keep it.');
+});
+
+test('the signals view shows what a click works out again, and what it does not', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/practice/cart-total');
+  await page.getByRole('button', { name: 'Show the solution' }).click();
+  await page.getByRole('button', { name: 'Put it in the editor' }).click();
+  await page.getByRole('button', { name: /^Run/ }).click();
+  await expect(page.locator('.is-solved').first()).toBeVisible({ timeout: 60_000 });
+
+  await page.getByRole('button', { name: 'Show signals' }).click();
+  const node = (name: string) => page.locator(`app-signals-view .node[data-name="${name}"]`);
+  await expect(node('subtotal').locator('.value')).toHaveText('350');
+  await expect(node('App')).toBeVisible();
+
+  // One more scroll for 100: the delivery stays 50, so nothing below it hears about it
+  await page.frameLocator('.frame iframe').getByRole('button', { name: 'Add one' }).first().click();
+  await expect(node('subtotal').locator('.value')).toHaveText('450');
+  await expect(node('total').locator('.value')).toHaveText('500');
+  await expect(node('total').locator('.count')).toHaveText('1×');
+  await expect(node('delivery').locator('.count')).toHaveCount(0);
 });

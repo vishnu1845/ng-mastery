@@ -1,0 +1,39 @@
+@let drawing = picture();
+@if (drawing.boxes.length) {
+  <p class="lead">Use the app above. What lights up just got a new value.</p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Signals of your app">
+    <svg
+      [attr.width]="drawing.width + 4"
+      [attr.height]="drawing.height + 4"
+      [attr.viewBox]="-drawing.left - 2 + ' -2 ' + (drawing.width + 4) + ' ' + (drawing.height + 4)"
+    >
+      @for (line of drawing.lines; track line.from + line.to) {
+        <path [attr.d]="line.path" [class.is-lit]="lit().has(line.from) && lit().has(line.to)" />
+      }
+      @for (node of drawing.boxes; track node.id) {
+        <g
+          [attr.transform]="'translate(' + node.x + ' ' + node.y + ')'"
+          [attr.class]="'node ' + node.kind"
+          [class.is-lit]="lit().has(node.id)"
+          [attr.data-name]="node.name"
+        >
+          <title>{{ node.name }} {{ node.value }}</title>
+          <rect [attr.width]="box.width" [attr.height]="box.height" rx="7" />
+          <text x="10" y="17" class="kind">{{ node.kind }}</text>
+          @if (changes(node); as count) {
+            <text [attr.x]="box.width - 10" y="17" class="count">{{ count }}×</text>
+          }
+          <text x="10" y="36" class="name">{{ short(node.name, 14) }}</text>
+          <text x="10" y="54" class="value">{{ short(node.value, 17) }}</text>
+        </g>
+      }
+    </svg>
+  </div>
+  @if (drawing.boxes.length === max) {
+    <p class="lead">Only the first {{ max }} are shown.</p>
+  }
+} @else {
+  <p class="lead">
+    {{ app() ? 'No signals here: nothing in this app reads one.' : 'Press Run first.' }}
+  </p>
+}

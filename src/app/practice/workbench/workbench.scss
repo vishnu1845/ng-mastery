@@ -168,6 +168,15 @@
   }
 }
 
+.tab-list {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.signals-toggle {
+  margin-left: auto;
+}
+
 .tab-count {
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;

@@ -19,6 +19,8 @@ const MAX_LOGS = 200;
 export class PracticeRun {
   private readonly engine = inject(PracticeEngine);
   private preview: LabFrame | undefined;
+  /** The window of the running app, for the signals view. */
+  readonly app = signal<Window | null>(null);
 
   readonly code = signal('');
   readonly checks = signal<ChallengeChecks | null>(null);
@@ -84,6 +86,7 @@ export class PracticeRun {
 
   /** Starts the reader's app in the visible preview. */
   private async show(js: string, host: HTMLElement): Promise<void> {
+    this.app.set(null);
     this.preview?.remove();
     this.preview = await LabFrame.create(host, {
       manifest: await this.engine.files(),
@@ -97,6 +100,7 @@ export class PracticeRun {
     try {
       await this.preview.load(js);
       await this.preview.mount(this.checks()?.checks[0]?.startUrl);
+      if (!this.isScript()) this.app.set(this.preview.window);
     } catch (error) {
       this.crash.set((error as Error).message.split('\n')[0]);
     }

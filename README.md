@@ -19,14 +19,14 @@ An open-source Angular 22 playground that covers the framework in 52 topics, fro
 
 ## Start here
 
-| You want to…                                   | Open                                                                                |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Learn Angular from the first component         | [Topic 01](https://ng-mastery.onrender.com/introduction/spa-vs-mpa)                 |
-| Finally understand `switchMap` and its friends | [All four, side by side](https://ng-mastery.onrender.com/rxjs-flattening/compared)  |
-| See when Angular really re-renders             | [OnPush vs Eager](https://ng-mastery.onrender.com/change-detection/onpush-vs-eager) |
-| Write real Angular in the browser              | [Practice](https://ng-mastery.onrender.com/practice)                                |
+| You want to…                                   | Open                                                                                                                 |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Learn Angular from the first component         | [Topic 01](https://ng-mastery.onrender.com/introduction/spa-vs-mpa)                                                  |
+| Finally understand `switchMap` and its friends | [All four, side by side](https://ng-mastery.onrender.com/rxjs-flattening/compared)                                   |
+| See when Angular really re-renders             | [OnPush vs Eager](https://ng-mastery.onrender.com/change-detection/onpush-vs-eager)                                  |
+| Write real Angular in the browser              | [Practice](https://ng-mastery.onrender.com/practice)                                                                 |
 | Get ready for an interview                     | [Interview practice](https://ng-mastery.onrender.com/interview) · [Study plan](https://ng-mastery.onrender.com/plan) |
-| Fix an error like NG0100                       | [Angular errors](https://ng-mastery.onrender.com/errors)                            |
+| Fix an error like NG0100                       | [Angular errors](https://ng-mastery.onrender.com/errors)                                                             |
 
 ## Practice in the browser
 
@@ -45,6 +45,7 @@ There is nothing to install and no account. Your code never leaves the browser.
 - **No backend needed.** A mock API runs as an HTTP interceptor with real latency and errors you can force on purpose.
 - **Dark by default.** Light and system modes plus three accent colors, with no theme flash on load.
 - **An Angular error index.** Every error code the lessons run into has a page at `/errors`: the exact message, why it happens, the broken code next to the fixed one, and for runtime errors a button that runs both in the page. Paste a whole error into the search box and it finds the page.
+- **See your signals live.** Run your code, press "Show signals" and use the app: every signal, computed and effect with its value, who reads whom, and what lights up after a click.
 - **Exercises inside the lessons.** "Your turn" at the end of a lesson: two minutes to write, fix or predict real Angular. CI proves every one of them: the starter fails, the solution passes.
 - **Interview practice.** `/interview` turns every lesson into a question with its spoken answer hidden until you open it. The [mock interview](https://ng-mastery.onrender.com/interview/mock) asks three questions against the clock and ends with a task to code. Record yourself and play it back. What you miss comes back after 1, 3 and 7 days.
 - **A plan until your interview.** `/plan` turns "my interview is in a week" into a list for every day, the 100 most important questions first. A challenge of the day keeps the streak going.
@@ -119,7 +120,7 @@ Every push to `main` runs all of this in CI, so when Angular changes, a test fai
 | Unit tests              | Each runtime error's broken code throws **exactly** the message on its page, the fixed code reports nothing, and every error code in the lesson notes has a page |
 | `npm run e2e`: pages    | Every prerendered page opens with no console errors and no sideways scroll on a 360px phone                                                                      |
 | `npm run e2e`: errors   | The "Run it here" buttons behave as the pages say in a production build (bare codes, silent development-only checks)                                             |
-| `npm run e2e`: practice | Every challenge's starter fails its checks, and its solution passes them, in the real editor; every lesson exercise too                                                                     |
+| `npm run e2e`: practice | Every challenge's starter fails its checks, and its solution passes them, in the real editor; every lesson exercise too                                          |
 | `npm run e2e`: facts    | The numbers a demo measures (instances, API calls, destroyed stores) still match its notes                                                                       |
 
 These checks have already caught mistakes: a TS2729 claim in a lesson that the compiler disproved, and NG0315 turning out to be a development-only check.

@@ -1,0 +1,88 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+svg {
+  display: block;
+  max-width: none;
+  margin-inline: auto;
+}
+
+// WHO READS WHOM
+path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition: stroke 0.4s;
+
+  &.is-lit {
+    stroke: var(--accent);
+    stroke-width: 2;
+    transition: none;
+  }
+}
+
+.node rect {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  transition:
+    fill 0.6s,
+    stroke 0.6s;
+}
+
+// A signal is where a change starts, so it has the colour. A template or effect only reads
+.signal rect,
+.linkedSignal rect {
+  stroke: color-mix(in oklab, var(--accent) 65%, var(--border));
+}
+
+.template rect,
+.effect rect {
+  stroke-dasharray: 4 3;
+}
+
+.is-lit rect {
+  fill: color-mix(in oklab, var(--accent) 28%, var(--surface));
+  stroke: var(--accent);
+  transition: none;
+}
+
+text {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.kind {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.count {
+  fill: var(--accent);
+  font-size: 11px;
+  text-anchor: end;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.value {
+  fill: var(--text-muted);
+  font-size: 12px;
+}

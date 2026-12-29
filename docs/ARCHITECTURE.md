@@ -143,7 +143,8 @@ checks click, type and read  ◄── app in an iframe (Angular, development mo
 | `_lab/`                 | Code that runs outside the app: the compiler worker, autocomplete, the loop guard, the preview frame                    |
 | `engine/`               | The app's side: `PracticeEngine` (talks to the worker), `LabPage` (what a check can do), `fake-api.ts`, `run-checks.ts` |
 | `editor/`, `workbench/` | The code editor, and the editor + Run + feedback + Preview / Console around it                                          |
-| `exercises/`            | The short exercises at the end of a lesson: reads `exercises.md`, runs its checks written in words                     |
+| `signals-view/`         | "Show signals" under the preview: Angular's own debug graph of the running app, read a few times a second and drawn     |
+| `exercises/`            | The short exercises at the end of a lesson: reads `exercises.md`, runs its checks written in words                      |
 | `challenge-list.ts`     | Every challenge: title, group, level, minutes, and the lessons it practises                                             |
 | `challenges/<slug>/`    | `challenge.md` (Task, Starter, Solution, Hints, Why it works) and `checks.ts`                                           |
 

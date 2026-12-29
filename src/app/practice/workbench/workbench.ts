@@ -8,6 +8,7 @@ import {
   linkedSignal,
   output,
   resource,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -15,6 +16,7 @@ import { NgIcon } from '@ng-icons/core';
 import { CodeEditor } from '../editor/code-editor';
 import { PracticeEngine } from '../engine/practice-engine';
 import { PracticeRun } from '../engine/practice-run';
+import { SignalsView } from '../signals-view/signals-view';
 
 type Tab = 'preview' | 'console';
 
@@ -23,7 +25,7 @@ type Tab = 'preview' | 'console';
  * console. The state lives in PracticeRun, which the page around it provides.
  */
 @Component({
-  imports: [CodeEditor, NgIcon, RouterLink],
+  imports: [CodeEditor, NgIcon, RouterLink, SignalsView],
   selector: 'app-workbench',
   styleUrl: './workbench.scss',
   templateUrl: './workbench.html',
@@ -43,6 +45,7 @@ export class Workbench {
   private readonly editor = viewChild(CodeEditor);
 
   protected readonly tab = linkedSignal<Tab>(() => (this.state.isScript() ? 'console' : 'preview'));
+  protected readonly signalsOpen = signal(false);
   protected readonly loadingCompiler = computed(
     () => this.state.running() && this.engine.state() === 'loading',
   );
