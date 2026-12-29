@@ -8,6 +8,7 @@ export default {
   'defer-blocks': {
     component: () => import('./defer-blocks/defer-blocks-demo'),
     notes: () => import('./defer-blocks/notes.md'),
+    exercises: () => import('./defer-blocks/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/defer-blocks/product-page.ts`,
@@ -18,6 +19,7 @@ export default {
   'loading-states': {
     component: () => import('./loading-states/loading-states-demo'),
     notes: () => import('./loading-states/notes.md'),
+    exercises: () => import('./loading-states/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/loading-states/team-dashboard.ts`,

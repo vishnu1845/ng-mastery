@@ -7,21 +7,25 @@ export default {
   'catch-error': {
     component: () => import('./catch-error/catch-error-demo'),
     notes: () => import('./catch-error/notes.md'),
+    exercises: () => import('./catch-error/exercises.md'),
     factsTested: true,
   },
   retry: {
     component: () => import('./retry/retry-demo'),
     notes: () => import('./retry/notes.md'),
+    exercises: () => import('./retry/exercises.md'),
     factsTested: true,
   },
   finalize: {
     component: () => import('./finalize/finalize-demo'),
     notes: () => import('./finalize/notes.md'),
+    exercises: () => import('./finalize/exercises.md'),
     factsTested: true,
   },
   'share-replay': {
     component: () => import('./share-replay/share-replay-demo'),
     notes: () => import('./share-replay/notes.md'),
+    exercises: () => import('./share-replay/exercises.md'),
     factsTested: true,
   },
   'unsubscribe-patterns': {

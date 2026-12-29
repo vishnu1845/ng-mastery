@@ -25,7 +25,7 @@ Every feature and lesson below is judged against these five.
 | Lessons        | 412  | 412                   |
 | Glossary terms | 324  | grows with each topic |
 | Challenges     | 54   | grows with new ideas  |
-| Exercises      | 16   | grows topic by topic  |
+| Exercises      | 196  | grows topic by topic  |
 
 Already shipped: dark and light themes with accent presets, SSR with every page prerendered, Ctrl+K search, progress tracking ("Mark as done", continue where you left off), Notes and Code tabs with copy buttons, previous/next links, MDN-style glossary links with hover cards, phone layout, the Angular error index (`/errors`, 77 codes, each message checked against the real compiler or runtime), a "Checked on Angular 22.x" note on every lesson, interview practice (`/interview`: one question per lesson with the "Say it like this" answer hidden, "knew it" / "revise" marks saved in the browser, and a one-card-at-a-time practice mode), `#` links on every notes section, an "Edit these notes on GitHub" link, `←` / `→` between lessons, coding practice (`/practice`: 54 challenges in 9 groups, and `/playground`), site pages in search, and CI (lint, format, unit tests, error snippets, build, Playwright on every page).
 

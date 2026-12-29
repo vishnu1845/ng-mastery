@@ -17,6 +17,7 @@ export default {
   migrations: {
     component: () => import('./migrations/migrations-demo'),
     notes: () => import('./migrations/notes.md'),
+    exercises: () => import('./migrations/exercises.md'),
     factsTested: true,
     files: ['scripts/whatsnew-facts.mjs', `${FOLDER}/_shared/before-after.ts`],
   },

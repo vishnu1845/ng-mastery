@@ -7,16 +7,19 @@ export default {
   'create-component': {
     component: () => import('./create-component/create-component-demo'),
     notes: () => import('./create-component/notes.md'),
+    exercises: () => import('./create-component/exercises.md'),
     files: [`${FOLDER}/create-component/toast.ts`],
   },
   'input-output-binding': {
     component: () => import('./input-output-binding/input-output-binding-demo'),
     notes: () => import('./input-output-binding/notes.md'),
+    exercises: () => import('./input-output-binding/exercises.md'),
     files: [`${FOLDER}/input-output-binding/rating-widget.ts`],
   },
   'ng-component-outlet': {
     component: () => import('./ng-component-outlet/ng-component-outlet-demo'),
     notes: () => import('./ng-component-outlet/notes.md'),
+    exercises: () => import('./ng-component-outlet/exercises.md'),
     files: [`${FOLDER}/ng-component-outlet/widgets.ts`],
   },
   'lazy-component': {

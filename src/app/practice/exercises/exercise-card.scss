@@ -32,7 +32,9 @@ app-workbench {
   gap: var(--space-1) var(--space-4);
 
   h3 {
+    min-width: 0;
     font-size: var(--fs-md);
+    overflow-wrap: anywhere;
   }
 }
 

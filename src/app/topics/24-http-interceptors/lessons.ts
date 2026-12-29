@@ -7,6 +7,7 @@ export default {
   'auth-token': {
     component: () => import('./auth-token/auth-token-demo'),
     notes: () => import('./auth-token/notes.md'),
+    exercises: () => import('./auth-token/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/auth-token/auth-interceptor.ts`, `${FOLDER}/auth-token/auth-store.ts`],
   },
@@ -25,6 +26,7 @@ export default {
   'error-handling': {
     component: () => import('./error-handling/error-handling-demo'),
     notes: () => import('./error-handling/notes.md'),
+    exercises: () => import('./error-handling/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/error-handling/error-interceptor.ts`],
   },
@@ -43,12 +45,14 @@ export default {
   'skip-context': {
     component: () => import('./skip-context/skip-context-demo'),
     notes: () => import('./skip-context/notes.md'),
+    exercises: () => import('./skip-context/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/skip-context/context-tokens.ts`],
   },
   'execution-order': {
     component: () => import('./execution-order/execution-order-demo'),
     notes: () => import('./execution-order/notes.md'),
+    exercises: () => import('./execution-order/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/execution-order/tracers.ts`],
   },

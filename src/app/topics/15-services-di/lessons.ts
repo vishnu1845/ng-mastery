@@ -7,6 +7,7 @@ export default {
   'create-service': {
     component: () => import('./create-service/create-service-demo'),
     notes: () => import('./create-service/notes.md'),
+    exercises: () => import('./create-service/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/create-service/price-calculator.ts`,
@@ -23,6 +24,7 @@ export default {
   'inject-vs-constructor': {
     component: () => import('./inject-vs-constructor/inject-vs-constructor-demo'),
     notes: () => import('./inject-vs-constructor/notes.md'),
+    exercises: () => import('./inject-vs-constructor/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/inject-vs-constructor/greeting-cards.ts`,
@@ -39,6 +41,7 @@ export default {
   'component-providers': {
     component: () => import('./component-providers/component-providers-demo'),
     notes: () => import('./component-providers/notes.md'),
+    exercises: () => import('./component-providers/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/component-providers/chat.ts`,
@@ -48,6 +51,7 @@ export default {
   'shared-state': {
     component: () => import('./shared-state/shared-state-demo'),
     notes: () => import('./shared-state/notes.md'),
+    exercises: () => import('./shared-state/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/shared-state/users-store.ts`, `${FOLDER}/shared-state/user-views.ts`],
   },

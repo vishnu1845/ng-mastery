@@ -13,6 +13,7 @@ export default {
   'zone-vs-zoneless': {
     component: () => import('./zone-vs-zoneless/zone-vs-zoneless-demo'),
     notes: () => import('./zone-vs-zoneless/notes.md'),
+    exercises: () => import('./zone-vs-zoneless/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/zone-vs-zoneless/timer-counters.ts`, `${FOLDER}/_shared/zone-app.ts`],
   },
@@ -25,12 +26,14 @@ export default {
   'onpush-vs-eager': {
     component: () => import('./onpush-vs-eager/onpush-vs-eager-demo'),
     notes: () => import('./onpush-vs-eager/notes.md'),
+    exercises: () => import('./onpush-vs-eager/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/onpush-vs-eager/strategy-board.ts`],
   },
   immutability: {
     component: () => import('./immutability/immutability-demo'),
     notes: () => import('./immutability/notes.md'),
+    exercises: () => import('./immutability/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/immutability/lists.ts`],
   },
@@ -43,6 +46,7 @@ export default {
   ng0100: {
     component: () => import('./ng0100/ng0100-demo'),
     notes: () => import('./ng0100/notes.md'),
+    exercises: () => import('./ng0100/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/ng0100/status-cards.ts`],
   },

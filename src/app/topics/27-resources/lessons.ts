@@ -7,6 +7,7 @@ export default {
   resource: {
     component: () => import('./resource/resource-demo'),
     notes: () => import('./resource/notes.md'),
+    exercises: () => import('./resource/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/_shared/fake-api.ts`],
   },
@@ -18,21 +19,25 @@ export default {
   'http-resource': {
     component: () => import('./http-resource/http-resource-demo'),
     notes: () => import('./http-resource/notes.md'),
+    exercises: () => import('./http-resource/exercises.md'),
     factsTested: true,
   },
   'status-reload': {
     component: () => import('./status-reload/status-reload-demo'),
     notes: () => import('./status-reload/notes.md'),
+    exercises: () => import('./status-reload/exercises.md'),
     factsTested: true,
   },
   'local-updates': {
     component: () => import('./local-updates/local-updates-demo'),
     notes: () => import('./local-updates/notes.md'),
+    exercises: () => import('./local-updates/exercises.md'),
     factsTested: true,
   },
   cancellation: {
     component: () => import('./cancellation/cancellation-demo'),
     notes: () => import('./cancellation/notes.md'),
+    exercises: () => import('./cancellation/exercises.md'),
     factsTested: true,
   },
   streaming: {

@@ -12,6 +12,7 @@ export default {
   crud: {
     component: () => import('./crud/crud-demo'),
     notes: () => import('./crud/notes.md'),
+    exercises: () => import('./crud/exercises.md'),
     factsTested: true,
   },
   'api-service': {
@@ -23,16 +24,19 @@ export default {
   'params-headers': {
     component: () => import('./params-headers/params-headers-demo'),
     notes: () => import('./params-headers/notes.md'),
+    exercises: () => import('./params-headers/exercises.md'),
     factsTested: true,
   },
   'full-response': {
     component: () => import('./full-response/full-response-demo'),
     notes: () => import('./full-response/notes.md'),
+    exercises: () => import('./full-response/exercises.md'),
     factsTested: true,
   },
   errors: {
     component: () => import('./errors/errors-demo'),
     notes: () => import('./errors/notes.md'),
+    exercises: () => import('./errors/exercises.md'),
     factsTested: true,
   },
   'upload-progress': {

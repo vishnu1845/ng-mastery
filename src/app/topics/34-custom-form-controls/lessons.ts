@@ -16,6 +16,7 @@ export default {
   'cva-methods': {
     component: () => import('./cva-methods/cva-methods-demo'),
     notes: () => import('./cva-methods/notes.md'),
+    exercises: () => import('./cva-methods/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/cva-methods/logged-input.ts`],
   },

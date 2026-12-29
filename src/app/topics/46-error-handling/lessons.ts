@@ -27,6 +27,7 @@ export default {
   'error-ui': {
     component: () => import('./error-ui/error-ui-demo'),
     notes: () => import('./error-ui/notes.md'),
+    exercises: () => import('./error-ui/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/error-ui/dashboard.ts`, `${FOLDER}/error-ui/cards.ts`],
   },

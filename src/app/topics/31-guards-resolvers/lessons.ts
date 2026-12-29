@@ -17,6 +17,7 @@ export default {
   'can-activate': {
     component: () => import('./can-activate/can-activate-demo'),
     notes: () => import('./can-activate/notes.md'),
+    exercises: () => import('./can-activate/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },
@@ -35,6 +36,7 @@ export default {
   'return-types': {
     component: () => import('./return-types/return-types-demo'),
     notes: () => import('./return-types/notes.md'),
+    exercises: () => import('./return-types/exercises.md'),
     factsTested: true,
   },
   'can-activate-child': {
@@ -60,6 +62,7 @@ export default {
   'can-deactivate': {
     component: () => import('./can-deactivate/can-deactivate-demo'),
     notes: () => import('./can-deactivate/notes.md'),
+    exercises: () => import('./can-deactivate/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },
@@ -87,11 +90,13 @@ export default {
   order: {
     component: () => import('./order/order-demo'),
     notes: () => import('./order/notes.md'),
+    exercises: () => import('./order/exercises.md'),
     factsTested: true,
   },
   resolvers: {
     component: () => import('./resolvers/resolvers-demo'),
     notes: () => import('./resolvers/notes.md'),
+    exercises: () => import('./resolvers/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },

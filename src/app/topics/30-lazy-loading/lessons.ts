@@ -25,6 +25,7 @@ export default {
   'load-component': {
     component: () => import('./load-component/load-component-demo'),
     notes: () => import('./load-component/notes.md'),
+    exercises: () => import('./load-component/exercises.md'),
     factsTested: true,
     children: [
       home,

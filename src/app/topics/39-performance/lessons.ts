@@ -32,12 +32,14 @@ export default {
   track: {
     component: () => import('./track/track-demo'),
     notes: () => import('./track/notes.md'),
+    exercises: () => import('./track/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/track/task-rows.ts`],
   },
   'template-calls': {
     component: () => import('./template-calls/template-calls-demo'),
     notes: () => import('./template-calls/notes.md'),
+    exercises: () => import('./template-calls/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/template-calls/price-list.ts`],
   },

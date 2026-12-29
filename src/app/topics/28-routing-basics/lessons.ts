@@ -13,6 +13,7 @@ export default {
   'outlet-and-links': {
     component: () => import('./outlet-and-links/outlet-and-links-demo'),
     notes: () => import('./outlet-and-links/notes.md'),
+    exercises: () => import('./outlet-and-links/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },
@@ -29,6 +30,7 @@ export default {
   'active-links': {
     component: () => import('./active-links/active-links-demo'),
     notes: () => import('./active-links/notes.md'),
+    exercises: () => import('./active-links/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },
@@ -39,6 +41,7 @@ export default {
   navigate: {
     component: () => import('./navigate/navigate-demo'),
     notes: () => import('./navigate/notes.md'),
+    exercises: () => import('./navigate/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },
@@ -50,6 +53,7 @@ export default {
   'redirects-404': {
     component: () => import('./redirects-404/redirects-404-demo'),
     notes: () => import('./redirects-404/notes.md'),
+    exercises: () => import('./redirects-404/exercises.md'),
     factsTested: true,
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -66,6 +70,7 @@ export default {
   'child-routes': {
     component: () => import('./child-routes/child-routes-demo'),
     notes: () => import('./child-routes/notes.md'),
+    exercises: () => import('./child-routes/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Home') },

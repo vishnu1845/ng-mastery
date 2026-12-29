@@ -7,6 +7,7 @@ export default {
   'xss-sanitization': {
     component: () => import('./xss-sanitization/xss-sanitization-demo'),
     notes: () => import('./xss-sanitization/notes.md'),
+    exercises: () => import('./xss-sanitization/exercises.md'),
     files: [`${FOLDER}/xss-sanitization/comment-preview.ts`, `${FOLDER}/_shared/attack.ts`],
     factsTested: true,
   },
@@ -41,6 +42,7 @@ export default {
   'guards-not-security': {
     component: () => import('./guards-not-security/guards-not-security-demo'),
     notes: () => import('./guards-not-security/notes.md'),
+    exercises: () => import('./guards-not-security/exercises.md'),
     files: [
       `${FOLDER}/guards-not-security/payroll-routes.ts`,
       `${FOLDER}/guards-not-security/payroll-page.ts`,

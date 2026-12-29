@@ -26,6 +26,7 @@ export default {
   'signal-service-store': {
     component: () => import('./signal-service-store/signal-service-store-demo'),
     notes: () => import('./signal-service-store/notes.md'),
+    exercises: () => import('./signal-service-store/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/signal-service-store/cart-store.ts`,

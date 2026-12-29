@@ -28,6 +28,7 @@ export default {
   'path-params': {
     component: () => import('./path-params/path-params-demo'),
     notes: () => import('./path-params/notes.md'),
+    exercises: () => import('./path-params/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Pick a user') },
@@ -39,6 +40,7 @@ export default {
   'query-params': {
     component: () => import('./query-params/query-params-demo'),
     notes: () => import('./query-params/notes.md'),
+    exercises: () => import('./query-params/exercises.md'),
     factsTested: true,
     children: [{ path: '', component: ProductList }],
     files: [`${FOLDER}/query-params/product-list.ts`],
@@ -46,6 +48,7 @@ export default {
   'snapshot-vs-observable': {
     component: () => import('./snapshot-vs-observable/snapshot-vs-observable-demo'),
     notes: () => import('./snapshot-vs-observable/notes.md'),
+    exercises: () => import('./snapshot-vs-observable/exercises.md'),
     factsTested: true,
     children: [
       { path: '', ...page('Pick a user') },

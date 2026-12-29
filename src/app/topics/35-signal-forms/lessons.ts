@@ -7,18 +7,21 @@ export default {
   'basic-form': {
     component: () => import('./basic-form/basic-form-demo'),
     notes: () => import('./basic-form/notes.md'),
+    exercises: () => import('./basic-form/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/basic-form/profile-form.ts`],
   },
   validation: {
     component: () => import('./validation/validation-demo'),
     notes: () => import('./validation/notes.md'),
+    exercises: () => import('./validation/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/validation/signup-form.ts`, `${FOLDER}/validation/signup-form.html`],
   },
   'custom-validate': {
     component: () => import('./custom-validate/custom-validate-demo'),
     notes: () => import('./custom-validate/notes.md'),
+    exercises: () => import('./custom-validate/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/custom-validate/rules.ts`, `${FOLDER}/custom-validate/account-form.ts`],
   },
@@ -31,6 +34,7 @@ export default {
   'conditional-logic': {
     component: () => import('./conditional-logic/conditional-logic-demo'),
     notes: () => import('./conditional-logic/notes.md'),
+    exercises: () => import('./conditional-logic/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/conditional-logic/order-form.ts`,

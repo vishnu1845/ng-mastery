@@ -13,18 +13,21 @@ export default {
   'provider-types': {
     component: () => import('./provider-types/provider-types-demo'),
     notes: () => import('./provider-types/notes.md'),
+    exercises: () => import('./provider-types/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/provider-types/loggers.ts`],
   },
   'injection-token': {
     component: () => import('./injection-token/injection-token-demo'),
     notes: () => import('./injection-token/notes.md'),
+    exercises: () => import('./injection-token/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/injection-token/tokens.ts`],
   },
   'multi-providers': {
     component: () => import('./multi-providers/multi-providers-demo'),
     notes: () => import('./multi-providers/notes.md'),
+    exercises: () => import('./multi-providers/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/multi-providers/trackers.ts`],
   },
@@ -37,6 +40,7 @@ export default {
   'resolution-modifiers': {
     component: () => import('./resolution-modifiers/resolution-modifiers-demo'),
     notes: () => import('./resolution-modifiers/notes.md'),
+    exercises: () => import('./resolution-modifiers/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/resolution-modifiers/modifier-tree.ts`],
   },
@@ -49,6 +53,7 @@ export default {
   'injection-context': {
     component: () => import('./injection-context/injection-context-demo'),
     notes: () => import('./injection-context/notes.md'),
+    exercises: () => import('./injection-context/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/injection-context/clock.ts`],
   },

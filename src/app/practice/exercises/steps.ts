@@ -45,13 +45,25 @@ const STEPS: [RegExp, Step][] = [
     /^"([^"]+)" says "([^"]*)"$/,
     (page, selector, text) => expectSame(page.texts(selector)[0], text, `The <${selector}>`),
   ],
+  [
+    /^style ([\w-]+) of "([^"]+)" is( not)? "([^"]+)"$/,
+    (page, name, selector, not, value) => {
+      const now = page.document.defaultView!.getComputedStyle(page.find(selector));
+      const actual = now.getPropertyValue(name);
+      const what = `The ${name} of <${selector}>`;
+      if (not) expectThat(actual !== value, `${what} should not be ${value}.`);
+      else expectSame(actual, value, what);
+    },
+  ],
   [/^title is "([^"]+)"$/, (page, title) => expectSame(page.document.title, title, 'The title')],
   [/^address is "([^"]+)"$/, (page, url) => expectSame(page.url + page.search, url, 'The address')],
 
   // the console and the network
   [
-    /^log "([^"]*)"$/,
-    (page, lines) => expectSame(page.logs.join(', '), lines, 'The console, line by line,'),
+    // '…' for a line with quotes in it: log '{"name":"Goku"}'
+    /^log (?:"([^"]*)"|'([^']*)')$/,
+    (page, lines, quoted) =>
+      expectSame(page.logs.join(', '), lines ?? quoted, 'The console, line by line,'),
   ],
   [
     /^log has "([^"]+)"$/,

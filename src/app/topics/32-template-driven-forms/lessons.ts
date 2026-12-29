@@ -17,6 +17,7 @@ export default {
   'ng-model': {
     component: () => import('./ng-model/ng-model-demo'),
     notes: () => import('./ng-model/notes.md'),
+    exercises: () => import('./ng-model/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/ng-model/profile-form.ts`, `${FOLDER}/ng-model/mistakes.ts`],
   },
@@ -38,6 +39,7 @@ export default {
   'error-messages': {
     component: () => import('./error-messages/error-messages-demo'),
     notes: () => import('./error-messages/notes.md'),
+    exercises: () => import('./error-messages/exercises.md'),
     factsTested: true,
     files: [
       `${FOLDER}/error-messages/signup-form.ts`,
@@ -49,6 +51,7 @@ export default {
   'control-states': {
     component: () => import('./control-states/control-states-demo'),
     notes: () => import('./control-states/notes.md'),
+    exercises: () => import('./control-states/exercises.md'),
     factsTested: true,
     files: [`${FOLDER}/control-states/states-form.ts`, `${FOLDER}/_shared/state-table.ts`],
   },

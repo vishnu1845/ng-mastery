@@ -20,6 +20,13 @@ for (const url of urls) {
     expect(response?.status()).toBe(200);
     await page.waitForLoadState('networkidle');
 
+    // THE EXERCISES load when the reader gets there, and must fit too
+    const exercises = page.locator('.exercises-soon');
+    if (await exercises.count()) {
+      await exercises.scrollIntoViewIfNeeded();
+      await expect(page.locator('app-exercise-card').first()).toBeVisible();
+    }
+
     const sideways = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );

@@ -9,11 +9,13 @@ export default {
   'ng-content': {
     component: () => import('./ng-content/ng-content-demo'),
     notes: () => import('./ng-content/notes.md'),
+    exercises: () => import('./ng-content/exercises.md'),
     files: [`${FOLDER}/_shared/info-card.ts`, BOTH_WAYS, `${FOLDER}/_shared/chart-widget.ts`],
   },
   'multi-slot': {
     component: () => import('./multi-slot/multi-slot-demo'),
     notes: () => import('./multi-slot/notes.md'),
+    exercises: () => import('./multi-slot/exercises.md'),
     files: [PANEL],
   },
   'ng-project-as': {
@@ -24,6 +26,7 @@ export default {
   'template-outlet': {
     component: () => import('./template-outlet/template-outlet-demo'),
     notes: () => import('./template-outlet/notes.md'),
+    exercises: () => import('./template-outlet/exercises.md'),
     files: [BOTH_WAYS, `${FOLDER}/template-outlet/people-list.ts`],
   },
   'view-queries': {
@@ -34,6 +37,7 @@ export default {
   'content-queries': {
     component: () => import('./content-queries/content-queries-demo'),
     notes: () => import('./content-queries/notes.md'),
+    exercises: () => import('./content-queries/exercises.md'),
     files: [`${FOLDER}/content-queries/tabs.ts`],
   },
   'query-options': {
