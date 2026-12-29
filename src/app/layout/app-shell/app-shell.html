@@ -24,3 +24,7 @@
 @defer (on idle) {
   <app-term-preview />
 }
+<!-- The code for the snow is only downloaded when it snows -->
+@defer (when snow.snowing()) {
+  <app-snow />
+}

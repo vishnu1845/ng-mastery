@@ -1,7 +1,8 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { APP_LINKS } from '@core/app-links';
+import { SnowStore } from '@core/snow/snow-store';
 import { Logo } from '../logo/logo';
 import { ThemeMenu } from '../theme-menu/theme-menu';
 
@@ -12,6 +13,8 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
   templateUrl: './topbar.html',
 })
 export class Topbar {
+  protected readonly snow = inject(SnowStore);
+
   readonly menuClick = output<void>();
   readonly searchClick = output<void>();
 

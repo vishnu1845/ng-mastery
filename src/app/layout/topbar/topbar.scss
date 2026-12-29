@@ -39,6 +39,10 @@
   }
 }
 
+.snow-btn[aria-pressed='true'] {
+  color: var(--accent);
+}
+
 .actions {
   display: flex;
   align-items: center;

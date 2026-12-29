@@ -31,6 +31,7 @@ src/
     │   ├── content/      # notes parser, markdown renderer, Shiki highlighter
     │   ├── interview/    # "Say it like this" answers, the first 100 questions, marks and spaced review (localStorage)
     │   ├── plan/         # the study plan: a list for every day until the interview
+    │   ├── snow/         # when it snows (layout/snow draws it)
     │   ├── streak/       # days on which the reader practised
     │   ├── mock-api/     # fake backend (interceptor + in-memory tables)
     │   ├── platform/     # SSR-safe localStorage

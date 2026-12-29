@@ -18,6 +18,16 @@
 </button>
 
 <div class="actions">
+  <button
+    class="btn-ghost icon-btn snow-btn"
+    type="button"
+    aria-label="Let it snow"
+    title="Let it snow"
+    [attr.aria-pressed]="snow.snowing()"
+    (click)="snow.toggle()"
+  >
+    <ng-icon name="lucideSnowflake" aria-hidden="true" />
+  </button>
   <app-theme-menu />
   <a
     class="btn btn-ghost icon-btn"
